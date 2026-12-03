@@ -1,0 +1,99 @@
+name: OPPO Sale Daily Telegram Agent
+
+on:
+  schedule:
+    # 08:00 sang gio Viet Nam (UTC+7) = 01:00 UTC -> Tong hop ai chua bao so tong + danh gia OPPO vs cac hang
+    - cron: '0 1 * * *'
+    # 20:00 toi gio Viet Nam (UTC+7) = 13:00 UTC -> Tong hop doanh thu & so luong ban tat ca cac hang
+    - cron: '0 13 * * *'
+  workflow_dispatch:
+    inputs:
+      mode:
+        description: 'Che do bao cao (morning = 08h sang, evening = 20h toi, weekly = tuan)'
+        required: true
+        default: 'evening'
+        type: choice
+        options:
+          - morning
+          - evening
+          - weekly
+      date:
+        description: 'Ngay tuy chon YYYY-MM-DD (de trong = tu dong)'
+        required: false
+        default: ''
+        type: string
+
+permissions:
+  contents: write
+
+jobs:
+  run-agent:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js 20
+        uses: actions/setup-node@v4
+        with:
+          node-version: 20
+          cache: npm
+
+      - name: Install dependencies
+        run: npm install
+
+      - name: Install Playwright Chromium
+        run: npx playwright install --with-deps chromium
+
+      - name: Determine report mode
+        id: resolve_mode
+        shell: bash
+        run: |
+          if [ "${{ github.event_name }}" = "workflow_dispatch" ]; then
+            echo "mode=${{ github.event.inputs.mode }}" >> "$GITHUB_OUTPUT"
+          elif [ "${{ github.event.schedule }}" = "0 1 * * *" ]; then
+            echo "mode=morning" >> "$GITHUB_OUTPUT"
+          else
+            echo "mode=evening" >> "$GITHUB_OUTPUT"
+          fi
+
+      - name: Run OPPO Dashboard Scraper & Send Telegram Report
+        env:
+          DASHBOARD_URL: ${{ secrets.DASHBOARD_URL || 'https://dashboard-535cb.web.app/' }}
+          DASHBOARD_ROLE: ${{ secrets.DASHBOARD_ROLE || 'SALE' }}
+          DASHBOARD_USERNAME: ${{ secrets.DASHBOARD_USERNAME }}
+          DASHBOARD_PASSWORD: ${{ secrets.DASHBOARD_PASSWORD }}
+          DASHBOARD_STORAGE_STATE_B64: ${{ secrets.DASHBOARD_STORAGE_STATE_B64 }}
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          TELEGRAM_ALLOWED_CHAT_ID: ${{ secrets.TELEGRAM_ALLOWED_CHAT_ID }}
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          GEMINI_MODEL: ${{ vars.GEMINI_MODEL || 'gemini-2.5-flash' }}
+          SUPABASE_URL: ${{ secrets.SUPABASE_URL }}
+          SUPABASE_SERVICE_ROLE_KEY: ${{ secrets.SUPABASE_SERVICE_ROLE_KEY }}
+          MORNING_DATE_OFFSET: ${{ vars.MORNING_DATE_OFFSET || '-1' }}
+          EVENING_DATE_OFFSET: ${{ vars.EVENING_DATE_OFFSET || '0' }}
+        run: |
+          DATE_ARG=""
+          if [ -n "${{ github.event.inputs.date }}" ]; then
+            DATE_ARG="--date=${{ github.event.inputs.date }}"
+          fi
+          node scraper/report-runner.mjs --mode=${{ steps.resolve_mode.outputs.mode }} $DATE_ARG
+
+      - name: Upload debug screenshot on failure
+        if: failure()
+        uses: actions/upload-artifact@v4
+        with:
+          name: debug-screenshots
+          path: debug-*.png
+          if-no-files-found: ignore
+
+      - name: Commit daily markdown report to repo
+        if: success()
+        run: |
+          git config user.name "OPPO Sale Agent Bot"
+          git config user.email "agent-bot@users.noreply.github.com"
+          git add "báo cáo ngày " reports/ 2>/dev/null || true
+          git diff --cached --quiet || git commit -m "chore(report): luu bao cao ${{ steps.resolve_mode.outputs.mode }} tu dong"
+          git push || true

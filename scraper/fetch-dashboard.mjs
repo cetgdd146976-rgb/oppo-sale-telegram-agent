@@ -1,0 +1,344 @@
+import { chromium } from 'playwright';
+
+const DEFAULT_URL = 'https://dashboard-535cb.web.app/';
+
+function parseStorageState() {
+  const b64 = process.env.DASHBOARD_STORAGE_STATE_B64;
+  if (!b64) return undefined;
+  try {
+    return JSON.parse(Buffer.from(b64, 'base64').toString('utf8'));
+  } catch (err) {
+    console.warn('[Scraper] Khong doc duoc DASHBOARD_STORAGE_STATE_B64:', err.message);
+    return undefined;
+  }
+}
+
+async function ensureLoggedIn(page) {
+  const navSelector = 'nav[aria-label="Chuyển mục nghiệp vụ Sale"]';
+  const isAlreadyIn = await page.locator(navSelector).isVisible().catch(() => false);
+  if (isAlreadyIn) return;
+
+  const role = (process.env.DASHBOARD_ROLE || 'SALE').trim();
+  const username = (process.env.DASHBOARD_USERNAME || '').trim();
+  const password = (process.env.DASHBOARD_PASSWORD || '').trim();
+
+  // 1. Bam nut vai tro (mac dinh SALE)
+  const roleBtn = page.locator(`button[aria-label*="${role}"], button:has-text("${role}")`).first();
+  if (await roleBtn.isVisible({ timeout: 8000 }).catch(() => false)) {
+    await roleBtn.click();
+    await page.waitForTimeout(1000);
+  }
+
+  // Kiem tra lai xem da vao thang chua (truong hop phien cu con hieu luc)
+  if (await page.locator(navSelector).isVisible().catch(() => false)) return;
+
+  if (!username) {
+    throw new Error('Can DASHBOARD_USERNAME (Ma NV / Email) de dang nhap portal SALE.');
+  }
+
+  // 2. Dien tai khoan / ma nhan vien
+  const userInput = page
+    .locator(
+      'input[type="text"], input[type="email"], input[type="tel"], input[type="number"], input:not([type]):not([hidden])'
+    )
+    .filter({ hasNot: page.locator('[type="password"]') })
+    .first();
+
+  if (await userInput.isVisible({ timeout: 6000 }).catch(() => false)) {
+    await userInput.fill(username);
+  }
+
+  // 3. Dien mat khau / PIN (neu co o password)
+  const passInput = page.locator('input[type="password"]').first();
+  if (await passInput.isVisible({ timeout: 3000 }).catch(() => false)) {
+    if (!password) {
+      throw new Error('Form dang nhap yeu cau mat khau nhung chua cau hinh DASHBOARD_PASSWORD.');
+    }
+    await passInput.fill(password);
+  }
+
+  // 4. Bam nut Dang nhap / Xac nhan
+  const submitBtn = page
+    .locator('button[type="submit"], button:has-text("Đăng nhập"), button:has-text("Xác nhận"), button:has-text("Vào")')
+    .first();
+  if (await submitBtn.isVisible({ timeout: 4000 }).catch(() => false)) {
+    await submitBtn.click();
+  } else {
+    await page.keyboard.press('Enter');
+  }
+
+  // 5. Cho vao giao dien SALE thanh cong
+  try {
+    await page.locator(navSelector).waitFor({ state: 'visible', timeout: 25000 });
+  } catch (err) {
+    await page.screenshot({ path: 'debug-login-failed.png', fullPage: true }).catch(() => {});
+    throw new Error(
+      `Dang nhap khong thanh cong vao dashboard SALE (da luu anh debug-login-failed.png): ${err.message}`
+    );
+  }
+}
+
+async function selectDateOnDashboard(page, targetDate) {
+  // Chon ky bao cao "Ngay" neu co
+  const dayBtn = page.locator('[aria-label="Bộ lọc thời gian của Sale"] button:has-text("Ngày")').first();
+  if (await dayBtn.isVisible({ timeout: 2000 }).catch(() => false)) {
+    await dayBtn.click();
+    await page.waitForTimeout(500);
+  }
+
+  const dateInput = page.locator('input#sale-report-date-picker').first();
+  if (await dateInput.isVisible({ timeout: 4000 }).catch(() => false)) {
+    const currentVal = await dateInput.inputValue().catch(() => '');
+    if (currentVal !== targetDate) {
+      await dateInput.fill(targetDate);
+      await dateInput.dispatchEvent('change');
+      await page.waitForTimeout(2500);
+    }
+  }
+}
+
+async function scrapeKetQuaTab(page, targetDate) {
+  const tabBtn = page.locator('nav[aria-label="Chuyển mục nghiệp vụ Sale"] button:has-text("Kết Quả")').first();
+  if (await tabBtn.isVisible({ timeout: 4000 }).catch(() => false)) {
+    await tabBtn.click();
+    await page.waitForTimeout(1500);
+  }
+
+  await selectDateOnDashboard(page, targetDate);
+
+  // Dam bao che do xem bang la "So lieu (DT & S.O)"
+  const numModeBtn = page.locator('button:has-text("Số liệu (DT & S.O)")').first();
+  if (await numModeBtn.isVisible({ timeout: 2000 }).catch(() => false)) {
+    await numModeBtn.click();
+    await page.waitForTimeout(800);
+  }
+
+  return await page.evaluate(() => {
+    const clean = (s) => (s || '').replace(/\s+/g, ' ').trim();
+
+    // 1. KPI Summary Cards
+    const kpiContainer = document.querySelector(
+      '[aria-label="Tổng quan số liệu Doanh Thu, S.O, Tiến độ Target và Share OPPO"]'
+    );
+    const kpiCards = kpiContainer
+      ? Array.from(kpiContainer.children).map((el) => clean(el.innerText))
+      : [];
+
+    // 2. Bang so lieu ngay (Bang dau tien trong main)
+    const dailyTable = document.querySelectorAll('main table')[0];
+    const headers = [];
+    const teamTotals = [];
+    const weakShops = [];
+
+    if (dailyTable) {
+      dailyTable.querySelectorAll('thead tr th').forEach((th) => {
+        headers.push(clean(th.innerText));
+      });
+
+      const rows = Array.from(dailyTable.querySelectorAll('tbody tr'));
+      const totalRow =
+        rows.find((tr) => clean(tr.innerText).includes('TỔNG TEAM')) || rows[rows.length - 1];
+
+      if (totalRow) {
+        const cells = Array.from(totalRow.querySelectorAll('td'));
+        cells.forEach((td, idx) => {
+          if (idx < 2) return; // Bo qua cot Shop/Nhan Su va Kenh-Nhom
+          const headerName = headers[idx] || `Col_${idx}`;
+          const divs = Array.from(td.querySelectorAll('div')).map((d) => clean(d.innerText)).filter(Boolean);
+          const fullText = clean(td.innerText);
+          const revenueText = divs[0] || fullText;
+          const soLine = divs.find((d) => /S\.O/i.test(d)) || divs[1] || '';
+          const soMatch = soLine.match(/(\d+(?:[.,]\d+)?)/);
+          const soCount = soMatch ? Number(soMatch[1].replace(',', '.')) : 0;
+          const isOppoLower =
+            td.className.includes('red') ||
+            Boolean(td.querySelector('[class*="red"]'));
+
+          teamTotals.push({
+            brand: headerName,
+            revenueText,
+            soText: soLine || `S.O: ${soCount}`,
+            soCount,
+            isOppoLower,
+          });
+        });
+      }
+
+      // Tim cac Shop bi chu do (OPPO thap hon hang khac)
+      rows.forEach((tr) => {
+        const cls = tr.className || '';
+        const text = clean(tr.innerText);
+        if (!text || text.includes('TỔNG TEAM') || text.includes('↳ PG')) return;
+        const cells = Array.from(tr.querySelectorAll('td'));
+        if (cells.length < 6) return;
+        const shopName = clean(cells[0].innerText);
+        const oppoCell = clean(cells[2]?.innerText);
+        const beatingBrands = [];
+        cells.forEach((td, idx) => {
+          if (idx < 5 || idx === cells.length - 1) return; // Chi xet cac hang doi thu
+          if (td.className.includes('red') || td.querySelector('[class*="red"]')) {
+            beatingBrands.push(`${headers[idx]}: ${clean(td.innerText)}`);
+          }
+        });
+        if (beatingBrands.length > 0) {
+          weakShops.push({
+            shopName,
+            oppoSummary: oppoCell,
+            beatingBrands,
+          });
+        }
+      });
+    }
+
+    // 3. Bieu do Doanh Thu & S.O theo hang (de lay % thi phan chinh xac)
+    const parseChartSection = (headingKeyword) => {
+      const allTextNodes = Array.from(document.querySelectorAll('h2, h3, h4, p, div'));
+      const anchor = allTextNodes.find((el) => {
+        const t = clean(el.innerText);
+        return t.startsWith(headingKeyword) && el.children.length <= 2;
+      });
+      if (!anchor) return [];
+      const container = anchor.parentElement;
+      if (!container) return [];
+      const items = [];
+      container.querySelectorAll('div.flex.items-center.justify-between').forEach((row) => {
+        const parts = Array.from(row.children).map((c) => clean(c.innerText)).filter(Boolean);
+        if (parts.length >= 2) {
+          items.push({ brand: parts[0], value: parts[1] });
+        }
+      });
+      return items;
+    };
+
+    const revenueShareByBrand = parseChartSection('a) Tổng hợp Doanh Thu theo Hãng');
+    const soShareByBrand = parseChartSection('a) Sản lượng S.O (Máy) theo Hãng');
+
+    const datePickerVal = document.querySelector('input#sale-report-date-picker')?.value || '';
+
+    return {
+      dateDisplayed: datePickerVal,
+      kpiCards,
+      headers,
+      teamTotals,
+      revenueShareByBrand,
+      soShareByBrand,
+      weakShops,
+    };
+  });
+}
+
+async function scrapeBaoSoTab(page, targetDate) {
+  const tabBtn = page.locator('nav[aria-label="Chuyển mục nghiệp vụ Sale"] button:has-text("Báo số")').first();
+  if (await tabBtn.isVisible({ timeout: 4000 }).catch(() => false)) {
+    await tabBtn.click();
+    await page.waitForTimeout(1500);
+  }
+
+  // Kiem tra neu tab Bao so cung co date picker
+  const dateInput = page.locator('input#sale-report-date-picker').first();
+  if (await dateInput.isVisible({ timeout: 2000 }).catch(() => false)) {
+    const currentVal = await dateInput.inputValue().catch(() => '');
+    if (currentVal !== targetDate) {
+      await dateInput.fill(targetDate);
+      await dateInput.dispatchEvent('change');
+      await page.waitForTimeout(2000);
+    }
+  }
+
+  // Bam nut "DS Chua Bao" de mo danh sach chi tiet PG & Shop chua bao so
+  const dsBtn = page.locator('button:has-text("DS Chưa Báo")').first();
+  if (await dsBtn.isVisible({ timeout: 4000 }).catch(() => false)) {
+    await dsBtn.click();
+    await page.waitForTimeout(800);
+  }
+
+  return await page.evaluate(() => {
+    const clean = (s) => (s || '').replace(/\s+/g, ' ').trim();
+
+    // 1. Lay dong tien do tu khung Canh bao bao so
+    const allParagraphs = Array.from(document.querySelectorAll('p, div, span'));
+    const progressEl = allParagraphs.find((el) => {
+      const t = clean(el.innerText);
+      return t.startsWith('Tiến độ:') && t.includes('PGs') && el.children.length <= 3;
+    });
+    const progressText = progressEl ? clean(progressEl.innerText) : '';
+
+    // 2. Lay danh sach PG chua bao so (cac button trong khung max-h-36)
+    const unreportedPGs = [];
+    const listBox = document.querySelector('div.max-h-36');
+    if (listBox) {
+      listBox.querySelectorAll('button').forEach((btn) => {
+        const strong = clean(btn.querySelector('strong')?.innerText);
+        const full = clean(btn.innerText);
+        if (strong) {
+          const shop = clean(full.replace(strong, '').replace(/^[·\-:\s]+/, ''));
+          unreportedPGs.push({ name: strong, shop });
+        } else if (full) {
+          unreportedPGs.push({ name: full, shop: '' });
+        }
+      });
+    }
+
+    // 3. Lay danh sach Shop 0 PG chua bao so
+    const unreportedZeroPgShops = [];
+    if (listBox) {
+      listBox.querySelectorAll('div.bg-amber-50, div[class*="amber"]').forEach((el) => {
+        const name = clean(el.innerText);
+        if (name) unreportedZeroPgShops.push(name);
+      });
+    }
+
+    // 4. Backup: doc trang thai [DA BAO] / [CHUA BAO] tu dropdown select#sale-shop-selector
+    const reportedShops = [];
+    const unreportedShopsFromDropdown = [];
+    const shopSelect = document.querySelector('select#sale-shop-selector');
+    if (shopSelect) {
+      Array.from(shopSelect.options).forEach((opt) => {
+        const t = clean(opt.textContent);
+        if (t.includes('[ĐÃ BÁO]')) reportedShops.push(t);
+        else if (t.includes('[CHƯA BÁO]')) unreportedShopsFromDropdown.push(t);
+      });
+    }
+
+    return {
+      progressText,
+      unreportedPGs,
+      unreportedZeroPgShops,
+      reportedShopsCount: reportedShops.length,
+      unreportedShopsFromDropdown,
+    };
+  });
+}
+
+export async function fetchDashboardData({ targetDate, includeMissingCheck = true } = {}) {
+  const url = process.env.DASHBOARD_URL || DEFAULT_URL;
+  const browser = await chromium.launch({ headless: true });
+
+  try {
+    const context = await browser.newContext({
+      viewport: { width: 1440, height: 960 },
+      locale: 'vi-VN',
+      timezoneId: 'Asia/Ho_Chi_Minh',
+      storageState: parseStorageState(),
+    });
+
+    const page = await context.newPage();
+    await page.goto(url, { waitUntil: 'networkidle', timeout: 45000 });
+    await page.waitForTimeout(1500);
+
+    await ensureLoggedIn(page);
+
+    const ketQua = await scrapeKetQuaTab(page, targetDate);
+    const baoSo = includeMissingCheck ? await scrapeBaoSoTab(page, targetDate) : null;
+
+    return {
+      fetchedAt: new Date().toISOString(),
+      targetDate,
+      url,
+      ketQua,
+      baoSo,
+    };
+  } finally {
+    await browser.close();
+  }
+}

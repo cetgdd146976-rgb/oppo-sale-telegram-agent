@@ -1,0 +1,9 @@
+node_modules/
+.env
+.env.local
+.DS_Store
+.netlify/
+playwright-report/
+test-results/
+debug-*.png
+storage-state.json
