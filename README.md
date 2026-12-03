@@ -4,9 +4,9 @@ Hệ thống AI Agent tự động truy cập **OPPO Role Portal** (`https://das
 
 ## ✨ Kiến trúc Cloud 24/7 (Chi phí 0đ)
 
-1. **GitHub Actions (Cron 08:00 & 20:00 giờ VN)** — `.github/workflows/daily-agent.yml`
+1. **GitHub Actions (Cron 08:00 & 21:00 giờ VN)** — `.github/workflows/daily-agent.yml`
    - Dùng **Playwright Chromium** đăng nhập tài khoản SALE, đọc chính xác số liệu từ tab **Kết Quả** và tab **Báo số**.
-   - **20:00 tối hàng ngày:** Tổng hợp **Doanh thu & Số lượng bán (S.O)** của tất cả 10 hãng (`OPPO ĐT`, `IOT`, `Samsung`, `Apple`, `Xiaomi`, `vivo`, `Realme`, `Honor`, `Tecno`, `Infinix`, `Khác`, `TỔNG HÃNG`) + nhận xét nhanh từ Gemini AI.
+   - **21:00 tối hàng ngày:** Tổng hợp **Doanh thu & Số lượng bán (S.O)** của tất cả 10 hãng (`OPPO ĐT`, `IOT`, `Samsung`, `Apple`, `Xiaomi`, `vivo`, `Realme`, `Honor`, `Tecno`, `Infinix`, `Khác`, `TỔNG HÃNG`) + nhận xét nhanh từ Gemini AI.
    - **08:00 sáng hàng ngày:** Kiểm tra **ai chưa báo số tổng** (danh sách PG chưa báo + Shop 0 PG chưa báo) và **đánh giá OPPO so với các hãng khác** (Share OPPO, bảng so sánh hãng, danh sách Shop bị chữ đỏ OPPO thấp hơn đối thủ).
    - Tự động lưu bản sao vào **Supabase** và thư mục `báo cáo ngày ` trong repo.
 2. **Netlify Functions (Webhook Telegram 24/7)** — `netlify/functions/telegram-webhook.mjs`

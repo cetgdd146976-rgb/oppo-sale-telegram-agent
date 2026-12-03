@@ -54,7 +54,7 @@ function buildEveningReportHtml(data, aiAnalysis) {
   const shareCard = kpiCards[3] ? `\n🎯 <b>Target & Share:</b> ${escapeHtml(kpiCards[3])}` : '';
 
   return [
-    `🌙 <b>BÁO CÁO 20H TỐI — TỔNG HỢP TẤT CẢ CÁC HÃNG</b>`,
+    `🌙 <b>BÁO CÁO 21H TỐI — TỔNG HỢP TẤT CẢ CÁC HÃNG</b>`,
     `📅 Ngày: <b>${escapeHtml(dateVN)}</b> · ⏱ Cập nhật: ${escapeHtml(getVietnamTimestamp())}`,
     shareCard,
     '',
@@ -148,7 +148,7 @@ function saveMarkdownArchive(mode, targetDate, htmlText) {
     : path.resolve('reports/daily');
 
   fs.mkdirSync(dailyDirCandidate, { recursive: true });
-  const fileName = `${targetDate}-${mode === 'morning' ? '08h' : '20h'}.md`;
+  const fileName = `${targetDate}-${mode === 'morning' ? '08h' : '21h'}.md`;
   const filePath = path.join(dailyDirCandidate, fileName);
   fs.writeFileSync(filePath, `# Báo cáo ${mode} ngày ${targetDate}\n\n${plain}\n`, 'utf8');
   console.log(`[Archive] Da luu bao cao tai: ${filePath}`);

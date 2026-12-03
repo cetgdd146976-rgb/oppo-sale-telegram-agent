@@ -4,12 +4,12 @@ on:
   schedule:
     # 08:00 sang gio Viet Nam (UTC+7) = 01:00 UTC -> Tong hop ai chua bao so tong + danh gia OPPO vs cac hang
     - cron: '0 1 * * *'
-    # 20:00 toi gio Viet Nam (UTC+7) = 13:00 UTC -> Tong hop doanh thu & so luong ban tat ca cac hang
-    - cron: '0 13 * * *'
+    # 21:00 toi gio Viet Nam (UTC+7) = 14:00 UTC -> Tong hop doanh thu & so luong ban tat ca cac hang
+    - cron: '0 14 * * *'
   workflow_dispatch:
     inputs:
       mode:
-        description: 'Che do bao cao (morning = 08h sang, evening = 20h toi, weekly = tuan)'
+        description: 'Che do bao cao (morning = 08h sang, evening = 21h toi, weekly = tuan)'
         required: true
         default: 'evening'
         type: choice
