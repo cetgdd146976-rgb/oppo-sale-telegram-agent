@@ -2,10 +2,10 @@ name: OPPO Sale Daily Telegram Agent
 
 on:
   schedule:
-    # 08:00 sang gio Viet Nam (UTC+7) = 01:00 UTC -> Tong hop ai chua bao so tong + danh gia OPPO vs cac hang
-    - cron: '0 1 * * *'
-    # 21:00 toi gio Viet Nam (UTC+7) = 14:00 UTC -> Tong hop doanh thu & so luong ban tat ca cac hang
-    - cron: '0 14 * * *'
+    # 07:55 sang VN (00:55 UTC) - ne phut :00 de giam delay hang doi GitHub Actions
+    - cron: '55 0 * * *'
+    # 20:55 toi VN (13:55 UTC) - ne phut :00 de giam delay hang doi GitHub Actions
+    - cron: '55 13 * * *'
   workflow_dispatch:
     inputs:
       mode:
@@ -52,7 +52,7 @@ jobs:
         run: |
           if [ "${{ github.event_name }}" = "workflow_dispatch" ]; then
             echo "mode=${{ github.event.inputs.mode }}" >> "$GITHUB_OUTPUT"
-          elif [ "${{ github.event.schedule }}" = "0 1 * * *" ]; then
+          elif [ "${{ github.event.schedule }}" = "55 0 * * *" ]; then
             echo "mode=morning" >> "$GITHUB_OUTPUT"
           else
             echo "mode=evening" >> "$GITHUB_OUTPUT"
@@ -68,7 +68,7 @@ jobs:
           TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
           TELEGRAM_ALLOWED_CHAT_ID: ${{ secrets.TELEGRAM_ALLOWED_CHAT_ID }}
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
-          GEMINI_MODEL: ${{ vars.GEMINI_MODEL || 'gemini-2.5-flash' }}
+          GEMINI_MODEL: ${{ vars.GEMINI_MODEL || 'gemini-3.5-flash-lite' }}
           SUPABASE_URL: ${{ secrets.SUPABASE_URL }}
           SUPABASE_SERVICE_ROLE_KEY: ${{ secrets.SUPABASE_SERVICE_ROLE_KEY }}
           MORNING_DATE_OFFSET: ${{ vars.MORNING_DATE_OFFSET || '-1' }}

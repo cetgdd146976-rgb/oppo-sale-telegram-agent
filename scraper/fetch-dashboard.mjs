@@ -131,6 +131,10 @@ async function scrapeKetQuaTab(page, targetDate) {
 
   await selectDateOnDashboard(page, targetDate);
 
+  // Cho bang so lieu Firestore tai xong
+  await page.locator('main table tbody tr').first().waitFor({ state: 'visible', timeout: 12000 }).catch(() => {});
+  await page.waitForTimeout(1500);
+
   // Dam bao che do xem bang la "So lieu (DT & S.O)"
   const numModeBtn = page.locator('button:has-text("Số liệu (DT & S.O)")').first();
   if (await numModeBtn.isVisible({ timeout: 2000 }).catch(() => false)) {
