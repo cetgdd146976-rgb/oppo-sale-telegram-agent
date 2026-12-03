@@ -22,12 +22,20 @@ async function ensureLoggedIn(page) {
   const username = (process.env.DASHBOARD_USERNAME || '').trim();
   const password = (process.env.DASHBOARD_PASSWORD || '').trim();
 
-  // 1. Bam nut vai tro (mac dinh SALE)
-  const roleBtn = page.locator(`button[aria-label*="${role}"], button:has-text("${role}")`).first();
-  if (await roleBtn.isVisible({ timeout: 8000 }).catch(() => false)) {
-    console.log(`[Scraper] Bam nut vai tro: ${role}`);
+  // 1. Bam nut vai tro (uu tien nut hien thi "VAO SALE" hoac aria-label chua SALE)
+  const roleBtn = page
+    .locator(
+      `button:has-text("VÀO ${role}"):visible, button[aria-label*="${role}"]:visible, button:has-text("${role}"):visible`
+    )
+    .first();
+  if (await roleBtn.isVisible({ timeout: 10000 }).catch(() => false)) {
+    const btnText = (await roleBtn.innerText().catch(() => role)).trim();
+    console.log(`[Scraper] Bam nut vai tro: ${btnText}`);
     await roleBtn.click();
-    await page.waitForTimeout(1500);
+    await page.locator('input:visible').first().waitFor({ state: 'visible', timeout: 8000 }).catch(() => {});
+    await page.waitForTimeout(1000);
+  } else {
+    console.log('[Scraper] Khong thay nut vai tro hien thi!');
   }
 
   // Kiem tra lai xem da vao thang chua (truong hop phien cu con hieu luc)
@@ -341,9 +349,11 @@ export async function fetchDashboardData({ targetDate, includeMissingCheck = tru
     console.log(`[Scraper] Dang mo ${url}...`);
     await page.goto(url, { waitUntil: 'domcontentloaded', timeout: 45000 });
     await page
-      .locator('nav[aria-label="Chuyển mục nghiệp vụ Sale"], button[aria-label*="SALE"], button:has-text("SALE")')
+      .locator(
+        'nav[aria-label="Chuyển mục nghiệp vụ Sale"]:visible, button:has-text("VÀO SALE"):visible, button[aria-label*="SALE"]:visible'
+      )
       .first()
-      .waitFor({ state: 'visible', timeout: 30000 })
+      .waitFor({ state: 'visible', timeout: 25000 })
       .catch(() => {});
     await page.waitForTimeout(1500);
 
