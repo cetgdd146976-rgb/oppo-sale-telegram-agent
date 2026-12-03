@@ -61,30 +61,32 @@ async function ensureLoggedIn(page) {
 
   // 2. Dien tai khoan / ma nhan vien
   const userInput = page
-    .locator(
-      'input[type="text"], input[type="email"], input[type="tel"], input[type="number"], input:not([type]):not([hidden])'
-    )
-    .filter({ hasNot: page.locator('[type="password"]') })
+    .locator('input[placeholder*="mã nhân viên" i]:visible, input[type="text"]:visible')
     .first();
 
   if (await userInput.isVisible({ timeout: 6000 }).catch(() => false)) {
+    console.log('[Scraper] Dien ma nhan vien...');
     await userInput.fill(username);
   }
 
-  // 3. Dien mat khau / PIN (neu co o password)
-  const passInput = page.locator('input[type="password"]').first();
+  // 3. Dien mat khau
+  const passInput = page
+    .locator('input[placeholder*="mật khẩu" i]:visible, input[type="password"]:visible')
+    .first();
   if (await passInput.isVisible({ timeout: 3000 }).catch(() => false)) {
     if (!password) {
       throw new Error('Form dang nhap yeu cau mat khau nhung chua cau hinh DASHBOARD_PASSWORD.');
     }
+    console.log('[Scraper] Dien mat khau...');
     await passInput.fill(password);
   }
 
-  // 4. Bam nut Dang nhap / Xac nhan
+  // 4. Bam nut submit DANG NHAP SALE
   const submitBtn = page
-    .locator('button[type="submit"], button:has-text("Đăng nhập"), button:has-text("Xác nhận"), button:has-text("Vào")')
+    .locator('button[type="submit"]:visible, button:has-text("ĐĂNG NHẬP"):visible')
     .first();
   if (await submitBtn.isVisible({ timeout: 4000 }).catch(() => false)) {
+    console.log('[Scraper] Bam nut DANG NHAP...');
     await submitBtn.click();
   } else {
     await page.keyboard.press('Enter');
