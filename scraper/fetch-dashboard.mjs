@@ -25,8 +25,9 @@ async function ensureLoggedIn(page) {
   // 1. Bam nut vai tro (mac dinh SALE)
   const roleBtn = page.locator(`button[aria-label*="${role}"], button:has-text("${role}")`).first();
   if (await roleBtn.isVisible({ timeout: 8000 }).catch(() => false)) {
+    console.log(`[Scraper] Bam nut vai tro: ${role}`);
     await roleBtn.click();
-    await page.waitForTimeout(1000);
+    await page.waitForTimeout(1500);
   }
 
   // Kiem tra lai xem da vao thang chua (truong hop phien cu con hieu luc)
@@ -35,6 +36,20 @@ async function ensureLoggedIn(page) {
   if (!username) {
     throw new Error('Can DASHBOARD_USERNAME (Ma NV / Email) de dang nhap portal SALE.');
   }
+
+  const debugInputs = await page
+    .evaluate(() =>
+      Array.from(document.querySelectorAll('input, button'))
+        .slice(0, 20)
+        .map((el) => ({
+          tag: el.tagName,
+          type: el.getAttribute('type'),
+          placeholder: el.getAttribute('placeholder'),
+          text: (el.innerText || '').trim().slice(0, 40),
+        }))
+    )
+    .catch(() => []);
+  console.log('[Scraper] Form sau khi bam vai tro:', JSON.stringify(debugInputs));
 
   // 2. Dien tai khoan / ma nhan vien
   const userInput = page
@@ -323,7 +338,13 @@ export async function fetchDashboardData({ targetDate, includeMissingCheck = tru
     });
 
     const page = await context.newPage();
-    await page.goto(url, { waitUntil: 'networkidle', timeout: 45000 });
+    console.log(`[Scraper] Dang mo ${url}...`);
+    await page.goto(url, { waitUntil: 'domcontentloaded', timeout: 45000 });
+    await page
+      .locator('nav[aria-label="Chuyển mục nghiệp vụ Sale"], button[aria-label*="SALE"], button:has-text("SALE")')
+      .first()
+      .waitFor({ state: 'visible', timeout: 30000 })
+      .catch(() => {});
     await page.waitForTimeout(1500);
 
     await ensureLoggedIn(page);
