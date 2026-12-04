@@ -32,37 +32,52 @@ function parseStorageState() {
 }
 
 async function scrapeDrilldown(page, badgeLocator) {
-  // Xoa noi dung #temp_table truoc khi bam de biet luc nao AJAX tai xong
-  await page.evaluate(() => {
-    const tmp = document.querySelector('#temp_table');
-    if (tmp) tmp.innerHTML = '';
-  });
+  try {
+    // Dong modal/backdrop cu (neu co) va xoa #temp_table truoc khi bam
+    await page.evaluate(() => {
+      document.querySelectorAll('.modal-backdrop').forEach((el) => el.remove());
+      document.querySelectorAll('.modal.in, .modal.show').forEach((m) => {
+        m.classList.remove('in', 'show');
+        m.style.display = 'none';
+      });
+      document.body.classList.remove('modal-open');
+      const tmp = document.querySelector('#temp_table');
+      if (tmp) tmp.innerHTML = '';
+    });
 
-  await badgeLocator.click();
-  await page
-    .locator('#temp_table table.table tbody tr')
-    .first()
-    .waitFor({ state: 'visible', timeout: 8000 })
-    .catch(() => {});
-  await page.waitForTimeout(350);
+    await badgeLocator.click({ force: true, timeout: 10000 });
+    await page
+      .locator('#temp_table table.table tbody tr')
+      .first()
+      .waitFor({ state: 'visible', timeout: 8000 })
+      .catch(() => {});
+    await page.waitForTimeout(300);
 
-  return await page.evaluate(() => {
-    const clean = (s) => (s || '').replace(/\s+/g, ' ').trim();
-    const rows = Array.from(document.querySelectorAll('#temp_table table.table tbody tr'));
-    const items = [];
-    for (const tr of rows) {
-      const tds = Array.from(tr.querySelectorAll('td')).map((td) => clean(td.innerText));
-      if (tds.length >= 3) {
-        const qty = Number(String(tds[2]).replace(/[^\d.-]/g, '')) || 0;
-        items.push({
-          model: tds[0],
-          color: tds[1],
-          qty,
-        });
+    const items = await page.evaluate(() => {
+      const clean = (s) => (s || '').replace(/\s+/g, ' ').trim();
+      const rows = Array.from(document.querySelectorAll('#temp_table table.table tbody tr'));
+      const out = [];
+      for (const tr of rows) {
+        const tds = Array.from(tr.querySelectorAll('td')).map((td) => clean(td.innerText));
+        if (tds.length >= 3) {
+          const qty = Number(String(tds[2]).replace(/[^\d.-]/g, '')) || 0;
+          out.push({
+            model: tds[0],
+            color: tds[1],
+            qty,
+          });
+        }
       }
-    }
+      return out;
+    });
+
+    // Dong modal sau khi doc xong
+    await page.keyboard.press('Escape').catch(() => {});
     return items;
-  });
+  } catch (err) {
+    console.warn('[ERP] Bo qua 1 drilldown loi:', err.message);
+    return [];
+  }
 }
 
 async function scrapeCurrentPageStores(page) {
