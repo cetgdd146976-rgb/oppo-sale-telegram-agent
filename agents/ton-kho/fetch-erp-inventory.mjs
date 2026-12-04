@@ -33,25 +33,21 @@ function parseStorageState() {
 
 async function scrapeDrilldown(page, badgeLocator) {
   try {
-    // Dong modal/backdrop cu (neu co) va xoa #temp_table truoc khi bam
+    // Go backdrop chan click va xoa #temp_table truoc khi bam (khong an display de modal hien binh thuong)
     await page.evaluate(() => {
       document.querySelectorAll('.modal-backdrop').forEach((el) => el.remove());
-      document.querySelectorAll('.modal.in, .modal.show').forEach((m) => {
-        m.classList.remove('in', 'show');
-        m.style.display = 'none';
-      });
       document.body.classList.remove('modal-open');
       const tmp = document.querySelector('#temp_table');
       if (tmp) tmp.innerHTML = '';
     });
 
-    await badgeLocator.click({ force: true, timeout: 10000 });
+    await badgeLocator.click({ force: true, timeout: 6000 });
     await page
       .locator('#temp_table table.table tbody tr')
       .first()
-      .waitFor({ state: 'visible', timeout: 8000 })
+      .waitFor({ state: 'attached', timeout: 3500 })
       .catch(() => {});
-    await page.waitForTimeout(300);
+    await page.waitForTimeout(200);
 
     const items = await page.evaluate(() => {
       const clean = (s) => (s || '').replace(/\s+/g, ' ').trim();
@@ -71,8 +67,6 @@ async function scrapeDrilldown(page, badgeLocator) {
       return out;
     });
 
-    // Dong modal sau khi doc xong
-    await page.keyboard.press('Escape').catch(() => {});
     return items;
   } catch (err) {
     console.warn('[ERP] Bo qua 1 drilldown loi:', err.message);
