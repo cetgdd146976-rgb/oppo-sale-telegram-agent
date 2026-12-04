@@ -1,4 +1,4 @@
-name: OPPO Sale Daily Telegram Agent
+name: Agent Số Bán — OPPO Sale Daily
 
 on:
   schedule:

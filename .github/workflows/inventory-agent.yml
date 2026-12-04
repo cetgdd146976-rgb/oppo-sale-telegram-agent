@@ -1,0 +1,49 @@
+name: Agent Tồn Kho — ERP Store Inventory
+
+on:
+  schedule:
+    # 07:55 sang gio Viet Nam (UTC+7) = 00:55 UTC
+    - cron: '55 0 * * *'
+  workflow_dispatch:
+
+jobs:
+  run-inventory-agent:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js 20
+        uses: actions/setup-node@v4
+        with:
+          node-version: 20
+
+      - name: Install dependencies
+        run: npm install
+
+      - name: Install Playwright Chromium
+        run: npx playwright install --with-deps chromium
+
+      - name: Run Agent Tồn Kho (ERP -> Google Sheet -> Telegram)
+        env:
+          ERP_INVENTORY_URL: ${{ vars.ERP_INVENTORY_URL || 'https://center.erp-portal.vn/timing/store-inventory' }}
+          ERP_COOKIE: ${{ secrets.ERP_COOKIE }}
+          ERP_STORAGE_STATE_B64: ${{ secrets.ERP_STORAGE_STATE_B64 }}
+          GOOGLE_SHEET_URL: ${{ vars.GOOGLE_SHEET_URL || 'https://docs.google.com/spreadsheets/d/15uI4WSki80SyUzbcO3ozGJBYL98lEh-NAe3_RkK6uVM/edit' }}
+          GOOGLE_SHEET_WEBHOOK_URL: ${{ secrets.GOOGLE_SHEET_WEBHOOK_URL }}
+          GOOGLE_SHEET_WEBHOOK_SECRET: ${{ secrets.GOOGLE_SHEET_WEBHOOK_SECRET }}
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          TELEGRAM_ALLOWED_CHAT_ID: ${{ secrets.TELEGRAM_ALLOWED_CHAT_ID }}
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          GEMINI_MODEL: ${{ vars.GEMINI_MODEL || 'gemini-3.5-flash-lite' }}
+        run: node agents/ton-kho/inventory-runner.mjs
+
+      - name: Upload debug screenshot on failure
+        if: failure()
+        uses: actions/upload-artifact@v4
+        with:
+          name: erp-debug-screenshots
+          path: debug-*.png
+          if-no-files-found: ignore

@@ -10,6 +10,7 @@
     "report:morning": "node scraper/report-runner.mjs --mode=morning",
     "report:evening": "node scraper/report-runner.mjs --mode=evening",
     "report:weekly": "node scraper/report-runner.mjs --mode=weekly",
+    "agent:tonkho": "node agents/ton-kho/inventory-runner.mjs",
     "webhook:set": "node scripts/set-telegram-webhook.mjs"
   },
   "dependencies": {
