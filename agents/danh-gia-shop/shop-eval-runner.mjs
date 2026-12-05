@@ -311,6 +311,9 @@ function evaluatePgShops({ startDate, endDate, pgShopDirectory, filteredRows }) 
       continue;
     }
 
+    // Chi so sanh OPPO voi khoi Android (bo qua Apple)
+    if (r.brand === 'Apple') continue;
+
     target.totalPhoneQty += r.qty;
     target.totalPhoneRevTr += r.revTr;
 
@@ -390,7 +393,7 @@ ${JSON.stringify(
   2
 )}
 
-Hãy viết 4 gạch đầu dòng NHẬN XÉT & HÀNH ĐỘNG SÁNG NAY (tiếng Việt sắc bén, ngắn gọn, KHÔNG bịa số):
+Hãy viết 4 gạch đầu dòng NHẬN XÉT & HÀNH ĐỘNG SÁNG NAY (tiếng Việt sắc bén, ngắn gọn, KHÔNG bịa số, CHỈ so sánh OPPO với các hãng Android như Samsung, Xiaomi, vivo, Realme, Honor... — KHÔNG nhắc tới Apple):
 1. Khen ngợi 1-2 shop có PG làm tốt nhất.
 2. Điểm mặt 2-3 shop có PG đang báo động đỏ (thấp nhất hoặc bị đối thủ vượt mạnh) và nêu rõ lý do.
 3. Gợi ý cụ thể việc nhắc PG về 2 model A7 Pro & Reno 16 tại các shop chưa có số.
@@ -414,23 +417,23 @@ function buildTelegramReport(result, coaching) {
   const shopBlocks = result.shops
     .map((s, idx) => {
       const compText = s.topCompetitor
-        ? `Đối thủ lớn nhất: ${s.topCompetitor.brand} (${s.topCompetitor.qty} máy · ${fmtMoneyTr(
+        ? `Đối thủ Android lớn nhất: ${s.topCompetitor.brand} (${s.topCompetitor.qty} máy · ${fmtMoneyTr(
             s.topCompetitor.rev
           )})`
-        : 'Chưa có đối thủ phát sinh số';
+        : 'Chưa có đối thủ Android phát sinh số';
       const heroText = `A7 Pro: <b>${s.a7ProQty}</b> · Reno 16: <b>${s.reno16Qty}</b>`;
       return [
         `${idx + 1}. ${s.grade} <b>${escapeHtml(s.shopName)}</b> <i>(${s.pgCount} PG)</i>`,
-        `   • OPPO: <b>${s.oppoQty} máy</b> (${s.shareQty}%) | <b>${fmtMoneyTr(s.oppoRevTr)}</b> (Share DT: <b>${
-          s.shareRev
-        }%</b>)`,
+        `   • OPPO: <b>${s.oppoQty} máy</b> (Share SL Android: ${s.shareQty}%) | <b>${fmtMoneyTr(
+          s.oppoRevTr
+        )}</b> (Share DT Android: <b>${s.shareRev}%</b>)`,
         `   • ${heroText} | ${escapeHtml(compText)}`,
       ].join('\n');
     })
     .join('\n\n');
 
   return [
-    `🏪 <b>[AGENT ĐÁNH GIÁ SIÊU THỊ] KẾT QUẢ CÁC SHOP CÓ PG</b>`,
+    `🏪 <b>[AGENT ĐÁNH GIÁ SIÊU THỊ] SHOP CÓ PG — SO VỚI ANDROID</b>`,
     `📅 Lũy kế: <b>${escapeHtml(periodStr)}</b> · ⏱ Cập nhật: ${escapeHtml(getVietnamTimestamp())}`,
     `📌 Tổng: <b>${result.shops.length} shop có PG</b> (🟢 Tốt: ${goodCount} · 🟡 Cần đẩy: ${warnCount} · 🔴 Báo động: ${redCount})`,
     '',
