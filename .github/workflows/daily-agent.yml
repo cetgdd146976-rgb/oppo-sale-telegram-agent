@@ -1,11 +1,7 @@
 name: Agent Số Bán — OPPO Sale Daily
 
 on:
-  schedule:
-    # 07:55 sang VN (00:55 UTC) - ne phut :00 de giam delay hang doi GitHub Actions
-    - cron: '55 0 * * *'
-    # 20:55 toi VN (13:55 UTC) - ne phut :00 de giam delay hang doi GitHub Actions
-    - cron: '55 13 * * *'
+  # Lich tu dong 08:00 & 21:00 (GMT+7) duoc kich hoat chinh xac tung giay qua cron-job.org -> workflow_dispatch
   workflow_dispatch:
     inputs:
       mode:

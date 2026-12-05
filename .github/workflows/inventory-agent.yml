@@ -1,9 +1,7 @@
 name: Agent Tồn Kho — ERP Store Inventory
 
 on:
-  schedule:
-    # 07:55 sang gio Viet Nam (UTC+7) = 00:55 UTC
-    - cron: '55 0 * * *'
+  # Lich tu dong 07:55 sang (GMT+7) duoc kich hoat chinh xac tung giay qua cron-job.org -> workflow_dispatch
   workflow_dispatch:
 
 jobs:

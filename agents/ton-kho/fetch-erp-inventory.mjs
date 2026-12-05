@@ -177,7 +177,17 @@ export async function fetchErpInventory() {
       );
     }
 
-    await page.locator('table.table tbody tr').first().waitFor({ state: 'visible', timeout: 15000 });
+    try {
+      await page.locator('table.table tbody tr').first().waitFor({ state: 'visible', timeout: 35000 });
+    } catch (err) {
+      if (page.url().includes('/user/login')) {
+        throw new Error(
+          'PHIEN_ERP_HET_HAN: Phien dang nhap ERP da het han. Anh vui long dang nhap lai ERP va cap nhat Secret ERP_COOKIE!'
+        );
+      }
+      await page.screenshot({ path: 'debug-erp-timeout.png', fullPage: true }).catch(() => {});
+      throw err;
+    }
 
     const meta = await page.evaluate(() => ({
       fromDate: document.querySelector('input#from_date')?.value || '',
