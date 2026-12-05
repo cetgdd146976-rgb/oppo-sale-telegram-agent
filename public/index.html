@@ -347,7 +347,7 @@
         <div class="brand-badge">🏢</div>
         <div>
           <h1>OPPO Đồng Tháp — Văn Phòng AI Agents</h1>
-          <p>Theo dõi trực quan 3 nhân sự AI làm việc 24/7 · Bấm vào nhân vật để xem &amp; điều khiển</p>
+          <p>Theo dõi trực quan 4 nhân sự AI làm việc 24/7 · Bấm vào nhân vật để xem &amp; điều khiển</p>
         </div>
       </div>
       <div class="header-actions">
@@ -361,7 +361,7 @@
       <section class="stage-card">
         <div class="stage-bar">
           <div><span class="live-dot"></span><span id="syncBanner">Chế độ Văn phòng trực quan · Click nhân vật để tương tác</span></div>
-          <div>3/3 Agents Online</div>
+          <div>4/4 Agents Online</div>
         </div>
         <div class="canvas-wrap">
           <canvas id="officeCanvas"></canvas>
@@ -411,7 +411,7 @@
           hair: '#1e293b',
           accessory: 'headset',
           emoji: '🟢',
-          desk: { x: 210, y: 205, label: 'BÀN SỐ BÁN' },
+          desk: { x: 150, y: 205, label: 'BÀN SỐ BÁN' },
           links: [
             { label: '📊 Dashboard OPPO', url: 'https://dashboard-535cb.web.app/' },
           ],
@@ -451,7 +451,7 @@
           hair: '#451a03',
           accessory: 'cap',
           emoji: '📦',
-          desk: { x: 480, y: 205, label: 'KHO ERP 20 SHOP' },
+          desk: { x: 370, y: 205, label: 'KHO ERP 20 SHOP' },
           links: [
             { label: '📑 Sheet Tồn Kho', url: 'https://docs.google.com/spreadsheets/d/15uI4WSki80SyUzbcO3ozGJBYL98lEh-NAe3_RkK6uVM/edit' },
             { label: '🏭 ERP Center', url: 'https://center.erp-portal.vn/timing/store-inventory' },
@@ -492,7 +492,7 @@
           hair: '#0f172a',
           accessory: 'glasses',
           emoji: '📊',
-          desk: { x: 750, y: 205, label: 'PHÂN TÍCH 10-20TR' },
+          desk: { x: 590, y: 205, label: 'PHÂN TÍCH 10-20TR' },
           links: [
             { label: '📑 Sheet Data Tháng 12', url: 'https://docs.google.com/spreadsheets/d/10XKDigsaA6tQavaau-aQeFiHv4trN0gKxPfhr5aH8a4/edit' },
           ],
@@ -520,6 +520,46 @@
           speechTimer: 240,
           realStatus: 'online',
           lastRunText: 'Lịch: 08:00 sáng hàng ngày',
+        },
+        {
+          id: 'danh-gia-shop',
+          name: 'Agent Đánh Giá Shop',
+          role: 'Chấm điểm Shop có PG · 08:02 sáng',
+          workflow: 'shop-eval-agent.yml',
+          dispatchInputs: {},
+          color: '#ec4899',
+          shirt: '#db2777',
+          hair: '#3b0764',
+          accessory: 'glasses',
+          emoji: '🏪',
+          desk: { x: 810, y: 205, label: 'ĐÁNH GIÁ SHOP PG' },
+          links: [
+            { label: '📊 Dashboard OPPO', url: 'https://dashboard-535cb.web.app/' },
+          ],
+          idleLines: [
+            'Soi từng shop có PG từ 01 → hôm qua 🏪',
+            'Shop nào báo động đỏ nhắc PG liền!',
+            'Khen mấy shop giữ Share > 30% 🟢',
+            'Kiểm tra A7 Pro & Reno 16 từng shop...',
+            '08:02 sáng em gửi bảng xếp hạng shop!',
+          ],
+          workLines: [
+            '⚡ Đang chấm điểm các shop có PG...',
+            '⚡ Đang lọc shop báo động đỏ...',
+            '⚡ Đang gửi đánh giá từng shop!',
+          ],
+          x: 810,
+          y: 255,
+          tx: 720,
+          ty: 390,
+          state: 'walking',
+          stateTimer: 190,
+          stepPhase: 2.2,
+          facing: -1,
+          speech: 'Chào sếp! Em chấm điểm từng shop PG 🏪',
+          speechTimer: 250,
+          realStatus: 'online',
+          lastRunText: 'Lịch: 08:02 sáng hàng ngày',
         },
       ];
 
@@ -882,9 +922,9 @@
           const busy = a.realStatus === 'in_progress' || Date.now() < simulateBusyUntil;
 
           // Tham duoi ghe
-          drawRoundedRect(dx - 88, dy - 30, 176, 110, 12, 'rgba(15, 23, 42, 0.45)', 'rgba(148,163,184,0.12)');
+          drawRoundedRect(dx - 75, dy - 30, 150, 110, 12, 'rgba(15, 23, 42, 0.45)', 'rgba(148,163,184,0.12)');
           // Mat ban go
-          drawRoundedRect(dx - 74, dy - 18, 148, 52, 8, '#3f3126', '#6b5340');
+          drawRoundedRect(dx - 62, dy - 18, 124, 52, 8, '#3f3126', '#6b5340');
           // Man hinh may tinh
           const screenGlow = busy
             ? tick % 20 < 10

@@ -1,0 +1,48 @@
+name: Agent Đánh Giá Siêu Thị — Shop Có PG
+
+on:
+  # Lich tu dong 08:02 sang (GMT+7) duoc kich hoat chinh xac tung giay qua cron-job.org -> workflow_dispatch
+  workflow_dispatch:
+    inputs:
+      end_date:
+        description: 'Ngay ket thuc YYYY-MM-DD (de trong = tu dong lay ngay -1 / hom qua)'
+        required: false
+        default: ''
+        type: string
+
+jobs:
+  run-shop-eval:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js 20
+        uses: actions/setup-node@v4
+        with:
+          node-version: 20
+
+      - name: Install dependencies
+        run: npm install
+
+      - name: Install Playwright Chromium
+        run: npx playwright install --with-deps chromium
+
+      - name: Run Agent Đánh Giá Siêu Thị (Shop có PG -> Telegram)
+        env:
+          DASHBOARD_URL: ${{ secrets.DASHBOARD_URL || 'https://dashboard-535cb.web.app/' }}
+          DASHBOARD_ROLE: ${{ secrets.DASHBOARD_ROLE || 'SALE' }}
+          DASHBOARD_USERNAME: ${{ secrets.DASHBOARD_USERNAME }}
+          DASHBOARD_PASSWORD: ${{ secrets.DASHBOARD_PASSWORD }}
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          TELEGRAM_ALLOWED_CHAT_ID: ${{ secrets.TELEGRAM_ALLOWED_CHAT_ID }}
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          GEMINI_MODEL: ${{ vars.GEMINI_MODEL || 'gemini-3.5-flash-lite' }}
+        run: |
+          DATE_ARG=""
+          if [ -n "${{ github.event.inputs.end_date }}" ]; then
+            DATE_ARG="--end-date=${{ github.event.inputs.end_date }}"
+          fi
+          node agents/danh-gia-shop/shop-eval-runner.mjs $DATE_ARG

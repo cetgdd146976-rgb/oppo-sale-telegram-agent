@@ -1,0 +1,468 @@
+import { chromium } from 'playwright';
+import { GoogleGenAI } from '@google/genai';
+import { escapeHtml, sendTelegramMessage } from '../../lib/telegram.mjs';
+import { formatDateVN, getVietnamDate, getVietnamTimestamp } from '../../lib/date-vn.mjs';
+
+const DEFAULT_URL = 'https://dashboard-535cb.web.app/';
+
+function parseMoneyTr(raw = '') {
+  const s = String(raw || '').toLowerCase().replace(/\s+/g, ' ').trim();
+  if (!s || s.includes('no sell')) return 0;
+  const ty = s.match(/(-?\d+(?:[.,]\d+)?)\s*t[ỷy]/);
+  if (ty) return Number(ty[1].replace(',', '.')) * 1000;
+  const tr = s.match(/(-?\d+(?:[.,]\d+)?)\s*tr/);
+  if (tr) return Number(tr[1].replace(',', '.'));
+  const k = s.match(/(-?\d+(?:[.,]\d+)?)\s*(?:k|nghìn|nghin)/);
+  if (k) return Number(k[1].replace(',', '.')) / 1000;
+  return 0;
+}
+
+function normalizeBrand(brandRaw = '') {
+  const lower = String(brandRaw || '').toLowerCase();
+  if (lower.includes('oppo')) return 'OPPO';
+  if (lower.includes('samsung')) return 'Samsung';
+  if (lower.includes('apple') || lower.includes('iphone')) return 'Apple';
+  if (lower.includes('xiaomi') || lower.includes('redmi') || lower.includes('poco')) return 'Xiaomi';
+  if (lower.includes('vivo')) return 'vivo';
+  if (lower.includes('realme')) return 'Realme';
+  if (lower.includes('honor')) return 'Honor';
+  if (lower.includes('tecno')) return 'Tecno';
+  if (lower.includes('infinix')) return 'Infinix';
+  if (lower.includes('iot')) return 'IOT';
+  return brandRaw || 'Khác';
+}
+
+function fmtMoneyTr(tr = 0) {
+  const n = Number(tr || 0);
+  if (n >= 1000) return `${(n / 1000).toFixed(2)} tỷ`;
+  return `${Number(n.toFixed(1))} tr`;
+}
+
+async function ensureLoggedIn(page) {
+  const navSelector = 'nav[aria-label="Chuyển mục nghiệp vụ Sale"]';
+  if (await page.locator(navSelector).isVisible().catch(() => false)) return;
+
+  const role = (process.env.DASHBOARD_ROLE || 'SALE').trim();
+  const username = (process.env.DASHBOARD_USERNAME || '').trim();
+  const password = (process.env.DASHBOARD_PASSWORD || '').trim();
+
+  const roleBtn = page
+    .locator(
+      `button:has-text("VÀO ${role}"):visible, button[aria-label*="${role}"]:visible, button:has-text("${role}"):visible`
+    )
+    .first();
+  if (await roleBtn.isVisible({ timeout: 10000 }).catch(() => false)) {
+    await roleBtn.click();
+    await page.locator('input:visible').first().waitFor({ state: 'visible', timeout: 8000 }).catch(() => {});
+    await page.waitForTimeout(800);
+  }
+  if (await page.locator(navSelector).isVisible().catch(() => false)) return;
+
+  const userInput = page
+    .locator('input[placeholder*="mã nhân viên" i]:visible, input[type="text"]:visible')
+    .first();
+  if (await userInput.isVisible({ timeout: 6000 }).catch(() => false)) {
+    await userInput.fill(username);
+  }
+
+  const passInput = page
+    .locator('input[placeholder*="mật khẩu" i]:visible, input[type="password"]:visible')
+    .first();
+  if (await passInput.isVisible({ timeout: 3000 }).catch(() => false)) {
+    await passInput.fill(password);
+  }
+
+  const submitBtn = page
+    .locator('button[type="submit"]:visible, button:has-text("ĐĂNG NHẬP"):visible')
+    .first();
+  if (await submitBtn.isVisible({ timeout: 4000 }).catch(() => false)) {
+    await submitBtn.click();
+  } else {
+    await page.keyboard.press('Enter');
+  }
+
+  await page.locator(navSelector).waitFor({ state: 'visible', timeout: 25000 });
+}
+
+async function fetchPgShopsAndMonthlyHistory(endDate) {
+  const [year, month, day] = endDate.split('-');
+  const startDate = `${year}-${month}-01`;
+  const startMmDd = `${month}-01`;
+  const endMmDd = `${month}-${day}`;
+
+  const url = process.env.DASHBOARD_URL || DEFAULT_URL;
+  const browser = await chromium.launch({ headless: true });
+
+  try {
+    const context = await browser.newContext({
+      viewport: { width: 1440, height: 960 },
+      locale: 'vi-VN',
+      timezoneId: 'Asia/Ho_Chi_Minh',
+    });
+    const page = await context.newPage();
+
+    console.log(`[DanhGiaShop] Dang mo ${url}...`);
+    await page.goto(url, { waitUntil: 'domcontentloaded', timeout: 45000 });
+    await page
+      .locator(
+        'nav[aria-label="Chuyển mục nghiệp vụ Sale"]:visible, button:has-text("VÀO SALE"):visible, button[aria-label*="SALE"]:visible'
+      )
+      .first()
+      .waitFor({ state: 'visible', timeout: 25000 })
+      .catch(() => {});
+    await page.waitForTimeout(1000);
+
+    await ensureLoggedIn(page);
+
+    // 1. Vao tab Ket Qua -> doc danh sach chinh xac cac Shop CO PG tu Bang 3 (Thang)
+    const ketQuaBtn = page
+      .locator('nav[aria-label="Chuyển mục nghiệp vụ Sale"] button:has-text("Kết Quả")')
+      .first();
+    if (await ketQuaBtn.isVisible({ timeout: 4000 }).catch(() => false)) {
+      await ketQuaBtn.click();
+      await page.waitForTimeout(1500);
+    }
+
+    const dateInput = page.locator('input#sale-report-date-picker').first();
+    if (await dateInput.isVisible({ timeout: 4000 }).catch(() => false)) {
+      await dateInput.fill(endDate);
+      await dateInput.dispatchEvent('change');
+      await page.waitForTimeout(1500);
+    }
+
+    await page.locator('main table tbody tr').first().waitFor({ state: 'visible', timeout: 12000 }).catch(() => {});
+
+    const pgShopDirectory = await page.evaluate(() => {
+      const clean = (s) => (s || '').replace(/\s+/g, ' ').trim();
+      const tables = document.querySelectorAll('main table');
+      const monthTable = tables[2] || tables[0];
+      if (!monthTable) return [];
+
+      const shops = [];
+      let currentShop = null;
+
+      Array.from(monthTable.querySelectorAll('tbody tr')).forEach((tr) => {
+        const tds = Array.from(tr.querySelectorAll('td'));
+        if (tds.length < 3) return;
+        const col0 = clean(tds[0].innerText);
+        const col1 = clean(tds[1].innerText);
+        if (!col0 || col0.includes('TỔNG TEAM')) return;
+
+        if (col1.includes('↳ PG')) {
+          if (currentShop) {
+            currentShop.pgNames.push(col0);
+          }
+          return;
+        }
+
+        // Kiem tra co phai shop co PG khong (loai bo 0 PG)
+        const pgMatch = col0.match(/(\d+)\s*PGs?/i);
+        const pgCount = pgMatch ? Number(pgMatch[1]) : 0;
+        const cleanShopName = col0
+          .replace(/\d+\s*PGs?.*$/i, '')
+          .replace(/0\s*PG.*$/i, '')
+          .trim();
+
+        currentShop = {
+          shopName: cleanShopName,
+          channelGroup: col1,
+          pgCount,
+          pgNames: [],
+        };
+        if (pgCount > 0) {
+          shops.push(currentShop);
+        }
+      });
+
+      return shops;
+    });
+
+    console.log(`[DanhGiaShop] Tim thay ${pgShopDirectory.length} shop co PG.`);
+
+    // 2. Chuyen sang tab Bao So -> chon ky Thang -> mo Lich su bao so
+    const baoSoBtn = page
+      .locator('nav[aria-label="Chuyển mục nghiệp vụ Sale"] button:has-text("Báo số")')
+      .first();
+    await baoSoBtn.click();
+    await page.waitForTimeout(1200);
+
+    const monthBtn = page
+      .locator('[aria-label="Bộ lọc thời gian của Sale"] button:has-text("Tháng")')
+      .first();
+    if (await monthBtn.isVisible({ timeout: 4000 }).catch(() => false)) {
+      await monthBtn.click();
+      await page.waitForTimeout(2200);
+    }
+
+    const historyToggle = page.locator('main button:has-text("Lịch sử báo số")').first();
+    await historyToggle.waitFor({ state: 'visible', timeout: 15000 });
+    const isExpanded = await page
+      .locator('main table.w-full.text-left.border-collapse tbody tr')
+      .first()
+      .isVisible()
+      .catch(() => false);
+    if (!isExpanded) {
+      await historyToggle.click();
+      await page
+        .locator('main table.w-full.text-left.border-collapse tbody tr')
+        .first()
+        .waitFor({ state: 'visible', timeout: 15000 })
+        .catch(() => {});
+      await page.waitForTimeout(1000);
+    }
+
+    const rawRows = await page.evaluate(() => {
+      const clean = (s) => (s || '').replace(/\s+/g, ' ').trim();
+      const table = document.querySelector('main table.w-full.text-left.border-collapse');
+      if (!table) return [];
+      return Array.from(table.querySelectorAll('tbody tr'))
+        .map((tr) => {
+          const tds = Array.from(tr.querySelectorAll('td')).map((td) => clean(td.innerText));
+          if (tds.length < 8) return null;
+          return {
+            dateMmDd: tds[0],
+            shop: tds[1],
+            channelGroup: tds[2],
+            reporter: tds[3],
+            brandRaw: tds[4],
+            model: tds[5],
+            qtyRaw: tds[6],
+            revenueText: tds[7],
+          };
+        })
+        .filter(Boolean);
+    });
+
+    const filteredRows = [];
+    for (const r of rawRows) {
+      let mmdd = r.dateMmDd;
+      if (/^\d{4}-\d{2}-\d{2}$/.test(mmdd)) mmdd = mmdd.slice(5);
+      if (/^\d{2}-\d{2}$/.test(mmdd) && (mmdd < startMmDd || mmdd > endMmDd)) continue;
+
+      const qty = Number(String(r.qtyRaw || '0').replace(/[^\d.-]/g, '')) || 0;
+      const revTr = parseMoneyTr(r.revenueText);
+      const isNoSell = /no sell/i.test(r.revenueText) || (qty === 0 && revTr === 0);
+      const isIot = /iot|tai nghe|đồng hồ|watch|buds|enco|pad|tablet|phụ kiện/i.test(
+        `${r.brandRaw} ${r.model}`
+      );
+      const unitPriceTr = qty > 0 ? revTr / qty : 0;
+
+      filteredRows.push({
+        shop: r.shop,
+        brand: normalizeBrand(r.brandRaw),
+        model: r.model,
+        qty,
+        revTr,
+        unitPriceTr,
+        isNoSell,
+        isIot,
+      });
+    }
+
+    return { startDate, endDate, pgShopDirectory, filteredRows };
+  } finally {
+    await browser.close();
+  }
+}
+
+function evaluatePgShops({ startDate, endDate, pgShopDirectory, filteredRows }) {
+  const shopMap = new Map();
+
+  for (const s of pgShopDirectory) {
+    shopMap.set(s.shopName.toLowerCase(), {
+      shopName: s.shopName,
+      channelGroup: s.channelGroup,
+      pgCount: s.pgCount,
+      pgNames: s.pgNames,
+      oppoQty: 0,
+      oppoRevTr: 0,
+      iotQty: 0,
+      iotRevTr: 0,
+      totalPhoneQty: 0,
+      totalPhoneRevTr: 0,
+      a7ProQty: 0,
+      reno16Qty: 0,
+      oppo1020Qty: 0,
+      total1020Qty: 0,
+      competitorRev: {},
+      competitorQty: {},
+    });
+  }
+
+  // Khop tung dong bao so vao dung Shop co PG
+  for (const r of filteredRows) {
+    if (r.isNoSell || r.qty <= 0) continue;
+    const rowShopLow = r.shop.toLowerCase();
+    let target = shopMap.get(rowShopLow);
+    if (!target) {
+      // Tim khop gan dung neu ten shop co duoi/tien to
+      for (const [k, v] of shopMap.entries()) {
+        if (k.includes(rowShopLow) || rowShopLow.includes(k)) {
+          target = v;
+          break;
+        }
+      }
+    }
+    if (!target) continue; // Bo qua shop 0 PG
+
+    if (r.isIot || r.brand === 'IOT') {
+      target.iotQty += r.qty;
+      target.iotRevTr += r.revTr;
+      continue;
+    }
+
+    target.totalPhoneQty += r.qty;
+    target.totalPhoneRevTr += r.revTr;
+
+    const is1020 = r.unitPriceTr >= 10 && r.unitPriceTr <= 20;
+    if (is1020) target.total1020Qty += r.qty;
+
+    if (r.brand === 'OPPO') {
+      target.oppoQty += r.qty;
+      target.oppoRevTr += r.revTr;
+      if (is1020) target.oppo1020Qty += r.qty;
+      if (/a7\s*pro/i.test(r.model)) target.a7ProQty += r.qty;
+      if (/reno\s*16/i.test(r.model)) target.reno16Qty += r.qty;
+    } else {
+      target.competitorRev[r.brand] = (target.competitorRev[r.brand] || 0) + r.revTr;
+      target.competitorQty[r.brand] = (target.competitorQty[r.brand] || 0) + r.qty;
+    }
+  }
+
+  const evaluated = Array.from(shopMap.values()).map((s) => {
+    const shareQty = s.totalPhoneQty > 0 ? (s.oppoQty / s.totalPhoneQty) * 100 : 0;
+    const shareRev = s.totalPhoneRevTr > 0 ? (s.oppoRevTr / s.totalPhoneRevTr) * 100 : 0;
+
+    // Tim doi thu manh nhat tai shop (theo doanh thu)
+    let topCompetitor = null;
+    for (const [brand, rev] of Object.entries(s.competitorRev)) {
+      if (!topCompetitor || rev > topCompetitor.rev) {
+        topCompetitor = { brand, rev, qty: s.competitorQty[brand] || 0 };
+      }
+    }
+
+    // Phan loai xep hang shop
+    let grade = '🟡 Cần đẩy';
+    if (s.oppoQty === 0 || shareRev < 18) {
+      grade = '🔴 Báo động';
+    } else if (shareRev >= 30 && s.oppoQty >= 3) {
+      grade = '🟢 Tốt';
+    }
+
+    return {
+      ...s,
+      shareQty: Number(shareQty.toFixed(1)),
+      shareRev: Number(shareRev.toFixed(1)),
+      topCompetitor,
+      grade,
+    };
+  });
+
+  // Sap xep: Shop bao dong len truoc de Sale chu y, hoac theo doanh thu OPPO giam dan
+  evaluated.sort((a, b) => b.oppoRevTr - a.oppoRevTr);
+
+  return { startDate, endDate, shops: evaluated };
+}
+
+async function generateShopCoaching(result) {
+  const apiKey = process.env.GEMINI_API_KEY;
+  if (!apiKey) return '';
+
+  const ai = new GoogleGenAI({ apiKey });
+  const model = process.env.GEMINI_MODEL || 'gemini-3.5-flash-lite';
+
+  const prompt = `Bạn là Agent Đánh Giá Siêu Thị cho anh Thái (SALE OPPO Đồng Tháp).
+Dưới đây là kết quả lũy kế từ ${result.startDate} đến ${result.endDate} của TẤT CẢ các shop có PG:
+${JSON.stringify(
+  result.shops.map((s) => ({
+    shop: s.shopName,
+    pgCount: s.pgCount,
+    grade: s.grade,
+    oppoQty: s.oppoQty,
+    oppoRevTr: Number(s.oppoRevTr.toFixed(1)),
+    shareRev: `${s.shareRev}%`,
+    shareQty: `${s.shareQty}%`,
+    a7Pro: s.a7ProQty,
+    reno16: s.reno16Qty,
+    topCompetitor: s.topCompetitor,
+  })),
+  null,
+  2
+)}
+
+Hãy viết 4 gạch đầu dòng NHẬN XÉT & HÀNH ĐỘNG SÁNG NAY (tiếng Việt sắc bén, ngắn gọn, KHÔNG bịa số):
+1. Khen ngợi 1-2 shop có PG làm tốt nhất.
+2. Điểm mặt 2-3 shop có PG đang báo động đỏ (thấp nhất hoặc bị đối thủ vượt mạnh) và nêu rõ lý do.
+3. Gợi ý cụ thể việc nhắc PG về 2 model A7 Pro & Reno 16 tại các shop chưa có số.
+Chỉ dùng dấu gạch đầu dòng "• " và văn bản thuần.`;
+
+  try {
+    const res = await ai.models.generateContent({ model, contents: prompt });
+    return (res.text || '').trim();
+  } catch (err) {
+    console.error('[Gemini ShopEval] Loi:', err.message);
+    return '';
+  }
+}
+
+function buildTelegramReport(result, coaching) {
+  const periodStr = `${formatDateVN(result.startDate)} → ${formatDateVN(result.endDate)}`;
+  const goodCount = result.shops.filter((s) => s.grade.includes('Tốt')).length;
+  const warnCount = result.shops.filter((s) => s.grade.includes('Cần đẩy')).length;
+  const redCount = result.shops.filter((s) => s.grade.includes('Báo động')).length;
+
+  const shopBlocks = result.shops
+    .map((s, idx) => {
+      const compText = s.topCompetitor
+        ? `Đối thủ lớn nhất: ${s.topCompetitor.brand} (${s.topCompetitor.qty} máy · ${fmtMoneyTr(
+            s.topCompetitor.rev
+          )})`
+        : 'Chưa có đối thủ phát sinh số';
+      const heroText = `A7 Pro: <b>${s.a7ProQty}</b> · Reno 16: <b>${s.reno16Qty}</b>`;
+      return [
+        `${idx + 1}. ${s.grade} <b>${escapeHtml(s.shopName)}</b> <i>(${s.pgCount} PG)</i>`,
+        `   • OPPO: <b>${s.oppoQty} máy</b> (${s.shareQty}%) | <b>${fmtMoneyTr(s.oppoRevTr)}</b> (Share DT: <b>${
+          s.shareRev
+        }%</b>)`,
+        `   • ${heroText} | ${escapeHtml(compText)}`,
+      ].join('\n');
+    })
+    .join('\n\n');
+
+  return [
+    `🏪 <b>[AGENT ĐÁNH GIÁ SIÊU THỊ] KẾT QUẢ CÁC SHOP CÓ PG</b>`,
+    `📅 Lũy kế: <b>${escapeHtml(periodStr)}</b> · ⏱ Cập nhật: ${escapeHtml(getVietnamTimestamp())}`,
+    `📌 Tổng: <b>${result.shops.length} shop có PG</b> (🟢 Tốt: ${goodCount} · 🟡 Cần đẩy: ${warnCount} · 🔴 Báo động: ${redCount})`,
+    '',
+    shopBlocks || '<i>(Không tìm thấy shop có PG)</i>',
+    '',
+    coaching ? `🤖 <b>Đánh giá & Hành động ưu tiên sáng nay:</b>\n${escapeHtml(coaching)}` : '',
+  ]
+    .filter(Boolean)
+    .join('\n');
+}
+
+async function main() {
+  const args = process.argv.slice(2);
+  const dateArg = args.find((a) => a.startsWith('--end-date='))?.split('=')[1];
+  const endDate = dateArg || getVietnamDate(-1);
+
+  console.log(`[Agent Danh Gia Shop] Bat dau danh gia cac shop co PG (01 -> ${endDate})...`);
+  const raw = await fetchPgShopsAndMonthlyHistory(endDate);
+  const result = evaluatePgShops(raw);
+  const coaching = await generateShopCoaching(result);
+  const html = buildTelegramReport(result, coaching);
+
+  await sendTelegramMessage(html);
+  console.log('[Agent Danh Gia Shop] Da gui danh gia tung shop co PG thanh cong qua Telegram!');
+}
+
+main().catch(async (err) => {
+  console.error('[Agent Danh Gia Shop] Loi:', err);
+  if (process.env.TELEGRAM_BOT_TOKEN && process.env.TELEGRAM_ALLOWED_CHAT_ID) {
+    await sendTelegramMessage(
+      `⚠️ <b>[AGENT ĐÁNH GIÁ SIÊU THỊ] Gặp lỗi:</b>\n<code>${escapeHtml(err.message)}</code>`
+    ).catch(() => {});
+  }
+  process.exit(1);
+});
