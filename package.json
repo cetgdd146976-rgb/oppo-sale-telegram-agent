@@ -11,6 +11,7 @@
     "report:evening": "node scraper/report-runner.mjs --mode=evening",
     "report:weekly": "node scraper/report-runner.mjs --mode=weekly",
     "agent:tonkho": "node agents/ton-kho/inventory-runner.mjs",
+    "agent:baocaotong": "node agents/bao-cao-tong/summary-runner.mjs",
     "webhook:set": "node scripts/set-telegram-webhook.mjs"
   },
   "dependencies": {

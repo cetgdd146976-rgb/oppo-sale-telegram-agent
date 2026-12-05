@@ -1,0 +1,50 @@
+name: Agent Báo Cáo Tổng — MTD & Phân Khúc 10-20tr
+
+on:
+  # Lich tu dong 08:00 sang (GMT+7) duoc kich hoat chinh xac tung giay qua cron-job.org -> workflow_dispatch
+  workflow_dispatch:
+    inputs:
+      end_date:
+        description: 'Ngay ket thuc YYYY-MM-DD (de trong = tu dong lay ngay -1 / hom qua)'
+        required: false
+        default: ''
+        type: string
+
+jobs:
+  run-summary-agent:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js 20
+        uses: actions/setup-node@v4
+        with:
+          node-version: 20
+
+      - name: Install dependencies
+        run: npm install
+
+      - name: Install Playwright Chromium
+        run: npx playwright install --with-deps chromium
+
+      - name: Run Agent Báo Cáo Tổng (01 -> ngày -1 -> Google Sheet -> Telegram)
+        env:
+          DASHBOARD_URL: ${{ secrets.DASHBOARD_URL || 'https://dashboard-535cb.web.app/' }}
+          DASHBOARD_ROLE: ${{ secrets.DASHBOARD_ROLE || 'SALE' }}
+          DASHBOARD_USERNAME: ${{ secrets.DASHBOARD_USERNAME }}
+          DASHBOARD_PASSWORD: ${{ secrets.DASHBOARD_PASSWORD }}
+          GOOGLE_SHEET_SUMMARY_URL: ${{ vars.GOOGLE_SHEET_SUMMARY_URL || 'https://docs.google.com/spreadsheets/d/10XKDigsaA6tQavaau-aQeFiHv4trN0gKxPfhr5aH8a4/edit' }}
+          GOOGLE_SHEET_SUMMARY_WEBHOOK_URL: ${{ secrets.GOOGLE_SHEET_SUMMARY_WEBHOOK_URL }}
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          TELEGRAM_ALLOWED_CHAT_ID: ${{ secrets.TELEGRAM_ALLOWED_CHAT_ID }}
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          GEMINI_MODEL: ${{ vars.GEMINI_MODEL || 'gemini-3.5-flash-lite' }}
+        run: |
+          DATE_ARG=""
+          if [ -n "${{ github.event.inputs.end_date }}" ]; then
+            DATE_ARG="--end-date=${{ github.event.inputs.end_date }}"
+          fi
+          node agents/bao-cao-tong/summary-runner.mjs $DATE_ARG
