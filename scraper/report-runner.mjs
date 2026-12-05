@@ -45,6 +45,18 @@ function formatBrandLines(teamTotals = [], revenueShare = [], soShare = []) {
     .join('\n');
 }
 
+function formatHeroModelsBlock(baoSo = {}) {
+  const hm = baoSo?.heroModels;
+  if (!hm) return '';
+  const a7 = hm.a7Pro || { qty: 0, revTr: 0 };
+  const r16 = hm.reno16 || { qty: 0, revTr: 0 };
+  return [
+    `🌟 <b>MODEL CHỦ LỰC OPPO TRONG NGÀY:</b>`,
+    `• <b>OPPO A7 Pro:</b> <b>${a7.qty} máy</b>${a7.revTr ? ` (${a7.revTr} tr)` : ''}`,
+    `• <b>OPPO Reno 16:</b> <b>${r16.qty} máy</b>${r16.revTr ? ` (${r16.revTr} tr)` : ''}`,
+  ].join('\n');
+}
+
 function buildEveningReportHtml(data, aiAnalysis) {
   const dateVN = formatDateVN(data.targetDate);
   const { teamTotals = [], revenueShareByBrand = [], soShareByBrand = [], kpiCards = [] } =
@@ -52,11 +64,14 @@ function buildEveningReportHtml(data, aiAnalysis) {
 
   const brandBlock = formatBrandLines(teamTotals, revenueShareByBrand, soShareByBrand);
   const shareCard = kpiCards[3] ? `\n🎯 <b>Target & Share:</b> ${escapeHtml(kpiCards[3])}` : '';
+  const heroBlock = formatHeroModelsBlock(data.baoSo);
 
   return [
     `🌙 <b>BÁO CÁO 21H TỐI — TỔNG HỢP TẤT CẢ CÁC HÃNG</b>`,
     `📅 Ngày: <b>${escapeHtml(dateVN)}</b> · ⏱ Cập nhật: ${escapeHtml(getVietnamTimestamp())}`,
     shareCard,
+    '',
+    heroBlock,
     '',
     `📊 <b>DOANH THU & SỐ LƯỢNG BÁN (S.O) THEO HÃNG:</b>`,
     brandBlock,
@@ -123,11 +138,15 @@ function buildMorningReportHtml(data, aiAnalysis) {
           .join('\n')
       : '🟢 Chưa ghi nhận shop nào OPPO thấp hơn hãng khác.';
 
+  const heroBlock = formatHeroModelsBlock(baoSo);
+
   return [
     `☀️ <b>BÁO CÁO 08H SÁNG — CHƯA BÁO SỐ & ĐÁNH GIÁ OPPO</b>`,
     `📅 Dữ liệu ngày: <b>${escapeHtml(dateVN)}</b> · ⏱ Cập nhật: ${escapeHtml(getVietnamTimestamp())}`,
     '',
     missingSection,
+    '',
+    heroBlock,
     '',
     `⚔️ <b>2. SO SÁNH OPPO VS CÁC HÃNG KHÁC:</b>`,
     shareCard,
@@ -201,7 +220,7 @@ async function main() {
 
   const data = await fetchDashboardData({
     targetDate,
-    includeMissingCheck: mode === 'morning',
+    includeMissingCheck: true,
   });
 
   const aiAnalysis =

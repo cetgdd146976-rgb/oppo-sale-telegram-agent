@@ -281,8 +281,38 @@ async function scrapeBaoSoTab(page, targetDate) {
     await page.waitForTimeout(800);
   }
 
+  // Bam mo "Lich su bao so" de dem chinh xac so luong OPPO A7 Pro & OPPO Reno 16 trong ngay
+  const historyToggle = page.locator('main button:has-text("Lịch sử báo số")').first();
+  if (await historyToggle.isVisible({ timeout: 4000 }).catch(() => false)) {
+    const isExpanded = await page
+      .locator('main table.w-full.text-left.border-collapse tbody tr')
+      .first()
+      .isVisible()
+      .catch(() => false);
+    if (!isExpanded) {
+      await historyToggle.click();
+      await page
+        .locator('main table.w-full.text-left.border-collapse tbody tr')
+        .first()
+        .waitFor({ state: 'visible', timeout: 8000 })
+        .catch(() => {});
+      await page.waitForTimeout(600);
+    }
+  }
+
   return await page.evaluate(() => {
     const clean = (s) => (s || '').replace(/\s+/g, ' ').trim();
+    const parseMoneyTr = (raw = '') => {
+      const s = String(raw || '').toLowerCase().trim();
+      if (!s || s.includes('no sell')) return 0;
+      const ty = s.match(/(-?\d+(?:[.,]\d+)?)\s*t[ỷy]/);
+      if (ty) return Number(ty[1].replace(',', '.')) * 1000;
+      const tr = s.match(/(-?\d+(?:[.,]\d+)?)\s*tr/);
+      if (tr) return Number(tr[1].replace(',', '.'));
+      const k = s.match(/(-?\d+(?:[.,]\d+)?)\s*(?:k|nghìn)/);
+      if (k) return Number(k[1].replace(',', '.')) / 1000;
+      return 0;
+    };
 
     // 1. Lay dong tien do tu khung Canh bao bao so
     const allParagraphs = Array.from(document.querySelectorAll('p, div, span'));
@@ -329,12 +359,42 @@ async function scrapeBaoSoTab(page, targetDate) {
       });
     }
 
+    // 5. Dem so luong OPPO A7 Pro & OPPO Reno 16 tu bang Lich su bao so ngay
+    const heroModels = {
+      a7Pro: { qty: 0, revTr: 0, details: [] },
+      reno16: { qty: 0, revTr: 0, details: [] },
+    };
+    const historyTable = document.querySelector('main table.w-full.text-left.border-collapse');
+    if (historyTable) {
+      Array.from(historyTable.querySelectorAll('tbody tr')).forEach((tr) => {
+        const tds = Array.from(tr.querySelectorAll('td')).map((td) => clean(td.innerText));
+        if (tds.length < 8) return;
+        const shop = tds[1];
+        const brand = tds[4];
+        const model = tds[5];
+        const qty = Number(String(tds[6] || '0').replace(/[^\d.-]/g, '')) || 0;
+        const revTr = parseMoneyTr(tds[7]);
+        if (!/oppo/i.test(brand) || qty <= 0) return;
+
+        if (/a7\s*pro/i.test(model)) {
+          heroModels.a7Pro.qty += qty;
+          heroModels.a7Pro.revTr = Number((heroModels.a7Pro.revTr + revTr).toFixed(2));
+          heroModels.a7Pro.details.push(`${model} (${qty}) - ${shop}`);
+        } else if (/reno\s*16/i.test(model)) {
+          heroModels.reno16.qty += qty;
+          heroModels.reno16.revTr = Number((heroModels.reno16.revTr + revTr).toFixed(2));
+          heroModels.reno16.details.push(`${model} (${qty}) - ${shop}`);
+        }
+      });
+    }
+
     return {
       progressText,
       unreportedPGs,
       unreportedZeroPgShops,
       reportedShopsCount: reportedShops.length,
       unreportedShopsFromDropdown,
+      heroModels,
     };
   });
 }
