@@ -1,11 +1,19 @@
 name: Agent Đánh Giá Siêu Thị — Shop Có PG
 
 on:
-  # Lich tu dong 08:02 sang (GMT+7) duoc kich hoat chinh xac tung giay qua cron-job.org -> workflow_dispatch
+  # Lich tu dong 08:02 sang & 21:00 toi (GMT+7) duoc kich hoat chinh xac qua cron-job.org -> workflow_dispatch
   workflow_dispatch:
     inputs:
+      mode:
+        description: 'Che do: morning (08:02 -> 01 den hom qua) hoac evening (21:00 -> 01 den hom nay)'
+        required: false
+        default: 'morning'
+        type: choice
+        options:
+          - morning
+          - evening
       end_date:
-        description: 'Ngay ket thuc YYYY-MM-DD (de trong = tu dong lay ngay -1 / hom qua)'
+        description: 'Ngay ket thuc YYYY-MM-DD (de trong = tu dong theo mode)'
         required: false
         default: ''
         type: string
@@ -41,8 +49,9 @@ jobs:
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
           GEMINI_MODEL: ${{ vars.GEMINI_MODEL || 'gemini-3.5-flash-lite' }}
         run: |
+          MODE="${{ github.event.inputs.mode || 'morning' }}"
           DATE_ARG=""
           if [ -n "${{ github.event.inputs.end_date }}" ]; then
             DATE_ARG="--end-date=${{ github.event.inputs.end_date }}"
           fi
-          node agents/danh-gia-shop/shop-eval-runner.mjs $DATE_ARG
+          node agents/danh-gia-shop/shop-eval-runner.mjs --mode=$MODE $DATE_ARG

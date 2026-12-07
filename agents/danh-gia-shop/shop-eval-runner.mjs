@@ -408,11 +408,12 @@ Chỉ dùng dấu gạch đầu dòng "• " và văn bản thuần.`;
   }
 }
 
-function buildTelegramReport(result, coaching) {
+function buildTelegramReport(result, coaching, mode = 'morning') {
   const periodStr = `${formatDateVN(result.startDate)} → ${formatDateVN(result.endDate)}`;
   const goodCount = result.shops.filter((s) => s.grade.includes('Tốt')).length;
   const warnCount = result.shops.filter((s) => s.grade.includes('Cần đẩy')).length;
   const redCount = result.shops.filter((s) => s.grade.includes('Báo động')).length;
+  const slotLabel = mode === 'evening' ? '🌙 21H TỐI' : '☀️ 08H SÁNG';
 
   const shopBlocks = result.shops
     .map((s, idx) => {
@@ -433,13 +434,13 @@ function buildTelegramReport(result, coaching) {
     .join('\n\n');
 
   return [
-    `🏪 <b>[AGENT ĐÁNH GIÁ SIÊU THỊ] SHOP CÓ PG — SO VỚI ANDROID</b>`,
+    `🏪 <b>[AGENT ĐÁNH GIÁ SIÊU THỊ · ${slotLabel}] SHOP CÓ PG — SO VỚI ANDROID</b>`,
     `📅 Lũy kế: <b>${escapeHtml(periodStr)}</b> · ⏱ Cập nhật: ${escapeHtml(getVietnamTimestamp())}`,
     `📌 Tổng: <b>${result.shops.length} shop có PG</b> (🟢 Tốt: ${goodCount} · 🟡 Cần đẩy: ${warnCount} · 🔴 Báo động: ${redCount})`,
     '',
     shopBlocks || '<i>(Không tìm thấy shop có PG)</i>',
     '',
-    coaching ? `🤖 <b>Đánh giá & Hành động ưu tiên sáng nay:</b>\n${escapeHtml(coaching)}` : '',
+    coaching ? `🤖 <b>Đánh giá & Hành động ưu tiên:</b>\n${escapeHtml(coaching)}` : '',
   ]
     .filter(Boolean)
     .join('\n');
@@ -447,14 +448,16 @@ function buildTelegramReport(result, coaching) {
 
 async function main() {
   const args = process.argv.slice(2);
+  const modeArg = args.find((a) => a.startsWith('--mode='))?.split('=')[1] || 'morning';
   const dateArg = args.find((a) => a.startsWith('--end-date='))?.split('=')[1];
-  const endDate = dateArg || getVietnamDate(-1);
+  const defaultOffset = modeArg === 'evening' ? 0 : -1;
+  const endDate = dateArg || getVietnamDate(defaultOffset);
 
-  console.log(`[Agent Danh Gia Shop] Bat dau danh gia cac shop co PG (01 -> ${endDate})...`);
+  console.log(`[Agent Danh Gia Shop] Bat dau chay mode=${modeArg}, danh gia cac shop co PG (01 -> ${endDate})...`);
   const raw = await fetchPgShopsAndMonthlyHistory(endDate);
   const result = evaluatePgShops(raw);
   const coaching = await generateShopCoaching(result);
-  const html = buildTelegramReport(result, coaching);
+  const html = buildTelegramReport(result, coaching, modeArg);
 
   await sendTelegramMessage(html);
   console.log('[Agent Danh Gia Shop] Da gui danh gia tung shop co PG thanh cong qua Telegram!');
