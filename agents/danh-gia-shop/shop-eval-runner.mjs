@@ -344,6 +344,18 @@ function evaluatePgShops({ startDate, endDate, pgShopDirectory, filteredRows }) 
       }
     }
 
+    // So sanh truc tiep OPPO vs vivo tai shop
+    const vivoQty = s.competitorQty.vivo || 0;
+    const vivoRevTr = Number((s.competitorRev.vivo || 0).toFixed(1));
+    const diffVivoQty = s.oppoQty - vivoQty;
+    const diffVivoRev = Number((s.oppoRevTr - vivoRevTr).toFixed(1));
+    let vsVivoStatus = '⚖️ Ngang vivo';
+    if (s.oppoRevTr > vivoRevTr || (s.oppoRevTr === vivoRevTr && s.oppoQty > vivoQty)) {
+      vsVivoStatus = '✅ Cao hơn vivo';
+    } else if (s.oppoRevTr < vivoRevTr || (s.oppoRevTr === vivoRevTr && s.oppoQty < vivoQty)) {
+      vsVivoStatus = '🔻 Thấp hơn vivo';
+    }
+
     // Phan loai xep hang shop
     let grade = '🟡 Cần đẩy';
     if (s.oppoQty === 0 || shareRev < 18) {
@@ -357,6 +369,11 @@ function evaluatePgShops({ startDate, endDate, pgShopDirectory, filteredRows }) 
       shareQty: Number(shareQty.toFixed(1)),
       shareRev: Number(shareRev.toFixed(1)),
       topCompetitor,
+      vivoQty,
+      vivoRevTr,
+      diffVivoQty,
+      diffVivoRev,
+      vsVivoStatus,
       grade,
     };
   });
@@ -387,16 +404,17 @@ ${JSON.stringify(
     shareQty: `${s.shareQty}%`,
     a7Pro: s.a7ProQty,
     reno16: s.reno16Qty,
+    vsVivo: `${s.vsVivoStatus} (vivo: ${s.vivoQty} máy / ${s.vivoRevTr} tr)`,
     topCompetitor: s.topCompetitor,
   })),
   null,
   2
 )}
 
-Hãy viết 4 gạch đầu dòng NHẬN XÉT & HÀNH ĐỘNG SÁNG NAY (tiếng Việt sắc bén, ngắn gọn, KHÔNG bịa số, CHỈ so sánh OPPO với các hãng Android như Samsung, Xiaomi, vivo, Realme, Honor... — KHÔNG nhắc tới Apple):
+Hãy viết 4 gạch đầu dòng NHẬN XÉT & HÀNH ĐỘNG (tiếng Việt sắc bén, ngắn gọn, KHÔNG bịa số, CHỈ so sánh OPPO với các hãng Android — KHÔNG nhắc tới Apple):
 1. Khen ngợi 1-2 shop có PG làm tốt nhất.
-2. Điểm mặt 2-3 shop có PG đang báo động đỏ (thấp nhất hoặc bị đối thủ vượt mạnh) và nêu rõ lý do.
-3. Gợi ý cụ thể việc nhắc PG về 2 model A7 Pro & Reno 16 tại các shop chưa có số.
+2. Điểm mặt rõ các shop có PG đang THẤP HƠN vivo (hoặc báo động đỏ) và mức chênh lệch.
+3. Gợi ý cụ thể việc nhắc PG về 2 model A7 Pro & Reno 16 tại các shop yếu.
 Chỉ dùng dấu gạch đầu dòng "• " và văn bản thuần.`;
 
   try {
@@ -413,6 +431,8 @@ function buildTelegramReport(result, coaching, mode = 'morning') {
   const goodCount = result.shops.filter((s) => s.grade.includes('Tốt')).length;
   const warnCount = result.shops.filter((s) => s.grade.includes('Cần đẩy')).length;
   const redCount = result.shops.filter((s) => s.grade.includes('Báo động')).length;
+  const beatVivoCount = result.shops.filter((s) => s.vsVivoStatus.includes('Cao hơn')).length;
+  const loseVivoCount = result.shops.filter((s) => s.vsVivoStatus.includes('Thấp hơn')).length;
   const slotLabel = mode === 'evening' ? '🌙 21H TỐI' : '☀️ 08H SÁNG';
 
   const shopBlocks = result.shops
@@ -423,11 +443,17 @@ function buildTelegramReport(result, coaching, mode = 'morning') {
           )})`
         : 'Chưa có đối thủ Android phát sinh số';
       const heroText = `A7 Pro: <b>${s.a7ProQty}</b> · Reno 16: <b>${s.reno16Qty}</b>`;
+      const signQty = s.diffVivoQty > 0 ? `+${s.diffVivoQty}` : `${s.diffVivoQty}`;
+      const signRev = s.diffVivoRev > 0 ? `+${s.diffVivoRev}` : `${s.diffVivoRev}`;
+      const vivoLine = `⚔️ So với vivo: <b>${s.vsVivoStatus}</b> (vivo: ${s.vivoQty} máy · ${fmtMoneyTr(
+        s.vivoRevTr
+      )} | Chênh: ${signQty} máy, ${signRev} tr)`;
       return [
         `${idx + 1}. ${s.grade} <b>${escapeHtml(s.shopName)}</b> <i>(${s.pgCount} PG)</i>`,
         `   • OPPO: <b>${s.oppoQty} máy</b> (Share SL Android: ${s.shareQty}%) | <b>${fmtMoneyTr(
           s.oppoRevTr
         )}</b> (Share DT Android: <b>${s.shareRev}%</b>)`,
+        `   • ${vivoLine}`,
         `   • ${heroText} | ${escapeHtml(compText)}`,
       ].join('\n');
     })
@@ -437,6 +463,7 @@ function buildTelegramReport(result, coaching, mode = 'morning') {
     `🏪 <b>[AGENT ĐÁNH GIÁ SIÊU THỊ · ${slotLabel}] SHOP CÓ PG — SO VỚI ANDROID</b>`,
     `📅 Lũy kế: <b>${escapeHtml(periodStr)}</b> · ⏱ Cập nhật: ${escapeHtml(getVietnamTimestamp())}`,
     `📌 Tổng: <b>${result.shops.length} shop có PG</b> (🟢 Tốt: ${goodCount} · 🟡 Cần đẩy: ${warnCount} · 🔴 Báo động: ${redCount})`,
+    `⚔️ <b>OPPO vs vivo:</b> ✅ Cao hơn: <b>${beatVivoCount} shop</b> · 🔻 Thấp hơn: <b>${loseVivoCount} shop</b>`,
     '',
     shopBlocks || '<i>(Không tìm thấy shop có PG)</i>',
     '',
