@@ -1,8 +1,8 @@
 {
   "agent": "Agent Đánh Giá Siêu Thị",
   "mode": "evening",
-  "updatedAt": "21:16 12/12/2026",
-  "updatedAtIso": "2026-12-12T14:16:11.643Z",
+  "updatedAt": "21:21 12/12/2026",
+  "updatedAtIso": "2026-12-12T14:21:24.670Z",
   "startDate": "2026-12-01",
   "endDate": "2026-12-12",
   "periodLabel": "01/12/2026 → 12/12/2026",
@@ -14,39 +14,39 @@
       "pgNames": [
         "NGUYỄN THỊ TRƯỜNG AN"
       ],
-      "oppoQty": 10,
-      "oppoRevTr": 112.79999999999998,
+      "oppoQty": 11,
+      "oppoRevTr": 126.29999999999998,
       "iotQty": 1,
       "iotRevTr": 9.2,
-      "totalPhoneQty": 18,
-      "totalPhoneRevTr": 175.89999999999998,
-      "a7ProQty": 1,
+      "totalPhoneQty": 22,
+      "totalPhoneRevTr": 223.49999999999997,
+      "a7ProQty": 2,
       "reno16Qty": 3,
-      "oppo1020Qty": 7,
-      "total1020Qty": 8,
+      "oppo1020Qty": 8,
+      "total1020Qty": 11,
       "competitorRev": {
-        "vivo": 18,
-        "Samsung": 27.1,
+        "vivo": 33,
+        "Samsung": 46.2,
         "Realme": 11,
         "Xiaomi": 7
       },
       "competitorQty": {
-        "vivo": 2,
-        "Samsung": 3,
+        "vivo": 3,
+        "Samsung": 5,
         "Realme": 2,
         "Xiaomi": 1
       },
-      "shareQty": 55.6,
-      "shareRev": 64.1,
+      "shareQty": 50,
+      "shareRev": 56.5,
       "topCompetitor": {
         "brand": "Samsung",
-        "rev": 27.1,
-        "qty": 3
+        "rev": 46.2,
+        "qty": 5
       },
-      "vivoQty": 2,
-      "vivoRevTr": 18,
+      "vivoQty": 3,
+      "vivoRevTr": 33,
       "diffVivoQty": 8,
-      "diffVivoRev": 94.8,
+      "diffVivoRev": 93.3,
       "vsVivoStatus": "✅ Cao hơn vivo",
       "grade": "🟢 Tốt"
     },
@@ -365,5 +365,5 @@
       "grade": "🔴 Báo động"
     }
   ],
-  "coaching": "• Khen ngợi TGDĐ An Thạnh (1 PG) dẫn đầu doanh số với 10 máy/112.8 tr, share 64.1% và Viettel Hồng Ngự (1 PG) giữ vững thị phần tuyệt đối 100% (4 máy/37 tr).\n• Điểm mặt TGDĐ 74 Nguyễn Huệ (1 PG) đang bị vivo bỏ xa (OPPO bán 2 máy/27 tr, thấp hơn vivo bán 5 máy/33.5 tr) và TGDĐ An Long (ĐMM - 1 PG) rơi vào mức báo động đỏ 0 máy/0 tr.\n• Yêu cầu đôn đốc PG tại các shop yếu (như TGDĐ Hùng Vương, 50 Nguyễn Huệ, 74 Nguyễn Huệ) đẩy mạnh tư vấn ngay bộ đôi A7 Pro và Reno 16 để vực dậy doanh số dòng máy cận cao cấp.\n• Nhấn mạnh các shop có PG phải tận dụng tối đa lợi thế áp đảo trước vivo, đồng thời bám đuổi quyết liệt các đối thủ Android mạnh như Samsung và Xiaomi tại từng khu vực."
+  "coaching": "• Điểm sáng doanh số thuộc về TGDĐ 1311 An Thạnh (1 PG, 11 máy, 126.3 tr) và Viettel Hùng Vương, Hồng Ngự (1 PG, 4 máy, 37 tr, chiếm 100% thị phần) nhờ duy trì phong độ tốt.\n• Shop TGDĐ 2537 ĐML 74 Nguyễn Huệ cần lưu ý đặc biệt khi doanh số đang thấp hơn vivo (OPPO bán 2 máy / 27 tr trong khi vivo bán 5 máy / 33.5 tr); riêng TGDĐ 2315 ĐMM An Long đang là điểm báo động đỏ với 0 máy bán ra.\n• Cần chấn chỉnh ngay các shop năng suất thấp như TGDĐ 2537 Nguyễn Huệ, TGDĐ An Long (9255) và ĐMM An Long (2315) về việc đẩy mạnh tư vấn dòng A7 Pro và Reno 16 để cải thiện sản lượng.\n• Yêu cầu các PG tại các cửa hàng doanh số yếu rà soát lại kỹ năng bán hàng, tăng cường tiếp khách đối với phân khúc tầm trung - cao cấp và bám sát đối thủ Android trực tiếp tại siêu thị."
 }
