@@ -1,10 +1,16 @@
 {
   "agent": "Agent Báo Cáo Tổng",
-  "updatedAt": "16:15 12/12/2026",
-  "updatedAtIso": "2026-12-12T09:15:22.512Z",
+  "updatedAt": "16:22 12/12/2026",
+  "updatedAtIso": "2026-12-12T09:22:59.147Z",
   "startDate": "2026-12-01",
   "endDate": "2026-12-11",
   "periodLabel": "01/12/2026 → 11/12/2026",
+  "savedDates": [
+    "2026-12-01",
+    "2026-12-02",
+    "2026-12-03",
+    "2026-12-04"
+  ],
   "totalRows": 95,
   "mtd": {
     "totalPhoneQty": 97,
@@ -100,9 +106,9 @@
         "revTr": 67.5,
         "revText": "67.5 tr",
         "models": {
-          "A7 pro 8-128": 1,
           "A7 Pro": 2,
-          "a7 pro5g": 2
+          "a7 pro5g": 2,
+          "A7 pro 8-128": 1
         }
       },
       "reno16": {
@@ -110,10 +116,10 @@
         "revTr": 96,
         "revText": "96 tr",
         "models": {
-          "Reno16F 8-256": 2,
+          "Reno 16F 5G": 2,
           "Reno 16F 5G 8-256": 1,
           "reno16F (8-256": 1,
-          "Reno 16F 5G": 2
+          "Reno16F 8-256": 2
         }
       },
       "otherOppo": {
@@ -164,7 +170,7 @@
       }
     ]
   },
-  "aiAnalysis": "• Vị thế toàn tháng: OPPO dẫn đầu thị trường về số lượng (25 máy, chiếm 25.8%) và doanh thu (258.6 tr, chiếm 27.1%), vượt qua các đối thủ lớn như Samsung (23 máy, 182 tr) và Apple (5 máy, 203 tr).\n• Phân khúc 10–20 triệu: OPPO giữ vị thế áp đảo số 1 với thị phần số lượng 48.0% (12 máy) và doanh thu 50.3% (173.5 tr), trong đó lực lượng chủ lực đến từ Reno16 (6 máy, 96 tr) và A7 Pro (5 máy, 67.5 tr).\n• Đối thủ cần lưu ý ở phân khúc 10–20 triệu: Samsung và Xiaomi đang bám đuổi sát nút, cùng đạt 6 máy bán ra (chiếm 24.0% thị phần lượng), với Samsung đạt doanh thu 84.9 tr và Xiaomi đạt 75.5 tr.\n• Hành động cho Sale: Tập trung đẩy mạnh trưng bày và chương trình kích cầu trực tiếp cho bộ đôi chủ lực Reno16 và A7 Pro tại các cửa hàng trọng điểm để giữ vững ngôi đầu phân khúc 10–20 triệu trước sức ép từ Samsung và Xiaomi.",
+  "aiAnalysis": "• OPPO đang dẫn đầu toàn thị trường về cả số lượng (25 máy, chiếm 25.8%) và doanh thu (258.6 tr, chiếm 27.1%), vượt qua các đối thủ lớn như Samsung (23 máy) và Apple (203 tr).\n• Trong phân khúc 10–20 triệu, OPPO giữ vị thế áp đảo tuyệt đối với vị trí số 1, chiếm 48.0% số lượng (12 máy) và 50.3% doanh thu (173.5 tr), nhờ đóng góp chủ lực từ Reno 16 (6 máy) và A7 Pro (5 máy).\n• Đối thủ lớn nhất cần lưu ý tại phân khúc 10–20 triệu là Samsung và Xiaomi, khi mỗi hãng đều đạt 6 máy bán ra và lần lượt thu về 84.9 tr (24.6%) cùng 75.5 tr (21.9%) doanh thu.\n• Team cần tập trung thúc đẩy trưng bày và đẩy mạnh tư vấn dòng Reno 16 và A7 Pro tại cửa hàng để giữ vững ngôi vương phân khúc 10-20 triệu trước sự bám đuổi sát sao của Samsung và Xiaomi.",
   "sheetSynced": true,
   "sheetUrl": "https://docs.google.com/spreadsheets/d/10XKDigsaA6tQavaau-aQeFiHv4trN0gKxPfhr5aH8a4/edit"
 }
