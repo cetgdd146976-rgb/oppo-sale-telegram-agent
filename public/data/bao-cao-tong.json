@@ -1,0 +1,170 @@
+{
+  "agent": "Agent Báo Cáo Tổng",
+  "updatedAt": "16:13 12/12/2026",
+  "updatedAtIso": "2026-12-12T09:13:28.980Z",
+  "startDate": "2026-12-01",
+  "endDate": "2026-12-11",
+  "periodLabel": "01/12/2026 → 11/12/2026",
+  "totalRows": 95,
+  "mtd": {
+    "totalPhoneQty": 97,
+    "totalPhoneRevTr": 955.5,
+    "totalPhoneRevText": "955.5 tr",
+    "totalIotQty": 3,
+    "totalIotRevTr": 21.5,
+    "totalIotRevText": "21.5 tr",
+    "oppoPhone": {
+      "brand": "OPPO",
+      "qty": 25,
+      "qtyShare": "25.8%",
+      "revTr": 258.6,
+      "revText": "258.6 tr",
+      "revShare": "27.1%"
+    },
+    "oppoTotalWithIotQty": 28,
+    "oppoTotalWithIotRevText": "280.1 tr",
+    "brands": [
+      {
+        "brand": "OPPO",
+        "qty": 25,
+        "qtyShare": "25.8%",
+        "revTr": 258.6,
+        "revText": "258.6 tr",
+        "revShare": "27.1%"
+      },
+      {
+        "brand": "Apple",
+        "qty": 5,
+        "qtyShare": "5.2%",
+        "revTr": 203,
+        "revText": "203 tr",
+        "revShare": "21.2%"
+      },
+      {
+        "brand": "Samsung",
+        "qty": 23,
+        "qtyShare": "23.7%",
+        "revTr": 182,
+        "revText": "182 tr",
+        "revShare": "19.0%"
+      },
+      {
+        "brand": "vivo",
+        "qty": 16,
+        "qtyShare": "16.5%",
+        "revTr": 106.5,
+        "revText": "106.5 tr",
+        "revShare": "11.1%"
+      },
+      {
+        "brand": "Xiaomi",
+        "qty": 10,
+        "qtyShare": "10.3%",
+        "revTr": 95.3,
+        "revText": "95.3 tr",
+        "revShare": "10.0%"
+      },
+      {
+        "brand": "Realme",
+        "qty": 15,
+        "qtyShare": "15.5%",
+        "revTr": 90.8,
+        "revText": "90.8 tr",
+        "revShare": "9.5%"
+      },
+      {
+        "brand": "Honor",
+        "qty": 3,
+        "qtyShare": "3.1%",
+        "revTr": 19.3,
+        "revText": "19.3 tr",
+        "revShare": "2.0%"
+      }
+    ]
+  },
+  "seg1020": {
+    "totalQty": 25,
+    "totalRevTr": 344.9,
+    "totalRevText": "344.9 tr",
+    "oppo": {
+      "brand": "OPPO",
+      "qty": 12,
+      "qtyShare": "48.0%",
+      "revTr": 173.5,
+      "revText": "173.5 tr",
+      "revShare": "50.3%"
+    },
+    "oppoBreakdown": {
+      "a7Pro": {
+        "qty": 5,
+        "revTr": 67.5,
+        "revText": "67.5 tr",
+        "models": {
+          "A7 pro 8-128": 1,
+          "A7 Pro": 2,
+          "a7 pro5g": 2
+        }
+      },
+      "reno16": {
+        "qty": 6,
+        "revTr": 96,
+        "revText": "96 tr",
+        "models": {
+          "Reno16F 8-256": 2,
+          "Reno 16F 5G 8-256": 1,
+          "reno16F (8-256": 1,
+          "Reno 16F 5G": 2
+        }
+      },
+      "otherOppo": {
+        "qty": 1,
+        "revTr": 10,
+        "revText": "10 tr",
+        "models": {
+          "A6 6-128": 1
+        }
+      }
+    },
+    "oppoHeroAllPrices": {
+      "a7ProQty": 5,
+      "reno16Qty": 6
+    },
+    "brands": [
+      {
+        "brand": "OPPO",
+        "qty": 12,
+        "qtyShare": "48.0%",
+        "revTr": 173.5,
+        "revText": "173.5 tr",
+        "revShare": "50.3%"
+      },
+      {
+        "brand": "Xiaomi",
+        "qty": 6,
+        "qtyShare": "24.0%",
+        "revTr": 75.5,
+        "revText": "75.5 tr",
+        "revShare": "21.9%"
+      },
+      {
+        "brand": "Samsung",
+        "qty": 6,
+        "qtyShare": "24.0%",
+        "revTr": 84.9,
+        "revText": "84.9 tr",
+        "revShare": "24.6%"
+      },
+      {
+        "brand": "Honor",
+        "qty": 1,
+        "qtyShare": "4.0%",
+        "revTr": 11,
+        "revText": "11 tr",
+        "revShare": "3.2%"
+      }
+    ]
+  },
+  "aiAnalysis": "• Tổng thể MTD (01/12 - 11/12): OPPO dẫn đầu thị trường smartphone về số lượng (25 máy, chiếm 25.8%) và doanh thu (258.6 tr, chiếm 27.1%), vượt qua các đối thủ lớn như Samsung (23 máy) và Apple (203 tr doanh thu).\n• Phân khúc 10–20 triệu: OPPO giữ vị thế độc tôn với thị phần số lượng áp đảo 48.0% (12 máy) và doanh thu 50.3% (173.5 tr), đóng góp chủ lực từ Reno16 (6 máy, 96 tr) và A7 Pro (5 máy, 67.5 tr).\n• Đối thủ cạnh tranh: Samsung và Xiaomi đang bám đuổi sát nút ở phân khúc 10–20 triệu, đều đạt 6 máy bán ra, trong đó Samsung chiếm 24.6% doanh thu (84.9 tr) và Xiaomi đạt 21.9% doanh thu (75.5 tr).\n• Hành động đề xuất cho Sale: Tập trung đẩy mạnh trưng bày và tư vấn dòng Reno16 cùng A7 Pro tại các điểm bán trọng điểm để giữ vững ngôi vương phân khúc 10-20 tr trước áp lực từ Samsung và Xiaomi; đồng thời tận dụng đà dẫn đầu tổng thể để kéo doanh số IoT đi kèm (đang đạt 3 sản phẩm/21.5 tr).",
+  "sheetSynced": true,
+  "sheetUrl": "https://docs.google.com/spreadsheets/d/10XKDigsaA6tQavaau-aQeFiHv4trN0gKxPfhr5aH8a4/edit"
+}
