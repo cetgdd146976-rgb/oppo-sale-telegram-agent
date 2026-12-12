@@ -372,7 +372,7 @@
         <button class="tab-btn" data-tab="bao-cao-tong"><span class="dot" id="dot-bao-cao-tong"></span>💎 2. Lũy Kế Tháng &amp; 10–20tr</button>
         <button class="tab-btn" data-tab="danh-gia-shop"><span class="dot" id="dot-danh-gia-shop"></span>🏪 3. Đánh Giá Shop PG (vs Android &amp; vivo)</button>
         <button class="tab-btn" data-tab="ton-kho"><span class="dot" id="dot-ton-kho"></span>📦 4. Tồn Kho ERP (20 Shop)</button>
-        <button class="tab-btn" data-tab="van-phong">🏢 5. Văn Phòng AI 2D</button>
+        <button class="tab-btn" data-tab="van-phong">🍌 5. Văn Phòng Minion AI</button>
       </nav>
 
       <!-- TAB 1: SO BAN -->
@@ -387,14 +387,14 @@
       <!-- TAB 4: TON KHO ERP -->
       <section class="section-panel" id="panel-ton-kho"></section>
 
-      <!-- TAB 5: VAN PHONG AI 2D -->
+      <!-- TAB 5: VAN PHONG MINION AI 2D -->
       <section class="section-panel" id="panel-van-phong">
         <div class="sec-header">
           <div>
-            <h2>🏢 Văn Phòng AI Agents 2D — OPPO Đồng Tháp HQ</h2>
-            <div class="meta">Khi bấm "Chạy toàn bộ" hoặc chạy từng mục, nhân vật sẽ tự chạy về bàn gõ phím lia lịa!</div>
+            <h2>🍌 Văn Phòng Minion AI — OPPO Đồng Tháp HQ</h2>
+            <div class="meta">Bấm vào từng chú Minion để xem thoại vui · Bấm đúp để mở thẳng báo cáo của chú ấy!</div>
           </div>
-          <button class="btn btn-sm" id="btnSimOffice">⚡ Mô phỏng cả đội làm việc</button>
+          <button class="btn btn-sm btn-run-all" id="btnSimOffice">🍌 Bắt cả 4 Minion chạy việc!</button>
         </div>
         <div class="office-wrap">
           <div class="canvas-wrap"><canvas id="officeCanvas"></canvas></div>
@@ -981,7 +981,7 @@
       };
 
       // =======================
-      // TAB 5: VAN PHONG AI 2D
+      // TAB 5: VAN PHONG MINION AI 2D
       // =======================
       const W = 960, H = 600;
       const canvas = document.getElementById('officeCanvas');
@@ -989,15 +989,76 @@
       let simUntil = 0;
 
       const SPRITES = [
-        { key: 'so-ban', name: 'Agent Số Bán', color: '#10b981', shirt: '#059669', deskX: 150, deskY: 205, x: 150, y: 260, tx: 260, ty: 360, phase: 0, timer: 140, speech: 'Sẵn sàng chốt số! 🟢' },
-        { key: 'ton-kho', name: 'Agent Tồn Kho', color: '#f59e0b', shirt: '#d97706', deskX: 370, deskY: 205, x: 370, y: 260, tx: 460, ty: 410, phase: 1.5, timer: 180, speech: 'Canh kho 20 shop 📦' },
-        { key: 'bao-cao-tong', name: 'Agent Báo Cáo Tổng', color: '#8b5cf6', shirt: '#7c3aed', deskX: 590, deskY: 205, x: 590, y: 260, tx: 650, ty: 360, phase: 3, timer: 160, speech: 'Soi 10–20tr A7 Pro & Reno 16 💎' },
-        { key: 'danh-gia-shop', name: 'Agent Đánh Giá Shop', color: '#ec4899', shirt: '#db2777', deskX: 810, deskY: 205, x: 810, y: 260, tx: 760, ty: 420, phase: 2, timer: 200, speech: 'Soi shop PG vs vivo 🏪' },
+        {
+          key: 'so-ban', name: 'Minion Số Bán', badge: '#10b981', overall: '#1d4ed8', eyes: 2, hair: 'sprout', acc: 'headset',
+          deskX: 150, deskY: 205, x: 150, y: 270, tx: 250, ty: 365, phase: 0, timer: 140, facing: 1, jump: 0,
+          speech: 'Bello sếp! Chốt số 10 hãng nè 🍌', speechTimer: 220,
+          idleLines: ['Bello sếp! Chốt số 10 hãng nè 🍌', 'OPPO top 1 S.O luôn á! 🟢', 'Đi ăn chuối uống cà phê ☕🍌', 'Soi ai chưa báo số tổng 👀'],
+          workLines: ['⚡ Banana! Đang quét 10 hãng...', '⚡ Đang đếm A7 Pro & Reno 16!'],
+        },
+        {
+          key: 'ton-kho', name: 'Minion Tồn Kho', badge: '#f59e0b', overall: '#1e40af', eyes: 1, hair: 'flat', acc: 'hardhat',
+          deskX: 370, deskY: 205, x: 370, y: 270, tx: 460, ty: 415, phase: 1.5, timer: 180, facing: -1, jump: 0,
+          speech: 'Bananaaa! Canh kho 20 shop 📦', speechTimer: 200,
+          idleLines: ['Bananaaa! Canh kho 20 shop 📦', 'Model nào đang về nhiều ta? 🚚', 'Đi tuần quanh kho 1 vòng...', 'Sheet tồn kho gọn gàng ✨'],
+          workLines: ['⚡ Đang quét 20 siêu thị ERP...', '⚡ Đang đổ 3 tab Google Sheet!'],
+        },
+        {
+          key: 'bao-cao-tong', name: 'Minion Báo Cáo Tổng', badge: '#8b5cf6', overall: '#2563eb', eyes: 2, hair: 'parted', acc: 'tie',
+          deskX: 590, deskY: 205, x: 590, y: 270, tx: 650, ty: 365, phase: 3, timer: 160, facing: -1, jump: 0,
+          speech: 'Soi phân khúc 10–20tr nè 💎', speechTimer: 240,
+          idleLines: ['Soi phân khúc 10–20tr nè 💎', 'A7 Pro + Reno 16 cố lên! 🔥', 'Data tháng 12 chuẩn 100% 📑', 'Poopaye! Nghỉ tay chút 🍌'],
+          workLines: ['⚡ Đang lọc 01 → ngày -1...', '⚡ Tách A7 Pro & Reno 16!'],
+        },
+        {
+          key: 'danh-gia-shop', name: 'Minion Đánh Giá Shop', badge: '#ec4899', overall: '#1d4ed8', eyes: 1, hair: 'tuft', acc: 'bow',
+          deskX: 810, deskY: 205, x: 810, y: 270, tx: 750, ty: 420, phase: 2, timer: 200, facing: -1, jump: 0,
+          speech: 'Chấm điểm shop PG vs vivo 🏪', speechTimer: 260,
+          idleLines: ['Chấm điểm shop PG vs vivo 🏪', 'Chỉ so với Android thôi nè!', 'Shop nào đỏ nhắc PG liền 🔴', 'Bello! Ai ăn chuối không? 🍌'],
+          workLines: ['⚡ Đang chấm điểm từng shop PG...', '⚡ So sánh OPPO vs vivo!'],
+        },
       ];
+
       const SPOTS = [
-        { x: 145, y: 465 }, { x: 475, y: 495 }, { x: 785, y: 455 }, { x: 355, y: 365 }, { x: 615, y: 365 },
+        { x: 145, y: 470 }, { x: 480, y: 495 }, { x: 800, y: 465 },
+        { x: 340, y: 375 }, { x: 620, y: 375 }, { x: 240, y: 430 }, { x: 710, y: 350 },
       ];
-      document.getElementById('btnSimOffice').onclick = () => { simUntil = Date.now() + 10000; };
+
+      document.getElementById('btnSimOffice').onclick = () => {
+        simUntil = Date.now() + 10000;
+        SPRITES.forEach((a) => {
+          a.speech = a.workLines[0];
+          a.speechTimer = 240;
+          a.jump = 12;
+        });
+      };
+
+      canvas.addEventListener('click', (e) => {
+        const rect = canvas.getBoundingClientRect();
+        const mx = ((e.clientX - rect.left) / rect.width) * W;
+        const my = ((e.clientY - rect.top) / rect.height) * H;
+        for (const a of SPRITES) {
+          if (Math.hypot(mx - a.x, my - (a.y - 24)) < 38) {
+            a.jump = 16;
+            a.speech = a.idleLines[Math.floor(Math.random() * a.idleLines.length)];
+            a.speechTimer = 220;
+            return;
+          }
+        }
+      });
+
+      canvas.addEventListener('dblclick', (e) => {
+        const rect = canvas.getBoundingClientRect();
+        const mx = ((e.clientX - rect.left) / rect.width) * W;
+        const my = ((e.clientY - rect.top) / rect.height) * H;
+        for (const a of SPRITES) {
+          if (Math.hypot(mx - a.x, my - (a.y - 24)) < 38) {
+            const tabBtn = document.querySelector(`.tab-btn[data-tab="${a.key}"]`);
+            if (tabBtn) tabBtn.click();
+            return;
+          }
+        }
+      });
 
       function resizeCanvas() {
         const dpr = Math.min(window.devicePixelRatio || 1, 2);
@@ -1008,63 +1069,376 @@
       resizeCanvas();
       window.addEventListener('resize', resizeCanvas);
 
-      function rrect(x, y, w, h, r, fill, stroke) {
+      function rrect(x, y, w, h, r, fill, stroke, lw = 1.5) {
         ctx.beginPath();
         ctx.roundRect(x, y, w, h, r);
         if (fill) { ctx.fillStyle = fill; ctx.fill(); }
-        if (stroke) { ctx.strokeStyle = stroke; ctx.lineWidth = 1.5; ctx.stroke(); }
+        if (stroke) { ctx.strokeStyle = stroke; ctx.lineWidth = lw; ctx.stroke(); }
+      }
+
+      function drawBanana(x, y, scale = 1, rot = 0) {
+        ctx.save();
+        ctx.translate(x, y);
+        ctx.rotate(rot);
+        ctx.scale(scale, scale);
+        ctx.beginPath();
+        ctx.moveTo(-10, 4);
+        ctx.quadraticCurveTo(0, -10, 12, 2);
+        ctx.quadraticCurveTo(0, 1, -10, 4);
+        ctx.fillStyle = '#facc15';
+        ctx.fill();
+        ctx.strokeStyle = '#a16207';
+        ctx.lineWidth = 1.2;
+        ctx.stroke();
+        ctx.restore();
+      }
+
+      function drawMinionSprite(a, tick) {
+        const busy = STATE.status[a.key] === 'running' || Date.now() < simUntil;
+        const moving = Math.hypot(a.tx - a.x, a.ty - a.y) > 3;
+        if (a.jump > 0) a.jump *= 0.84;
+        if (a.jump < 0.4) a.jump = 0;
+
+        const bob = (moving ? Math.abs(Math.sin(a.phase)) * 4.5 : Math.sin(tick * 0.08 + a.deskX) * 1.2) + a.jump;
+        const legSwing = moving ? Math.sin(a.phase) * 5.5 : 0;
+        const armSwing = busy ? Math.sin(tick * 0.65) * 6 : moving ? -Math.sin(a.phase) * 5 : 0;
+
+        ctx.save();
+        ctx.translate(a.x, a.y);
+
+        // Bong do mem duoi chan
+        ctx.fillStyle = 'rgba(15, 23, 42, 0.28)';
+        ctx.beginPath();
+        ctx.ellipse(0, 8, 18 - a.jump * 0.25, 7, 0, 0, Math.PI * 2);
+        ctx.fill();
+
+        // Giay den Minion
+        ctx.fillStyle = '#0f172a';
+        ctx.beginPath();
+        ctx.ellipse(-7 + legSwing, 4, 6.5, 4, 0, 0, Math.PI * 2);
+        ctx.ellipse(7 - legSwing, 4, 6.5, 4, 0, 0, Math.PI * 2);
+        ctx.fill();
+
+        // Chan xanh denim
+        ctx.strokeStyle = a.overall;
+        ctx.lineWidth = 5.5;
+        ctx.lineCap = 'round';
+        ctx.beginPath();
+        ctx.moveTo(-6, -7 - bob); ctx.lineTo(-6 + legSwing, 2);
+        ctx.moveTo(6, -7 - bob); ctx.lineTo(6 - legSwing, 2);
+        ctx.stroke();
+
+        // Tay vang + gang tay den
+        ctx.strokeStyle = '#facc15';
+        ctx.lineWidth = 5;
+        ctx.beginPath();
+        ctx.moveTo(-16, -24 - bob); ctx.lineTo(-22, -13 - bob + armSwing);
+        ctx.moveTo(16, -24 - bob); ctx.lineTo(22, -13 - bob - armSwing);
+        ctx.stroke();
+        ctx.fillStyle = '#111827';
+        ctx.beginPath();
+        ctx.arc(-22, -13 - bob + armSwing, 4, 0, Math.PI * 2);
+        ctx.arc(22, -13 - bob - armSwing, 4, 0, Math.PI * 2);
+        ctx.fill();
+
+        // Than hinh vien thuoc vang Minion (co gradient 3D)
+        const bodyGrad = ctx.createLinearGradient(-17, -54 - bob, 17, -4 - bob);
+        bodyGrad.addColorStop(0, '#fef08a');
+        bodyGrad.addColorStop(0.45, '#facc15');
+        bodyGrad.addColorStop(1, '#eab308');
+        rrect(-17, -54 - bob, 34, 48, 17, bodyGrad, '#ca8a04', 1.6);
+
+        // Quan yem xanh denim Minion
+        ctx.fillStyle = a.overall;
+        ctx.beginPath();
+        ctx.roundRect(-17, -23 - bob, 34, 17, [3, 3, 14, 14]);
+        ctx.fill();
+        // Yem nguc + tui nho
+        rrect(-10, -29 - bob, 20, 12, 3, a.overall, '#1e3a8a', 1);
+        rrect(-5, -24 - bob, 10, 6, 2, '#1e40af', '#93c5fd', 0.8);
+        // Day deo yem + 2 nut den
+        ctx.strokeStyle = a.overall; ctx.lineWidth = 3.2;
+        ctx.beginPath();
+        ctx.moveTo(-15, -28 - bob); ctx.lineTo(-9, -24 - bob);
+        ctx.moveTo(15, -28 - bob); ctx.lineTo(9, -24 - bob);
+        ctx.stroke();
+        ctx.fillStyle = '#0f172a';
+        ctx.beginPath();
+        ctx.arc(-9, -24 - bob, 1.8, 0, Math.PI * 2);
+        ctx.arc(9, -24 - bob, 1.8, 0, Math.PI * 2);
+        ctx.fill();
+
+        // Day kinh bao ho den quanh dau
+        ctx.fillStyle = '#1f2937';
+        ctx.fillRect(-17.5, -43 - bob, 35, 5);
+
+        // Kinh bao ho bac + mat Minion (1 mat hoac 2 mat)
+        const blink = tick % 180 < 6;
+        const drawEye = (ex, ey, r) => {
+          // Vien bac kinh
+          ctx.fillStyle = '#cbd5e1';
+          ctx.beginPath(); ctx.arc(ex, ey, r + 3.2, 0, Math.PI * 2); ctx.fill();
+          ctx.strokeStyle = '#475569'; ctx.lineWidth = 1.4; ctx.stroke();
+          // Trong trang
+          ctx.fillStyle = blink ? '#facc15' : '#ffffff';
+          ctx.beginPath(); ctx.arc(ex, ey, r, 0, Math.PI * 2); ctx.fill();
+          if (blink) {
+            ctx.strokeStyle = '#1f2937'; ctx.lineWidth = 1.6;
+            ctx.beginPath(); ctx.moveTo(ex - r + 1, ey); ctx.lineTo(ex + r - 1, ey); ctx.stroke();
+          } else {
+            // Trong nau + con nguoi + anh sang
+            const px = ex + a.facing * 1.6;
+            ctx.fillStyle = '#78350f';
+            ctx.beginPath(); ctx.arc(px, ey, r * 0.52, 0, Math.PI * 2); ctx.fill();
+            ctx.fillStyle = '#0f172a';
+            ctx.beginPath(); ctx.arc(px, ey, r * 0.28, 0, Math.PI * 2); ctx.fill();
+            ctx.fillStyle = '#ffffff';
+            ctx.beginPath(); ctx.arc(px - 1.3, ey - 1.5, 1.4, 0, Math.PI * 2); ctx.fill();
+          }
+        };
+
+        if (a.eyes === 1) {
+          drawEye(0, -40.5 - bob, 8);
+        } else {
+          drawEye(-6.8, -40.5 - bob, 5.8);
+          drawEye(6.8, -40.5 - bob, 5.8);
+        }
+
+        // Nu cuoi tinh nghich
+        ctx.strokeStyle = '#713f12';
+        ctx.lineWidth = 1.7;
+        ctx.beginPath();
+        if (busy) {
+          ctx.arc(0, -30.5 - bob, 3, 0, Math.PI * 2);
+        } else {
+          ctx.arc(0, -32.5 - bob, 5.5, 0.15 * Math.PI, 0.85 * Math.PI);
+        }
+        ctx.stroke();
+
+        // Toc Minion
+        ctx.strokeStyle = '#111827';
+        ctx.lineWidth = 1.8;
+        if (a.hair === 'sprout') {
+          ctx.beginPath();
+          ctx.moveTo(0, -54 - bob); ctx.lineTo(-4, -62 - bob);
+          ctx.moveTo(0, -54 - bob); ctx.lineTo(0, -64 - bob);
+          ctx.moveTo(0, -54 - bob); ctx.lineTo(4, -61 - bob);
+          ctx.stroke();
+        } else if (a.hair === 'parted') {
+          ctx.beginPath();
+          ctx.moveTo(-2, -54 - bob); ctx.quadraticCurveTo(-10, -59 - bob, -13, -53 - bob);
+          ctx.moveTo(2, -54 - bob); ctx.quadraticCurveTo(10, -59 - bob, 13, -53 - bob);
+          ctx.stroke();
+        } else if (a.hair === 'tuft') {
+          ctx.beginPath();
+          ctx.moveTo(-3, -54 - bob); ctx.lineTo(-6, -60 - bob);
+          ctx.moveTo(3, -54 - bob); ctx.lineTo(6, -60 - bob);
+          ctx.stroke();
+        }
+
+        // Phu kien rieng tung chu Minion
+        if (a.acc === 'hardhat') {
+          ctx.fillStyle = '#f97316';
+          ctx.beginPath(); ctx.arc(0, -51 - bob, 15, Math.PI, Math.PI * 2); ctx.fill();
+          ctx.fillRect(-17, -52 - bob, 34, 4);
+        } else if (a.acc === 'headset') {
+          ctx.strokeStyle = '#10b981'; ctx.lineWidth = 2.8;
+          ctx.beginPath(); ctx.arc(0, -45 - bob, 19, Math.PI * 1.08, Math.PI * 1.92); ctx.stroke();
+          ctx.fillStyle = '#059669';
+          ctx.beginPath(); ctx.arc(-18.5, -42 - bob, 4, 0, Math.PI * 2); ctx.arc(18.5, -42 - bob, 4, 0, Math.PI * 2); ctx.fill();
+        } else if (a.acc === 'bow') {
+          ctx.fillStyle = '#ec4899';
+          ctx.beginPath();
+          ctx.moveTo(0, -55 - bob); ctx.lineTo(-9, -61 - bob); ctx.lineTo(-9, -50 - bob); ctx.closePath();
+          ctx.moveTo(0, -55 - bob); ctx.lineTo(9, -61 - bob); ctx.lineTo(9, -50 - bob); ctx.closePath();
+          ctx.fill();
+        } else if (a.acc === 'tie') {
+          ctx.fillStyle = '#8b5cf6';
+          ctx.beginPath();
+          ctx.moveTo(0, -29 - bob); ctx.lineTo(-3.5, -22 - bob); ctx.lineTo(0, -17 - bob); ctx.lineTo(3.5, -22 - bob); ctx.closePath();
+          ctx.fill();
+        }
+
+        // The ten phat sang duoi chan
+        ctx.font = 'bold 11px -apple-system, sans-serif';
+        const lw = ctx.measureText(a.name).width + 18;
+        rrect(-lw / 2, 13, lw, 21, 999, 'rgba(15,23,42,0.88)', a.badge, 1.8);
+        ctx.fillStyle = '#ffffff';
+        ctx.textAlign = 'center';
+        ctx.fillText(a.name, 0, 27);
+
+        // Bong bong thoai Minion
+        if (a.speech && a.speechTimer > 0) {
+          ctx.font = 'bold 11px -apple-system, sans-serif';
+          const tw = Math.min(225, ctx.measureText(a.speech).width + 22);
+          rrect(-tw / 2, -92 - bob, tw, 26, 12, '#ffffff', a.badge, 2);
+          ctx.fillStyle = '#0f172a';
+          ctx.textAlign = 'center';
+          ctx.fillText(a.speech, 0, -75 - bob, tw - 14);
+        }
+
+        ctx.restore();
       }
 
       let tick = 0;
       function drawOffice() {
         tick++;
-        ctx.fillStyle = '#253147'; ctx.fillRect(0, 0, W, H);
-        ctx.fillStyle = '#0f172a'; ctx.fillRect(0, 0, W, 118);
-        rrect(320, 24, 320, 68, 10, '#0f2922', '#10b981');
-        ctx.fillStyle = '#34d399'; ctx.font = 'bold 16px sans-serif'; ctx.textAlign = 'center';
-        ctx.fillText('OPPO ĐỒNG THÁP · AI AGENTS HQ', 480, 56);
-        ctx.fillStyle = '#94a3b8'; ctx.font = '11px sans-serif';
-        ctx.fillText('Bấm "CHẠY TOÀN BỘ" để cả 4 nhân vật chạy về bàn làm việc!', 480, 76);
 
+        // 1. Tuong sang am phong cach Minion HQ
+        const wallGrad = ctx.createLinearGradient(0, 0, 0, 126);
+        wallGrad.addColorStop(0, '#fef9c3');
+        wallGrad.addColorStop(1, '#fde68a');
+        ctx.fillStyle = wallGrad;
+        ctx.fillRect(0, 0, W, 126);
+
+        // Chan tuong xanh denim
+        ctx.fillStyle = '#1e3a8a';
+        ctx.fillRect(0, 120, W, 8);
+
+        // 2. San go sang am cung
+        ctx.fillStyle = '#e7cfa6';
+        ctx.fillRect(0, 128, W, H - 128);
+        ctx.strokeStyle = 'rgba(146, 64, 14, 0.14)';
+        ctx.lineWidth = 1;
+        for (let y = 128; y < H; y += 36) {
+          ctx.beginPath(); ctx.moveTo(0, y); ctx.lineTo(W, y); ctx.stroke();
+        }
+        for (let x = 0; x < W; x += 90) {
+          ctx.beginPath(); ctx.moveTo(x, 128); ctx.lineTo(x, H); ctx.stroke();
+        }
+
+        // 3. Cua so bau troi GMT+7
+        const vnHour = Number(
+          new Intl.DateTimeFormat('en-US', { timeZone: 'Asia/Ho_Chi_Minh', hour: '2-digit', hour12: false }).format(new Date())
+        );
+        const isNight = vnHour >= 18 || vnHour < 6;
+        [52, 710].forEach((wx) => {
+          rrect(wx, 18, 196, 82, 10, isNight ? '#1e1b4b' : '#38bdf8', '#1e3a8a', 3);
+          if (isNight) {
+            ctx.fillStyle = '#fef08a';
+            ctx.beginPath(); ctx.arc(wx + 152, 42, 11, 0, Math.PI * 2); ctx.fill();
+            ctx.fillStyle = '#fff';
+            ctx.fillRect(wx + 35, 36, 3, 3); ctx.fillRect(wx + 85, 58, 3, 3); ctx.fillRect(wx + 125, 34, 2, 2);
+          } else {
+            ctx.fillStyle = '#fef08a';
+            ctx.beginPath(); ctx.arc(wx + 155, 40, 12, 0, Math.PI * 2); ctx.fill();
+            ctx.fillStyle = 'rgba(255,255,255,0.92)';
+            ctx.beginPath();
+            ctx.arc(wx + 48, 54, 12, 0, Math.PI * 2);
+            ctx.arc(wx + 64, 50, 16, 0, Math.PI * 2);
+            ctx.arc(wx + 82, 54, 12, 0, Math.PI * 2);
+            ctx.fill();
+          }
+          ctx.strokeStyle = '#1e3a8a'; ctx.lineWidth = 2.5;
+          ctx.beginPath(); ctx.moveTo(wx + 98, 18); ctx.lineTo(wx + 98, 100); ctx.stroke();
+        });
+
+        // 4. Bien hieu MINION AI HQ noi bat giua tuong
+        rrect(290, 18, 380, 82, 14, '#1e3a8a', '#facc15', 3);
+        ctx.fillStyle = '#facc15';
+        ctx.font = 'bold 18px -apple-system, sans-serif';
+        ctx.textAlign = 'center';
+        ctx.fillText('🍌 OPPO ĐỒNG THÁP · MINION HQ', 480, 52);
+        ctx.fillStyle = '#dbeafe';
+        ctx.font = 'bold 11.5px -apple-system, sans-serif';
+        ctx.fillText('4 Minion AI trực chiến 24/7 · Bấm vào Minion để tương tác!', 480, 78);
+
+        // 5. Tham tron trung tam mau xanh-vang vui mat
+        ctx.fillStyle = 'rgba(37, 99, 235, 0.14)';
+        ctx.beginPath(); ctx.ellipse(480, 395, 195, 76, 0, 0, Math.PI * 2); ctx.fill();
+        ctx.strokeStyle = 'rgba(250, 204, 21, 0.7)';
+        ctx.lineWidth = 3;
+        ctx.stroke();
+
+        // 6. 4 Ban lam viec Minion
         SPRITES.forEach((a) => {
           const busy = STATE.status[a.key] === 'running' || Date.now() < simUntil;
-          rrect(a.deskX - 62, a.deskY - 18, 124, 50, 8, '#3f3126', '#6b5340');
-          rrect(a.deskX - 30, a.deskY - 10, 60, 24, 4, busy && tick % 18 < 9 ? a.color : '#0f172a', '#94a3b8');
-          ctx.fillStyle = a.color; ctx.font = 'bold 10px sans-serif'; ctx.textAlign = 'center';
-          ctx.fillText(a.name.toUpperCase(), a.deskX, a.deskY - 26);
+          // Tham vuong duoi ban
+          rrect(a.deskX - 78, a.deskY - 26, 156, 102, 12, 'rgba(30, 58, 138, 0.1)', 'rgba(30, 58, 138, 0.18)', 1);
+          // Ban go sang
+          rrect(a.deskX - 66, a.deskY - 14, 132, 48, 9, '#fef3c7', '#b45309', 2);
+          // Man hinh may tinh
+          rrect(a.deskX - 34, a.deskY - 9, 68, 28, 5, busy && tick % 18 < 9 ? a.badge : '#1e293b', '#334155', 2);
+          // Bieu do mini tren man hinh
+          ctx.fillStyle = '#facc15'; ctx.fillRect(a.deskX - 24, a.deskY + 3, 8, 10);
+          ctx.fillStyle = '#34d399'; ctx.fillRect(a.deskX - 12, a.deskY - 2, 8, 15);
+          ctx.fillStyle = '#38bdf8'; ctx.fillRect(a.deskX, a.deskY + 1, 8, 12);
+          ctx.fillStyle = '#f472b6'; ctx.fillRect(a.deskX + 12, a.deskY - 4, 8, 17);
+          // Ly ca phe tren ban
+          ctx.fillStyle = '#fff'; ctx.beginPath(); ctx.arc(a.deskX + 48, a.deskY + 8, 5, 0, Math.PI * 2); ctx.fill();
+          ctx.fillStyle = '#78350f'; ctx.beginPath(); ctx.arc(a.deskX + 48, a.deskY + 8, 3, 0, Math.PI * 2); ctx.fill();
+          // Nhan tram lam viec
+          rrect(a.deskX - 62, a.deskY - 37, 124, 19, 999, a.badge);
+          ctx.fillStyle = '#ffffff'; ctx.font = 'bold 9.5px sans-serif'; ctx.textAlign = 'center';
+          ctx.fillText(a.name.toUpperCase(), a.deskX, a.deskY - 24.5);
 
-          if (busy) { a.tx = a.deskX; a.ty = a.deskY + 46; }
+          // Cap nhat di chuyen
+          if (busy) { a.tx = a.deskX; a.ty = a.deskY + 56; }
           const dx = a.tx - a.x, dy = a.ty - a.y, dist = Math.hypot(dx, dy);
-          const moving = dist > 3;
-          if (moving) {
-            const spd = busy ? 3.2 : 1.3;
-            a.x += (dx / dist) * spd; a.y += (dy / dist) * spd; a.phase += busy ? 0.3 : 0.16;
-          } else if (!busy && --a.timer <= 0) {
-            const sp = Math.random() < 0.3 ? { x: a.deskX, y: a.deskY + 46 } : SPOTS[Math.floor(Math.random() * SPOTS.length)];
-            a.tx = sp.x + (Math.random() * 40 - 20); a.ty = sp.y + (Math.random() * 24 - 12);
-            a.timer = 150 + Math.floor(Math.random() * 180);
+          if (dist > 3) {
+            const spd = busy ? 3.4 : 1.45;
+            a.x += (dx / dist) * spd; a.y += (dy / dist) * spd;
+            a.facing = dx >= 0 ? 1 : -1;
+            a.phase += busy ? 0.34 : 0.2;
+          } else {
+            if (busy) {
+              if (tick % 110 === 0) {
+                a.speech = a.workLines[Math.floor(Math.random() * a.workLines.length)];
+                a.speechTimer = 170;
+              }
+            } else if (--a.timer <= 0) {
+              const sp = Math.random() < 0.28 ? { x: a.deskX, y: a.deskY + 56 } : SPOTS[Math.floor(Math.random() * SPOTS.length)];
+              a.tx = sp.x + (Math.random() * 44 - 22); a.ty = sp.y + (Math.random() * 26 - 13);
+              a.timer = 140 + Math.floor(Math.random() * 190);
+              if (Math.random() < 0.65) {
+                a.speech = a.idleLines[Math.floor(Math.random() * a.idleLines.length)];
+                a.speechTimer = 210;
+              }
+            }
           }
+          if (a.speechTimer > 0) a.speechTimer--;
         });
 
-        [...SPRITES].sort((a, b) => a.y - b.y).forEach((a) => {
-          const busy = STATE.status[a.key] === 'running' || Date.now() < simUntil;
-          const bob = Math.abs(Math.sin(a.phase)) * 3;
-          ctx.save(); ctx.translate(a.x, a.y);
-          ctx.fillStyle = 'rgba(0,0,0,0.35)'; ctx.beginPath(); ctx.ellipse(0, 6, 15, 6, 0, 0, Math.PI * 2); ctx.fill();
-          rrect(-12, -28 - bob, 24, 22, 8, a.shirt, '#0f172a');
-          ctx.fillStyle = '#fde68a'; ctx.beginPath(); ctx.arc(0, -39 - bob, 13, 0, Math.PI * 2); ctx.fill();
-          ctx.fillStyle = '#0f172a'; ctx.beginPath(); ctx.arc(-4, -39 - bob, 1.8, 0, Math.PI * 2); ctx.arc(4, -39 - bob, 1.8, 0, Math.PI * 2); ctx.fill();
-          ctx.font = 'bold 11px sans-serif';
-          const lw = ctx.measureText(a.name).width + 16;
-          rrect(-lw / 2, 11, lw, 20, 999, 'rgba(15,23,42,0.9)', a.color);
-          ctx.fillStyle = '#fff'; ctx.textAlign = 'center'; ctx.fillText(a.name, 0, 24.5);
-          if (busy) {
-            rrect(-64, -76 - bob, 128, 22, 8, '#fff', a.color);
-            ctx.fillStyle = '#0f172a'; ctx.font = 'bold 10.5px sans-serif';
-            ctx.fillText('⚡ Đang tổng hợp...', 0, -61 - bob);
-          }
-          ctx.restore();
+        // 7. Quay Banana Bar & Ca Phe (goc trai duoi)
+        rrect(36, 445, 185, 122, 16, 'rgba(250, 204, 21, 0.28)', '#ca8a04', 2);
+        rrect(52, 466, 152, 40, 8, '#92400e', '#78350f', 2);
+        drawBanana(82, 484, 1.15, -0.3);
+        drawBanana(104, 482, 1.15, 0.2);
+        drawBanana(126, 485, 1.15, -0.1);
+        // May pha ca phe
+        rrect(155, 456, 34, 34, 6, '#334155', '#0f172a', 1.5);
+        ctx.fillStyle = '#78350f'; ctx.font = 'bold 12px sans-serif'; ctx.textAlign = 'center';
+        ctx.fillText('🍌 BANANA & COFFEE BAR', 128, 545);
+
+        // 8. Sofa Minion (giua duoi)
+        rrect(385, 512, 190, 56, 16, '#2563eb', '#1e3a8a', 2.5);
+        rrect(398, 518, 164, 22, 9, '#3b82f6');
+        ctx.fillStyle = '#1e3a8a'; ctx.font = 'bold 11px sans-serif'; ctx.textAlign = 'center';
+        ctx.fillText('🛋️ GÓC NGHỈ NGƠI MINION', 480, 585);
+
+        // 9. Bang KPI & A7 Pro / Reno 16 (goc phai duoi)
+        rrect(735, 445, 190, 122, 16, 'rgba(16, 185, 129, 0.2)', '#059669', 2);
+        rrect(754, 462, 152, 62, 8, '#ffffff', '#059669', 2);
+        ctx.fillStyle = '#10b981'; ctx.fillRect(772, 486, 18, 30);
+        ctx.fillStyle = '#facc15'; ctx.fillRect(798, 476, 18, 40);
+        ctx.fillStyle = '#8b5cf6'; ctx.fillRect(824, 482, 18, 34);
+        ctx.fillStyle = '#ec4899'; ctx.fillRect(850, 492, 18, 24);
+        ctx.fillStyle = '#065f46'; ctx.font = 'bold 11.5px sans-serif'; ctx.textAlign = 'center';
+        ctx.fillText('📈 BẢNG KPI OPPO & 10-20TR', 830, 548);
+
+        // 10. Cay xanh trang tri
+        [[30, 168], [930, 168], [924, 355]].forEach(([px, py]) => {
+          ctx.fillStyle = '#b45309'; ctx.beginPath(); ctx.arc(px, py + 11, 13, 0, Math.PI * 2); ctx.fill();
+          ctx.fillStyle = '#16a34a';
+          ctx.beginPath();
+          ctx.arc(px - 6, py - 2, 11, 0, Math.PI * 2);
+          ctx.arc(px + 7, py - 1, 10, 0, Math.PI * 2);
+          ctx.arc(px, py - 11, 11, 0, Math.PI * 2);
+          ctx.fill();
         });
+
+        // Ve 4 chu Minion theo thu tu truc Y
+        [...SPRITES].sort((a, b) => a.y - b.y).forEach((a) => drawMinionSprite(a, tick));
 
         requestAnimationFrame(drawOffice);
       }
