@@ -3,41 +3,42 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>OPPO Đồng Tháp — Văn Phòng AI Agents (Live HQ)</title>
+    <title>OPPO Đồng Tháp — Trung Tâm Báo Cáo AI Agents</title>
     <style>
       :root {
-        --bg: #0f172a;
-        --panel: rgba(15, 23, 42, 0.88);
-        --panel-border: rgba(148, 163, 184, 0.22);
+        --bg: #0b1120;
+        --surface: #111827;
+        --card: #162033;
+        --border: rgba(148, 163, 184, 0.18);
         --text: #f8fafc;
         --muted: #94a3b8;
         --oppo: #10b981;
+        --blue: #3b82f6;
         --amber: #f59e0b;
         --violet: #8b5cf6;
-        --danger: #ef4444;
+        --pink: #ec4899;
+        --red: #ef4444;
       }
-      * {
-        box-sizing: border-box;
-      }
+      * { box-sizing: border-box; }
       body {
         margin: 0;
         min-height: 100vh;
-        background: radial-gradient(circle at top, #1e293b 0%, #0b1120 70%);
+        background: radial-gradient(circle at top, #172554 0%, #0b1120 45%);
         color: var(--text);
         font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Inter, sans-serif;
-        display: flex;
-        flex-direction: column;
-        overflow-x: hidden;
       }
       header {
+        position: sticky;
+        top: 0;
+        z-index: 30;
+        background: rgba(11, 17, 32, 0.92);
+        backdrop-filter: blur(12px);
+        border-bottom: 1px solid var(--border);
+        padding: 12px 20px;
         display: flex;
         align-items: center;
         justify-content: space-between;
         gap: 12px;
-        padding: 12px 20px;
-        background: rgba(15, 23, 42, 0.92);
-        border-bottom: 1px solid var(--panel-border);
-        backdrop-filter: blur(12px);
         flex-wrap: wrap;
       }
       .brand {
@@ -45,540 +46,958 @@
         align-items: center;
         gap: 12px;
       }
-      .brand-badge {
-        width: 38px;
-        height: 38px;
-        border-radius: 10px;
+      .brand-icon {
+        width: 40px;
+        height: 40px;
+        border-radius: 11px;
         background: linear-gradient(135deg, #059669, #10b981);
         display: grid;
         place-items: center;
         font-size: 20px;
-        box-shadow: 0 4px 16px rgba(16, 185, 129, 0.35);
+        box-shadow: 0 6px 20px rgba(16, 185, 129, 0.35);
       }
-      .brand h1 {
-        margin: 0;
-        font-size: 16px;
-        font-weight: 700;
-        letter-spacing: 0.2px;
-      }
-      .brand p {
-        margin: 2px 0 0;
-        font-size: 12px;
-        color: var(--muted);
-      }
-      .header-actions {
+      .brand h1 { margin: 0; font-size: 16px; font-weight: 800; }
+      .brand p { margin: 2px 0 0; font-size: 12px; color: var(--muted); }
+      .top-actions {
         display: flex;
         align-items: center;
-        gap: 10px;
+        gap: 8px;
         flex-wrap: wrap;
       }
       .clock-pill {
-        background: rgba(30, 41, 59, 0.9);
-        border: 1px solid var(--panel-border);
-        padding: 6px 12px;
+        background: var(--card);
+        border: 1px solid var(--border);
+        padding: 7px 12px;
         border-radius: 999px;
         font-size: 12px;
         font-weight: 600;
-        color: #e2e8f0;
         font-variant-numeric: tabular-nums;
       }
       .btn {
         appearance: none;
-        border: 1px solid var(--panel-border);
-        background: rgba(30, 41, 59, 0.95);
+        border: 1px solid var(--border);
+        background: var(--card);
         color: var(--text);
-        padding: 7px 13px;
-        border-radius: 9px;
-        font-size: 12px;
-        font-weight: 600;
+        padding: 8px 14px;
+        border-radius: 10px;
+        font-size: 12.5px;
+        font-weight: 700;
         cursor: pointer;
-        transition: all 0.16s ease;
         text-decoration: none;
         display: inline-flex;
         align-items: center;
         gap: 6px;
+        transition: all 0.16s ease;
       }
-      .btn:hover {
-        background: rgba(51, 65, 85, 0.95);
-        transform: translateY(-1px);
-      }
-      .btn-primary {
+      .btn:hover { background: #1e293b; transform: translateY(-1px); }
+      .btn:disabled { opacity: 0.55; cursor: not-allowed; transform: none; }
+      .btn-run-all {
         background: linear-gradient(135deg, #059669, #10b981);
         border-color: transparent;
         color: #fff;
+        box-shadow: 0 6px 18px rgba(16, 185, 129, 0.35);
       }
-      .btn-primary:hover {
-        filter: brightness(1.08);
-      }
-      .layout {
-        flex: 1;
-        display: grid;
-        grid-template-columns: minmax(0, 1fr) 340px;
-        gap: 16px;
-        padding: 16px 20px 20px;
-        max-width: 1460px;
-        width: 100%;
+      .btn-run-all:hover { filter: brightness(1.08); background: linear-gradient(135deg, #059669, #10b981); }
+      .btn-sm { padding: 6px 11px; font-size: 11.5px; }
+
+      .container {
+        max-width: 1380px;
         margin: 0 auto;
+        padding: 16px 20px 40px;
       }
-      @media (max-width: 1024px) {
-        .layout {
-          grid-template-columns: 1fr;
-        }
-      }
-      .stage-card {
-        background: var(--panel);
-        border: 1px solid var(--panel-border);
-        border-radius: 16px;
-        overflow: hidden;
+      .tabs-bar {
         display: flex;
-        flex-direction: column;
-        box-shadow: 0 20px 50px rgba(0, 0, 0, 0.45);
+        gap: 8px;
+        overflow-x: auto;
+        padding-bottom: 10px;
+        margin-bottom: 14px;
+        border-bottom: 1px solid var(--border);
       }
-      .stage-bar {
-        display: flex;
-        align-items: center;
-        justify-content: space-between;
-        padding: 10px 14px;
-        border-bottom: 1px solid var(--panel-border);
-        font-size: 12px;
+      .tab-btn {
+        appearance: none;
+        border: 1px solid var(--border);
+        background: rgba(22, 32, 51, 0.7);
         color: var(--muted);
+        padding: 9px 15px;
+        border-radius: 11px;
+        font-size: 13px;
+        font-weight: 700;
+        cursor: pointer;
+        white-space: nowrap;
+        display: inline-flex;
+        align-items: center;
+        gap: 7px;
+        transition: all 0.15s;
       }
-      .live-dot {
-        display: inline-block;
+      .tab-btn:hover { color: var(--text); background: var(--card); }
+      .tab-btn.active {
+        background: linear-gradient(135deg, rgba(16, 185, 129, 0.2), rgba(59, 130, 246, 0.16));
+        border-color: var(--oppo);
+        color: #fff;
+      }
+      .dot {
         width: 8px;
         height: 8px;
         border-radius: 50%;
-        background: #10b981;
-        margin-right: 6px;
-        box-shadow: 0 0 10px #10b981;
-        animation: pulse 1.8s infinite;
+        background: #475569;
+        display: inline-block;
       }
-      @keyframes pulse {
-        0%, 100% { opacity: 1; transform: scale(1); }
-        50% { opacity: 0.45; transform: scale(0.85); }
+      .dot.ok { background: #10b981; box-shadow: 0 0 8px #10b981; }
+      .dot.running { background: #f59e0b; animation: pulse 1.2s infinite; }
+      .dot.fail { background: #ef4444; }
+      @keyframes pulse { 0%,100%{opacity:1} 50%{opacity:0.35} }
+
+      .run-banner {
+        display: none;
+        background: rgba(245, 158, 11, 0.14);
+        border: 1px solid rgba(245, 158, 11, 0.35);
+        color: #fde68a;
+        border-radius: 12px;
+        padding: 10px 14px;
+        margin-bottom: 14px;
+        font-size: 13px;
+        align-items: center;
+        justify-content: space-between;
+        gap: 10px;
+        flex-wrap: wrap;
+      }
+      .run-banner.show { display: flex; }
+
+      .section-panel { display: none; }
+      .section-panel.active { display: block; }
+
+      .sec-header {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 12px;
+        flex-wrap: wrap;
+        margin-bottom: 14px;
+      }
+      .sec-header h2 { margin: 0; font-size: 18px; }
+      .sec-header .meta { font-size: 12px; color: var(--muted); margin-top: 3px; }
+
+      .kpi-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+        gap: 12px;
+        margin-bottom: 16px;
+      }
+      .kpi-card {
+        background: var(--card);
+        border: 1px solid var(--border);
+        border-radius: 14px;
+        padding: 14px 16px;
+      }
+      .kpi-label { font-size: 11.5px; color: var(--muted); font-weight: 600; text-transform: uppercase; letter-spacing: 0.4px; }
+      .kpi-value { font-size: 23px; font-weight: 800; margin: 6px 0 3px; }
+      .kpi-sub { font-size: 12px; color: #cbd5e1; }
+      .kpi-card.green .kpi-value { color: #34d399; }
+      .kpi-card.amber .kpi-value { color: #fbbf24; }
+      .kpi-card.violet .kpi-value { color: #a78bfa; }
+      .kpi-card.red .kpi-value { color: #f87171; }
+
+      .grid-2 {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 14px;
+        margin-bottom: 16px;
+      }
+      @media (max-width: 960px) { .grid-2 { grid-template-columns: 1fr; } }
+
+      .card {
+        background: var(--card);
+        border: 1px solid var(--border);
+        border-radius: 14px;
+        padding: 15px 16px;
+        margin-bottom: 14px;
+        overflow-x: auto;
+      }
+      .card h3 {
+        margin: 0 0 12px;
+        font-size: 14.5px;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 8px;
+      }
+      table {
+        width: 100%;
+        border-collapse: collapse;
+        font-size: 12.5px;
+      }
+      th, td {
+        padding: 9px 10px;
+        text-align: left;
+        border-bottom: 1px solid rgba(148, 163, 184, 0.12);
+      }
+      th {
+        color: var(--muted);
+        font-size: 11px;
+        text-transform: uppercase;
+        letter-spacing: 0.4px;
+        font-weight: 700;
+        background: rgba(15, 23, 42, 0.55);
+      }
+      tr.highlight-oppo {
+        background: rgba(16, 185, 129, 0.14);
+        font-weight: 700;
+      }
+      tr.highlight-total {
+        background: rgba(59, 130, 246, 0.14);
+        font-weight: 800;
+      }
+      .badge {
+        display: inline-block;
+        padding: 3px 8px;
+        border-radius: 999px;
+        font-size: 11px;
+        font-weight: 700;
+        white-space: nowrap;
+      }
+      .badge-green { background: rgba(16, 185, 129, 0.2); color: #34d399; }
+      .badge-amber { background: rgba(245, 158, 11, 0.2); color: #fbbf24; }
+      .badge-red { background: rgba(239, 68, 68, 0.22); color: #f87171; }
+      .badge-violet { background: rgba(139, 92, 246, 0.22); color: #c4b5fd; }
+
+      .ai-box {
+        background: linear-gradient(135deg, rgba(16, 185, 129, 0.1), rgba(139, 92, 246, 0.1));
+        border: 1px solid rgba(139, 92, 246, 0.3);
+        border-radius: 14px;
+        padding: 14px 16px;
+        font-size: 13px;
+        line-height: 1.6;
+        white-space: pre-line;
+        margin-bottom: 14px;
+      }
+      .ai-box h4 { margin: 0 0 8px; font-size: 13px; color: #c4b5fd; }
+
+      .alert-box {
+        background: rgba(239, 68, 68, 0.12);
+        border: 1px solid rgba(239, 68, 68, 0.35);
+        border-radius: 12px;
+        padding: 12px 14px;
+        margin-bottom: 14px;
+        font-size: 13px;
+      }
+      .filter-pills {
+        display: flex;
+        gap: 6px;
+        margin-bottom: 12px;
+        flex-wrap: wrap;
+      }
+      .pill {
+        border: 1px solid var(--border);
+        background: rgba(15, 23, 42, 0.7);
+        color: var(--muted);
+        padding: 5px 12px;
+        border-radius: 999px;
+        font-size: 12px;
+        font-weight: 700;
+        cursor: pointer;
+      }
+      .pill.active {
+        background: var(--oppo);
+        color: #fff;
+        border-color: transparent;
+      }
+      .empty-state {
+        text-align: center;
+        padding: 36px 16px;
+        color: var(--muted);
+        font-size: 13.5px;
+      }
+      .office-wrap {
+        background: var(--card);
+        border: 1px solid var(--border);
+        border-radius: 16px;
+        overflow: hidden;
       }
       .canvas-wrap {
-        position: relative;
         width: 100%;
         aspect-ratio: 16 / 10;
         background: #182032;
       }
-      canvas {
-        width: 100%;
-        height: 100%;
-        display: block;
-        cursor: pointer;
-      }
-      .sidebar {
-        display: flex;
-        flex-direction: column;
-        gap: 12px;
-      }
-      .agent-card {
-        background: var(--panel);
-        border: 1px solid var(--panel-border);
-        border-radius: 14px;
-        padding: 13px 14px;
-        transition: border-color 0.2s, transform 0.15s;
-        cursor: pointer;
-      }
-      .agent-card:hover {
-        border-color: rgba(148, 163, 184, 0.5);
-      }
-      .agent-card.selected {
-        border-color: #10b981;
-        box-shadow: 0 0 0 1px rgba(16, 185, 129, 0.4);
-      }
-      .agent-head {
-        display: flex;
-        align-items: center;
-        justify-content: space-between;
-        gap: 8px;
-      }
-      .agent-title {
-        display: flex;
-        align-items: center;
-        gap: 10px;
-      }
-      .avatar-dot {
-        width: 34px;
-        height: 34px;
-        border-radius: 10px;
-        display: grid;
-        place-items: center;
-        font-size: 17px;
-        color: #fff;
-        flex-shrink: 0;
-      }
-      .agent-title h3 {
-        margin: 0;
-        font-size: 14px;
-        font-weight: 700;
-      }
-      .agent-title span {
-        font-size: 11px;
-        color: var(--muted);
-      }
-      .status-pill {
-        font-size: 11px;
-        font-weight: 700;
-        padding: 3px 8px;
-        border-radius: 999px;
-        background: rgba(16, 185, 129, 0.16);
-        color: #34d399;
-        white-space: nowrap;
-      }
-      .status-pill.running {
-        background: rgba(245, 158, 11, 0.22);
-        color: #fbbf24;
-      }
-      .status-pill.failed {
-        background: rgba(239, 68, 68, 0.2);
-        color: #f87171;
-      }
-      .agent-meta {
-        margin: 9px 0 10px;
-        font-size: 12px;
-        color: #cbd5e1;
-        line-height: 1.45;
-      }
-      .agent-meta small {
-        display: block;
-        color: var(--muted);
-        margin-top: 3px;
-        font-size: 11px;
-      }
-      .agent-btns {
-        display: flex;
-        gap: 6px;
-        flex-wrap: wrap;
-      }
-      .agent-btns .btn {
-        font-size: 11px;
-        padding: 5px 9px;
-      }
-      .log-box {
-        background: var(--panel);
-        border: 1px solid var(--panel-border);
-        border-radius: 14px;
-        padding: 12px 14px;
-        flex: 1;
-        min-height: 120px;
-        display: flex;
-        flex-direction: column;
-      }
-      .log-box h4 {
-        margin: 0 0 8px;
-        font-size: 12px;
-        text-transform: uppercase;
-        letter-spacing: 0.6px;
-        color: var(--muted);
-      }
-      .log-list {
-        list-style: none;
-        margin: 0;
-        padding: 0;
-        font-size: 11.5px;
-        color: #cbd5e1;
-        display: flex;
-        flex-direction: column;
-        gap: 6px;
-        max-height: 165px;
-        overflow-y: auto;
-      }
-      .log-list li {
-        border-left: 2px solid #334155;
-        padding-left: 8px;
-        line-height: 1.35;
-      }
-      /* Modal ket noi GitHub */
+      canvas { width: 100%; height: 100%; display: block; cursor: pointer; }
+
       .modal-bg {
-        position: fixed;
-        inset: 0;
-        background: rgba(2, 6, 23, 0.72);
+        position: fixed; inset: 0;
+        background: rgba(2, 6, 23, 0.75);
         backdrop-filter: blur(6px);
-        display: none;
-        place-items: center;
-        z-index: 50;
-        padding: 16px;
+        display: none; place-items: center;
+        z-index: 60; padding: 16px;
       }
-      .modal-bg.open {
-        display: grid;
-      }
+      .modal-bg.open { display: grid; }
       .modal {
-        width: 100%;
-        max-width: 440px;
+        width: 100%; max-width: 440px;
         background: #0f172a;
-        border: 1px solid var(--panel-border);
-        border-radius: 16px;
-        padding: 20px;
-        box-shadow: 0 24px 60px rgba(0, 0, 0, 0.6);
+        border: 1px solid var(--border);
+        border-radius: 16px; padding: 20px;
       }
-      .modal h2 {
-        margin: 0 0 6px;
-        font-size: 16px;
-      }
-      .modal p {
-        margin: 0 0 14px;
-        font-size: 12.5px;
-        color: var(--muted);
-        line-height: 1.5;
-      }
+      .modal h2 { margin: 0 0 8px; font-size: 16px; }
+      .modal p { margin: 0 0 14px; font-size: 12.5px; color: var(--muted); line-height: 1.5; }
       .modal input {
-        width: 100%;
-        padding: 10px 12px;
-        border-radius: 10px;
-        border: 1px solid #334155;
-        background: #1e293b;
-        color: #fff;
-        font-size: 13px;
-        margin-bottom: 12px;
+        width: 100%; padding: 10px 12px;
+        border-radius: 10px; border: 1px solid #334155;
+        background: #1e293b; color: #fff; font-size: 13px; margin-bottom: 12px;
       }
-      .modal-actions {
-        display: flex;
-        justify-content: flex-end;
-        gap: 8px;
-      }
+      .modal-actions { display: flex; justify-content: flex-end; gap: 8px; }
     </style>
   </head>
   <body>
     <header>
       <div class="brand">
-        <div class="brand-badge">🏢</div>
+        <div class="brand-icon">📊</div>
         <div>
-          <h1>OPPO Đồng Tháp — Văn Phòng AI Agents</h1>
-          <p>Theo dõi trực quan 4 nhân sự AI làm việc 24/7 · Bấm vào nhân vật để xem &amp; điều khiển</p>
+          <h1>OPPO Đồng Tháp — Dashboard Báo Cáo AI</h1>
+          <p>Không spam Telegram · Khi nào cần xem bấm 1 nút là tự tổng hợp đủ 4 mục</p>
         </div>
       </div>
-      <div class="header-actions">
+      <div class="top-actions">
         <div class="clock-pill" id="vnClock">🕒 --:--:-- (GMT+7)</div>
-        <button class="btn" id="btnSimulate">⚡ Mô phỏng cả đội chạy việc</button>
-        <button class="btn btn-primary" id="btnGithubConnect">🔑 Kết nối GitHub Live</button>
+        <button class="btn" id="btnReloadData">🔄 Tải lại số mới nhất</button>
+        <button class="btn btn-run-all" id="btnRunAll">🚀 CHẠY TOÀN BỘ BÁO CÁO</button>
+        <button class="btn" id="btnGithub">🔑 Kết nối GitHub</button>
       </div>
     </header>
 
-    <main class="layout">
-      <section class="stage-card">
-        <div class="stage-bar">
-          <div><span class="live-dot"></span><span id="syncBanner">Chế độ Văn phòng trực quan · Click nhân vật để tương tác</span></div>
-          <div>4/4 Agents Online</div>
+    <div class="container">
+      <div class="run-banner" id="runBanner">
+        <span id="runBannerText">⏳ Đang chạy các Agent trên Cloud...</span>
+        <span id="runBannerTimer">Tự động cập nhật mỗi 8 giây</span>
+      </div>
+
+      <nav class="tabs-bar">
+        <button class="tab-btn active" data-tab="so-ban"><span class="dot" id="dot-so-ban"></span>🟢 1. Số Bán &amp; Chưa Báo Số</button>
+        <button class="tab-btn" data-tab="bao-cao-tong"><span class="dot" id="dot-bao-cao-tong"></span>💎 2. Lũy Kế Tháng &amp; 10–20tr</button>
+        <button class="tab-btn" data-tab="danh-gia-shop"><span class="dot" id="dot-danh-gia-shop"></span>🏪 3. Đánh Giá Shop PG (vs Android &amp; vivo)</button>
+        <button class="tab-btn" data-tab="ton-kho"><span class="dot" id="dot-ton-kho"></span>📦 4. Tồn Kho ERP (20 Shop)</button>
+        <button class="tab-btn" data-tab="van-phong">🏢 5. Văn Phòng AI 2D</button>
+      </nav>
+
+      <!-- TAB 1: SO BAN -->
+      <section class="section-panel active" id="panel-so-ban"></section>
+
+      <!-- TAB 2: BAO CAO TONG -->
+      <section class="section-panel" id="panel-bao-cao-tong"></section>
+
+      <!-- TAB 3: DANH GIA SHOP PG -->
+      <section class="section-panel" id="panel-danh-gia-shop"></section>
+
+      <!-- TAB 4: TON KHO ERP -->
+      <section class="section-panel" id="panel-ton-kho"></section>
+
+      <!-- TAB 5: VAN PHONG AI 2D -->
+      <section class="section-panel" id="panel-van-phong">
+        <div class="sec-header">
+          <div>
+            <h2>🏢 Văn Phòng AI Agents 2D — OPPO Đồng Tháp HQ</h2>
+            <div class="meta">Khi bấm "Chạy toàn bộ" hoặc chạy từng mục, nhân vật sẽ tự chạy về bàn gõ phím lia lịa!</div>
+          </div>
+          <button class="btn btn-sm" id="btnSimOffice">⚡ Mô phỏng cả đội làm việc</button>
         </div>
-        <div class="canvas-wrap">
-          <canvas id="officeCanvas"></canvas>
+        <div class="office-wrap">
+          <div class="canvas-wrap"><canvas id="officeCanvas"></canvas></div>
         </div>
       </section>
-
-      <aside class="sidebar">
-        <div id="agentCards"></div>
-        <div class="log-box">
-          <h4>📋 Nhật ký hoạt động văn phòng</h4>
-          <ul class="log-list" id="activityLog"></ul>
-        </div>
-      </aside>
-    </main>
+    </div>
 
     <div class="modal-bg" id="ghModal">
       <div class="modal">
-        <h2>🔑 Kết nối trực tiếp GitHub Actions</h2>
+        <h2>🔑 Kết nối GitHub để bấm chạy trực tiếp</h2>
         <p>
-          Dán GitHub Token (chỉ lưu an toàn trong trình duyệt máy bạn — không gửi đi đâu khác) để trang tự động cập nhật
-          trạng thái thật của 3 Agent mỗi 20 giây và bấm <b>Chạy ngay</b> trực tiếp từ văn phòng này.
+          Dán GitHub Token (chỉ lưu trong trình duyệt máy bạn) để nút <b>🚀 CHẠY TOÀN BỘ BÁO CÁO</b> kích hoạt các Agent
+          ngay lập tức và tải dữ liệu mới nhất trực tiếp từ GitHub không cần chờ deploy!
         </p>
         <input type="password" id="ghTokenInput" placeholder="ghp_xxxxxxxxxxxxxxxxxxxx" />
         <div class="modal-actions">
-          <button class="btn" id="btnClearToken">Xóa token</button>
+          <button class="btn" id="btnClearToken">Xóa</button>
           <button class="btn" id="btnCloseModal">Đóng</button>
-          <button class="btn btn-primary" id="btnSaveToken">Lưu &amp; Đồng bộ</button>
+          <button class="btn btn-run-all" id="btnSaveToken">Lưu &amp; Tải dữ liệu</button>
         </div>
       </div>
     </div>
 
     <script>
       const REPO = 'cetgdd146976-rgb/oppo-sale-telegram-agent';
-      const W = 960;
-      const H = 600;
+      const STATE = {
+        data: { 'so-ban': null, 'bao-cao-tong': null, 'danh-gia-shop': null, 'ton-kho': null },
+        status: { 'so-ban': 'idle', 'bao-cao-tong': 'idle', 'danh-gia-shop': 'idle', 'ton-kho': 'idle' },
+        shopFilter: 'all',
+        pollInterval: null,
+      };
 
-      // Cau hinh 3 nhan vat Agent
-      const AGENTS = [
-        {
-          id: 'so-ban',
-          name: 'Agent Số Bán',
-          role: 'Báo số 08:00 & Doanh thu 21:00',
-          workflow: 'daily-agent.yml',
-          dispatchInputs: { mode: 'evening' },
-          color: '#10b981',
-          shirt: '#059669',
-          hair: '#1e293b',
-          accessory: 'headset',
-          emoji: '🟢',
-          desk: { x: 150, y: 205, label: 'BÀN SỐ BÁN' },
-          links: [
-            { label: '📊 Dashboard OPPO', url: 'https://dashboard-535cb.web.app/' },
-          ],
-          idleLines: [
-            'Canh mốc 21:00 chốt doanh thu!',
-            'OPPO đang top 1 S.O luôn nè!',
-            'Sáng 08:00 soi ai chưa báo số 👀',
-            'Đi làm ly cà phê tỉnh táo ☕',
-            'Kiểm tra mấy shop chữ đỏ...',
-          ],
-          workLines: [
-            '⚡ Đang quét bảng 10 hãng...',
-            '⚡ Đang tổng hợp S.O & DT...',
-            '⚡ Đang gửi báo cáo Telegram!',
-          ],
-          x: 210,
-          y: 255,
-          tx: 280,
-          ty: 340,
-          state: 'walking',
-          stateTimer: 160,
-          stepPhase: 0,
-          facing: 1,
-          speech: 'Chào sếp Thái! Em là Agent Số Bán 👋',
-          speechTimer: 260,
-          realStatus: 'online',
-          lastRunText: 'Lịch: 08:00 & 21:00 hàng ngày',
-        },
-        {
-          id: 'ton-kho',
-          name: 'Agent Tồn Kho',
-          role: 'ERP 20 siêu thị · 07:55 sáng',
-          workflow: 'inventory-agent.yml',
-          dispatchInputs: {},
-          color: '#f59e0b',
-          shirt: '#d97706',
-          hair: '#451a03',
-          accessory: 'cap',
-          emoji: '📦',
-          desk: { x: 370, y: 205, label: 'KHO ERP 20 SHOP' },
-          links: [
-            { label: '📑 Sheet Tồn Kho', url: 'https://docs.google.com/spreadsheets/d/15uI4WSki80SyUzbcO3ozGJBYL98lEh-NAe3_RkK6uVM/edit' },
-            { label: '🏭 ERP Center', url: 'https://center.erp-portal.vn/timing/store-inventory' },
-          ],
-          idleLines: [
-            'Soi 20 siêu thị ERP mỗi 07:55 📦',
-            'Model nào đang về nhiều ta?',
-            'Coi shop nào sắp hết máy bán chạy!',
-            'Đổ 3 tab lên Google Sheet gọn ghẽ ✨',
-            'Đi tuần quanh kho một vòng...',
-          ],
-          workLines: [
-            '⚡ Đang đọc 20 siêu thị trên ERP...',
-            '⚡ Đang kiểm tra hàng trên đường...',
-            '⚡ Đang đổ 3 tab Google Sheet!',
-          ],
-          x: 480,
-          y: 255,
-          tx: 520,
-          ty: 390,
-          state: 'walking',
-          stateTimer: 200,
-          stepPhase: 1.5,
-          facing: -1,
-          speech: 'Em canh tồn kho 20 siêu thị đây 📦',
-          speechTimer: 220,
-          realStatus: 'online',
-          lastRunText: 'Lịch: 07:55 sáng hàng ngày',
-        },
-        {
-          id: 'bao-cao-tong',
-          name: 'Agent Báo Cáo Tổng',
-          role: 'MTD & 10-20tr (A7 Pro, Reno 16)',
-          workflow: 'summary-agent.yml',
-          dispatchInputs: {},
-          color: '#8b5cf6',
-          shirt: '#7c3aed',
-          hair: '#0f172a',
-          accessory: 'glasses',
-          emoji: '📊',
-          desk: { x: 590, y: 205, label: 'PHÂN TÍCH 10-20TR' },
-          links: [
-            { label: '📑 Sheet Data Tháng 12', url: 'https://docs.google.com/spreadsheets/d/10XKDigsaA6tQavaau-aQeFiHv4trN0gKxPfhr5aH8a4/edit' },
-          ],
-          idleLines: [
-            'Soi phân khúc 10–20 triệu nè 💎',
-            'A7 Pro + Reno 16 cố lên anh em!',
-            'Lũy kế từ ngày 01 → hôm qua chuẩn 100%',
-            'Tổng hợp data team vào Data tháng 12 📑',
-            'Đang xem bảng thị phần các hãng...',
-          ],
-          workLines: [
-            '⚡ Đang lọc data 01 → ngày -1...',
-            '⚡ Đang tách A7 Pro & Reno 16...',
-            '⚡ Đang đổ Sheet Data tháng 12!',
-          ],
-          x: 750,
-          y: 255,
-          tx: 650,
-          ty: 340,
-          state: 'walking',
-          stateTimer: 180,
-          stepPhase: 3.1,
-          facing: -1,
-          speech: 'Phân khúc 10–20tr để em lo 📊',
-          speechTimer: 240,
-          realStatus: 'online',
-          lastRunText: 'Lịch: 08:00 sáng hàng ngày',
-        },
-        {
-          id: 'danh-gia-shop',
-          name: 'Agent Đánh Giá Shop',
-          role: 'Chấm điểm Shop có PG · 08:02 & 21:00',
-          workflow: 'shop-eval-agent.yml',
-          dispatchInputs: {},
-          color: '#ec4899',
-          shirt: '#db2777',
-          hair: '#3b0764',
-          accessory: 'glasses',
-          emoji: '🏪',
-          desk: { x: 810, y: 205, label: 'ĐÁNH GIÁ SHOP PG' },
-          links: [
-            { label: '📊 Dashboard OPPO', url: 'https://dashboard-535cb.web.app/' },
-          ],
-          idleLines: [
-            'Soi từng shop có PG từ 01 → hôm qua 🏪',
-            'Shop nào báo động đỏ nhắc PG liền!',
-            'Khen mấy shop giữ Share > 30% 🟢',
-            'Kiểm tra A7 Pro & Reno 16 từng shop...',
-            '08:02 sáng em gửi bảng xếp hạng shop!',
-          ],
-          workLines: [
-            '⚡ Đang chấm điểm các shop có PG...',
-            '⚡ Đang lọc shop báo động đỏ...',
-            '⚡ Đang gửi đánh giá từng shop!',
-          ],
-          x: 810,
-          y: 255,
-          tx: 720,
-          ty: 390,
-          state: 'walking',
-          stateTimer: 190,
-          stepPhase: 2.2,
-          facing: -1,
-          speech: 'Chào sếp! Em chấm điểm từng shop PG 🏪',
-          speechTimer: 250,
-          realStatus: 'online',
-          lastRunText: 'Lịch: 08:02 sáng & 21:00 tối',
-        },
-      ];
+      const WORKFLOWS = {
+        'so-ban': { file: 'daily-agent.yml', inputs: { mode: 'evening', skip_telegram: 'true' }, label: 'Agent Số Bán' },
+        'bao-cao-tong': { file: 'summary-agent.yml', inputs: { skip_telegram: 'true' }, label: 'Agent Báo Cáo Tổng' },
+        'danh-gia-shop': { file: 'shop-eval-agent.yml', inputs: { mode: 'evening', skip_telegram: 'true' }, label: 'Agent Đánh Giá Shop' },
+        'ton-kho': { file: 'inventory-agent.yml', inputs: { skip_telegram: 'true' }, label: 'Agent Tồn Kho ERP' },
+      };
 
-      // Cac diem den trong van phong de nhan vat di vong vong
-      const WAYPOINTS = [
-        { name: 'Góc Cà Phê', x: 145, y: 465 },
-        { name: 'Sofa Nghỉ Ngơi', x: 475, y: 495 },
-        { name: 'Bảng Chiến Lược KPI', x: 785, y: 455 },
-        { name: 'Hành Lang Giữa', x: 355, y: 365 },
-        { name: 'Khu Họp Nhanh', x: 615, y: 365 },
-        { name: 'Góc Cây Xanh', x: 845, y: 335 },
-        { name: 'Lối Đi Sảnh', x: 255, y: 425 },
-      ];
+      const esc = (s) =>
+        String(s ?? '')
+          .replace(/&/g, '&amp;')
+          .replace(/</g, '&lt;')
+          .replace(/>/g, '&gt;');
 
-      let selectedId = 'so-ban';
-      let simulateBusyUntil = 0;
+      function updateClock() {
+        document.getElementById('vnClock').textContent =
+          '🕒 ' +
+          new Intl.DateTimeFormat('vi-VN', {
+            timeZone: 'Asia/Ho_Chi_Minh',
+            hour: '2-digit',
+            minute: '2-digit',
+            second: '2-digit',
+            day: '2-digit',
+            month: '2-digit',
+          }).format(new Date()) +
+          ' (GMT+7)';
+      }
+      updateClock();
+      setInterval(updateClock, 1000);
 
+      // Tab switching
+      document.querySelectorAll('.tab-btn').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          document.querySelectorAll('.tab-btn').forEach((b) => b.classList.remove('active'));
+          document.querySelectorAll('.section-panel').forEach((p) => p.classList.remove('active'));
+          btn.classList.add('active');
+          document.getElementById(`panel-${btn.dataset.tab}`).classList.add('active');
+        });
+      });
+
+      // Doc JSON truc tiep tu GitHub Contents API (co token -> 0 giay tre) hoac fallback ./data/*.json
+      async function loadJsonFile(key) {
+        const token = localStorage.getItem('oppo_gh_token') || '';
+        if (token) {
+          try {
+            const res = await fetch(
+              `https://api.github.com/repos/${REPO}/contents/public/data/${key}.json?ref=main&t=${Date.now()}`,
+              {
+                headers: {
+                  Authorization: `Bearer ${token}`,
+                  Accept: 'application/vnd.github.raw+json',
+                },
+              }
+            );
+            if (res.ok) return await res.json();
+          } catch {}
+        }
+        try {
+          const res = await fetch(`./data/${key}.json?t=${Date.now()}`);
+          if (res.ok) return await res.json();
+        } catch {}
+        return null;
+      }
+
+      async function loadAllData() {
+        await Promise.all(
+          Object.keys(STATE.data).map(async (key) => {
+            const d = await loadJsonFile(key);
+            if (d) STATE.data[key] = d;
+          })
+        );
+        renderAllPanels();
+      }
+
+      async function checkWorkflowStatuses() {
+        const token = localStorage.getItem('oppo_gh_token') || '';
+        if (!token) return;
+        let anyRunning = false;
+        const runningNames = [];
+
+        await Promise.all(
+          Object.entries(WORKFLOWS).map(async ([key, wf]) => {
+            try {
+              const res = await fetch(
+                `https://api.github.com/repos/${REPO}/actions/workflows/${wf.file}/runs?per_page=1`,
+                { headers: { Authorization: `Bearer ${token}`, Accept: 'application/vnd.github+json' } }
+              );
+              if (!res.ok) return;
+              const j = await res.json();
+              const run = j.workflow_runs?.[0];
+              if (!run) return;
+              const dot = document.getElementById(`dot-${key}`);
+              if (run.status === 'in_progress' || run.status === 'queued') {
+                STATE.status[key] = 'running';
+                if (dot) dot.className = 'dot running';
+                anyRunning = true;
+                runningNames.push(wf.label);
+              } else if (run.conclusion === 'success') {
+                const wasRunning = STATE.status[key] === 'running';
+                STATE.status[key] = 'ok';
+                if (dot) dot.className = 'dot ok';
+                if (wasRunning) {
+                  const fresh = await loadJsonFile(key);
+                  if (fresh) {
+                    STATE.data[key] = fresh;
+                    renderAllPanels();
+                  }
+                }
+              } else {
+                STATE.status[key] = 'fail';
+                if (dot) dot.className = 'dot fail';
+              }
+            } catch {}
+          })
+        );
+
+        const banner = document.getElementById('runBanner');
+        if (anyRunning) {
+          banner.classList.add('show');
+          document.getElementById('runBannerText').textContent =
+            `⚡ Đang chạy trên Cloud: ${runningNames.join(' · ')} — dữ liệu sẽ tự hiện ngay khi xong!`;
+        } else {
+          banner.classList.remove('show');
+        }
+      }
+
+      window.triggerSingle = async (key) => {
+        const token = localStorage.getItem('oppo_gh_token') || '';
+        if (!token) {
+          document.getElementById('ghModal').classList.add('open');
+          return;
+        }
+        const wf = WORKFLOWS[key];
+        STATE.status[key] = 'running';
+        const dot = document.getElementById(`dot-${key}`);
+        if (dot) dot.className = 'dot running';
+        document.getElementById('runBanner').classList.add('show');
+        document.getElementById('runBannerText').textContent = `⚡ Đang kích hoạt ${wf.label}...`;
+
+        try {
+          const res = await fetch(
+            `https://api.github.com/repos/${REPO}/actions/workflows/${wf.file}/dispatches`,
+            {
+              method: 'POST',
+              headers: {
+                Authorization: `Bearer ${token}`,
+                Accept: 'application/vnd.github+json',
+                'Content-Type': 'application/json',
+              },
+              body: JSON.stringify({ ref: 'main', inputs: wf.inputs }),
+            }
+          );
+          if (!res.ok) throw new Error(`HTTP ${res.status}`);
+          setTimeout(checkWorkflowStatuses, 4000);
+        } catch (err) {
+          alert(`Lỗi kích hoạt ${wf.label}: ${err.message}`);
+        }
+      };
+
+      document.getElementById('btnRunAll').onclick = async () => {
+        const token = localStorage.getItem('oppo_gh_token') || '';
+        if (!token) {
+          document.getElementById('ghModal').classList.add('open');
+          return;
+        }
+        for (const key of ['so-ban', 'bao-cao-tong', 'danh-gia-shop', 'ton-kho']) {
+          window.triggerSingle(key);
+        }
+      };
+
+      document.getElementById('btnReloadData').onclick = async () => {
+        await loadAllData();
+        await checkWorkflowStatuses();
+      };
+
+      // =======================
+      // RENDER TAB 1: SO BAN
+      // =======================
+      function renderSoBan() {
+        const el = document.getElementById('panel-so-ban');
+        const d = STATE.data['so-ban'];
+        if (!d) {
+          el.innerHTML = `<div class="card empty-state">Chưa có dữ liệu Số Bán. Bấm <b>🚀 CHẠY TOÀN BỘ BÁO CÁO</b> ở góc trên để tổng hợp ngay!</div>`;
+          return;
+        }
+        const kq = d.ketQua || {};
+        const bs = d.baoSo || {};
+        const hm = bs.heroModels || { a7Pro: { qty: 0, revTr: 0 }, reno16: { qty: 0, revTr: 0 } };
+        const oppoRow = (kq.teamTotals || []).find((x) => /OPPO ĐT/i.test(x.brand)) || {};
+        const totalRow = (kq.teamTotals || []).find((x) => /TỔNG HÃNG/i.test(x.brand)) || {};
+        const revShareMap = new Map((kq.revenueShareByBrand || []).map((x) => [x.brand.toLowerCase(), x.value]));
+        const soShareMap = new Map((kq.soShareByBrand || []).map((x) => [x.brand.toLowerCase(), x.value]));
+
+        const missingPgs = bs.unreportedPGs || [];
+        const alertHtml =
+          missingPgs.length > 0
+            ? `<div class="alert-box">
+                <b>🚨 ${esc(bs.progressText || `Còn ${missingPgs.length} PG chưa báo số`)}</b><br/>
+                ${missingPgs.map((p) => `• <b>${esc(p.name)}</b> — ${esc(p.shop)}`).join('<br/>')}
+               </div>`
+            : `<div class="card" style="border-color:rgba(16,185,129,0.4);padding:10px 14px;font-size:13px;">✅ <b>${esc(
+                bs.progressText || '100% PG đã gửi báo số!'
+              )}</b></div>`;
+
+        const rowsHtml = (kq.teamTotals || [])
+          .map((item) => {
+            const key = item.brand.replace(/\s*ĐT$/i, '').toLowerCase();
+            const revPct = revShareMap.get(key)?.match(/\(([^)]+)\)/)?.[1] || '—';
+            const soPct = soShareMap.get(key)?.match(/\(([^)]+)\)/)?.[1] || '—';
+            const trCls = /OPPO/i.test(item.brand)
+              ? 'highlight-oppo'
+              : /TỔNG HÃNG/i.test(item.brand)
+              ? 'highlight-total'
+              : '';
+            return `<tr class="${trCls}">
+              <td>${esc(item.brand)}</td>
+              <td><b>${esc(item.revenueText)}</b></td>
+              <td>${esc(revPct)}</td>
+              <td><b>${esc(item.soText)}</b></td>
+              <td>${esc(soPct)}</td>
+            </tr>`;
+          })
+          .join('');
+
+        el.innerHTML = `
+          <div class="sec-header">
+            <div>
+              <h2>🟢 1. Báo Cáo Số Bán Trong Ngày (${esc(d.targetDateVN || d.targetDate)})</h2>
+              <div class="meta">Cập nhật lúc: ${esc(d.updatedAt)} · Chế độ: ${esc(d.mode)}</div>
+            </div>
+            <div style="display:flex;gap:8px;flex-wrap:wrap">
+              <button class="btn btn-sm btn-run-all" onclick="triggerSingle('so-ban')">🔄 Cập nhật mục này</button>
+              <a class="btn btn-sm" href="https://dashboard-535cb.web.app/" target="_blank">🔗 Mở Dashboard OPPO</a>
+            </div>
+          </div>
+
+          <div class="kpi-grid">
+            <div class="kpi-card green">
+              <div class="kpi-label">OPPO ĐT Trong Ngày</div>
+              <div class="kpi-value">${esc(oppoRow.revenueText || '0 đ')}</div>
+              <div class="kpi-sub">${esc(oppoRow.soText || 'S.O: 0')} / Tổng hãng: ${esc(totalRow.revenueText || '-')}</div>
+            </div>
+            <div class="kpi-card violet">
+              <div class="kpi-label">OPPO A7 Pro</div>
+              <div class="kpi-value">${hm.a7Pro?.qty || 0} máy</div>
+              <div class="kpi-sub">Doanh thu: ${hm.a7Pro?.revTr || 0} tr</div>
+            </div>
+            <div class="kpi-card amber">
+              <div class="kpi-label">OPPO Reno 16</div>
+              <div class="kpi-value">${hm.reno16?.qty || 0} máy</div>
+              <div class="kpi-sub">Doanh thu: ${hm.reno16?.revTr || 0} tr</div>
+            </div>
+            <div class="kpi-card ${missingPgs.length > 0 ? 'red' : 'green'}">
+              <div class="kpi-label">PG Chưa Báo Số</div>
+              <div class="kpi-value">${missingPgs.length} PG</div>
+              <div class="kpi-sub">${esc(bs.progressText || 'Đã cập nhật')}</div>
+            </div>
+          </div>
+
+          ${alertHtml}
+          ${d.aiAnalysis ? `<div class="ai-box"><h4>🤖 Nhận xét nhanh từ AI</h4>${esc(d.aiAnalysis)}</div>` : ''}
+
+          <div class="card">
+            <h3>📊 Doanh Thu &amp; Số Lượng Bán (S.O) Tất Cả Các Hãng</h3>
+            <table>
+              <thead><tr><th>Hãng</th><th>Doanh thu</th><th>% DT</th><th>Số lượng (S.O)</th><th>% SL</th></tr></thead>
+              <tbody>${rowsHtml || '<tr><td colspan="5">Chưa có bảng số liệu</td></tr>'}</tbody>
+            </table>
+          </div>
+        `;
+      }
+
+      // =======================
+      // RENDER TAB 2: BAO CAO TONG
+      // =======================
+      function renderBaoCaoTong() {
+        const el = document.getElementById('panel-bao-cao-tong');
+        const d = STATE.data['bao-cao-tong'];
+        if (!d) {
+          el.innerHTML = `<div class="card empty-state">Chưa có dữ liệu Lũy Kế Tháng. Bấm <b>🚀 CHẠY TOÀN BỘ BÁO CÁO</b> để tổng hợp từ ngày 01 → hôm qua!</div>`;
+          return;
+        }
+        const mtd = d.mtd || {};
+        const seg = d.seg1020 || {};
+        const ob = seg.oppoBreakdown || {};
+
+        const segRows = (seg.brands || [])
+          .map(
+            (b) => `<tr class="${b.brand === 'OPPO' ? 'highlight-oppo' : ''}">
+              <td>${esc(b.brand)}</td>
+              <td><b>${b.qty} máy</b></td>
+              <td><span class="badge ${b.brand === 'OPPO' ? 'badge-green' : 'badge-violet'}">${esc(b.qtyShare)}</span></td>
+              <td>${esc(b.revText)}</td>
+              <td>${esc(b.revShare)}</td>
+            </tr>`
+          )
+          .join('');
+
+        const mtdRows = (mtd.brands || [])
+          .map(
+            (b) => `<tr class="${b.brand === 'OPPO' ? 'highlight-oppo' : ''}">
+              <td>${esc(b.brand)}</td>
+              <td><b>${b.qty} máy</b></td>
+              <td>${esc(b.qtyShare)}</td>
+              <td><b>${esc(b.revText)}</b></td>
+              <td>${esc(b.revShare)}</td>
+            </tr>`
+          )
+          .join('');
+
+        el.innerHTML = `
+          <div class="sec-header">
+            <div>
+              <h2>💎 2. Lũy Kế Tháng &amp; Phân Khúc 10–20 Triệu (${esc(d.periodLabel)})</h2>
+              <div class="meta">Cập nhật: ${esc(d.updatedAt)} · Tổng ${d.totalRows || 0} dòng báo số của team</div>
+            </div>
+            <div style="display:flex;gap:8px;flex-wrap:wrap">
+              <button class="btn btn-sm btn-run-all" onclick="triggerSingle('bao-cao-tong')">🔄 Cập nhật mục này</button>
+              <a class="btn btn-sm" href="${esc(d.sheetUrl || '#')}" target="_blank">📑 Mở Sheet Data tháng 12</a>
+            </div>
+          </div>
+
+          <div class="kpi-grid">
+            <div class="kpi-card green">
+              <div class="kpi-label">OPPO ĐT Lũy Kế Tháng</div>
+              <div class="kpi-value">${mtd.oppoPhone?.qty || 0} máy</div>
+              <div class="kpi-sub">${esc(mtd.oppoPhone?.revText || '0 tr')} (Share SL: ${esc(mtd.oppoPhone?.qtyShare || '0%')} · DT: ${esc(mtd.oppoPhone?.revShare || '0%')})</div>
+            </div>
+            <div class="kpi-card violet">
+              <div class="kpi-label">OPPO Phân Khúc 10–20tr</div>
+              <div class="kpi-value">${seg.oppo?.qty || 0} / ${seg.totalQty || 0} máy</div>
+              <div class="kpi-sub">Thị phần 10–20tr: <b>${esc(seg.oppo?.qtyShare || '0%')}</b> (${esc(seg.oppo?.revText || '0 tr')})</div>
+            </div>
+            <div class="kpi-card amber">
+              <div class="kpi-label">OPPO A7 Pro (10–20tr)</div>
+              <div class="kpi-value">${ob.a7Pro?.qty || 0} máy</div>
+              <div class="kpi-sub">Doanh thu: ${esc(ob.a7Pro?.revText || '0 tr')}</div>
+            </div>
+            <div class="kpi-card green">
+              <div class="kpi-label">OPPO Reno 16 (10–20tr)</div>
+              <div class="kpi-value">${ob.reno16?.qty || 0} máy</div>
+              <div class="kpi-sub">Doanh thu: ${esc(ob.reno16?.revText || '0 tr')}</div>
+            </div>
+          </div>
+
+          ${d.aiAnalysis ? `<div class="ai-box"><h4>🤖 Đánh giá &amp; Đề xuất từ AI</h4>${esc(d.aiAnalysis)}</div>` : ''}
+
+          <div class="grid-2">
+            <div class="card">
+              <h3>💎 So Sánh Các Hãng — Phân Khúc 10–20 Triệu</h3>
+              <table>
+                <thead><tr><th>Hãng</th><th>Số máy</th><th>Thị phần SL</th><th>Doanh thu</th><th>% DT</th></tr></thead>
+                <tbody>${segRows || '<tr><td colspan="5">Chưa có máy 10–20tr</td></tr>'}</tbody>
+              </table>
+            </div>
+            <div class="card">
+              <h3>🏆 Lũy Kế Toàn Tháng (${esc(d.periodLabel)})</h3>
+              <table>
+                <thead><tr><th>Hãng</th><th>Số máy</th><th>% SL</th><th>Doanh thu</th><th>% DT</th></tr></thead>
+                <tbody>${mtdRows}</tbody>
+              </table>
+            </div>
+          </div>
+        `;
+      }
+
+      // =======================
+      // RENDER TAB 3: DANH GIA SHOP PG
+      // =======================
+      window.setShopFilter = (f) => {
+        STATE.shopFilter = f;
+        renderDanhGiaShop();
+      };
+
+      function renderDanhGiaShop() {
+        const el = document.getElementById('panel-danh-gia-shop');
+        const d = STATE.data['danh-gia-shop'];
+        if (!d) {
+          el.innerHTML = `<div class="card empty-state">Chưa có dữ liệu Đánh Giá Shop PG. Bấm <b>🚀 CHẠY TOÀN BỘ BÁO CÁO</b> để chấm điểm từng shop!</div>`;
+          return;
+        }
+        const shops = d.shops || [];
+        const good = shops.filter((s) => s.grade.includes('Tốt')).length;
+        const red = shops.filter((s) => s.grade.includes('Báo động')).length;
+        const beatVivo = shops.filter((s) => (s.vsVivoStatus || '').includes('Cao hơn')).length;
+        const loseVivo = shops.filter((s) => (s.vsVivoStatus || '').includes('Thấp hơn')).length;
+
+        const filtered = shops.filter((s) => {
+          if (STATE.shopFilter === 'red') return s.grade.includes('Báo động');
+          if (STATE.shopFilter === 'lose-vivo') return (s.vsVivoStatus || '').includes('Thấp hơn');
+          return true;
+        });
+
+        const rowsHtml = filtered
+          .map((s) => {
+            const gClass = s.grade.includes('Tốt')
+              ? 'badge-green'
+              : s.grade.includes('Báo động')
+              ? 'badge-red'
+              : 'badge-amber';
+            const vClass = (s.vsVivoStatus || '').includes('Cao hơn')
+              ? 'badge-green'
+              : (s.vsVivoStatus || '').includes('Thấp hơn')
+              ? 'badge-red'
+              : 'badge-amber';
+            const signQty = s.diffVivoQty > 0 ? `+${s.diffVivoQty}` : `${s.diffVivoQty || 0}`;
+            const signRev = s.diffVivoRev > 0 ? `+${s.diffVivoRev}` : `${s.diffVivoRev || 0}`;
+            const comp = s.topCompetitor
+              ? `${s.topCompetitor.brand} (${s.topCompetitor.qty}m · ${Number(s.topCompetitor.rev).toFixed(1)}tr)`
+              : '—';
+            return `<tr>
+              <td><b>${esc(s.shopName)}</b><br/><span style="font-size:11px;color:#94a3b8">${s.pgCount} PG</span></td>
+              <td><span class="badge ${gClass}">${esc(s.grade)}</span></td>
+              <td><b>${s.oppoQty} máy</b> (${s.shareQty}%)<br/><span style="font-size:11px;color:#94a3b8">${Number(s.oppoRevTr).toFixed(1)} tr · Share DT: <b>${s.shareRev}%</b></span></td>
+              <td><span class="badge ${vClass}">${esc(s.vsVivoStatus || '—')}</span><br/><span style="font-size:11px;color:#cbd5e1">vivo: ${s.vivoQty || 0}m (${s.vivoRevTr || 0}tr) · Chênh: ${signQty}m, ${signRev}tr</span></td>
+              <td>A7 Pro: <b>${s.a7ProQty}</b><br/>Reno 16: <b>${s.reno16Qty}</b></td>
+              <td>${esc(comp)}</td>
+            </tr>`;
+          })
+          .join('');
+
+        el.innerHTML = `
+          <div class="sec-header">
+            <div>
+              <h2>🏪 3. Đánh Giá Từng Shop Có PG — Chỉ So Với Android &amp; vivo (${esc(d.periodLabel)})</h2>
+              <div class="meta">Cập nhật: ${esc(d.updatedAt)} · Tổng ${shops.length} shop có PG (đã loại bỏ Apple)</div>
+            </div>
+            <button class="btn btn-sm btn-run-all" onclick="triggerSingle('danh-gia-shop')">🔄 Cập nhật mục này</button>
+          </div>
+
+          <div class="kpi-grid">
+            <div class="kpi-card green"><div class="kpi-label">Shop Xếp Loại Tốt</div><div class="kpi-value">${good} / ${shops.length}</div><div class="kpi-sub">Share Android ≥ 30%</div></div>
+            <div class="kpi-card red"><div class="kpi-label">Shop Báo Động Đỏ</div><div class="kpi-value">${red} shop</div><div class="kpi-sub">Share Android &lt; 18% hoặc 0 máy</div></div>
+            <div class="kpi-card green"><div class="kpi-label">OPPO Cao Hơn vivo</div><div class="kpi-value">${beatVivo} shop</div><div class="kpi-sub">Dẫn trước vivo tại shop</div></div>
+            <div class="kpi-card red"><div class="kpi-label">OPPO Thấp Hơn vivo</div><div class="kpi-value">${loseVivo} shop</div><div class="kpi-sub">Cần bám sát PG xử lý ngay</div></div>
+          </div>
+
+          ${d.coaching ? `<div class="ai-box"><h4>🤖 Đánh giá &amp; Hành động ưu tiên từ AI</h4>${esc(d.coaching)}</div>` : ''}
+
+          <div class="card">
+            <h3>📋 Bảng Chấm Điểm Chi Tiết Từng Shop Có PG</h3>
+            <div class="filter-pills">
+              <button class="pill ${STATE.shopFilter === 'all' ? 'active' : ''}" onclick="setShopFilter('all')">Tất cả (${shops.length})</button>
+              <button class="pill ${STATE.shopFilter === 'red' ? 'active' : ''}" onclick="setShopFilter('red')">🔴 Báo động (${red})</button>
+              <button class="pill ${STATE.shopFilter === 'lose-vivo' ? 'active' : ''}" onclick="setShopFilter('lose-vivo')">🔻 Thấp hơn vivo (${loseVivo})</button>
+            </div>
+            <table>
+              <thead>
+                <tr><th>Siêu thị (PG)</th><th>Xếp loại</th><th>OPPO (Share Android)</th><th>So với vivo</th><th>A7 Pro / Reno 16</th><th>Đối thủ Android #1</th></tr>
+              </thead>
+              <tbody>${rowsHtml || '<tr><td colspan="6">Không có shop nào trong bộ lọc này</td></tr>'}</tbody>
+            </table>
+          </div>
+        `;
+      }
+
+      // =======================
+      // RENDER TAB 4: TON KHO ERP
+      // =======================
+      function renderTonKho() {
+        const el = document.getElementById('panel-ton-kho');
+        const d = STATE.data['ton-kho'];
+        if (!d) {
+          el.innerHTML = `<div class="card empty-state">Chưa có dữ liệu Tồn Kho ERP trên Dashboard. Cập nhật <code>ERP_COOKIE</code> rồi bấm <b>🔄 Cập nhật mục này</b>!</div>`;
+          return;
+        }
+        const t = d.totals || {};
+        const transitRows = (d.topModelsInTransit || [])
+          .slice(0, 10)
+          .map((m) => `<tr><td><b>${esc(m.model)}</b></td><td><span class="badge badge-amber">${m.totalQty} máy</span></td><td>${m.storeCount} shop</td></tr>`)
+          .join('');
+        const stockRows = (d.topModelsInStock || [])
+          .slice(0, 10)
+          .map((m) => `<tr><td><b>${esc(m.model)}</b></td><td><span class="badge badge-green">${m.totalQty} máy</span></td><td>${m.storeCount} shop</td></tr>`)
+          .join('');
+        const storeRows = (d.stores || [])
+          .map(
+            (s) => `<tr>
+              <td><b>${esc(s.storeName)}</b></td>
+              <td><b>${s.currentStock}</b></td>
+              <td>${s.inTransit > 0 ? `<span class="badge badge-amber">+${s.inTransit}</span>` : '0'}</td>
+              <td>${s.avgActivated7d}/ngày</td>
+              <td>${s.estimatedDays ?? '—'}</td>
+            </tr>`
+          )
+          .join('');
+
+        el.innerHTML = `
+          <div class="sec-header">
+            <div>
+              <h2>📦 4. Tồn Kho ERP — 20 Siêu Thị</h2>
+              <div class="meta">Cập nhật: ${esc(d.updatedAt)} · Kỳ: ${esc(d.fromDate)} → ${esc(d.toDate)}</div>
+            </div>
+            <div style="display:flex;gap:8px;flex-wrap:wrap">
+              <button class="btn btn-sm btn-run-all" onclick="triggerSingle('ton-kho')">🔄 Cập nhật mục này</button>
+              <a class="btn btn-sm" href="${esc(d.sheetUrl || '#')}" target="_blank">📑 Mở Sheet Tồn Kho</a>
+            </div>
+          </div>
+
+          <div class="kpi-grid">
+            <div class="kpi-card green"><div class="kpi-label">Tổng Siêu Thị</div><div class="kpi-value">${t.storeCount || 0}</div><div class="kpi-sub">ERP Đồng Tháp</div></div>
+            <div class="kpi-card violet"><div class="kpi-label">Tổng Tồn Hiện Tại</div><div class="kpi-value">${t.totalStock || 0} máy</div><div class="kpi-sub">Toàn bộ các model</div></div>
+            <div class="kpi-card amber"><div class="kpi-label">Hàng Trên Đường</div><div class="kpi-value">${t.totalInTransit || 0} máy</div><div class="kpi-sub">Đang chuyển về shop</div></div>
+            <div class="kpi-card green"><div class="kpi-label">Activated TB 7 Ngày</div><div class="kpi-value">${t.totalAvgActivated7d || 0}/ngày</div><div class="kpi-sub">Tốc độ bán trung bình</div></div>
+          </div>
+
+          ${d.aiAnalysis ? `<div class="ai-box"><h4>🤖 Phân tích tồn kho từ AI</h4>${esc(d.aiAnalysis)}</div>` : ''}
+
+          <div class="grid-2">
+            <div class="card">
+              <h3>🚚 Top Model Đang Về Nhiều Nhất</h3>
+              <table><thead><tr><th>Model</th><th>Đang về</th><th>Số shop</th></tr></thead><tbody>${transitRows || '<tr><td colspan="3">Không có hàng đang về</td></tr>'}</tbody></table>
+            </div>
+            <div class="card">
+              <h3>📱 Top Model Tồn Kho Nhiều Nhất</h3>
+              <table><thead><tr><th>Model</th><th>Tồn kho</th><th>Số shop</th></tr></thead><tbody>${stockRows}</tbody></table>
+            </div>
+          </div>
+
+          <div class="card">
+            <h3>🏬 Chi Tiết Tồn Kho 20 Siêu Thị</h3>
+            <table>
+              <thead><tr><th>Siêu thị</th><th>Tồn hiện tại</th><th>Hàng trên đường</th><th>Activated TB 7N</th><th>Ngày bán dự kiến</th></tr></thead>
+              <tbody>${storeRows}</tbody>
+            </table>
+          </div>
+        `;
+      }
+
+      function renderAllPanels() {
+        renderSoBan();
+        renderBaoCaoTong();
+        renderDanhGiaShop();
+        renderTonKho();
+      }
+
+      // Modal GitHub Token
+      document.getElementById('btnGithub').onclick = () => {
+        document.getElementById('ghTokenInput').value = localStorage.getItem('oppo_gh_token') || '';
+        document.getElementById('ghModal').classList.add('open');
+      };
+      document.getElementById('btnCloseModal').onclick = () => document.getElementById('ghModal').classList.remove('open');
+      document.getElementById('btnClearToken').onclick = () => {
+        localStorage.removeItem('oppo_gh_token');
+        document.getElementById('ghModal').classList.remove('open');
+      };
+      document.getElementById('btnSaveToken').onclick = async () => {
+        const val = document.getElementById('ghTokenInput').value.trim();
+        if (val) localStorage.setItem('oppo_gh_token', val);
+        document.getElementById('ghModal').classList.remove('open');
+        await loadAllData();
+        await checkWorkflowStatuses();
+      };
+
+      // =======================
+      // TAB 5: VAN PHONG AI 2D
+      // =======================
+      const W = 960, H = 600;
       const canvas = document.getElementById('officeCanvas');
       const ctx = canvas.getContext('2d');
+      let simUntil = 0;
+
+      const SPRITES = [
+        { key: 'so-ban', name: 'Agent Số Bán', color: '#10b981', shirt: '#059669', deskX: 150, deskY: 205, x: 150, y: 260, tx: 260, ty: 360, phase: 0, timer: 140, speech: 'Sẵn sàng chốt số! 🟢' },
+        { key: 'ton-kho', name: 'Agent Tồn Kho', color: '#f59e0b', shirt: '#d97706', deskX: 370, deskY: 205, x: 370, y: 260, tx: 460, ty: 410, phase: 1.5, timer: 180, speech: 'Canh kho 20 shop 📦' },
+        { key: 'bao-cao-tong', name: 'Agent Báo Cáo Tổng', color: '#8b5cf6', shirt: '#7c3aed', deskX: 590, deskY: 205, x: 590, y: 260, tx: 650, ty: 360, phase: 3, timer: 160, speech: 'Soi 10–20tr A7 Pro & Reno 16 💎' },
+        { key: 'danh-gia-shop', name: 'Agent Đánh Giá Shop', color: '#ec4899', shirt: '#db2777', deskX: 810, deskY: 205, x: 810, y: 260, tx: 760, ty: 420, phase: 2, timer: 200, speech: 'Soi shop PG vs vivo 🏪' },
+      ];
+      const SPOTS = [
+        { x: 145, y: 465 }, { x: 475, y: 495 }, { x: 785, y: 455 }, { x: 355, y: 365 }, { x: 615, y: 365 },
+      ];
+      document.getElementById('btnSimOffice').onclick = () => { simUntil = Date.now() + 10000; };
 
       function resizeCanvas() {
         const dpr = Math.min(window.devicePixelRatio || 1, 2);
@@ -589,619 +1008,71 @@
       resizeCanvas();
       window.addEventListener('resize', resizeCanvas);
 
-      function addLog(text) {
-        const list = document.getElementById('activityLog');
-        const now = new Intl.DateTimeFormat('vi-VN', {
-          timeZone: 'Asia/Ho_Chi_Minh',
-          hour: '2-digit',
-          minute: '2-digit',
-          second: '2-digit',
-        }).format(new Date());
-        const li = document.createElement('li');
-        li.textContent = `[${now}] ${text}`;
-        list.prepend(li);
-        while (list.children.length > 20) list.removeChild(list.lastChild);
-      }
-
-      // Cap nhat dong ho GMT+7 Ha Noi
-      function updateClock() {
-        const str = new Intl.DateTimeFormat('vi-VN', {
-          timeZone: 'Asia/Ho_Chi_Minh',
-          hour: '2-digit',
-          minute: '2-digit',
-          second: '2-digit',
-          day: '2-digit',
-          month: '2-digit',
-        }).format(new Date());
-        document.getElementById('vnClock').textContent = `🕒 ${str} (GMT+7)`;
-      }
-      updateClock();
-      setInterval(updateClock, 1000);
-
-      // Render cards ben phai
-      function renderCards() {
-        const container = document.getElementById('agentCards');
-        container.innerHTML = AGENTS.map((a) => {
-          const isWorking = a.realStatus === 'in_progress' || Date.now() < simulateBusyUntil;
-          const pillClass = isWorking
-            ? 'running'
-            : a.realStatus === 'failure'
-            ? 'failed'
-            : '';
-          const pillText = isWorking
-            ? '⚡ Đang làm việc'
-            : a.realStatus === 'failure'
-            ? '⚠️ Cần kiểm tra'
-            : '● Đang trực';
-
-          const linkButtons = a.links
-            .map(
-              (l) =>
-                `<a class="btn" href="${l.url}" target="_blank" rel="noopener" onclick="event.stopPropagation()">${l.label}</a>`
-            )
-            .join('');
-
-          return `
-            <div class="agent-card ${selectedId === a.id ? 'selected' : ''}" onclick="selectAgent('${a.id}')">
-              <div class="agent-head">
-                <div class="agent-title">
-                  <div class="avatar-dot" style="background:${a.color}">${a.emoji}</div>
-                  <div>
-                    <h3>${a.name}</h3>
-                    <span>${a.role}</span>
-                  </div>
-                </div>
-                <span class="status-pill ${pillClass}">${pillText}</span>
-              </div>
-              <div class="agent-meta">
-                <div>💬 "${a.speech}"</div>
-                <small>${a.lastRunText}</small>
-              </div>
-              <div class="agent-btns">
-                <button class="btn btn-primary" onclick="event.stopPropagation(); triggerAgent('${a.id}')">⚡ Chạy ngay</button>
-                ${linkButtons}
-              </div>
-            </div>
-          `;
-        }).join('');
-      }
-
-      window.selectAgent = (id) => {
-        selectedId = id;
-        const a = AGENTS.find((x) => x.id === id);
-        if (a) {
-          a.speech = a.idleLines[Math.floor(Math.random() * a.idleLines.length)];
-          a.speechTimer = 220;
-          addLog(`Đang theo dõi ${a.name}`);
-        }
-        renderCards();
-      };
-
-      window.triggerAgent = async (id) => {
-        const a = AGENTS.find((x) => x.id === id);
-        if (!a) return;
-        const token = localStorage.getItem('oppo_gh_token') || '';
-        if (!token) {
-          document.getElementById('ghModal').classList.add('open');
-          addLog(`Cần kết nối GitHub Token để gọi ${a.name} chạy thật.`);
-          return;
-        }
-        try {
-          a.realStatus = 'in_progress';
-          a.speech = a.workLines[0];
-          a.speechTimer = 260;
-          renderCards();
-          addLog(`⚡ Đang gửi lệnh chạy thật cho ${a.name}...`);
-          const res = await fetch(
-            `https://api.github.com/repos/${REPO}/actions/workflows/${a.workflow}/dispatches`,
-            {
-              method: 'POST',
-              headers: {
-                Authorization: `Bearer ${token}`,
-                Accept: 'application/vnd.github+json',
-                'Content-Type': 'application/json',
-              },
-              body: JSON.stringify({ ref: 'main', inputs: a.dispatchInputs }),
-            }
-          );
-          if (!res.ok) throw new Error(`HTTP ${res.status}`);
-          addLog(`✅ Đã kích hoạt ${a.name} trên Cloud! Kết quả sẽ đổ về Telegram sau ~1 phút.`);
-        } catch (err) {
-          addLog(`❌ Lỗi gọi ${a.name}: ${err.message}`);
-          a.realStatus = 'failure';
-          renderCards();
-        }
-      };
-
-      // Dong bo trang thai that tu GitHub Actions
-      async function syncGitHubStatus() {
-        const token = localStorage.getItem('oppo_gh_token') || '';
-        const banner = document.getElementById('syncBanner');
-        if (!token) {
-          banner.textContent = 'Chế độ Văn phòng trực quan · Bấm "Kết nối GitHub Live" để đồng bộ trạng thái thật';
-          return;
-        }
-        try {
-          await Promise.all(
-            AGENTS.map(async (a) => {
-              const res = await fetch(
-                `https://api.github.com/repos/${REPO}/actions/workflows/${a.workflow}/runs?per_page=1`,
-                {
-                  headers: {
-                    Authorization: `Bearer ${token}`,
-                    Accept: 'application/vnd.github+json',
-                  },
-                }
-              );
-              if (!res.ok) return;
-              const data = await res.json();
-              const run = data.workflow_runs?.[0];
-              if (!run) return;
-              const timeStr = new Intl.DateTimeFormat('vi-VN', {
-                timeZone: 'Asia/Ho_Chi_Minh',
-                hour: '2-digit',
-                minute: '2-digit',
-                day: '2-digit',
-                month: '2-digit',
-              }).format(new Date(run.created_at));
-
-              if (run.status === 'in_progress' || run.status === 'queued') {
-                a.realStatus = 'in_progress';
-                a.lastRunText = `⚡ Đang chạy từ ${timeStr}`;
-              } else if (run.conclusion === 'success') {
-                a.realStatus = 'success';
-                a.lastRunText = `✅ Chạy gần nhất: ${timeStr} (Thành công)`;
-              } else {
-                a.realStatus = 'failure';
-                a.lastRunText = `❌ Gần nhất: ${timeStr} (${run.conclusion || run.status})`;
-              }
-            })
-          );
-          banner.textContent = 'Đã kết nối Live GitHub Actions · Tự đồng bộ mỗi 20 giây';
-          renderCards();
-        } catch (err) {
-          banner.textContent = `Không đồng bộ được GitHub (${err.message})`;
-        }
-      }
-
-      // Modal handlers
-      document.getElementById('btnGithubConnect').onclick = () => {
-        document.getElementById('ghTokenInput').value = localStorage.getItem('oppo_gh_token') || '';
-        document.getElementById('ghModal').classList.add('open');
-      };
-      document.getElementById('btnCloseModal').onclick = () => {
-        document.getElementById('ghModal').classList.remove('open');
-      };
-      document.getElementById('btnSaveToken').onclick = () => {
-        const val = document.getElementById('ghTokenInput').value.trim();
-        if (val) {
-          localStorage.setItem('oppo_gh_token', val);
-          addLog('🔑 Đã kết nối GitHub Actions Live!');
-          syncGitHubStatus();
-        }
-        document.getElementById('ghModal').classList.remove('open');
-      };
-      document.getElementById('btnClearToken').onclick = () => {
-        localStorage.removeItem('oppo_gh_token');
-        document.getElementById('ghTokenInput').value = '';
-        addLog('Đã ngắt kết nối GitHub Token cục bộ.');
-        document.getElementById('ghModal').classList.remove('open');
-        syncGitHubStatus();
-      };
-
-      document.getElementById('btnSimulate').onclick = () => {
-        simulateBusyUntil = Date.now() + 12000;
-        AGENTS.forEach((a) => {
-          a.speech = a.workLines[0];
-          a.speechTimer = 260;
-        });
-        addLog('⚡ Cả 3 Agent đang chạy về bàn xử lý báo cáo đồng loạt!');
-        renderCards();
-        setTimeout(() => renderCards(), 12200);
-      };
-
-      // Click truc tiep len nhan vat trong Canvas
-      canvas.addEventListener('click', (e) => {
-        const rect = canvas.getBoundingClientRect();
-        const mx = ((e.clientX - rect.left) / rect.width) * W;
-        const my = ((e.clientY - rect.top) / rect.height) * H;
-        for (const a of AGENTS) {
-          if (Math.hypot(mx - a.x, my - (a.y - 16)) < 36) {
-            window.selectAgent(a.id);
-            return;
-          }
-        }
-      });
-
-      // ============================
-      // VE VAN PHONG 2D COZY (CANVAS)
-      // ============================
-      function drawRoundedRect(x, y, w, h, r, fill, stroke) {
+      function rrect(x, y, w, h, r, fill, stroke) {
         ctx.beginPath();
         ctx.roundRect(x, y, w, h, r);
-        if (fill) {
-          ctx.fillStyle = fill;
-          ctx.fill();
-        }
-        if (stroke) {
-          ctx.strokeStyle = stroke;
-          ctx.lineWidth = 1.5;
-          ctx.stroke();
-        }
-      }
-
-      function drawOfficeBackground(tick) {
-        // 1. San go am cung
-        ctx.fillStyle = '#1e293b';
-        ctx.fillRect(0, 0, W, H);
-
-        // Tuong phia tren
-        const wallGrad = ctx.createLinearGradient(0, 0, 0, 125);
-        wallGrad.addColorStop(0, '#0f172a');
-        wallGrad.addColorStop(1, '#1e293b');
-        ctx.fillStyle = wallGrad;
-        ctx.fillRect(0, 0, W, 120);
-
-        // Duong vien chan tuong
-        ctx.fillStyle = '#334155';
-        ctx.fillRect(0, 118, W, 6);
-
-        // San gach/go caro nhe
-        ctx.fillStyle = '#253147';
-        ctx.fillRect(0, 124, W, H - 124);
-        ctx.strokeStyle = 'rgba(255,255,255,0.035)';
-        ctx.lineWidth = 1;
-        for (let x = 0; x < W; x += 60) {
-          ctx.beginPath();
-          ctx.moveTo(x, 124);
-          ctx.lineTo(x, H);
-          ctx.stroke();
-        }
-        for (let y = 124; y < H; y += 48) {
-          ctx.beginPath();
-          ctx.moveTo(0, y);
-          ctx.lineTo(W, y);
-          ctx.stroke();
-        }
-
-        // Cua so lon phia tuong tren (nhin ra bau troi VN theo gio)
-        const vnHour = Number(
-          new Intl.DateTimeFormat('en-US', { timeZone: 'Asia/Ho_Chi_Minh', hour: '2-digit', hour12: false }).format(
-            new Date()
-          )
-        );
-        const isNight = vnHour >= 18 || vnHour < 6;
-        const skyColor = isNight ? '#0c1a3a' : '#38bdf8';
-
-        [65, 690].forEach((wx) => {
-          drawRoundedRect(wx, 22, 200, 74, 8, skyColor, '#475569');
-          // Khung cua so
-          ctx.strokeStyle = '#334155';
-          ctx.lineWidth = 3;
-          ctx.beginPath();
-          ctx.moveTo(wx + 100, 22);
-          ctx.lineTo(wx + 100, 96);
-          ctx.stroke();
-          // Sao hoac may
-          if (isNight) {
-            ctx.fillStyle = '#fde68a';
-            ctx.beginPath();
-            ctx.arc(wx + 165, 44, 9, 0, Math.PI * 2);
-            ctx.fill();
-            ctx.fillStyle = '#fff';
-            ctx.fillRect(wx + 32, 38, 3, 3);
-            ctx.fillRect(wx + 70, 62, 2, 2);
-            ctx.fillRect(wx + 130, 55, 3, 3);
-          } else {
-            ctx.fillStyle = 'rgba(255,255,255,0.8)';
-            ctx.beginPath();
-            ctx.arc(wx + 45, 50, 12, 0, Math.PI * 2);
-            ctx.arc(wx + 60, 48, 15, 0, Math.PI * 2);
-            ctx.arc(wx + 75, 52, 11, 0, Math.PI * 2);
-            ctx.fill();
-          }
-        });
-
-        // Bang hieu OPPO DONG THAP AI HQ o giua tuong
-        drawRoundedRect(320, 24, 320, 70, 10, '#0f2922', '#10b981');
-        ctx.fillStyle = '#34d399';
-        ctx.font = 'bold 16px -apple-system, sans-serif';
-        ctx.textAlign = 'center';
-        ctx.fillText('OPPO ĐỒNG THÁP · AI AGENTS HQ', 480, 54);
-        ctx.fillStyle = '#94a3b8';
-        ctx.font = '11px -apple-system, sans-serif';
-        ctx.fillText('07:55 Tồn Kho · 08:00 Số Bán & Tổng · 21:00 Chốt Ngày', 480, 76);
-
-        // Tham trang tri giua phong
-        drawRoundedRect(325, 335, 310, 130, 18, 'rgba(16, 185, 129, 0.08)', 'rgba(16, 185, 129, 0.25)');
-
-        // 3 Ban lam viec cua 3 Agent
-        AGENTS.forEach((a) => {
-          const dx = a.desk.x;
-          const dy = a.desk.y;
-          const busy = a.realStatus === 'in_progress' || Date.now() < simulateBusyUntil;
-
-          // Tham duoi ghe
-          drawRoundedRect(dx - 75, dy - 30, 150, 110, 12, 'rgba(15, 23, 42, 0.45)', 'rgba(148,163,184,0.12)');
-          // Mat ban go
-          drawRoundedRect(dx - 62, dy - 18, 124, 52, 8, '#3f3126', '#6b5340');
-          // Man hinh may tinh
-          const screenGlow = busy
-            ? tick % 20 < 10
-              ? a.color
-              : '#38bdf8'
-            : '#0f172a';
-          drawRoundedRect(dx - 34, dy - 12, 68, 28, 4, screenGlow, '#94a3b8');
-          // Thanh code tren man hinh
-          ctx.fillStyle = busy ? '#ffffff' : a.color;
-          ctx.fillRect(dx - 26, dy - 4, busy ? 44 : 28, 3);
-          ctx.fillRect(dx - 26, dy + 3, busy ? 32 : 18, 3);
-          // Ban phim
-          drawRoundedRect(dx - 20, dy + 20, 40, 8, 2, '#1e293b', '#475569');
-          // Nhan ban
-          ctx.fillStyle = a.color;
-          ctx.font = 'bold 10px -apple-system, sans-serif';
-          ctx.textAlign = 'center';
-          ctx.fillText(a.desk.label, dx, dy - 26);
-        });
-
-        // Goc Ca Phe (duoi ben trai)
-        drawRoundedRect(48, 445, 165, 110, 14, 'rgba(120, 53, 15, 0.28)', 'rgba(245, 158, 11, 0.35)');
-        drawRoundedRect(64, 465, 86, 36, 6, '#451a03', '#92400e');
-        ctx.fillStyle = '#fbbf24';
-        ctx.font = 'bold 11px -apple-system, sans-serif';
-        ctx.textAlign = 'left';
-        ctx.fillText('☕ GÓC CÀ PHÊ', 66, 538);
-        // Khoi ca phe bay len
-        ctx.strokeStyle = 'rgba(255,255,255,0.4)';
-        ctx.lineWidth = 1.5;
-        const steam = Math.sin(tick * 0.08) * 3;
-        ctx.beginPath();
-        ctx.moveTo(95, 462);
-        ctx.quadraticCurveTo(95 + steam, 452, 95, 444);
-        ctx.stroke();
-
-        // Sofa nghi ngoi (giua duoi)
-        drawRoundedRect(390, 508, 180, 54, 14, '#334155', '#64748b');
-        drawRoundedRect(402, 514, 156, 22, 8, '#475569');
-        ctx.fillStyle = '#94a3b8';
-        ctx.font = 'bold 10px -apple-system, sans-serif';
-        ctx.textAlign = 'center';
-        ctx.fillText('🛋️ KHU THƯ GIÃN', 480, 578);
-
-        // Bang chien luoc KPI (duoi ben phai)
-        drawRoundedRect(735, 445, 180, 110, 14, 'rgba(30, 58, 138, 0.25)', 'rgba(139, 92, 246, 0.4)');
-        drawRoundedRect(755, 462, 140, 54, 6, '#f8fafc', '#cbd5e1');
-        // Bieu do cot nho tren bang trang
-        ctx.fillStyle = '#10b981';
-        ctx.fillRect(772, 482, 16, 26);
-        ctx.fillStyle = '#3b82f6';
-        ctx.fillRect(796, 490, 16, 18);
-        ctx.fillStyle = '#f59e0b';
-        ctx.fillRect(820, 476, 16, 32);
-        ctx.fillStyle = '#8b5cf6';
-        ctx.fillRect(844, 485, 16, 23);
-        ctx.fillStyle = '#c4b5fd';
-        ctx.font = 'bold 11px -apple-system, sans-serif';
-        ctx.textAlign = 'center';
-        ctx.fillText('📈 BẢNG KPI & 10-20TR', 825, 538);
-
-        // Cay xanh trang tri
-        [
-          [38, 165],
-          [918, 165],
-          [910, 350],
-        ].forEach(([px, py]) => {
-          ctx.fillStyle = '#78350f';
-          ctx.beginPath();
-          ctx.arc(px, py + 10, 13, 0, Math.PI * 2);
-          ctx.fill();
-          ctx.fillStyle = '#15803d';
-          ctx.beginPath();
-          ctx.arc(px - 6, py - 2, 11, 0, Math.PI * 2);
-          ctx.arc(px + 7, py - 1, 10, 0, Math.PI * 2);
-          ctx.arc(px, py - 10, 11, 0, Math.PI * 2);
-          ctx.fill();
-        });
-      }
-
-      // Ve nhan vat con nguoi di bo dang yeu
-      function drawAgentSprite(a, tick) {
-        const isMoving = a.state === 'walking';
-        const isBusy = a.realStatus === 'in_progress' || Date.now() < simulateBusyUntil;
-        const bob = isMoving ? Math.abs(Math.sin(a.stepPhase)) * 3.5 : Math.sin(tick * 0.08 + a.x) * 1;
-        const legSwing = isMoving ? Math.sin(a.stepPhase) * 6 : 0;
-        const armSwing = isBusy ? Math.sin(tick * 0.5) * 4 : isMoving ? -Math.sin(a.stepPhase) * 5 : 0;
-
-        ctx.save();
-        ctx.translate(a.x, a.y);
-
-        // Vong sang khi duoc chon
-        if (selectedId === a.id) {
-          ctx.strokeStyle = a.color;
-          ctx.lineWidth = 2.5;
-          ctx.beginPath();
-          ctx.ellipse(0, 6, 24, 11, 0, 0, Math.PI * 2);
-          ctx.stroke();
-        }
-
-        // Bong do duoi chan
-        ctx.fillStyle = 'rgba(0,0,0,0.35)';
-        ctx.beginPath();
-        ctx.ellipse(0, 6, 15, 6, 0, 0, Math.PI * 2);
-        ctx.fill();
-
-        // Chan (di bo qua lai)
-        ctx.strokeStyle = '#1e293b';
-        ctx.lineWidth = 5;
-        ctx.lineCap = 'round';
-        ctx.beginPath();
-        ctx.moveTo(-5, -8 - bob);
-        ctx.lineTo(-5 + legSwing, 4);
-        ctx.moveTo(5, -8 - bob);
-        ctx.lineTo(5 - legSwing, 4);
-        ctx.stroke();
-
-        // Than ao (mau dac trung tung Agent)
-        drawRoundedRect(-12, -28 - bob, 24, 22, 8, a.shirt, '#0f172a');
-
-        // Tay
-        ctx.strokeStyle = '#fed7aa';
-        ctx.lineWidth = 4.5;
-        ctx.beginPath();
-        ctx.moveTo(-12, -23 - bob);
-        ctx.lineTo(-15, -13 - bob + armSwing);
-        ctx.moveTo(12, -23 - bob);
-        ctx.lineTo(15, -13 - bob - armSwing);
-        ctx.stroke();
-
-        // Dau
-        ctx.fillStyle = '#fde68a';
-        ctx.beginPath();
-        ctx.arc(0, -39 - bob, 13, 0, Math.PI * 2);
-        ctx.fill();
-        ctx.strokeStyle = '#0f172a';
-        ctx.lineWidth = 1.5;
-        ctx.stroke();
-
-        // Toc
-        ctx.fillStyle = a.hair;
-        ctx.beginPath();
-        ctx.arc(0, -43 - bob, 13, Math.PI, Math.PI * 2);
-        ctx.fill();
-
-        // Phu kien rieng tung Agent
-        if (a.accessory === 'cap') {
-          ctx.fillStyle = '#f59e0b';
-          ctx.fillRect(-13, -49 - bob, 26, 6);
-          ctx.fillRect(0, -47 - bob, 17 * a.facing, 3);
-        } else if (a.accessory === 'headset') {
-          ctx.strokeStyle = '#34d399';
-          ctx.lineWidth = 2.5;
-          ctx.beginPath();
-          ctx.arc(0, -40 - bob, 15, Math.PI * 1.1, Math.PI * 1.9);
-          ctx.stroke();
-        } else if (a.accessory === 'glasses') {
-          ctx.strokeStyle = '#0f172a';
-          ctx.lineWidth = 1.5;
-          ctx.strokeRect(-8, -42 - bob, 6, 4);
-          ctx.strokeRect(2, -42 - bob, 6, 4);
-        }
-
-        // Mat (chop mat tu nhien)
-        const blink = tick % 190 < 6;
-        ctx.fillStyle = '#0f172a';
-        if (blink) {
-          ctx.fillRect(-6, -39 - bob, 4, 1.5);
-          ctx.fillRect(2, -39 - bob, 4, 1.5);
-        } else {
-          ctx.beginPath();
-          ctx.arc(-4.5 + a.facing * 1.2, -39 - bob, 1.8, 0, Math.PI * 2);
-          ctx.arc(4.5 + a.facing * 1.2, -39 - bob, 1.8, 0, Math.PI * 2);
-          ctx.fill();
-        }
-
-        // Nu cuoi
-        ctx.strokeStyle = '#92400e';
-        ctx.lineWidth = 1.3;
-        ctx.beginPath();
-        ctx.arc(0, -35 - bob, 3.5, 0.15 * Math.PI, 0.85 * Math.PI);
-        ctx.stroke();
-
-        // The ten duoi chan
-        ctx.font = 'bold 11px -apple-system, sans-serif';
-        const labelW = ctx.measureText(a.name).width + 16;
-        drawRoundedRect(-labelW / 2, 11, labelW, 20, 999, 'rgba(15,23,42,0.88)', a.color);
-        ctx.fillStyle = '#f8fafc';
-        ctx.textAlign = 'center';
-        ctx.fillText(a.name, 0, 24.5);
-
-        // Bong bong thoai tren dau
-        if (a.speech && a.speechTimer > 0) {
-          ctx.font = '11.5px -apple-system, sans-serif';
-          const textW = Math.min(230, ctx.measureText(a.speech).width + 20);
-          drawRoundedRect(-textW / 2, -84 - bob, textW, 25, 10, '#ffffff', a.color);
-          ctx.fillStyle = '#0f172a';
-          ctx.textAlign = 'center';
-          ctx.fillText(a.speech, 0, -68 - bob, textW - 12);
-        }
-
-        ctx.restore();
-      }
-
-      // Cap nhat chuyen dong di vong vong cua 3 Agent
-      function updateAgents(tick) {
-        const simBusy = Date.now() < simulateBusyUntil;
-
-        AGENTS.forEach((a) => {
-          const isBusy = a.realStatus === 'in_progress' || simBusy;
-
-          if (isBusy) {
-            // Chay nhanh ve ban lam viec cua minh
-            a.tx = a.desk.x;
-            a.ty = a.desk.y + 44;
-          }
-
-          const dx = a.tx - a.x;
-          const dy = a.ty - a.y;
-          const dist = Math.hypot(dx, dy);
-
-          if (dist > 3) {
-            const speed = isBusy ? 3.2 : 1.35;
-            a.x += (dx / dist) * speed;
-            a.y += (dy / dist) * speed;
-            a.facing = dx >= 0 ? 1 : -1;
-            a.state = 'walking';
-            a.stepPhase += isBusy ? 0.32 : 0.18;
-          } else {
-            a.state = isBusy ? 'working' : 'idle';
-            a.stateTimer -= 1;
-
-            if (isBusy) {
-              if (tick % 120 === 0) {
-                a.speech = a.workLines[Math.floor(Math.random() * a.workLines.length)];
-                a.speechTimer = 180;
-              }
-            } else if (a.stateTimer <= 0) {
-              // Chon ngau nhien: quay lai ban lam viec hoac di dao den 1 diem moi
-              if (Math.random() < 0.35) {
-                a.tx = a.desk.x + (Math.random() * 26 - 13);
-                a.ty = a.desk.y + 46;
-              } else {
-                const wp = WAYPOINTS[Math.floor(Math.random() * WAYPOINTS.length)];
-                a.tx = wp.x + (Math.random() * 44 - 22);
-                a.ty = wp.y + (Math.random() * 30 - 15);
-              }
-              a.stateTimer = 140 + Math.floor(Math.random() * 200);
-              if (Math.random() < 0.65) {
-                a.speech = a.idleLines[Math.floor(Math.random() * a.idleLines.length)];
-                a.speechTimer = 200;
-              }
-            }
-          }
-
-          if (a.speechTimer > 0) a.speechTimer -= 1;
-        });
+        if (fill) { ctx.fillStyle = fill; ctx.fill(); }
+        if (stroke) { ctx.strokeStyle = stroke; ctx.lineWidth = 1.5; ctx.stroke(); }
       }
 
       let tick = 0;
-      function loop() {
+      function drawOffice() {
         tick++;
-        updateAgents(tick);
-        drawOfficeBackground(tick);
+        ctx.fillStyle = '#253147'; ctx.fillRect(0, 0, W, H);
+        ctx.fillStyle = '#0f172a'; ctx.fillRect(0, 0, W, 118);
+        rrect(320, 24, 320, 68, 10, '#0f2922', '#10b981');
+        ctx.fillStyle = '#34d399'; ctx.font = 'bold 16px sans-serif'; ctx.textAlign = 'center';
+        ctx.fillText('OPPO ĐỒNG THÁP · AI AGENTS HQ', 480, 56);
+        ctx.fillStyle = '#94a3b8'; ctx.font = '11px sans-serif';
+        ctx.fillText('Bấm "CHẠY TOÀN BỘ" để cả 4 nhân vật chạy về bàn làm việc!', 480, 76);
 
-        // Ve theo thu tu truc Y de nhan vat dung truoc che nhan vat dung sau tu nhien
-        [...AGENTS].sort((a, b) => a.y - b.y).forEach((a) => drawAgentSprite(a, tick));
+        SPRITES.forEach((a) => {
+          const busy = STATE.status[a.key] === 'running' || Date.now() < simUntil;
+          rrect(a.deskX - 62, a.deskY - 18, 124, 50, 8, '#3f3126', '#6b5340');
+          rrect(a.deskX - 30, a.deskY - 10, 60, 24, 4, busy && tick % 18 < 9 ? a.color : '#0f172a', '#94a3b8');
+          ctx.fillStyle = a.color; ctx.font = 'bold 10px sans-serif'; ctx.textAlign = 'center';
+          ctx.fillText(a.name.toUpperCase(), a.deskX, a.deskY - 26);
 
-        requestAnimationFrame(loop);
+          if (busy) { a.tx = a.deskX; a.ty = a.deskY + 46; }
+          const dx = a.tx - a.x, dy = a.ty - a.y, dist = Math.hypot(dx, dy);
+          const moving = dist > 3;
+          if (moving) {
+            const spd = busy ? 3.2 : 1.3;
+            a.x += (dx / dist) * spd; a.y += (dy / dist) * spd; a.phase += busy ? 0.3 : 0.16;
+          } else if (!busy && --a.timer <= 0) {
+            const sp = Math.random() < 0.3 ? { x: a.deskX, y: a.deskY + 46 } : SPOTS[Math.floor(Math.random() * SPOTS.length)];
+            a.tx = sp.x + (Math.random() * 40 - 20); a.ty = sp.y + (Math.random() * 24 - 12);
+            a.timer = 150 + Math.floor(Math.random() * 180);
+          }
+        });
+
+        [...SPRITES].sort((a, b) => a.y - b.y).forEach((a) => {
+          const busy = STATE.status[a.key] === 'running' || Date.now() < simUntil;
+          const bob = Math.abs(Math.sin(a.phase)) * 3;
+          ctx.save(); ctx.translate(a.x, a.y);
+          ctx.fillStyle = 'rgba(0,0,0,0.35)'; ctx.beginPath(); ctx.ellipse(0, 6, 15, 6, 0, 0, Math.PI * 2); ctx.fill();
+          rrect(-12, -28 - bob, 24, 22, 8, a.shirt, '#0f172a');
+          ctx.fillStyle = '#fde68a'; ctx.beginPath(); ctx.arc(0, -39 - bob, 13, 0, Math.PI * 2); ctx.fill();
+          ctx.fillStyle = '#0f172a'; ctx.beginPath(); ctx.arc(-4, -39 - bob, 1.8, 0, Math.PI * 2); ctx.arc(4, -39 - bob, 1.8, 0, Math.PI * 2); ctx.fill();
+          ctx.font = 'bold 11px sans-serif';
+          const lw = ctx.measureText(a.name).width + 16;
+          rrect(-lw / 2, 11, lw, 20, 999, 'rgba(15,23,42,0.9)', a.color);
+          ctx.fillStyle = '#fff'; ctx.textAlign = 'center'; ctx.fillText(a.name, 0, 24.5);
+          if (busy) {
+            rrect(-64, -76 - bob, 128, 22, 8, '#fff', a.color);
+            ctx.fillStyle = '#0f172a'; ctx.font = 'bold 10.5px sans-serif';
+            ctx.fillText('⚡ Đang tổng hợp...', 0, -61 - bob);
+          }
+          ctx.restore();
+        });
+
+        requestAnimationFrame(drawOffice);
       }
 
-      addLog('🏢 Văn phòng AI Agents OPPO Đồng Tháp đã mở cửa!');
-      addLog('🟢 Agent Số Bán · 📦 Agent Tồn Kho · 📊 Agent Báo Cáo Tổng đã vào vị trí.');
-      renderCards();
-      syncGitHubStatus();
-      setInterval(syncGitHubStatus, 20000);
-      loop();
+      loadAllData();
+      checkWorkflowStatuses();
+      setInterval(checkWorkflowStatuses, 8000);
+      drawOffice();
     </script>
   </body>
 </html>

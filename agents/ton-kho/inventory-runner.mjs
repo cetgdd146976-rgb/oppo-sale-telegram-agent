@@ -2,6 +2,7 @@ import { GoogleGenAI } from '@google/genai';
 import { fetchErpInventory } from './fetch-erp-inventory.mjs';
 import { escapeHtml, sendTelegramMessage } from '../../lib/telegram.mjs';
 import { getVietnamDate, getVietnamTimestamp } from '../../lib/date-vn.mjs';
+import { saveDashboardJson, shouldSendTelegram } from '../../lib/dashboard-json.mjs';
 
 const DEFAULT_SHEET_URL =
   'https://docs.google.com/spreadsheets/d/15uI4WSki80SyUzbcO3ozGJBYL98lEh-NAe3_RkK6uVM/edit';
@@ -302,9 +303,29 @@ async function main() {
     }),
   ]);
 
-  const telegramHtml = buildTelegramSummary(summary, aiAnalysis, sheetStatus);
-  await sendTelegramMessage(telegramHtml);
-  console.log('[Agent Ton Kho] Da gui bao cao & link Google Sheet thanh cong qua Telegram!');
+  saveDashboardJson('ton-kho.json', {
+    agent: 'Agent Tồn Kho',
+    updatedAt: summary.updatedAt,
+    updatedAtIso: new Date().toISOString(),
+    fromDate: summary.fromDate,
+    toDate: summary.toDate,
+    totals: summary.totals,
+    stores: summary.stores.map(({ stockModels, inTransitModels, ...rest }) => rest),
+    topModelsInStock: summary.topModelsInStock,
+    topModelsInTransit: summary.topModelsInTransit,
+    fastSellingStores: summary.fastSellingStores.map(({ stockModels, inTransitModels, ...rest }) => rest),
+    aiAnalysis,
+    sheetSynced: sheetStatus.synced,
+    sheetUrl: process.env.GOOGLE_SHEET_URL || DEFAULT_SHEET_URL,
+  });
+
+  if (shouldSendTelegram()) {
+    const telegramHtml = buildTelegramSummary(summary, aiAnalysis, sheetStatus);
+    await sendTelegramMessage(telegramHtml);
+    console.log('[Agent Ton Kho] Da gui bao cao & link Google Sheet thanh cong qua Telegram!');
+  } else {
+    console.log('[Agent Ton Kho] Da xuat Dashboard JSON (bo qua Telegram).');
+  }
 }
 
 main().catch(async (err) => {

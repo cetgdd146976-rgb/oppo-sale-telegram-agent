@@ -2,6 +2,7 @@ import { GoogleGenAI } from '@google/genai';
 import { fetchMonthlySubmissions } from './fetch-monthly-history.mjs';
 import { escapeHtml, sendTelegramMessage } from '../../lib/telegram.mjs';
 import { formatDateVN, getVietnamDate, getVietnamTimestamp } from '../../lib/date-vn.mjs';
+import { saveDashboardJson, shouldSendTelegram } from '../../lib/dashboard-json.mjs';
 
 const DEFAULT_SUMMARY_SHEET_URL =
   'https://docs.google.com/spreadsheets/d/10XKDigsaA6tQavaau-aQeFiHv4trN0gKxPfhr5aH8a4/edit';
@@ -388,9 +389,28 @@ async function main() {
     }),
   ]);
 
-  const telegramHtml = buildTelegramReport(summary, aiAnalysis, sheetStatus);
-  await sendTelegramMessage(telegramHtml);
-  console.log('[Agent Bao Cao Tong] Da gui bao cao & do Sheet thanh cong!');
+  saveDashboardJson('bao-cao-tong.json', {
+    agent: 'Agent Báo Cáo Tổng',
+    updatedAt: summary.updatedAt,
+    updatedAtIso: new Date().toISOString(),
+    startDate: summary.startDate,
+    endDate: summary.endDate,
+    periodLabel: `${formatDateVN(summary.startDate)} → ${formatDateVN(summary.endDate)}`,
+    totalRows: summary.totalRows,
+    mtd: summary.mtd,
+    seg1020: summary.seg1020,
+    aiAnalysis,
+    sheetSynced: sheetStatus.synced,
+    sheetUrl: process.env.GOOGLE_SHEET_SUMMARY_URL || DEFAULT_SUMMARY_SHEET_URL,
+  });
+
+  if (shouldSendTelegram()) {
+    const telegramHtml = buildTelegramReport(summary, aiAnalysis, sheetStatus);
+    await sendTelegramMessage(telegramHtml);
+    console.log('[Agent Bao Cao Tong] Da gui bao cao & do Sheet thanh cong!');
+  } else {
+    console.log('[Agent Bao Cao Tong] Da xuat Dashboard JSON (bo qua Telegram).');
+  }
 }
 
 main().catch(async (err) => {

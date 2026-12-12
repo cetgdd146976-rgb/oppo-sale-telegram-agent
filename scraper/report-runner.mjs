@@ -5,6 +5,7 @@ import { generateEveningAnalysis, generateMorningAnalysis } from '../lib/gemini-
 import { escapeHtml, sendTelegramMessage } from '../lib/telegram.mjs';
 import { getRecentReports, saveDailyReport } from '../lib/supabase.mjs';
 import { formatDateVN, getVietnamDate, getVietnamTimestamp } from '../lib/date-vn.mjs';
+import { saveDashboardJson, shouldSendTelegram } from '../lib/dashboard-json.mjs';
 
 function parseArgs() {
   const args = process.argv.slice(2);
@@ -235,6 +236,18 @@ async function main() {
 
   saveMarkdownArchive(mode, targetDate, reportHtml);
 
+  saveDashboardJson('so-ban.json', {
+    agent: 'Agent Số Bán',
+    mode,
+    targetDate,
+    targetDateVN: formatDateVN(targetDate),
+    updatedAt: getVietnamTimestamp(),
+    updatedAtIso: new Date().toISOString(),
+    ketQua: data.ketQua,
+    baoSo: data.baoSo,
+    aiAnalysis,
+  });
+
   await saveDailyReport({
     reportDate: targetDate,
     reportType: mode === 'morning' ? 'morning' : 'evening',
@@ -243,9 +256,8 @@ async function main() {
     rawData: data,
   });
 
-  if (dryRun) {
-    console.log('\n===== DRY RUN OUTPUT =====\n');
-    console.log(reportHtml);
+  if (dryRun || !shouldSendTelegram()) {
+    console.log('[Agent] Bo qua gui Telegram (dry-run hoac SKIP_TELEGRAM=true).');
   } else {
     await sendTelegramMessage(reportHtml);
     console.log('[Agent] Da gui bao cao thanh cong qua Telegram!');

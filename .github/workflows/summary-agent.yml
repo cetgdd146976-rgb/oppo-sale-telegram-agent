@@ -9,6 +9,14 @@ on:
         required: false
         default: ''
         type: string
+      skip_telegram:
+        description: 'Bo qua gui Telegram (true = chi cap nhat Dashboard)'
+        required: false
+        default: 'true'
+        type: string
+
+permissions:
+  contents: write
 
 jobs:
   run-summary-agent:
@@ -42,9 +50,22 @@ jobs:
           TELEGRAM_ALLOWED_CHAT_ID: ${{ secrets.TELEGRAM_ALLOWED_CHAT_ID }}
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
           GEMINI_MODEL: ${{ vars.GEMINI_MODEL || 'gemini-3.5-flash-lite' }}
+          SKIP_TELEGRAM: ${{ github.event.inputs.skip_telegram || 'true' }}
         run: |
           DATE_ARG=""
           if [ -n "${{ github.event.inputs.end_date }}" ]; then
             DATE_ARG="--end-date=${{ github.event.inputs.end_date }}"
           fi
           node agents/bao-cao-tong/summary-runner.mjs $DATE_ARG
+
+      - name: Commit Dashboard JSON to repo
+        if: success()
+        run: |
+          git config user.name "OPPO Sale Agent Bot"
+          git config user.email "agent-bot@users.noreply.github.com"
+          git add public/data/bao-cao-tong.json
+          git diff --cached --quiet || git commit -m "chore(data): cap nhat Dashboard JSON (bao-cao-tong)"
+          for i in 1 2 3 4; do
+            git pull --rebase origin main && git push && break
+            sleep 3
+          done

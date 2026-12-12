@@ -2,6 +2,7 @@ import { chromium } from 'playwright';
 import { GoogleGenAI } from '@google/genai';
 import { escapeHtml, sendTelegramMessage } from '../../lib/telegram.mjs';
 import { formatDateVN, getVietnamDate, getVietnamTimestamp } from '../../lib/date-vn.mjs';
+import { saveDashboardJson, shouldSendTelegram } from '../../lib/dashboard-json.mjs';
 
 const DEFAULT_URL = 'https://dashboard-535cb.web.app/';
 
@@ -484,10 +485,26 @@ async function main() {
   const raw = await fetchPgShopsAndMonthlyHistory(endDate);
   const result = evaluatePgShops(raw);
   const coaching = await generateShopCoaching(result);
-  const html = buildTelegramReport(result, coaching, modeArg);
 
-  await sendTelegramMessage(html);
-  console.log('[Agent Danh Gia Shop] Da gui danh gia tung shop co PG thanh cong qua Telegram!');
+  saveDashboardJson('danh-gia-shop.json', {
+    agent: 'Agent Đánh Giá Siêu Thị',
+    mode: modeArg,
+    updatedAt: getVietnamTimestamp(),
+    updatedAtIso: new Date().toISOString(),
+    startDate: result.startDate,
+    endDate: result.endDate,
+    periodLabel: `${formatDateVN(result.startDate)} → ${formatDateVN(result.endDate)}`,
+    shops: result.shops,
+    coaching,
+  });
+
+  if (shouldSendTelegram()) {
+    const html = buildTelegramReport(result, coaching, modeArg);
+    await sendTelegramMessage(html);
+    console.log('[Agent Danh Gia Shop] Da gui danh gia tung shop co PG thanh cong qua Telegram!');
+  } else {
+    console.log('[Agent Danh Gia Shop] Da xuat Dashboard JSON (bo qua Telegram).');
+  }
 }
 
 main().catch(async (err) => {
