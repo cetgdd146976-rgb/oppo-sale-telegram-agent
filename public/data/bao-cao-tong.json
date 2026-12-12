@@ -1,7 +1,7 @@
 {
   "agent": "Agent Báo Cáo Tổng",
-  "updatedAt": "16:22 12/12/2026",
-  "updatedAtIso": "2026-12-12T09:22:59.147Z",
+  "updatedAt": "21:21 12/12/2026",
+  "updatedAtIso": "2026-12-12T14:21:11.732Z",
   "startDate": "2026-12-01",
   "endDate": "2026-12-11",
   "periodLabel": "01/12/2026 → 11/12/2026",
@@ -170,7 +170,7 @@
       }
     ]
   },
-  "aiAnalysis": "• OPPO đang dẫn đầu toàn thị trường về cả số lượng (25 máy, chiếm 25.8%) và doanh thu (258.6 tr, chiếm 27.1%), vượt qua các đối thủ lớn như Samsung (23 máy) và Apple (203 tr).\n• Trong phân khúc 10–20 triệu, OPPO giữ vị thế áp đảo tuyệt đối với vị trí số 1, chiếm 48.0% số lượng (12 máy) và 50.3% doanh thu (173.5 tr), nhờ đóng góp chủ lực từ Reno 16 (6 máy) và A7 Pro (5 máy).\n• Đối thủ lớn nhất cần lưu ý tại phân khúc 10–20 triệu là Samsung và Xiaomi, khi mỗi hãng đều đạt 6 máy bán ra và lần lượt thu về 84.9 tr (24.6%) cùng 75.5 tr (21.9%) doanh thu.\n• Team cần tập trung thúc đẩy trưng bày và đẩy mạnh tư vấn dòng Reno 16 và A7 Pro tại cửa hàng để giữ vững ngôi vương phân khúc 10-20 triệu trước sự bám đuổi sát sao của Samsung và Xiaomi.",
+  "aiAnalysis": "• OPPO dẫn đầu toàn thị trường (MTD) về cả số lượng (25 máy, chiếm 25.8%) và doanh thu (258.6 tr, chiếm 27.1%), vượt qua các đối thủ lớn như Samsung (23 máy, 182 tr) và Apple (5 máy, 203 tr).\n• Trong phân khúc 10–20 triệu, OPPO đang giữ vị thế áp đảo số 1 với thị phần áp đảo: 48.0% số lượng (12 máy) và 50.3% doanh thu (173.5 tr), trong đó lực lượng chủ lực đến từ Reno 16 (6 máy, 96 tr) và A7 Pro (5 máy, 67.5 tr).\n• Đối thủ cạnh tranh đáng lưu ý nhất tại phân khúc 10–20 triệu hiện là Samsung (6 máy, 84.9 tr) và Xiaomi (6 máy, 75.5 tr) khi cả hai đều đạt 6 máy bán ra ở phân khúc này.\n• Team cần tập trung thúc đẩy trưng bày và đẩy mạnh tư vấn dòng Reno 16 cùng A7 Pro tại các điểm bán trọng điểm để giữ vững ngôi vương phân khúc 10–20 triệu trước áp lực từ Samsung và Xiaomi.",
   "sheetSynced": true,
   "sheetUrl": "https://docs.google.com/spreadsheets/d/10XKDigsaA6tQavaau-aQeFiHv4trN0gKxPfhr5aH8a4/edit"
 }
