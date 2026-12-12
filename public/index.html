@@ -740,7 +740,9 @@
           <div class="sec-header">
             <div>
               <h2>💎 2. Lũy Kế Tháng &amp; Phân Khúc 10–20 Triệu (${esc(d.periodLabel)})</h2>
-              <div class="meta">Cập nhật: ${esc(d.updatedAt)} · Tổng ${d.totalRows || 0} dòng báo số của team</div>
+              <div class="meta">Cập nhật: ${esc(d.updatedAt)} · Tổng ${d.totalRows || 0} dòng báo số của team${
+                d.savedDates?.length ? ` · 💾 Kho lưu vĩnh viễn: ${d.savedDates.length} ngày (${d.savedDates.map((x) => x.slice(8) + '/' + x.slice(5, 7)).join(', ')})` : ''
+              }</div>
             </div>
             <div style="display:flex;gap:8px;flex-wrap:wrap">
               <button class="btn btn-sm btn-run-all" onclick="triggerSingle('bao-cao-tong')">🔄 Cập nhật mục này</button>

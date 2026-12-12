@@ -3,6 +3,7 @@ import { fetchMonthlySubmissions } from './fetch-monthly-history.mjs';
 import { escapeHtml, sendTelegramMessage } from '../../lib/telegram.mjs';
 import { formatDateVN, getVietnamDate, getVietnamTimestamp } from '../../lib/date-vn.mjs';
 import { saveDashboardJson, shouldSendTelegram } from '../../lib/dashboard-json.mjs';
+import { mergeAndSaveMonthlyArchive } from '../../lib/monthly-archive.mjs';
 
 const DEFAULT_SUMMARY_SHEET_URL =
   'https://docs.google.com/spreadsheets/d/10XKDigsaA6tQavaau-aQeFiHv4trN0gKxPfhr5aH8a4/edit';
@@ -379,7 +380,20 @@ async function main() {
 
   console.log(`[Agent Bao Cao Tong] Bat dau chay luy ke 01 -> ${endDate}...`);
   const raw = await fetchMonthlySubmissions({ endDate });
-  const summary = aggregateMonthlyData(raw);
+
+  // Gop voi kho luu tru vinh vien data/monthly/YYYY-MM.json de khong bao gio mat ngay cu khi app xoa
+  const yearMonth = endDate.slice(0, 7);
+  const archived = mergeAndSaveMonthlyArchive({
+    yearMonth,
+    scrapedRows: raw.rows,
+    startDate: raw.startDate,
+    endDate: raw.endDate,
+  });
+
+  const summary = aggregateMonthlyData({
+    ...raw,
+    rows: archived.rows,
+  });
 
   const [aiAnalysis, sheetStatus] = await Promise.all([
     generateSummaryAnalysis(summary),
@@ -396,6 +410,7 @@ async function main() {
     startDate: summary.startDate,
     endDate: summary.endDate,
     periodLabel: `${formatDateVN(summary.startDate)} → ${formatDateVN(summary.endDate)}`,
+    savedDates: archived.savedDates,
     totalRows: summary.totalRows,
     mtd: summary.mtd,
     seg1020: summary.seg1020,
