@@ -3,6 +3,13 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#059669" />
+    <meta name="mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-title" content="OPPO AI HQ" />
+    <link rel="manifest" href="/manifest.webmanifest" />
+    <link rel="icon" type="image/png" href="/icons/icon-192.png" />
+    <link rel="apple-touch-icon" href="/icons/icon-192.png" />
     <title>OPPO Đồng Tháp — Trung Tâm Báo Cáo AI Agents</title>
     <style>
       :root {
@@ -355,6 +362,7 @@
       </div>
       <div class="top-actions">
         <div class="clock-pill" id="vnClock">🕒 --:--:-- (GMT+7)</div>
+        <button class="btn" id="btnInstallPwa" style="display:none;background:#1d4ed8;border-color:transparent;color:#fff">📲 Cài App Android</button>
         <button class="btn" id="btnReloadData">🔄 Tải lại số mới nhất</button>
         <button class="btn btn-run-all" id="btnRunAll">🚀 CHẠY TOÀN BỘ BÁO CÁO</button>
         <button class="btn" id="btnGithub">🔑 Kết nối GitHub</button>
@@ -1449,6 +1457,30 @@
       checkWorkflowStatuses();
       setInterval(checkWorkflowStatuses, 8000);
       drawOffice();
+
+      // Dang ky Service Worker & nut Cai App Android (PWA)
+      if ('serviceWorker' in navigator) {
+        navigator.serviceWorker.register('/sw.js').catch(() => {});
+      }
+      let deferredInstallPrompt = null;
+      const btnInstall = document.getElementById('btnInstallPwa');
+      window.addEventListener('beforeinstallprompt', (e) => {
+        e.preventDefault();
+        deferredInstallPrompt = e;
+        if (btnInstall) btnInstall.style.display = 'inline-flex';
+      });
+      if (btnInstall) {
+        btnInstall.addEventListener('click', async () => {
+          if (!deferredInstallPrompt) return;
+          deferredInstallPrompt.prompt();
+          await deferredInstallPrompt.userChoice;
+          deferredInstallPrompt = null;
+          btnInstall.style.display = 'none';
+        });
+      }
+      window.addEventListener('appinstalled', () => {
+        if (btnInstall) btnInstall.style.display = 'none';
+      });
     </script>
   </body>
 </html>
