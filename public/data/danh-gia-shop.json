@@ -1,11 +1,11 @@
 {
   "agent": "Agent Đánh Giá Siêu Thị",
   "mode": "evening",
-  "updatedAt": "21:21 12/12/2026",
-  "updatedAtIso": "2026-12-12T14:21:24.670Z",
+  "updatedAt": "06:31 13/12/2026",
+  "updatedAtIso": "2026-12-12T23:31:51.446Z",
   "startDate": "2026-12-01",
-  "endDate": "2026-12-12",
-  "periodLabel": "01/12/2026 → 12/12/2026",
+  "endDate": "2026-12-13",
+  "periodLabel": "01/12/2026 → 13/12/2026",
   "shops": [
     {
       "shopName": "TGDĐ - 1311 - ĐML_DTH_HNG - An Thạnh",
@@ -365,5 +365,5 @@
       "grade": "🔴 Báo động"
     }
   ],
-  "coaching": "• Điểm sáng doanh số thuộc về TGDĐ 1311 An Thạnh (1 PG, 11 máy, 126.3 tr) và Viettel Hùng Vương, Hồng Ngự (1 PG, 4 máy, 37 tr, chiếm 100% thị phần) nhờ duy trì phong độ tốt.\n• Shop TGDĐ 2537 ĐML 74 Nguyễn Huệ cần lưu ý đặc biệt khi doanh số đang thấp hơn vivo (OPPO bán 2 máy / 27 tr trong khi vivo bán 5 máy / 33.5 tr); riêng TGDĐ 2315 ĐMM An Long đang là điểm báo động đỏ với 0 máy bán ra.\n• Cần chấn chỉnh ngay các shop năng suất thấp như TGDĐ 2537 Nguyễn Huệ, TGDĐ An Long (9255) và ĐMM An Long (2315) về việc đẩy mạnh tư vấn dòng A7 Pro và Reno 16 để cải thiện sản lượng.\n• Yêu cầu các PG tại các cửa hàng doanh số yếu rà soát lại kỹ năng bán hàng, tăng cường tiếp khách đối với phân khúc tầm trung - cao cấp và bám sát đối thủ Android trực tiếp tại siêu thị."
+  "coaching": "• Shop TGDĐ An Thạnh (1 PG) và TGDĐ Thường Thới Tiền (1 PG) đang dẫn đầu về phong độ, với doanh thu cao (126.3 tr và 35.7 tr), áp đảo hoàn toàn các đối thủ Android như Samsung và vivo.\n• Shop TGDĐ 74 Nguyễn Huệ (1 PG) đangụt hơi và thấp hơn vivo (OPPO bán 2 máy / 27 tr trong khi vivo bán 5 máy / 33.5 tr); đặc biệt TGDĐ An Long (ĐMM, 1 PG) đang ở mức báo động đỏ với doanh thu 0 đồng.\n• Cần lập tức yêu cầu PG tại các điểm bán yếu (như TGDĐ 74 Nguyễn Huệ, TGDĐ 50 Nguyễn Huệ, và TGDĐ An Long) tập trung đẩy mạnh tư vấn dòng A7 Pro và Reno 16 để cải thiện sản lượng.\n• Tất cả các shop có PG cần duy trì lợi thế áp đảo trước vivo, đồng thời bám sát đối thủ Samsung tại các điểm bán lớn như TGDĐ Hùng Vương Hồng Ngự."
 }
