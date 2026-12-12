@@ -1,176 +1,195 @@
 {
   "agent": "Agent Báo Cáo Tổng",
-  "updatedAt": "21:21 12/12/2026",
-  "updatedAtIso": "2026-12-12T14:21:11.732Z",
+  "updatedAt": "06:31 13/12/2026",
+  "updatedAtIso": "2026-12-12T23:31:51.533Z",
   "startDate": "2026-12-01",
-  "endDate": "2026-12-11",
-  "periodLabel": "01/12/2026 → 11/12/2026",
+  "endDate": "2026-12-12",
+  "periodLabel": "01/12/2026 → 12/12/2026",
   "savedDates": [
     "2026-12-01",
     "2026-12-02",
     "2026-12-03",
-    "2026-12-04"
+    "2026-12-04",
+    "2026-12-12"
   ],
-  "totalRows": 95,
+  "totalRows": 149,
   "mtd": {
-    "totalPhoneQty": 97,
-    "totalPhoneRevTr": 955.5,
-    "totalPhoneRevText": "955.5 tr",
-    "totalIotQty": 3,
-    "totalIotRevTr": 21.5,
-    "totalIotRevText": "21.5 tr",
+    "totalPhoneQty": 152,
+    "totalPhoneRevTr": 1646.5,
+    "totalPhoneRevText": "1.65 tỷ",
+    "totalIotQty": 6,
+    "totalIotRevTr": 45.3,
+    "totalIotRevText": "45.3 tr",
     "oppoPhone": {
       "brand": "OPPO",
-      "qty": 25,
-      "qtyShare": "25.8%",
-      "revTr": 258.6,
-      "revText": "258.6 tr",
-      "revShare": "27.1%"
+      "qty": 41,
+      "qtyShare": "27.0%",
+      "revTr": 439.9,
+      "revText": "439.9 tr",
+      "revShare": "26.7%"
     },
-    "oppoTotalWithIotQty": 28,
-    "oppoTotalWithIotRevText": "280.1 tr",
+    "oppoTotalWithIotQty": 47,
+    "oppoTotalWithIotRevText": "485.2 tr",
     "brands": [
       {
-        "brand": "OPPO",
-        "qty": 25,
-        "qtyShare": "25.8%",
-        "revTr": 258.6,
-        "revText": "258.6 tr",
+        "brand": "Apple",
+        "qty": 11,
+        "qtyShare": "7.2%",
+        "revTr": 446,
+        "revText": "446 tr",
         "revShare": "27.1%"
       },
       {
-        "brand": "Apple",
-        "qty": 5,
-        "qtyShare": "5.2%",
-        "revTr": 203,
-        "revText": "203 tr",
-        "revShare": "21.2%"
+        "brand": "OPPO",
+        "qty": 41,
+        "qtyShare": "27.0%",
+        "revTr": 439.9,
+        "revText": "439.9 tr",
+        "revShare": "26.7%"
       },
       {
         "brand": "Samsung",
-        "qty": 23,
+        "qty": 36,
         "qtyShare": "23.7%",
-        "revTr": 182,
-        "revText": "182 tr",
-        "revShare": "19.0%"
+        "revTr": 294,
+        "revText": "294 tr",
+        "revShare": "17.9%"
       },
       {
         "brand": "vivo",
-        "qty": 16,
-        "qtyShare": "16.5%",
-        "revTr": 106.5,
-        "revText": "106.5 tr",
-        "revShare": "11.1%"
+        "qty": 22,
+        "qtyShare": "14.5%",
+        "revTr": 158.5,
+        "revText": "158.5 tr",
+        "revShare": "9.6%"
       },
       {
         "brand": "Xiaomi",
-        "qty": 10,
-        "qtyShare": "10.3%",
-        "revTr": 95.3,
-        "revText": "95.3 tr",
-        "revShare": "10.0%"
+        "qty": 15,
+        "qtyShare": "9.9%",
+        "revTr": 143.2,
+        "revText": "143.2 tr",
+        "revShare": "8.7%"
       },
       {
         "brand": "Realme",
-        "qty": 15,
-        "qtyShare": "15.5%",
-        "revTr": 90.8,
-        "revText": "90.8 tr",
-        "revShare": "9.5%"
+        "qty": 23,
+        "qtyShare": "15.1%",
+        "revTr": 141.9,
+        "revText": "141.9 tr",
+        "revShare": "8.6%"
       },
       {
         "brand": "Honor",
         "qty": 3,
-        "qtyShare": "3.1%",
+        "qtyShare": "2.0%",
         "revTr": 19.3,
         "revText": "19.3 tr",
-        "revShare": "2.0%"
+        "revShare": "1.2%"
+      },
+      {
+        "brand": "Tecno",
+        "qty": 1,
+        "qtyShare": "0.7%",
+        "revTr": 3.7,
+        "revText": "3.7 tr",
+        "revShare": "0.2%"
       }
     ]
   },
   "seg1020": {
-    "totalQty": 25,
-    "totalRevTr": 344.9,
-    "totalRevText": "344.9 tr",
+    "totalQty": 41,
+    "totalRevTr": 544.8,
+    "totalRevText": "544.8 tr",
     "oppo": {
       "brand": "OPPO",
-      "qty": 12,
-      "qtyShare": "48.0%",
-      "revTr": 173.5,
-      "revText": "173.5 tr",
-      "revShare": "50.3%"
+      "qty": 20,
+      "qtyShare": "48.8%",
+      "revTr": 267.1,
+      "revText": "267.1 tr",
+      "revShare": "49.0%"
     },
     "oppoBreakdown": {
       "a7Pro": {
-        "qty": 5,
-        "revTr": 67.5,
-        "revText": "67.5 tr",
+        "qty": 7,
+        "revTr": 94.5,
+        "revText": "94.5 tr",
         "models": {
           "A7 Pro": 2,
           "a7 pro5g": 2,
-          "A7 pro 8-128": 1
+          "A7 pro 8-128": 2,
+          "A7pro 8-128": 1
         }
       },
       "reno16": {
-        "qty": 6,
-        "revTr": 96,
-        "revText": "96 tr",
+        "qty": 8,
+        "revTr": 122.6,
+        "revText": "122.6 tr",
         "models": {
           "Reno 16F 5G": 2,
           "Reno 16F 5G 8-256": 1,
           "reno16F (8-256": 1,
-          "Reno16F 8-256": 2
+          "Reno16F 8-256": 3,
+          "Reno 16f": 1
         }
       },
       "otherOppo": {
-        "qty": 1,
-        "revTr": 10,
-        "revText": "10 tr",
+        "qty": 5,
+        "revTr": 50,
+        "revText": "50 tr",
         "models": {
-          "A6 6-128": 1
+          "A6 6-128": 5
         }
       }
     },
     "oppoHeroAllPrices": {
-      "a7ProQty": 5,
-      "reno16Qty": 6
+      "a7ProQty": 7,
+      "reno16Qty": 8
     },
     "brands": [
       {
         "brand": "OPPO",
-        "qty": 12,
-        "qtyShare": "48.0%",
-        "revTr": 173.5,
-        "revText": "173.5 tr",
-        "revShare": "50.3%"
-      },
-      {
-        "brand": "Xiaomi",
-        "qty": 6,
-        "qtyShare": "24.0%",
-        "revTr": 75.5,
-        "revText": "75.5 tr",
-        "revShare": "21.9%"
+        "qty": 20,
+        "qtyShare": "48.8%",
+        "revTr": 267.1,
+        "revText": "267.1 tr",
+        "revShare": "49.0%"
       },
       {
         "brand": "Samsung",
-        "qty": 6,
-        "qtyShare": "24.0%",
-        "revTr": 84.9,
-        "revText": "84.9 tr",
-        "revShare": "24.6%"
+        "qty": 10,
+        "qtyShare": "24.4%",
+        "revTr": 139.2,
+        "revText": "139.2 tr",
+        "revShare": "25.6%"
+      },
+      {
+        "brand": "Xiaomi",
+        "qty": 9,
+        "qtyShare": "22.0%",
+        "revTr": 112.5,
+        "revText": "112.5 tr",
+        "revShare": "20.6%"
       },
       {
         "brand": "Honor",
         "qty": 1,
-        "qtyShare": "4.0%",
+        "qtyShare": "2.4%",
         "revTr": 11,
         "revText": "11 tr",
-        "revShare": "3.2%"
+        "revShare": "2.0%"
+      },
+      {
+        "brand": "vivo",
+        "qty": 1,
+        "qtyShare": "2.4%",
+        "revTr": 15,
+        "revText": "15 tr",
+        "revShare": "2.8%"
       }
     ]
   },
-  "aiAnalysis": "• OPPO dẫn đầu toàn thị trường (MTD) về cả số lượng (25 máy, chiếm 25.8%) và doanh thu (258.6 tr, chiếm 27.1%), vượt qua các đối thủ lớn như Samsung (23 máy, 182 tr) và Apple (5 máy, 203 tr).\n• Trong phân khúc 10–20 triệu, OPPO đang giữ vị thế áp đảo số 1 với thị phần áp đảo: 48.0% số lượng (12 máy) và 50.3% doanh thu (173.5 tr), trong đó lực lượng chủ lực đến từ Reno 16 (6 máy, 96 tr) và A7 Pro (5 máy, 67.5 tr).\n• Đối thủ cạnh tranh đáng lưu ý nhất tại phân khúc 10–20 triệu hiện là Samsung (6 máy, 84.9 tr) và Xiaomi (6 máy, 75.5 tr) khi cả hai đều đạt 6 máy bán ra ở phân khúc này.\n• Team cần tập trung thúc đẩy trưng bày và đẩy mạnh tư vấn dòng Reno 16 cùng A7 Pro tại các điểm bán trọng điểm để giữ vững ngôi vương phân khúc 10–20 triệu trước áp lực từ Samsung và Xiaomi.",
+  "aiAnalysis": "• OPPO đang dẫn đầu thị trường về số lượng (41 máy, chiếm 27.0%) và đứng thứ hai về doanh thu (439.9 tr, chiếm 26.7%), bám sát Apple (446 tr).\n• Ở phân khúc 10–20 triệu, OPPO dẫn đầu áp đảo với thị phần số lượng 48.8% và doanh thu 49.0% (bán 20 máy, đạt 267.1 tr), trong đó Reno 16 đóng góp 8 máy và A7 Pro đóng góp 7 máy.\n• Samsung (thị phần số lượng 24.4%, doanh thu 139.2 tr) và Xiaomi (thị phần số lượng 22.0%, doanh thu 112.5 tr) là hai đối thủ lớn nhất cần lưu ý tại phân khúc 10–20 triệu.\n• Team cần tập trung thúc đẩy trưng bày và đẩy mạnh tư vấn dòng Reno 16 cùng A7 Pro để duy trì và nới rộng khoảng cách dẫn đầu ở phân khúc 10–20 triệu.",
   "sheetSynced": true,
   "sheetUrl": "https://docs.google.com/spreadsheets/d/10XKDigsaA6tQavaau-aQeFiHv4trN0gKxPfhr5aH8a4/edit"
 }
