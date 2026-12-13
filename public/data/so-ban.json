@@ -3,15 +3,15 @@
   "mode": "evening",
   "targetDate": "2026-12-13",
   "targetDateVN": "13/12/2026",
-  "updatedAt": "18:21 13/12/2026",
-  "updatedAtIso": "2026-12-13T11:21:46.277Z",
+  "updatedAt": "19:12 13/12/2026",
+  "updatedAtIso": "2026-12-13T12:12:26.335Z",
   "ketQua": {
     "dateDisplayed": "2026-12-13",
     "kpiCards": [
-      "DT (PHONE + IOT) 85.330.000 đ Tổng S.O: 7 (ĐT: 7 · IOT: 0)",
-      "DT PHONE 85.330.000 đ Số bán S.O: 7 máy",
+      "DT (PHONE + IOT) 94.920.000 đ Tổng S.O: 8 (ĐT: 8 · IOT: 0)",
+      "DT PHONE 94.920.000 đ Số bán S.O: 8 máy",
       "DT IOT (X2/X4) 0 đ Số bán IOT: 0 sản phẩm",
-      "TIẾN ĐỘ TARGET 8533000000.0% 85.3 tr / 1 đ SHARE OPPO 64.1% 85.3 tr / 133.2 tr"
+      "TIẾN ĐỘ TARGET 9492000000.0% 94.9 tr / 1 đ SHARE OPPO 62.6% 94.9 tr / 151.6 tr"
     ],
     "headers": [
       "Shop / Nhân Sự",
@@ -33,9 +33,9 @@
     "teamTotals": [
       {
         "brand": "OPPO ĐT",
-        "revenueText": "85.3 tr",
-        "soText": "S.O: 7",
-        "soCount": 7,
+        "revenueText": "94.9 tr",
+        "soText": "S.O: 8",
+        "soCount": 8,
         "isOppoLower": false
       },
       {
@@ -47,9 +47,9 @@
       },
       {
         "brand": "ĐT + IOT",
-        "revenueText": "85.3 tr",
-        "soText": "S.O: 7",
-        "soCount": 7,
+        "revenueText": "94.9 tr",
+        "soText": "S.O: 8",
+        "soCount": 8,
         "isOppoLower": false
       },
       {
@@ -82,9 +82,9 @@
       },
       {
         "brand": "Realme",
-        "revenueText": "14.1 tr",
-        "soText": "S.O: 3",
-        "soCount": 3,
+        "revenueText": "22.9 tr",
+        "soText": "S.O: 4",
+        "soCount": 4,
         "isOppoLower": false
       },
       {
@@ -117,9 +117,9 @@
       },
       {
         "brand": "TỔNG HÃNG",
-        "revenueText": "133.2 tr",
-        "soText": "S.O: 13",
-        "soCount": 13,
+        "revenueText": "151.6 tr",
+        "soText": "S.O: 15",
+        "soCount": 15,
         "isOppoLower": false
       }
     ],
@@ -128,7 +128,7 @@
     "weakShops": []
   },
   "baoSo": {
-    "progressText": "Tiến độ: 2/11 PGs đã gửi báo cáo. Còn 9 PGs chưa báo số— Cần Sale nhắc nhở gấp!",
+    "progressText": "Tiến độ: 3/11 PGs đã gửi báo cáo. Còn 8 PGs chưa báo số— Cần Sale nhắc nhở gấp!",
     "unreportedPGs": [
       {
         "name": "LA THỊ THÙY TRANG",
@@ -137,10 +137,6 @@
       {
         "name": "NGUYỄN THỊ NGỌC KHÁNH",
         "shop": "TGDĐ - 7303 - ĐMS_DTH_HNG - Thường Thới Tiền"
-      },
-      {
-        "name": "NGUYỄN THỊ TRƯỜNG AN",
-        "shop": "TGDĐ - 1311 - ĐML_DTH_HNG - An Thạnh"
       },
       {
         "name": "VÕ HOÀNG PHƯƠNG LINH",
@@ -179,11 +175,10 @@
       "TGDĐ - 7597 - ĐMS_DTH_TNO - Phú Thành A (0 PG)",
       "TGDĐ - 9297 - ĐMS_DTH_THO - Tân Hộ Cơ (0 PG)"
     ],
-    "reportedShopsCount": 1,
+    "reportedShopsCount": 2,
     "unreportedShopsFromDropdown": [
       "○ [CHƯA BÁO] [TGDD · Focus] TGDĐ - 9255 - TGD_DTH_TNO - An Long — 1 PGs (LA THỊ THÙY TRANG)",
       "○ [CHƯA BÁO] [TGDD · FF] TGDĐ - 7303 - ĐMS_DTH_HNG - Thường Thới Tiền — 1 PGs (NGUYỄN THỊ NGỌC KHÁNH)",
-      "○ [CHƯA BÁO] [ĐMX · Focus] TGDĐ - 1311 - ĐML_DTH_HNG - An Thạnh — 1 PGs (NGUYỄN THỊ TRƯỜNG AN)",
       "○ [CHƯA BÁO] [VTS · Normal] Viettel - DTP20, X, 02 Hùng Vương, Hồng Ngự — 1 PGs (VÕ HOÀNG PHƯƠNG LINH)",
       "○ [CHƯA BÁO] [TGDD · Focus] TGDĐ - 1073 - TGD_DTH_THO - 50 Nguyễn Huệ — 2 PGs (PHẠM THỊ NHƯ Ý, ĐẶNG NHƯ Ý)",
       "○ [CHƯA BÁO] [ĐMX · FF] TGDĐ - 2537 - ĐML_DTH_THO - 74 Nguyễn Huệ — 1 PGs (NGUYỄN VĂN VŨ LUÂN)",
@@ -202,18 +197,20 @@
     ],
     "heroModels": {
       "a7Pro": {
-        "qty": 2,
-        "revTr": 27,
+        "qty": 1,
+        "revTr": 13.5,
         "details": [
-          "A7pro (2) - TGDĐ - 677 - TGD_DTH_HNG - Hùng Vương (Hồng Ngự)"
+          "A7pro8-128 (1) - TGDĐ - 677 - TGD_DTH_HNG - Hùng Vương (Hồng Ngự)"
         ]
       },
       "reno16": {
-        "qty": 0,
-        "revTr": 0,
-        "details": []
+        "qty": 1,
+        "revTr": 16,
+        "details": [
+          "Reno16F 8-256 (1) - TGDĐ - 1311 - ĐML_DTH_HNG - An Thạnh"
+        ]
       }
     }
   },
-  "aiAnalysis": "• Doanh thu OPPO ngày 13/12/2026 đạt 85.330.000 đ với 7 máy bán ra (S.O: 7), hoàn toàn từ điện thoại và chưa có doanh thu từ IOT.\n• OPPO tiếp tục giữ vững vị thế dẫn đầu thị trường với Share OPPO đạt 64.1% trên tổng doanh thu toàn thị trường (133.2 tr), trong khi Samsung đứng thứ hai với 20.8 tr (S.O: 2).\n• Cần lưu ý đẩy mạnh thêm mảng IOT (X2/X4) trong ngày mai vì doanh thu và số lượng bán hiện tại đang là 0."
+  "aiAnalysis": "• Doanh thu OPPO ngày 13/12/2026 đạt 94,9 triệu đồng với 8 máy bán ra (S.O: 8), mảng IOT chưa phát sinh doanh thu.\n• OPPO dẫn đầu thị trường với thị phần doanh thu (Share OPPO) chiếm 62,6% trên tổng doanh thu toàn thị trường 151,6 triệu đồng.\n• Các hãng cạnh tranh trong ngày gồm Realme (22,9 triệu đồng / 4 máy), Samsung (20,8 triệu đồng / 2 máy) và Xiaomi (13 triệu đồng / 1 máy).\n• Cần chú ý đẩy mạnh thêm mảng IOT (X2/X4) và duy trì số bán điện thoại tốt cho ngày mai."
 }
