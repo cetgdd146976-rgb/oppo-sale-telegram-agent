@@ -1,7 +1,7 @@
 {
   "agent": "Agent Tồn Kho",
-  "updatedAt": "06:33 13/12/2026",
-  "updatedAtIso": "2026-12-12T23:33:05.281Z",
+  "updatedAt": "07:57 13/12/2026",
+  "updatedAtIso": "2026-12-13T00:57:03.290Z",
   "fromDate": "2026-12-06",
   "toDate": "2026-12-13",
   "totals": {
@@ -234,46 +234,52 @@
   ],
   "topModelsInStock": [
     {
-      "model": "A6c 4GB+64GB",
-      "totalQty": 67,
+      "model": "A7 Pro 5G 8GB+128GB",
+      "totalQty": 56,
       "storeCount": 10,
-      "colorBreakdown": "Tím: 19, Nâu: 48"
+      "colorBreakdown": "Xanh: 22, Titan: 34"
     },
     {
-      "model": "A7 Pro 5G 8GB+128GB",
-      "totalQty": 49,
+      "model": "A6c 4GB+64GB",
+      "totalQty": 55,
       "storeCount": 9,
-      "colorBreakdown": "Xanh: 23, Titan: 26"
+      "colorBreakdown": "Tím: 18, Nâu: 37"
     },
     {
       "model": "A6 6GB+128GB",
-      "totalQty": 31,
-      "storeCount": 7,
-      "colorBreakdown": "Xanh đậm: 9, Gold: 12, Hồng: 10"
-    },
-    {
-      "model": "A6c 4GB+128GB",
-      "totalQty": 29,
-      "storeCount": 5,
-      "colorBreakdown": "Nâu: 14, Tím: 15"
+      "totalQty": 25,
+      "storeCount": 6,
+      "colorBreakdown": "Xanh đậm: 8, Gold: 10, Hồng: 7"
     },
     {
       "model": "A6x 4GB+128GB",
-      "totalQty": 26,
-      "storeCount": 7,
-      "colorBreakdown": "Tím: 19, Titan tím: 7"
+      "totalQty": 25,
+      "storeCount": 6,
+      "colorBreakdown": "Tím: 19, Titan tím: 6"
+    },
+    {
+      "model": "A6c 4GB+128GB",
+      "totalQty": 21,
+      "storeCount": 4,
+      "colorBreakdown": "Nâu: 11, Tím: 10"
     },
     {
       "model": "A7 Pro 5G 6GB+256GB",
-      "totalQty": 17,
+      "totalQty": 14,
       "storeCount": 8,
-      "colorBreakdown": "Titan: 10, Xanh: 7"
+      "colorBreakdown": "Titan: 8, Xanh: 6"
     },
     {
       "model": "Reno16 F 5G 8GB+256GB",
-      "totalQty": 10,
-      "storeCount": 4,
-      "colorBreakdown": "Trắng: 10"
+      "totalQty": 9,
+      "storeCount": 3,
+      "colorBreakdown": "Trắng: 9"
+    },
+    {
+      "model": "A6x 6GB+256GB",
+      "totalQty": 5,
+      "storeCount": 3,
+      "colorBreakdown": "Titan tím: 5"
     },
     {
       "model": "A6t 4GB+128GB",
@@ -288,12 +294,6 @@
       "colorBreakdown": "Xanh: 2, Titan: 1"
     },
     {
-      "model": "A6x 6GB+256GB",
-      "totalQty": 3,
-      "storeCount": 1,
-      "colorBreakdown": "Titan tím: 3"
-    },
-    {
       "model": "Find X10 12GB+512GB",
       "totalQty": 1,
       "storeCount": 1,
@@ -304,12 +304,6 @@
       "totalQty": 1,
       "storeCount": 1,
       "colorBreakdown": "Xám titan: 1"
-    },
-    {
-      "model": "A6t 6GB+256GB",
-      "totalQty": 1,
-      "storeCount": 1,
-      "colorBreakdown": "Xanh: 1"
     }
   ],
   "topModelsInTransit": [
@@ -317,15 +311,8 @@
       "model": "A7 Pro 5G 8GB+128GB",
       "totalQty": 7,
       "storeCount": 2,
-      "storesList": "TGDĐ - 2537 - ĐML_DTH_THO - 74 Nguyễn Huệ | TGDĐ - 7273 - ĐMS_DTH_THO - Tân Phước (Chợ Giồng Găng)",
-      "colorBreakdown": "Xanh: 3, Titan: 4"
-    },
-    {
-      "model": "A7 Pro 5G 8GB+256GB",
-      "totalQty": 2,
-      "storeCount": 1,
-      "storesList": "TGDĐ - 2315 - ĐMM_DTH_TNO - An Long",
-      "colorBreakdown": "Titan: 2"
+      "storesList": "TGDĐ - 1311 - ĐML_DTH_HNG - An Thạnh | TGDĐ - 7273 - ĐMS_DTH_THO - Tân Phước (Chợ Giồng Găng)",
+      "colorBreakdown": "Titan: 3, Xanh: 4"
     }
   ],
   "fastSellingStores": [
@@ -418,7 +405,7 @@
       "estimatedDays": 62
     }
   ],
-  "aiAnalysis": "• Tổng quan: 20 siêu thị đang có tổng tồn kho 497 máy và 16 máy đang trên đường, với tốc độ kích hoạt trung bình 7 ngày qua là 10 máy/ngày.\n• Điểm nóng: Cửa hàng TGDĐ 677 Hùng Vương (Hồng Ngự) tồn kho cao nhất (108 máy, DOI 36), trong khi TGDĐ 12779 Thông Bình tồn kho rất thấp (3 máy, DOI 3) nhưng vẫn có tốc độ bán 1 máy/ngày cần ưu tiên bổ sung hàng.\n• Hàng về: Model A7 Pro 5G 8GB+128GB đang trên đường về nhiều nhất với tổng cộng 7 máy (hướng về siêu thị Nguyễn Huệ và Tân Phước).\n• Đề xuất hành động sáng nay: Sale tiến hành điều phối hoặc thúc đẩy bán hàng tại TGDĐ 677 Hùng Vương để giảm tồn, đồng thời gấp rút giục hàng về cho siêu thị Thông Bình tránh tình trạng đứt gãy nguồn hàng.",
+  "aiAnalysis": "• Tổng quan: 20 siêu thị đang có 497 máy tồn kho và 16 máy đang trên đường giao, với tốc độ bán trung bình 10 máy/7 ngày.\n• Cảnh báo tồn kho thấp & bán chạy: Siêu thị TGDĐ 12779 (Thông Bình) tồn rất thấp (3 máy) nhưng bán tốt (DOI = 3), cần ưu tiên bù hàng ngay; trong khi TGDĐ 677 (Hùng Vương, Hồng Ngự) tồn kho cao nhất (108 máy, DOI = 36).\n• Model tồn nhiều & chuẩn bị về: A7 Pro 5G (8GB+128GB) đứng đầu tồn kho với 56 máy (Xanh 22, Titan 34) và cũng là model đang trên đường về nhiều nhất với 7 máy.\n• Gợi ý hành động sáng nay: Sale tiến hành điều phối hoặc thúc đẩy bán hàng giải phóng tồn kho lớn tại TGDĐ 677 (Hùng Vương, Hồng Ngự) và lập tức tiếp hàng bổ sung cho TGDĐ 12779 (Thông Bình) trước khi hết hàng.",
   "sheetSynced": true,
   "sheetUrl": "https://docs.google.com/spreadsheets/d/15uI4WSki80SyUzbcO3ozGJBYL98lEh-NAe3_RkK6uVM/edit"
 }
