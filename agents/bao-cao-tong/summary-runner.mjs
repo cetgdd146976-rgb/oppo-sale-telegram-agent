@@ -25,13 +25,46 @@ function normalizeBrand(brandRaw = '') {
 }
 
 function classifySegment(row) {
-  if (row.isNoSell) return 'No Sell';
-  if (row.isIot) return 'IOT';
-  const p = row.unitPriceTr || 0;
+  const isNoSell = row.isNoSell || (Number(row.qty || 0) === 0 && Number(row.revenueTr || 0) === 0);
+  if (isNoSell) return 'No Sell';
+  const isIot =
+    row.isIot ||
+    /iot|tai nghe|đồng hồ|watch|buds|enco|pad|tablet|phụ kiện/i.test(`${row.brand} ${row.model}`);
+  if (isIot) return 'IOT';
+  const p = Number(row.unitPriceTr || 0);
   if (p < 5) return 'Dưới 5tr';
   if (p < 10) return '5 - 10tr';
   if (p <= 20) return '10 - 20tr';
   return 'Trên 20tr';
+}
+
+function prepareIncomingRows(rows = []) {
+  return rows.map((r) => {
+    const brand = normalizeBrand(r.brand);
+    const qty = Number(r.qty || 0);
+    const revenueTr = Number(Number(r.revenueTr || 0).toFixed(2));
+    const unitPriceTr = qty > 0 ? Number((revenueTr / qty).toFixed(2)) : 0;
+    const isNoSell = Boolean(r.isNoSell) || (qty === 0 && revenueTr === 0);
+    const isIot =
+      Boolean(r.isIot) ||
+      brand === 'IOT' ||
+      /iot|tai nghe|đồng hồ|watch|buds|enco|pad|tablet|phụ kiện/i.test(`${brand} ${r.model}`);
+    const normalized = {
+      date: r.date,
+      shop: r.shop || '',
+      channelGroup: r.channelGroup || '',
+      reporter: r.reporter || '',
+      brand,
+      model: r.model || '',
+      qty,
+      unitPriceTr,
+      revenueTr,
+      isNoSell,
+      isIot,
+    };
+    normalized.segment = r.segment || classifySegment(normalized);
+    return normalized;
+  });
 }
 
 function fmtMoneyTr(tr = 0) {
@@ -45,88 +78,187 @@ function fmtPct(part, total) {
   return `${((part / total) * 100).toFixed(1)}%`;
 }
 
-function aggregateMonthlyData(raw) {
-  const rows = raw.rows || [];
+/**
+ * Buoc 1: Day noi tiep lich su bao so vao Google Sheet "Data thang 12" (khong xoa du lieu cu)
+ * va doc toan bo du lieu da luu trong Sheet ve de lam nguon duy nhat lap bao cao!
+ */
+async function appendToSheetAndReadAll(incomingRows) {
+  const webhookUrl = (process.env.GOOGLE_SHEET_SUMMARY_WEBHOOK_URL || '').trim();
+  if (!webhookUrl) {
+    return { usedSheetAsSource: false, reason: 'Chưa cấu hình GOOGLE_SHEET_SUMMARY_WEBHOOK_URL', rows: incomingRows };
+  }
 
-  // 1. Luy ke toan thang theo hang (chi Dien Thoai) + IOT rieng
+  // Kiem tra xem Apps Script tren Sheet da cap nhat ban moi (co doGet tra ve JSON allRows) chua
+  const probeRes = await fetch(webhookUrl, { method: 'GET', redirect: 'follow' });
+  const probeText = await probeRes.text();
+  let probeJson = null;
+  try {
+    probeJson = JSON.parse(probeText);
+  } catch {}
+
+  if (!probeJson || !Array.isArray(probeJson.allRows)) {
+    console.warn(
+      '[Data thang 12] Sheet dang chay Apps Script ban cu -> tam dung kho GitHub archive de tranh xoa nham Sheet.'
+    );
+    return {
+      usedSheetAsSource: false,
+      needsScriptUpgrade: true,
+      reason: 'Cần dán bản Apps Script nối tiếp mới vào file Data tháng 12',
+      rows: incomingRows,
+    };
+  }
+
+  // Goi action append_and_read: chi ghi noi tiep dong moi, khong xoa dong cu, va nhan ve TOAN BO dong trong Sheet!
+  const postRes = await fetch(webhookUrl, {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({
+      action: 'append_and_read',
+      incomingRows,
+    }),
+    redirect: 'follow',
+  });
+
+  const postData = await postRes.json();
+  if (!postRes.ok || !postData.ok || !Array.isArray(postData.allRows)) {
+    throw new Error(`Loi append_and_read tren Data thang 12: ${JSON.stringify(postData).slice(0, 200)}`);
+  }
+
+  console.log(
+    `[Data thang 12] Da noi tiep +${postData.appended} dong moi -> Tong kho Sheet hien co: ${postData.totalStored} dong!`
+  );
+
+  return {
+    usedSheetAsSource: true,
+    appendedCount: postData.appended || 0,
+    totalStored: postData.totalStored || postData.allRows.length,
+    rows: prepareIncomingRows(postData.allRows),
+  };
+}
+
+async function writeSummaryTabsToSheet(summary, needsScriptUpgrade) {
+  const webhookUrl = (process.env.GOOGLE_SHEET_SUMMARY_WEBHOOK_URL || '').trim();
+  if (!webhookUrl) return { synced: false };
+
+  if (needsScriptUpgrade) {
+    // Tuong thich nguoc voi Apps Script cu cho den khi nguoi dung cap nhat script moi
+    const legacyPayload = {
+      updatedAt: summary.updatedAt,
+      periodLabel: summary.periodLabel,
+      mtd: summary.mtd,
+      seg1020: summary.seg1020,
+      rows: summary.rows,
+    };
+    const res = await fetch(webhookUrl, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify(legacyPayload),
+      redirect: 'follow',
+    });
+    return { synced: res.ok };
+  }
+
+  const res = await fetch(webhookUrl, {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({
+      action: 'write_summary',
+      updatedAt: summary.updatedAt,
+      periodLabel: summary.periodLabel,
+      mtd: summary.mtd,
+      seg1020: summary.seg1020,
+      heroModels: summary.heroModels,
+    }),
+    redirect: 'follow',
+  });
+  return { synced: res.ok };
+}
+
+/**
+ * Buoc 2: Tinh toan bao cao 100% tu du lieu da luu trong "Data thang 12" (khong doc tu trang bao cao web app)
+ * Gom dung 3 trong tam:
+ * 1) Luy ke thang so luong & doanh thu hien tai
+ * 2) Phan khuc 10 - 20 trieu
+ * 3) So may Reno 16 & OPPO A7 Pro
+ */
+function buildReportFromStoredRows({ rows, yearMonth, fallbackStartDate, fallbackEndDate }) {
+  // Chi loc cac dong thuoc thang hien tai (YYYY-MM)
+  const monthRows = rows.filter((r) => !r.date || r.date.startsWith(yearMonth));
+  const datesSet = new Set(monthRows.map((r) => r.date).filter(Boolean));
+  const savedDates = Array.from(datesSet).sort();
+  const startDate = savedDates[0] || fallbackStartDate;
+  const endDate = savedDates[savedDates.length - 1] || fallbackEndDate;
+
   const phoneBrandMap = new Map();
   let totalPhoneQty = 0;
   let totalPhoneRevTr = 0;
   let totalIotQty = 0;
   let totalIotRevTr = 0;
 
-  // 2. Phan khuc 10 trieu - 20 trieu (chi Dien Thoai)
   const seg1020BrandMap = new Map();
   let seg1020TotalQty = 0;
   let seg1020TotalRevTr = 0;
 
-  // Chi tiet OPPO trong phan khuc 10 - 20 trieu
+  // So may Reno 16 va OPPO A7 Pro toan thang (tinh tren toan bo du lieu da luu trong Data thang 12)
+  const heroModels = {
+    reno16: { qty: 0, revTr: 0, variants: {} },
+    a7Pro: { qty: 0, revTr: 0, variants: {} },
+  };
+
+  // Chi tiet OPPO rieng trong phan khuc 10-20tr
   const oppo1020 = {
-    a7Pro: { qty: 0, revTr: 0, models: {} },
-    reno16: { qty: 0, revTr: 0, models: {} },
-    otherOppo: { qty: 0, revTr: 0, models: {} },
+    a7Pro: { qty: 0, revTr: 0 },
+    reno16: { qty: 0, revTr: 0 },
+    otherOppo: { qty: 0, revTr: 0 },
   };
 
-  // Tong toan bo A7 Pro & Reno 16 cua OPPO (moi muc gia, de doi chieu neu co lech gia)
-  const oppoHeroAllPrices = {
-    a7ProQty: 0,
-    reno16Qty: 0,
-  };
-
-  const enrichedRows = [];
-
-  for (const r of rows) {
-    const brand = normalizeBrand(r.brand);
-    const segment = classifySegment(r);
-
-    enrichedRows.push({
-      ...r,
-      brand,
-      segment,
-    });
-
+  for (const r of monthRows) {
     if (r.isNoSell || r.qty <= 0) continue;
 
-    if (r.isIot || brand === 'IOT') {
+    if (r.isIot || r.brand === 'IOT') {
       totalIotQty += r.qty;
       totalIotRevTr += r.revenueTr;
       continue;
     }
 
-    // Dien thoai toan thang
+    // 1. Luy ke thang toan bo Dien Thoai
     totalPhoneQty += r.qty;
     totalPhoneRevTr += r.revenueTr;
-    const prevBrand = phoneBrandMap.get(brand) || { brand, qty: 0, revTr: 0 };
+    const prevBrand = phoneBrandMap.get(r.brand) || { brand: r.brand, qty: 0, revTr: 0 };
     prevBrand.qty += r.qty;
     prevBrand.revTr += r.revenueTr;
-    phoneBrandMap.set(brand, prevBrand);
+    phoneBrandMap.set(r.brand, prevBrand);
 
-    // Kiem tra 2 model chu luc cua OPPO
-    const isOppo = brand === 'OPPO';
-    const isA7Pro = isOppo && /a7\s*pro/i.test(r.model);
+    // 2. Dem chinh xac so may Reno 16 & OPPO A7 Pro
+    const isOppo = r.brand === 'OPPO';
     const isReno16 = isOppo && /reno\s*16/i.test(r.model);
-    if (isA7Pro) oppoHeroAllPrices.a7ProQty += r.qty;
-    if (isReno16) oppoHeroAllPrices.reno16Qty += r.qty;
+    const isA7Pro = isOppo && /a7\s*pro/i.test(r.model);
 
-    // Phan khuc 10 trieu - 20 trieu (10 <= unitPriceTr <= 20)
+    if (isReno16) {
+      heroModels.reno16.qty += r.qty;
+      heroModels.reno16.revTr += r.revenueTr;
+      heroModels.reno16.variants[r.model] = (heroModels.reno16.variants[r.model] || 0) + r.qty;
+    }
+    if (isA7Pro) {
+      heroModels.a7Pro.qty += r.qty;
+      heroModels.a7Pro.revTr += r.revenueTr;
+      heroModels.a7Pro.variants[r.model] = (heroModels.a7Pro.variants[r.model] || 0) + r.qty;
+    }
+
+    // 3. Phan khuc 10 - 20 trieu (10 <= unitPriceTr <= 20)
     if (r.unitPriceTr >= 10 && r.unitPriceTr <= 20) {
       seg1020TotalQty += r.qty;
       seg1020TotalRevTr += r.revenueTr;
 
-      const prevSeg = seg1020BrandMap.get(brand) || { brand, qty: 0, revTr: 0 };
+      const prevSeg = seg1020BrandMap.get(r.brand) || { brand: r.brand, qty: 0, revTr: 0 };
       prevSeg.qty += r.qty;
       prevSeg.revTr += r.revenueTr;
-      seg1020BrandMap.set(brand, prevSeg);
+      seg1020BrandMap.set(r.brand, prevSeg);
 
       if (isOppo) {
-        const bucket = isA7Pro
-          ? oppo1020.a7Pro
-          : isReno16
-          ? oppo1020.reno16
-          : oppo1020.otherOppo;
+        const bucket = isA7Pro ? oppo1020.a7Pro : isReno16 ? oppo1020.reno16 : oppo1020.otherOppo;
         bucket.qty += r.qty;
         bucket.revTr += r.revenueTr;
-        bucket.models[r.model] = (bucket.models[r.model] || 0) + r.qty;
       }
     }
   }
@@ -173,9 +305,11 @@ function aggregateMonthlyData(raw) {
 
   return {
     updatedAt: getVietnamTimestamp(),
-    startDate: raw.startDate,
-    endDate: raw.endDate,
-    totalRows: enrichedRows.length,
+    startDate,
+    endDate,
+    periodLabel: `${formatDateVN(startDate)} → ${formatDateVN(endDate)}`,
+    savedDates,
+    totalRows: monthRows.length,
     mtd: {
       totalPhoneQty,
       totalPhoneRevTr: Number(totalPhoneRevTr.toFixed(2)),
@@ -185,6 +319,7 @@ function aggregateMonthlyData(raw) {
       totalIotRevText: fmtMoneyTr(totalIotRevTr),
       oppoPhone: oppoMtd,
       oppoTotalWithIotQty: oppoMtd.qty + totalIotQty,
+      oppoTotalWithIotRevTr: Number((oppoMtd.revTr + totalIotRevTr).toFixed(2)),
       oppoTotalWithIotRevText: fmtMoneyTr(oppoMtd.revTr + totalIotRevTr),
       brands: mtdBrands,
     },
@@ -198,25 +333,35 @@ function aggregateMonthlyData(raw) {
           qty: oppo1020.a7Pro.qty,
           revTr: Number(oppo1020.a7Pro.revTr.toFixed(2)),
           revText: fmtMoneyTr(oppo1020.a7Pro.revTr),
-          models: oppo1020.a7Pro.models,
         },
         reno16: {
           qty: oppo1020.reno16.qty,
           revTr: Number(oppo1020.reno16.revTr.toFixed(2)),
           revText: fmtMoneyTr(oppo1020.reno16.revTr),
-          models: oppo1020.reno16.models,
         },
         otherOppo: {
           qty: oppo1020.otherOppo.qty,
           revTr: Number(oppo1020.otherOppo.revTr.toFixed(2)),
           revText: fmtMoneyTr(oppo1020.otherOppo.revTr),
-          models: oppo1020.otherOppo.models,
         },
       },
-      oppoHeroAllPrices,
       brands: seg1020Brands,
     },
-    rows: enrichedRows,
+    heroModels: {
+      reno16: {
+        qty: heroModels.reno16.qty,
+        revTr: Number(heroModels.reno16.revTr.toFixed(2)),
+        revText: fmtMoneyTr(heroModels.reno16.revTr),
+        variants: heroModels.reno16.variants,
+      },
+      a7Pro: {
+        qty: heroModels.a7Pro.qty,
+        revTr: Number(heroModels.a7Pro.revTr.toFixed(2)),
+        revText: fmtMoneyTr(heroModels.a7Pro.revTr),
+        variants: heroModels.a7Pro.variants,
+      },
+    },
+    rows: monthRows,
   };
 }
 
@@ -228,21 +373,29 @@ async function generateSummaryAnalysis(summary) {
   const model = process.env.GEMINI_MODEL || 'gemini-3.5-flash-lite';
 
   const prompt = `Bạn là Agent Báo Cáo Tổng hỗ trợ Sale OPPO Đồng Tháp.
-Dưới đây là số liệu LŨY KẾ THÁNG thực tế từ ngày ${summary.startDate} đến ${summary.endDate}:
+Dữ liệu được tổng hợp trực tiếp từ kho lưu trữ nối tiếp "Data tháng 12" (${summary.periodLabel}, tổng ${summary.savedDates.length} ngày đã lưu):
 ${JSON.stringify(
   {
-    mtd: summary.mtd,
-    seg1020: summary.seg1020,
+    luyKeThangHienTai: {
+      oppoDienThoai: summary.mtd.oppoPhone,
+      oppoTongKemIot: {
+        qty: summary.mtd.oppoTotalWithIotQty,
+        revText: summary.mtd.oppoTotalWithIotRevText,
+      },
+      cacHang: summary.mtd.brands,
+    },
+    phanKhuc10_20tr: summary.seg1020,
+    modelChuLucToanThang: summary.heroModels,
   },
   null,
   2
 )}
 
-Hãy viết 4-5 gạch đầu dòng ĐÁNH GIÁ SẮC BÉN (tiếng Việt ngắn gọn, KHÔNG bịa thêm số):
-1. Đánh giá tổng thể vị thế OPPO toàn tháng (số lượng & doanh thu so với các đối thủ lớn nhất).
-2. Đánh giá riêng phân khúc 10–20 triệu: OPPO đang đứng thứ mấy, thị phần ra sao, đóng góp của A7 Pro và Reno 16.
-3. Đối thủ nào đang mạnh nhất ở phân khúc 10–20 triệu cần lưu ý.
-4. Gợi ý 1-2 hành động cụ thể cho team đẩy mạnh phân khúc 10–20 triệu (A7 Pro & Reno 16).
+Hãy viết 4 gạch đầu dòng TÓM TẮT NGẮN GỌN, SẮC BÉN (tiếng Việt, KHÔNG bịa thêm số):
+1. Lũy kế tháng hiện tại: số lượng máy & doanh thu OPPO và vị thế so với đối thủ.
+2. Phân khúc 10–20 triệu: số lượng máy & thị phần OPPO so với các hãng cạnh tranh chính.
+3. Kết quả 2 model chủ lực Reno 16 và OPPO A7 Pro hiện tại.
+4. Gợi ý 1 hành động trọng tâm để đẩy mạnh phân khúc 10–20tr.
 Chỉ dùng dấu gạch đầu dòng "• " và văn bản thuần.`;
 
   try {
@@ -254,186 +407,99 @@ Chỉ dùng dấu gạch đầu dòng "• " và văn bản thuần.`;
   }
 }
 
-async function pushSummaryToGoogleSheet(summary) {
-  const webhookUrl = (process.env.GOOGLE_SHEET_SUMMARY_WEBHOOK_URL || '').trim();
-  if (!webhookUrl) {
-    console.warn('[Sheet Summary] Chua cau hinh GOOGLE_SHEET_SUMMARY_WEBHOOK_URL -> bo qua do Sheet.');
-    return { synced: false, reason: 'Chưa cấu hình GOOGLE_SHEET_SUMMARY_WEBHOOK_URL' };
-  }
-
-  const payload = {
-    updatedAt: summary.updatedAt,
-    periodLabel: `${formatDateVN(summary.startDate)} → ${formatDateVN(summary.endDate)}`,
-    mtd: summary.mtd,
-    seg1020: summary.seg1020,
-    rows: summary.rows.map((r) => ({
-      date: r.date,
-      shop: r.shop,
-      channelGroup: r.channelGroup,
-      reporter: r.reporter,
-      brand: r.brand,
-      model: r.model,
-      qty: r.qty,
-      unitPriceTr: r.unitPriceTr,
-      revenueTr: r.revenueTr,
-      revenueText: r.revenueText,
-      segment: r.segment,
-    })),
-  };
-
-  const res = await fetch(webhookUrl, {
-    method: 'POST',
-    headers: { 'Content-Type': 'application/json' },
-    body: JSON.stringify(payload),
-    redirect: 'follow',
-  });
-
-  const text = await res.text();
-  if (!res.ok) {
-    throw new Error(`Google Sheet Summary Webhook loi (${res.status}): ${text.slice(0, 200)}`);
-  }
-  console.log('[Sheet Summary] Da do du lieu len Google Sheet thanh cong:', text.slice(0, 200));
-  return { synced: true };
-}
-
-function buildTelegramReport(summary, aiAnalysis, sheetStatus) {
-  const sheetUrl = process.env.GOOGLE_SHEET_SUMMARY_URL || DEFAULT_SUMMARY_SHEET_URL;
-  const periodStr = `${formatDateVN(summary.startDate)} → ${formatDateVN(summary.endDate)}`;
-
-  // 1. Bang MTD tat ca cac hang
-  const mtdLines = summary.mtd.brands
-    .map((b) => {
-      const icon = b.brand === 'OPPO' ? '🟢' : '▪️';
-      return `${icon} <b>${escapeHtml(b.brand)}</b>: <b>${b.qty} máy</b> (${b.qtyShare}) | <b>${escapeHtml(
-        b.revText
-      )}</b> (${b.revShare})`;
-    })
-    .join('\n');
-
-  // 2. Bang phan khuc 10 - 20 trieu
-  const segLines =
-    summary.seg1020.brands.length > 0
-      ? summary.seg1020.brands
-          .map((b, i) => {
-            const icon = b.brand === 'OPPO' ? '🟢' : i === 0 ? '🏆' : '▪️';
-            return `${icon} <b>${escapeHtml(b.brand)}</b>: <b>${b.qty} máy</b> (Thị phần SL: <b>${
-              b.qtyShare
-            }</b>) | ${escapeHtml(b.revText)} (${b.revShare})`;
-          })
-          .join('\n')
-      : '  <i>(Chưa có máy nào trong phân khúc 10–20 triệu)</i>';
-
-  const { a7Pro, reno16, otherOppo } = summary.seg1020.oppoBreakdown;
-  const { a7ProQty, reno16Qty } = summary.seg1020.oppoHeroAllPrices;
-  const extraPriceNote =
-    a7ProQty !== a7Pro.qty || reno16Qty !== reno16.qty
-      ? `\n  <i>(Ghi chú tổng mọi tầm giá: A7 Pro = ${a7ProQty} máy, Reno 16 = ${reno16Qty} máy)</i>`
-      : '';
-
-  const sheetNote = sheetStatus.synced
-    ? `✅ Đã tổng hợp ${summary.totalRows} dòng team đã báo lên Google Sheet!`
-    : `⚠️ Chưa đổ Sheet (${escapeHtml(sheetStatus.reason || 'kiểm tra lại URL')})`;
-
-  return [
-    `📊 <b>[AGENT BÁO CÁO TỔNG] LŨY KẾ THÁNG &amp; PHÂN KHÚC 10–20 TRIỆU</b>`,
-    `📅 Giai đoạn: <b>${escapeHtml(periodStr)}</b> · ⏱ Cập nhật: ${escapeHtml(summary.updatedAt)}`,
-    '',
-    `🏆 <b>1. LŨY KẾ TOÀN THÁNG (01 → NGÀY -1):</b>`,
-    `• <b>OPPO ĐT:</b> <b>${summary.mtd.oppoPhone.qty} máy</b> (${summary.mtd.oppoPhone.qtyShare}) | <b>${escapeHtml(
-      summary.mtd.oppoPhone.revText
-    )}</b> (${summary.mtd.oppoPhone.revShare})`,
-    `• <b>IOT (X2/X4):</b> ${summary.mtd.totalIotQty} SP | ${escapeHtml(summary.mtd.totalIotRevText)} → <b>Tổng OPPO ĐT+IOT: ${
-      summary.mtd.oppoTotalWithIotQty
-    } | ${escapeHtml(summary.mtd.oppoTotalWithIotRevText)}</b>`,
-    `• <b>Tổng toàn hãng (ĐT):</b> ${summary.mtd.totalPhoneQty} máy | ${escapeHtml(summary.mtd.totalPhoneRevText)}`,
-    '',
-    `📋 <b>So sánh các hãng (Lũy kế tháng):</b>`,
-    mtdLines || '<i>(Chưa có dữ liệu)</i>',
-    '',
-    `💎 <b>2. PHÂN KHÚC 10 TRIỆU – 20 TRIỆU:</b>`,
-    `• <b>Tổng phân khúc 10–20tr:</b> <b>${summary.seg1020.totalQty} máy</b> | ${escapeHtml(
-      summary.seg1020.totalRevText
-    )}`,
-    `• <b>OPPO phân khúc 10–20tr:</b> <b>${summary.seg1020.oppo.qty} máy</b> (Thị phần: <b>${
-      summary.seg1020.oppo.qtyShare
-    }</b>) | ${escapeHtml(summary.seg1020.oppo.revText)}`,
-    `  ├ <b>A7 Pro:</b> <b>${a7Pro.qty} máy</b> (${escapeHtml(a7Pro.revText)})`,
-    `  ├ <b>Reno 16:</b> <b>${reno16.qty} máy</b> (${escapeHtml(reno16.revText)})`,
-    `  └ <b>OPPO khác (10–20tr):</b> ${otherOppo.qty} máy (${escapeHtml(otherOppo.revText)})${extraPriceNote}`,
-    '',
-    `⚔️ <b>So sánh các hãng (Phân khúc 10–20 triệu):</b>`,
-    segLines,
-    '',
-    aiAnalysis ? `🤖 <b>Đánh giá &amp; Đề xuất:</b>\n${escapeHtml(aiAnalysis)}` : '',
-    '',
-    `📑 <b>Google Sheet Data tháng 12:</b> ${sheetNote}`,
-    `👉 <a href="${escapeHtml(sheetUrl)}">Mở Google Sheet: Data tháng 12</a>`,
-  ]
-    .filter(Boolean)
-    .join('\n');
-}
-
 async function main() {
   const args = process.argv.slice(2);
   const dateArg = args.find((a) => a.startsWith('--end-date='))?.split('=')[1];
-  const endDate = dateArg || getVietnamDate(-1);
-
-  console.log(`[Agent Bao Cao Tong] Bat dau chay luy ke 01 -> ${endDate}...`);
-  const raw = await fetchMonthlySubmissions({ endDate });
-
-  // Gop voi kho luu tru vinh vien data/monthly/YYYY-MM.json de khong bao gio mat ngay cu khi app xoa
+  // Mac dinh thu thap den ngay HIEN TAI (hom nay) de co Luy ke thang so luong & doanh thu hien tai
+  const endDate = dateArg || getVietnamDate(0);
   const yearMonth = endDate.slice(0, 7);
-  const archived = mergeAndSaveMonthlyArchive({
+
+  console.log(`[Agent Bao Cao Tong] Buoc 1: Thu thap Lich su bao so tren web den ${endDate}...`);
+  const scraped = await fetchMonthlySubmissions({ endDate });
+
+  // Gop voi kho GitHub backup (de dam bao nhung ngay da luu truoc do luon duoc day du len Data thang 12)
+  const localArchived = mergeAndSaveMonthlyArchive({
     yearMonth,
-    scrapedRows: raw.rows,
-    startDate: raw.startDate,
-    endDate: raw.endDate,
+    scrapedRows: scraped.rows,
+    startDate: `${yearMonth}-01`,
+    endDate,
+  });
+  const preparedIncoming = prepareIncomingRows(localArchived.rows);
+
+  console.log(`[Agent Bao Cao Tong] Buoc 2: Luu noi tiep vao "Data thang 12" & doc toan bo du lieu Sheet ve...`);
+  const sheetStore = await appendToSheetAndReadAll(preparedIncoming);
+
+  // Dong bo nguoc lai kho GitHub backup tu du lieu day du cua Data thang 12 (phong truong hop nguoi dung dan bu ngay cu tren Sheet!)
+  if (sheetStore.usedSheetAsSource && sheetStore.rows.length > 0) {
+    mergeAndSaveMonthlyArchive({
+      yearMonth,
+      scrapedRows: sheetStore.rows,
+      startDate: `${yearMonth}-01`,
+      endDate,
+    });
+  }
+
+  console.log(`[Agent Bao Cao Tong] Buoc 3: Lap bao cao truc tiep tu du lieu da luu trong "Data thang 12"...`);
+  const summary = buildReportFromStoredRows({
+    rows: sheetStore.rows,
+    yearMonth,
+    fallbackStartDate: `${yearMonth}-01`,
+    fallbackEndDate: endDate,
   });
 
-  const summary = aggregateMonthlyData({
-    ...raw,
-    rows: archived.rows,
-  });
-
-  const [aiAnalysis, sheetStatus] = await Promise.all([
+  const [aiAnalysis, summaryTabStatus] = await Promise.all([
     generateSummaryAnalysis(summary),
-    pushSummaryToGoogleSheet(summary).catch((err) => {
-      console.error('[Sheet Summary] Loi do Sheet:', err.message);
-      return { synced: false, reason: err.message };
+    writeSummaryTabsToSheet(summary, sheetStore.needsScriptUpgrade).catch((err) => {
+      console.error('[Data thang 12] Loi ghi tab tom tat:', err.message);
+      return { synced: false };
     }),
   ]);
 
   saveDashboardJson('bao-cao-tong.json', {
     agent: 'Agent Báo Cáo Tổng',
+    sourceOfTruth: sheetStore.usedSheetAsSource
+      ? 'Google Sheet "Data tháng 12" (Lưu nối tiếp, không xóa)'
+      : 'Kho lưu trữ nối tiếp (chờ nâng cấp Apps Script trên Data tháng 12)',
+    usedSheetAsSource: sheetStore.usedSheetAsSource,
+    appendedToday: sheetStore.appendedCount ?? 0,
     updatedAt: summary.updatedAt,
     updatedAtIso: new Date().toISOString(),
     startDate: summary.startDate,
     endDate: summary.endDate,
-    periodLabel: `${formatDateVN(summary.startDate)} → ${formatDateVN(summary.endDate)}`,
-    savedDates: archived.savedDates,
+    periodLabel: summary.periodLabel,
+    savedDates: summary.savedDates,
     totalRows: summary.totalRows,
     mtd: summary.mtd,
     seg1020: summary.seg1020,
+    heroModels: summary.heroModels,
     aiAnalysis,
-    sheetSynced: sheetStatus.synced,
+    sheetSynced: summaryTabStatus.synced,
     sheetUrl: process.env.GOOGLE_SHEET_SUMMARY_URL || DEFAULT_SUMMARY_SHEET_URL,
   });
 
   if (shouldSendTelegram()) {
-    const telegramHtml = buildTelegramReport(summary, aiAnalysis, sheetStatus);
-    await sendTelegramMessage(telegramHtml);
-    console.log('[Agent Bao Cao Tong] Da gui bao cao & do Sheet thanh cong!');
+    const msg = [
+      `📊 <b>[AGENT BÁO CÁO TỔNG] TỪ KHO "DATA THÁNG 12"</b>`,
+      `📅 Lũy kế: <b>${escapeHtml(summary.periodLabel)}</b> (${summary.savedDates.length} ngày · ${summary.totalRows} dòng)`,
+      '',
+      `1️⃣ <b>Lũy kế tháng hiện tại (OPPO):</b>`,
+      `• Điện thoại: <b>${summary.mtd.oppoPhone.qty} máy</b> | <b>${escapeHtml(summary.mtd.oppoPhone.revText)}</b> (Share SL: ${summary.mtd.oppoPhone.qtyShare} · DT: ${summary.mtd.oppoPhone.revShare})`,
+      `• Tổng kèm IOT: <b>${summary.mtd.oppoTotalWithIotQty} SP</b> | <b>${escapeHtml(summary.mtd.oppoTotalWithIotRevText)}</b>`,
+      '',
+      `2️⃣ <b>Phân khúc 10–20 triệu:</b>`,
+      `• OPPO: <b>${summary.seg1020.oppo.qty} / ${summary.seg1020.totalQty} máy</b> (Thị phần: <b>${summary.seg1020.oppo.qtyShare}</b>) | ${escapeHtml(summary.seg1020.oppo.revText)}`,
+      '',
+      `3️⃣ <b>Model chủ lực lũy kế tháng:</b>`,
+      `• <b>OPPO Reno 16:</b> <b>${summary.heroModels.reno16.qty} máy</b> (${escapeHtml(summary.heroModels.reno16.revText)})`,
+      `• <b>OPPO A7 Pro:</b> <b>${summary.heroModels.a7Pro.qty} máy</b> (${escapeHtml(summary.heroModels.a7Pro.revText)})`,
+    ].join('\n');
+    await sendTelegramMessage(msg);
   } else {
-    console.log('[Agent Bao Cao Tong] Da xuat Dashboard JSON (bo qua Telegram).');
+    console.log('[Agent Bao Cao Tong] Da cap nhat bao-cao-tong.json tu kho Data thang 12!');
   }
 }
 
-main().catch(async (err) => {
+main().catch((err) => {
   console.error('[Agent Bao Cao Tong] Loi:', err);
-  if (process.env.TELEGRAM_BOT_TOKEN && process.env.TELEGRAM_ALLOWED_CHAT_ID) {
-    await sendTelegramMessage(
-      `⚠️ <b>[AGENT BÁO CÁO TỔNG] Lỗi khi tổng hợp dữ liệu tháng:</b>\n<code>${escapeHtml(err.message)}</code>`
-    ).catch(() => {});
-  }
   process.exit(1);
 });

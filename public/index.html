@@ -787,12 +787,24 @@
         const el = document.getElementById('panel-bao-cao-tong');
         const d = STATE.data['bao-cao-tong'];
         if (!d) {
-          el.innerHTML = `<div class="card empty-state">Chưa có dữ liệu Lũy Kế Tháng. Bấm <b>🚀 CHẠY TOÀN BỘ BÁO CÁO</b> để tổng hợp từ ngày 01 → hôm qua!</div>`;
+          el.innerHTML = `<div class="card empty-state">Chưa có dữ liệu Lũy Kế Tháng. Bấm <b>🚀 CHẠY TOÀN BỘ BÁO CÁO</b> để lưu nối tiếp vào <b>Data tháng 12</b> và lập báo cáo!</div>`;
           return;
         }
         const mtd = d.mtd || {};
         const seg = d.seg1020 || {};
         const ob = seg.oppoBreakdown || {};
+        const hm = d.heroModels || {
+          reno16: ob.reno16 || { qty: 0, revText: '0 tr' },
+          a7Pro: ob.a7Pro || { qty: 0, revText: '0 tr' },
+        };
+
+        const sourceBadge = d.usedSheetAsSource
+          ? `<div class="card" style="border-color:rgba(16,185,129,0.45);padding:10px 14px;font-size:12.5px;margin-bottom:14px;">
+              ✅ <b>Nguồn lập báo cáo:</b> Đọc trực tiếp từ <b>Google Sheet "Data tháng 12"</b> (Lưu nối tiếp theo ngày, không xóa dữ liệu cũ · Hôm nay nối thêm <b>+${d.appendedToday || 0} dòng</b> · Tổng kho: <b>${d.totalRows || 0} dòng / ${(d.savedDates || []).length} ngày</b>)
+             </div>`
+          : `<div class="card" style="border-color:rgba(245,158,11,0.45);padding:10px 14px;font-size:12.5px;margin-bottom:14px;">
+              💾 <b>Nguồn lập báo cáo:</b> Kho lưu trữ nối tiếp (${d.totalRows || 0} dòng / ${(d.savedDates || []).length} ngày) — <i>Hãy dán bản Apps Script mới vào file Data tháng 12 để dùng trực tiếp Sheet làm kho gốc 2 chiều!</i>
+             </div>`;
 
         const segRows = (seg.brands || [])
           .map(
@@ -821,38 +833,41 @@
         el.innerHTML = `
           <div class="sec-header">
             <div>
-              <h2>💎 2. Lũy Kế Tháng &amp; Phân Khúc 10–20 Triệu (${esc(d.periodLabel)})</h2>
-              <div class="meta">Cập nhật: ${esc(d.updatedAt)} · Tổng ${d.totalRows || 0} dòng báo số của team${
-                d.savedDates?.length ? ` · 💾 Kho lưu vĩnh viễn: ${d.savedDates.length} ngày (${d.savedDates.map((x) => x.slice(8) + '/' + x.slice(5, 7)).join(', ')})` : ''
+              <h2>💎 2. Báo Cáo Tổng — Lũy Kế Tháng Hiện Tại (${esc(d.periodLabel)})</h2>
+              <div class="meta">Cập nhật: ${esc(d.updatedAt)}${
+                d.savedDates?.length ? ` · Các ngày đã nối tiếp: ${d.savedDates.map((x) => x.slice(8) + '/' + x.slice(5, 7)).join(', ')}` : ''
               }</div>
             </div>
             <div style="display:flex;gap:8px;flex-wrap:wrap">
-              <button class="btn btn-sm btn-run-all" onclick="triggerSingle('bao-cao-tong')">🔄 Cập nhật mục này</button>
-              <a class="btn btn-sm" href="${esc(d.sheetUrl || '#')}" target="_blank">📑 Mở Sheet Data tháng 12</a>
+              <button class="btn btn-sm btn-run-all" onclick="triggerSingle('bao-cao-tong')">🔄 Thu thập mới &amp; Lập báo cáo</button>
+              <a class="btn btn-sm" href="${esc(d.sheetUrl || '#')}" target="_blank">📑 Mở Kho Gốc: Data tháng 12</a>
             </div>
           </div>
 
+          ${sourceBadge}
+
           <div class="kpi-grid">
             <div class="kpi-card green">
-              <div class="kpi-label">OPPO ĐT Lũy Kế Tháng</div>
-              <div class="kpi-value">${mtd.oppoPhone?.qty || 0} máy</div>
-              <div class="kpi-sub">${esc(mtd.oppoPhone?.revText || '0 tr')} (Share SL: ${esc(mtd.oppoPhone?.qtyShare || '0%')} · DT: ${esc(mtd.oppoPhone?.revShare || '0%')})</div>
+              <div class="kpi-label">1. Lũy Kế Tháng Hiện Tại (OPPO)</div>
+              <div class="kpi-value">${mtd.oppoPhone?.qty || 0} máy · ${esc(mtd.oppoPhone?.revText || '0 tr')}</div>
+              <div class="kpi-sub">Share ĐT: ${esc(mtd.oppoPhone?.qtyShare || '0%')} SL / ${esc(mtd.oppoPhone?.revShare || '0%')} DT · Kèm IOT: <b>${mtd.oppoTotalWithIotQty || 0} SP (${esc(mtd.oppoTotalWithIotRevText || '0 tr')})</b></div>
             </div>
             <div class="kpi-card violet">
-              <div class="kpi-label">OPPO Phân Khúc 10–20tr</div>
+              <div class="kpi-label">2. Phân Khúc 10–20 Triệu</div>
               <div class="kpi-value">${seg.oppo?.qty || 0} / ${seg.totalQty || 0} máy</div>
-              <div class="kpi-sub">Thị phần 10–20tr: <b>${esc(seg.oppo?.qtyShare || '0%')}</b> (${esc(seg.oppo?.revText || '0 tr')})</div>
-            </div>
-            <div class="kpi-card amber">
-              <div class="kpi-label">OPPO A7 Pro (10–20tr)</div>
-              <div class="kpi-value">${ob.a7Pro?.qty || 0} máy</div>
-              <div class="kpi-sub">Doanh thu: ${esc(ob.a7Pro?.revText || '0 tr')}</div>
+              <div class="kpi-sub">Thị phần OPPO: <b>${esc(seg.oppo?.qtyShare || '0%')}</b> · Doanh thu: <b>${esc(seg.oppo?.revText || '0 tr')}</b></div>
             </div>
             <div class="kpi-card green">
-              <div class="kpi-label">OPPO Reno 16 (10–20tr)</div>
-              <div class="kpi-value">${ob.reno16?.qty || 0} máy</div>
-              <div class="kpi-sub">Doanh thu: ${esc(ob.reno16?.revText || '0 tr')}</div>
+              <div class="kpi-label">3. Số Máy OPPO Reno 16</div>
+              <div class="kpi-value">${hm.reno16?.qty || 0} máy</div>
+              <div class="kpi-sub">Doanh thu lũy kế: <b>${esc(hm.reno16?.revText || '0 tr')}</b></div>
             </div>
+            <div class="kpi-card amber">
+              <div class="kpi-label">4. Số Máy OPPO A7 Pro</div>
+              <div class="kpi-value">${hm.a7Pro?.qty || 0} máy</div>
+              <div class="kpi-sub">Doanh thu lũy kế: <b>${esc(hm.a7Pro?.revText || '0 tr')}</b></div>
+            </div>
+          </div>
           </div>
 
           ${d.aiAnalysis ? `<div class="ai-box"><h4>🤖 Đánh giá &amp; Đề xuất từ AI</h4>${esc(d.aiAnalysis)}</div>` : ''}
