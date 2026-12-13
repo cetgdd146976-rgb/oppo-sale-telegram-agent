@@ -1,7 +1,7 @@
 {
   "agent": "Agent Báo Cáo Tổng",
-  "updatedAt": "19:54 13/12/2026",
-  "updatedAtIso": "2026-12-13T12:54:06.765Z",
+  "updatedAt": "20:22 13/12/2026",
+  "updatedAtIso": "2026-12-13T13:23:03.200Z",
   "startDate": "2026-12-01",
   "endDate": "2026-12-12",
   "periodLabel": "01/12/2026 → 12/12/2026",
@@ -207,7 +207,7 @@
       }
     ]
   },
-  "aiAnalysis": "• Tổng thể MTD (01/12-12/12): OPPO dẫn đầu thị trường Đồng Tháp về số lượng (69 máy, chiếm 29.7%) và doanh thu (770.5 tr, chiếm 31.7%), vượt xa các đối thủ như Samsung (19.8% số lượng) và Apple (24.9% doanh thu).\n• Phân khúc 10–20 triệu: OPPO thống trị tuyệt đối với vị thế số 1, chiếm thị phần áp đảo 60.3% về số lượng (35 máy) và 61.6% về doanh thu (485.7 tr), đóng góp chủ lực từ bộ đôi Reno16 (16 máy) và A7 Pro (14 máy).\n• Đối thủ cần lưu ý ở phân khúc 10–20 triệu: Samsung đứng thứ hai với 17.2% số lượng (139.2 tr) và Xiaomi bám sát thứ ba với 15.5% số lượng (112.5 tr).\n• Hành động cho team: Tập trung đẩy mạnh trưng bày và tư vấn sâu vào các phiên bản bán chạy của Reno16 (như bản 8-256GB) và A7 Pro 5G để nới rộng khoảng cách với Samsung và Xiaomi.",
+  "aiAnalysis": "• Tổng thể MTD (01/12 - 12/12), OPPO dẫn đầu thị trường Đồng Tháp về cả số lượng (69 máy, chiếm 29.7%) và doanh thu (770.5 tr, chiếm 31.7%), vượt xa các đối thủ như Samsung (46 máy, 347.1 tr) và Apple (16 máy, 603.5 tr).\n• Tại phân khúc 10–20 triệu, OPPO áp đảo hoàn toàn với vị trí số 1, chiếm thị phần áp đảo 60.3% về lượng (35 máy) và 61.6% về doanh thu (485.7 tr), trong đó sức hút chính đến từ bộ đôi Reno16 (16 máy, 247.9 tr) và A7 Pro (14 máy, 187.8 tr).\n• Đối thủ đáng lưu ý nhất ở phân khúc 10–20 triệu là Samsung đứng thứ hai với 10 máy (139.2 tr, chiếm 17.2% thị phần) và Xiaomi sát nút đứng thứ ba với 9 máy (112.5 tr, chiếm 15.5% thị phần).\n• Team cần tập trung đẩy mạnh trưng bày và tư vấn sâu vào các dòng chiến lược Reno16 (đặc biệt các bản 8-256) và A7 Pro 5G để giữ vững đà thống trị phân khúc 10–20 triệu trước áp lực từ Samsung và Xiaomi.",
   "sheetSynced": true,
   "sheetUrl": "https://docs.google.com/spreadsheets/d/10XKDigsaA6tQavaau-aQeFiHv4trN0gKxPfhr5aH8a4/edit"
 }
