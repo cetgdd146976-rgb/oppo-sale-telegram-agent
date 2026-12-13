@@ -1,7 +1,7 @@
 {
   "agent": "Agent Báo Cáo Tổng",
-  "updatedAt": "20:22 13/12/2026",
-  "updatedAtIso": "2026-12-13T13:23:03.200Z",
+  "updatedAt": "20:58 13/12/2026",
+  "updatedAtIso": "2026-12-13T13:58:41.321Z",
   "startDate": "2026-12-01",
   "endDate": "2026-12-12",
   "periodLabel": "01/12/2026 → 12/12/2026",
@@ -207,7 +207,7 @@
       }
     ]
   },
-  "aiAnalysis": "• Tổng thể MTD (01/12 - 12/12), OPPO dẫn đầu thị trường Đồng Tháp về cả số lượng (69 máy, chiếm 29.7%) và doanh thu (770.5 tr, chiếm 31.7%), vượt xa các đối thủ như Samsung (46 máy, 347.1 tr) và Apple (16 máy, 603.5 tr).\n• Tại phân khúc 10–20 triệu, OPPO áp đảo hoàn toàn với vị trí số 1, chiếm thị phần áp đảo 60.3% về lượng (35 máy) và 61.6% về doanh thu (485.7 tr), trong đó sức hút chính đến từ bộ đôi Reno16 (16 máy, 247.9 tr) và A7 Pro (14 máy, 187.8 tr).\n• Đối thủ đáng lưu ý nhất ở phân khúc 10–20 triệu là Samsung đứng thứ hai với 10 máy (139.2 tr, chiếm 17.2% thị phần) và Xiaomi sát nút đứng thứ ba với 9 máy (112.5 tr, chiếm 15.5% thị phần).\n• Team cần tập trung đẩy mạnh trưng bày và tư vấn sâu vào các dòng chiến lược Reno16 (đặc biệt các bản 8-256) và A7 Pro 5G để giữ vững đà thống trị phân khúc 10–20 triệu trước áp lực từ Samsung và Xiaomi.",
+  "aiAnalysis": "• **Vị thế tổng thể MTD (01/12 - 12/12):** OPPO dẫn đầu toàn thị trường Đồng Tháp về số lượng (69 máy, chiếm 29.7%) và đứng thứ hai về doanh thu (770.5 tr, chiếm 31.7%), bám sát Apple (603.5 tr).\n• **Sức mạnh phân khúc 10–20 triệu:** OPPO thống trị tuyệt đối với vị thế số 1, áp đảo hoàn toàn khi chiếm 60.3% số lượng (35 máy) và 61.6% doanh thu (485.7 tr) của phân khúc.\n• **Đóng góp dòng máy 10–20 triệu:** Doanh thu phân khúc này được kéo chính bởi bộ đôi Reno16 (16 máy, 247.9 tr) và A7 Pro (14 máy, 187.8 tr), bên cạnh 5 máy A6.\n• **Đối thủ trọng điểm phân khúc 10–20 triệu:** Samsung đứng thứ hai (10 máy, 139.2 tr) và Xiaomi đứng thứ ba (9 máy, 112.5 tr), là hai đối thủ cần đặc biệt lưu ý bám đuổi thị phần.\n• **Hành động cho Sale:** Team cần tập trung dồn lực đẩy mạnh trưng bày và tư vấn chốt khách dòng Reno16 và A7 Pro để duy trì khoảng cách an toàn trước Samsung và Xiaomi.",
   "sheetSynced": true,
   "sheetUrl": "https://docs.google.com/spreadsheets/d/10XKDigsaA6tQavaau-aQeFiHv4trN0gKxPfhr5aH8a4/edit"
 }
