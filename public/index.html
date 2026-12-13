@@ -499,6 +499,19 @@
       }
 
       async function loadAllData() {
+        // Uu tien doc qua Netlify Backend API (khong can nhap token tren dien thoai!)
+        try {
+          const apiRes = await fetch(`/api/dashboard?action=data&t=${Date.now()}`);
+          if (apiRes.ok) {
+            const j = await apiRes.json();
+            if (j.ok && j.data) {
+              Object.entries(j.data).forEach(([k, v]) => { if (v) STATE.data[k] = v; });
+              renderAllPanels();
+              return;
+            }
+          }
+        } catch {}
+
         await Promise.all(
           Object.keys(STATE.data).map(async (key) => {
             const d = await loadJsonFile(key);
@@ -509,46 +522,72 @@
       }
 
       async function checkWorkflowStatuses() {
-        const token = localStorage.getItem('oppo_gh_token') || '';
-        if (!token) return;
         let anyRunning = false;
         const runningNames = [];
 
-        await Promise.all(
-          Object.entries(WORKFLOWS).map(async ([key, wf]) => {
-            try {
-              const res = await fetch(
-                `https://api.github.com/repos/${REPO}/actions/workflows/${wf.file}/runs?per_page=1`,
-                { headers: { Authorization: `Bearer ${token}`, Accept: 'application/vnd.github+json' } }
-              );
-              if (!res.ok) return;
-              const j = await res.json();
-              const run = j.workflow_runs?.[0];
-              if (!run) return;
-              const dot = document.getElementById(`dot-${key}`);
-              if (run.status === 'in_progress' || run.status === 'queued') {
-                STATE.status[key] = 'running';
-                if (dot) dot.className = 'dot running';
-                anyRunning = true;
-                runningNames.push(wf.label);
-              } else if (run.conclusion === 'success') {
+        // Thu lay trang thai qua Netlify Backend API truoc
+        let usedBackend = false;
+        try {
+          const apiRes = await fetch(`/api/dashboard?action=status&t=${Date.now()}`);
+          if (apiRes.ok) {
+            const j = await apiRes.json();
+            if (j.ok && j.statuses) {
+              usedBackend = true;
+              for (const [key, st] of Object.entries(j.statuses)) {
+                const dot = document.getElementById(`dot-${key}`);
                 const wasRunning = STATE.status[key] === 'running';
-                STATE.status[key] = 'ok';
-                if (dot) dot.className = 'dot ok';
-                if (wasRunning) {
-                  const fresh = await loadJsonFile(key);
-                  if (fresh) {
-                    STATE.data[key] = fresh;
-                    renderAllPanels();
-                  }
+                STATE.status[key] = st;
+                if (dot) dot.className = `dot ${st === 'idle' ? '' : st}`;
+                if (st === 'running') {
+                  anyRunning = true;
+                  runningNames.push(WORKFLOWS[key].label);
+                } else if (wasRunning && st === 'ok') {
+                  await loadAllData();
                 }
-              } else {
-                STATE.status[key] = 'fail';
-                if (dot) dot.className = 'dot fail';
               }
-            } catch {}
-          })
-        );
+            }
+          }
+        } catch {}
+
+        if (!usedBackend) {
+          const token = localStorage.getItem('oppo_gh_token') || '';
+          if (!token) return;
+          await Promise.all(
+            Object.entries(WORKFLOWS).map(async ([key, wf]) => {
+              try {
+                const res = await fetch(
+                  `https://api.github.com/repos/${REPO}/actions/workflows/${wf.file}/runs?per_page=1`,
+                  { headers: { Authorization: `Bearer ${token}`, Accept: 'application/vnd.github+json' } }
+                );
+                if (!res.ok) return;
+                const j = await res.json();
+                const run = j.workflow_runs?.[0];
+                if (!run) return;
+                const dot = document.getElementById(`dot-${key}`);
+                if (run.status === 'in_progress' || run.status === 'queued') {
+                  STATE.status[key] = 'running';
+                  if (dot) dot.className = 'dot running';
+                  anyRunning = true;
+                  runningNames.push(wf.label);
+                } else if (run.conclusion === 'success') {
+                  const wasRunning = STATE.status[key] === 'running';
+                  STATE.status[key] = 'ok';
+                  if (dot) dot.className = 'dot ok';
+                  if (wasRunning) {
+                    const fresh = await loadJsonFile(key);
+                    if (fresh) {
+                      STATE.data[key] = fresh;
+                      renderAllPanels();
+                    }
+                  }
+                } else {
+                  STATE.status[key] = 'fail';
+                  if (dot) dot.className = 'dot fail';
+                }
+              } catch {}
+            })
+          );
+        }
 
         const banner = document.getElementById('runBanner');
         if (anyRunning) {
@@ -561,11 +600,6 @@
       }
 
       window.triggerSingle = async (key) => {
-        const token = localStorage.getItem('oppo_gh_token') || '';
-        if (!token) {
-          document.getElementById('ghModal').classList.add('open');
-          return;
-        }
         const wf = WORKFLOWS[key];
         STATE.status[key] = 'running';
         const dot = document.getElementById(`dot-${key}`);
@@ -573,6 +607,26 @@
         document.getElementById('runBanner').classList.add('show');
         document.getElementById('runBannerText').textContent = `⚡ Đang kích hoạt ${wf.label}...`;
 
+        // 1. Uu tien goi qua Netlify Backend API (chay duoc ngay tren moi dien thoai khong can nhap token!)
+        try {
+          const apiRes = await fetch('/api/dashboard', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ agent: key }),
+          });
+          if (apiRes.ok) {
+            setTimeout(checkWorkflowStatuses, 4000);
+            return;
+          }
+        } catch {}
+
+        // 2. Fallback dung GitHub Token luu trong trinh duyet
+        const token = localStorage.getItem('oppo_gh_token') || '';
+        if (!token) {
+          document.getElementById('runBanner').classList.remove('show');
+          document.getElementById('ghModal').classList.add('open');
+          return;
+        }
         try {
           const res = await fetch(
             `https://api.github.com/repos/${REPO}/actions/workflows/${wf.file}/dispatches`,
@@ -594,8 +648,28 @@
       };
 
       document.getElementById('btnRunAll').onclick = async () => {
+        document.getElementById('runBanner').classList.add('show');
+        document.getElementById('runBannerText').textContent = '🚀 Đang kích hoạt đồng loạt cả 4 Agent...';
+        try {
+          const apiRes = await fetch('/api/dashboard', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ agent: 'all' }),
+          });
+          if (apiRes.ok) {
+            ['so-ban', 'bao-cao-tong', 'danh-gia-shop', 'ton-kho'].forEach((k) => {
+              STATE.status[k] = 'running';
+              const dot = document.getElementById(`dot-${k}`);
+              if (dot) dot.className = 'dot running';
+            });
+            setTimeout(checkWorkflowStatuses, 4000);
+            return;
+          }
+        } catch {}
+
         const token = localStorage.getItem('oppo_gh_token') || '';
         if (!token) {
+          document.getElementById('runBanner').classList.remove('show');
           document.getElementById('ghModal').classList.add('open');
           return;
         }
