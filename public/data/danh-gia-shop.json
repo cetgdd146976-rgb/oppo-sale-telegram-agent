@@ -1,11 +1,11 @@
 {
   "agent": "Agent Đánh Giá Siêu Thị",
-  "mode": "evening",
-  "updatedAt": "06:31 13/12/2026",
-  "updatedAtIso": "2026-12-12T23:31:51.446Z",
+  "mode": "morning",
+  "updatedAt": "08:02 13/12/2026",
+  "updatedAtIso": "2026-12-13T01:02:51.871Z",
   "startDate": "2026-12-01",
-  "endDate": "2026-12-13",
-  "periodLabel": "01/12/2026 → 13/12/2026",
+  "endDate": "2026-12-12",
+  "periodLabel": "01/12/2026 → 12/12/2026",
   "shops": [
     {
       "shopName": "TGDĐ - 1311 - ĐML_DTH_HNG - An Thạnh",
@@ -365,5 +365,5 @@
       "grade": "🔴 Báo động"
     }
   ],
-  "coaching": "• Shop TGDĐ An Thạnh (1 PG) và TGDĐ Thường Thới Tiền (1 PG) đang dẫn đầu về phong độ, với doanh thu cao (126.3 tr và 35.7 tr), áp đảo hoàn toàn các đối thủ Android như Samsung và vivo.\n• Shop TGDĐ 74 Nguyễn Huệ (1 PG) đangụt hơi và thấp hơn vivo (OPPO bán 2 máy / 27 tr trong khi vivo bán 5 máy / 33.5 tr); đặc biệt TGDĐ An Long (ĐMM, 1 PG) đang ở mức báo động đỏ với doanh thu 0 đồng.\n• Cần lập tức yêu cầu PG tại các điểm bán yếu (như TGDĐ 74 Nguyễn Huệ, TGDĐ 50 Nguyễn Huệ, và TGDĐ An Long) tập trung đẩy mạnh tư vấn dòng A7 Pro và Reno 16 để cải thiện sản lượng.\n• Tất cả các shop có PG cần duy trì lợi thế áp đảo trước vivo, đồng thời bám sát đối thủ Samsung tại các điểm bán lớn như TGDĐ Hùng Vương Hồng Ngự."
+  "coaching": "• Biểu dương shop TGDĐ An Thạnh (1 PG) và Viettel Hùng Ngự (1 PG) đang vận hành xuất sắc khi dẫn đầu doanh số và giữ thị phần Android rất tốt.\n• Điểm mặt shop TGDĐ 74 Nguyễn Huệ (1 PG) đang tụt lại khi doanh số thấp hơn vivo (OPPO 27 tr / 2 máy so với vivo 33.5 tr / 5 máy), và shop TGDĐ ĐMM An Long (1 PG) đang ở mức báo động đỏ (0 máy).\n• Yêu cầu chấn chỉnh ngay các shop năng suất thấp (như TGDĐ 74 Nguyễn Huệ, TGDĐ 50 Nguyễn Huệ, TGDĐ An Long) vì lượng bán các dòng trọng điểm A7 Pro và Reno 16 đang rất hạn chế hoặc chưa có.\n• Chỉ đạo PG tại các điểm bán yếu đẩy mạnh tư vấn trực tiếp dòng Reno 16 (tập trung phân khúc giá trị cao) và A7 Pro (tăng số lượng máy bán ra) để cải thiện ngay thị phần Android trước đối thủ vivo và Samsung."
 }
