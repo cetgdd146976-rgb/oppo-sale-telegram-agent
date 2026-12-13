@@ -1,7 +1,7 @@
 {
   "agent": "Agent Báo Cáo Tổng",
-  "updatedAt": "08:01 13/12/2026",
-  "updatedAtIso": "2026-12-13T01:01:18.099Z",
+  "updatedAt": "19:12 13/12/2026",
+  "updatedAtIso": "2026-12-13T12:12:32.314Z",
   "startDate": "2026-12-01",
   "endDate": "2026-12-12",
   "periodLabel": "01/12/2026 → 12/12/2026",
@@ -189,7 +189,7 @@
       }
     ]
   },
-  "aiAnalysis": "• Tổng thể MTD (01/12 - 12/12): OPPO dẫn đầu thị trường về số lượng với 41 máy (chiếm 27.0%) và đứng thứ hai về doanh thu với 439.9 tr (chiếm 26.7%), sát nút với Apple (446 tr).\n• Phân khúc 10-20 triệu: OPPO áp đảo hoàn toàn vị trí số 1 với thị phần áp đảo 48.8% về số lượng (20 máy) và 49.0% về doanh thu (267.1 tr), trong đó Reno 16 đóng góp 8 máy và A7 Pro đóng góp 7 máy.\n• Đối thủ ở phân khúc 10-20 triệu: Samsung đứng thứ hai với 10 máy (25.6% doanh thu) và Xiaomi đứng thứ ba với 9 máy (20.6% doanh thu), là hai đối thủ chính cần theo dõi sát sao.\n• Hành động đề xuất cho team: Tập trung đẩy mạnh doanh số các dòng chủ lực Reno 16 (đặc biệt các phiên bản Reno16F 5G) và A7 Pro tại các điểm bán trọng điểm để củng cố thị phần phân khúc 10-20 triệu; đồng thời bám sát giá bán và chương trình trưng bày để giữ khoảng cách với Samsung và Xiaomi.",
+  "aiAnalysis": "• Tổng thể tháng (01/12 - 12/12): OPPO dẫn đầu thị trường về số lượng (41 máy, chiếm 27.0%) và đứng thứ hai về doanh thu (439.9 tr, chiếm 26.7%), sát nút với Apple (446 tr).\n• Phân khúc 10–20 triệu: OPPO áp đảo hoàn toàn ở vị trí số 1 với thị phần áp đảo (48.8% số lượng, 49.0% doanh thu), trong đó Reno 16 đóng góp 8 máy (122.6 tr) và A7 Pro đóng góp 7 máy (94.5 tr).\n• Đối thủ cần lưu ý ở phân khúc 10–20 triệu: Samsung đứng thứ hai (24.4% số lượng, 139.2 tr) và Xiaomi đứng thứ ba (22.0% số lượng, 112.5 tr).\n• Hành động cho team: Tập trung đẩy mạnh trưng bày và tư vấn sâu vào bộ đôi chủ lực Reno 16F 5G và A7 Pro để giữ vững ngôi đầu phân khúc 10–20 triệu trước sức ép từ Samsung và Xiaomi.",
   "sheetSynced": true,
   "sheetUrl": "https://docs.google.com/spreadsheets/d/10XKDigsaA6tQavaau-aQeFiHv4trN0gKxPfhr5aH8a4/edit"
 }
