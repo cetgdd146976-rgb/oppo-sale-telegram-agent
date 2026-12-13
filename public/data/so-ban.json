@@ -3,15 +3,15 @@
   "mode": "evening",
   "targetDate": "2026-12-13",
   "targetDateVN": "13/12/2026",
-  "updatedAt": "19:54 13/12/2026",
-  "updatedAtIso": "2026-12-13T12:54:03.298Z",
+  "updatedAt": "20:10 13/12/2026",
+  "updatedAtIso": "2026-12-13T13:10:49.844Z",
   "ketQua": {
     "dateDisplayed": "2026-12-13",
     "kpiCards": [
       "DT (PHONE + IOT) 113.710.000 đ Tổng S.O: 10 (ĐT: 10 · IOT: 0)",
       "DT PHONE 113.710.000 đ Số bán S.O: 10 máy",
       "DT IOT (X2/X4) 0 đ Số bán IOT: 0 sản phẩm",
-      "TIẾN ĐỘ TARGET 11371000000.0% 113.7 tr / 1 đ SHARE OPPO 59.2% 113.7 tr / 192 tr"
+      "TIẾN ĐỘ TARGET 11371000000.0% 113.7 tr / 1 đ SHARE OPPO 57.6% 113.7 tr / 197.3 tr"
     ],
     "headers": [
       "Shop / Nhân Sự",
@@ -82,9 +82,9 @@
       },
       {
         "brand": "Realme",
-        "revenueText": "22.9 tr",
-        "soText": "S.O: 4",
-        "soCount": 4,
+        "revenueText": "28.1 tr",
+        "soText": "S.O: 5",
+        "soCount": 5,
         "isOppoLower": false
       },
       {
@@ -117,9 +117,9 @@
       },
       {
         "brand": "TỔNG HÃNG",
-        "revenueText": "192 tr",
-        "soText": "S.O: 20",
-        "soCount": 20,
+        "revenueText": "197.3 tr",
+        "soText": "S.O: 21",
+        "soCount": 21,
         "isOppoLower": false
       }
     ],
@@ -200,5 +200,5 @@
       }
     }
   },
-  "aiAnalysis": "• Doanh thu điện thoại OPPO ngày 13/12/2026 đạt 113.710.000 đ với tổng số bán 10 máy, chiếm thị phần (Share OPPO) rất cao ở mức 59.2% trên tổng doanh thu toàn thị trường (192 tr).\n• Về mảng IOT (X2/X4), hệ thống ghi nhận doanh thu và số bán bằng 0, trong khi các đối thủ cạnh tranh như Xiaomi đạt 27.9 tr (2 máy), Realme đạt 22.9 tr (4 máy) và Samsung đạt 20.8 tr (2 máy).\n• Cần tập trung đẩy mạnh thêm các sản phẩm IOT (X2/X4) trong ngày mai để tối ưu hóa doanh số toàn diện thay vì chỉ tập trung vào thiết bị di động."
+  "aiAnalysis": "• Hôm nay OPPO Đồng Tháp đạt doanh thu điện thoại 113.7 triệu đồng với 10 máy bán ra (S.O: 10), dẫn đầu thị phần với 57.6% trên tổng doanh thu toàn thị trường (197.3 triệu đồng).\n• Các hãng đối thủ bám sát phía sau gồm Realme (28.1 tr / 5 máy), Xiaomi (27.9 tr / 2 máy) và Samsung (20.8 tr / 2 máy).\n• Mảng IOT của OPPO chưa phát sinh doanh thu (0 đ / 0 sản phẩm), cần đẩy mạnh trưng bày và tư vấn bán kèm IOT vào ngày mai để tăng thêm giá trị giỏ hàng."
 }
