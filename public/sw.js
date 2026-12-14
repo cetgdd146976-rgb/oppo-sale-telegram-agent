@@ -1,5 +1,5 @@
-const CACHE_NAME = 'oppo-ai-hq-v1';
-const STATIC_ASSETS = ['/', '/index.html', '/manifest.webmanifest', '/icons/icon-192.png', '/icons/icon-512.png'];
+const CACHE_NAME = 'oppo-ai-hq-v2';
+const STATIC_ASSETS = ['./', './index.html', './manifest.webmanifest', './icons/icon-192.png', './icons/icon-512.png'];
 
 self.addEventListener('install', (event) => {
   event.waitUntil(
