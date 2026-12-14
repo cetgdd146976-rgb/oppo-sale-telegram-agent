@@ -1,14 +1,14 @@
 {
   "agent": "Agent Tồn Kho",
-  "updatedAt": "21:20 13/12/2026",
-  "updatedAtIso": "2026-12-13T14:20:58.245Z",
-  "fromDate": "2026-12-06",
-  "toDate": "2026-12-13",
+  "updatedAt": "07:56 14/12/2026",
+  "updatedAtIso": "2026-12-14T00:57:01.132Z",
+  "fromDate": "2026-12-07",
+  "toDate": "2026-12-14",
   "totals": {
     "storeCount": 20,
-    "totalStock": 476,
+    "totalStock": 471,
     "totalInTransit": 38,
-    "totalAvgActivated7d": 12
+    "totalAvgActivated7d": 11
   },
   "stores": [
     {
@@ -18,9 +18,9 @@
       "province": "Đồng Tháp",
       "area": "DONG THAP",
       "inTransit": 9,
-      "currentStock": 101,
-      "avgActivated7d": 4,
-      "estimatedDays": 25
+      "currentStock": 99,
+      "avgActivated7d": 3,
+      "estimatedDays": 33
     },
     {
       "rowIndex": 1,
@@ -84,7 +84,7 @@
       "province": "Đồng Tháp",
       "area": "DONG THAP",
       "inTransit": 0,
-      "currentStock": 26,
+      "currentStock": 25,
       "avgActivated7d": 0,
       "estimatedDays": null
     },
@@ -183,7 +183,7 @@
       "province": "Đồng Tháp",
       "area": "DONG THAP",
       "inTransit": 0,
-      "currentStock": 9,
+      "currentStock": 8,
       "avgActivated7d": 0,
       "estimatedDays": null
     },
@@ -227,59 +227,53 @@
       "province": "Đồng Tháp",
       "area": "DONG THAP",
       "inTransit": 0,
-      "currentStock": 3,
+      "currentStock": 2,
       "avgActivated7d": 1,
-      "estimatedDays": 3
+      "estimatedDays": 2
     }
   ],
   "topModelsInStock": [
     {
       "model": "A6c 4GB+64GB",
-      "totalQty": 77,
-      "storeCount": 12,
-      "colorBreakdown": "Tím: 23, Nâu: 54"
+      "totalQty": 56,
+      "storeCount": 10,
+      "colorBreakdown": "Tím: 16, Nâu: 40"
     },
     {
       "model": "A7 Pro 5G 8GB+128GB",
-      "totalQty": 56,
+      "totalQty": 51,
       "storeCount": 11,
-      "colorBreakdown": "Xanh: 27, Titan: 29"
-    },
-    {
-      "model": "A6 6GB+128GB",
-      "totalQty": 36,
-      "storeCount": 8,
-      "colorBreakdown": "Xanh đậm: 9, Gold: 15, Hồng: 12"
+      "colorBreakdown": "Xanh: 22, Titan: 29"
     },
     {
       "model": "A6x 4GB+128GB",
-      "totalQty": 30,
+      "totalQty": 28,
       "storeCount": 8,
-      "colorBreakdown": "Tím: 22, Titan tím: 8"
+      "colorBreakdown": "Tím: 20, Titan tím: 8"
+    },
+    {
+      "model": "A6 6GB+128GB",
+      "totalQty": 27,
+      "storeCount": 6,
+      "colorBreakdown": "Xanh đậm: 9, Gold: 13, Hồng: 5"
     },
     {
       "model": "A6c 4GB+128GB",
-      "totalQty": 28,
-      "storeCount": 6,
-      "colorBreakdown": "Nâu: 14, Tím: 14"
+      "totalQty": 20,
+      "storeCount": 3,
+      "colorBreakdown": "Nâu: 12, Tím: 8"
     },
     {
       "model": "A7 Pro 5G 6GB+256GB",
-      "totalQty": 21,
-      "storeCount": 10,
-      "colorBreakdown": "Titan: 12, Xanh: 9"
+      "totalQty": 17,
+      "storeCount": 8,
+      "colorBreakdown": "Titan: 10, Xanh: 7"
     },
     {
       "model": "Reno16 F 5G 8GB+256GB",
-      "totalQty": 9,
-      "storeCount": 4,
-      "colorBreakdown": "Trắng: 9"
-    },
-    {
-      "model": "A6t 4GB+128GB",
       "totalQty": 5,
       "storeCount": 1,
-      "colorBreakdown": "Xanh: 1, Tím: 4"
+      "colorBreakdown": "Trắng: 5"
     },
     {
       "model": "A6x 6GB+256GB",
@@ -317,8 +311,15 @@
       "model": "A7 Pro 5G 8GB+128GB",
       "totalQty": 7,
       "storeCount": 2,
-      "storesList": "TGDĐ - 2537 - ĐML_DTH_THO - 74 Nguyễn Huệ | TGDĐ - 7273 - ĐMS_DTH_THO - Tân Phước (Chợ Giồng Găng)",
-      "colorBreakdown": "Xanh: 3, Titan: 4"
+      "storesList": "TGDĐ - 1311 - ĐML_DTH_HNG - An Thạnh | TGDĐ - 7273 - ĐMS_DTH_THO - Tân Phước (Chợ Giồng Găng)",
+      "colorBreakdown": "Titan: 3, Xanh: 4"
+    },
+    {
+      "model": "A7 Pro 5G 8GB+256GB",
+      "totalQty": 2,
+      "storeCount": 1,
+      "storesList": "TGDĐ - 2315 - ĐMM_DTH_TNO - An Long",
+      "colorBreakdown": "Titan: 2"
     }
   ],
   "fastSellingStores": [
@@ -329,9 +330,9 @@
       "province": "Đồng Tháp",
       "area": "DONG THAP",
       "inTransit": 9,
-      "currentStock": 101,
-      "avgActivated7d": 4,
-      "estimatedDays": 25
+      "currentStock": 99,
+      "avgActivated7d": 3,
+      "estimatedDays": 33
     },
     {
       "rowIndex": 1,
@@ -351,9 +352,9 @@
       "province": "Đồng Tháp",
       "area": "DONG THAP",
       "inTransit": 0,
-      "currentStock": 3,
+      "currentStock": 2,
       "avgActivated7d": 1,
-      "estimatedDays": 3
+      "estimatedDays": 2
     },
     {
       "rowIndex": 12,
@@ -411,7 +412,7 @@
       "estimatedDays": 44
     }
   ],
-  "aiAnalysis": "• Tổng quan: 20 siêu thị đang có tổng tồn kho 476 máy, hàng đang trên đường về là 38 máy, với tốc độ kích hoạt trung bình 7 ngày qua là 12 máy/ngày.\n• Chạy nhanh / Tồn thấp: Siêu thị ĐMS_DTH_THO - Thông Bình có tồn kho thấp (3 máy) nhưng bán tốt (DOI 3 ngày), cần được bổ sung hàng gấp; trong khi Hùng Vương (Hồng Ngự) tồn cao nhất (101 máy).\n• Hàng đang về: Model A7 Pro 5G 8GB+128GB đang là model có lượng hàng trên đường về nhiều nhất với tổng cộng 7 máy (phân bổ ở 2 cửa hàng, gồm 3 xanh và 4 titan).\n• Gợi ý hành động: Sale liên hệ ngay kho để đẩy nhanh 7 máy A7 Pro 5G đang trên đường về kịp thời cho 2 siêu thị đăng ký, đồng thời rà soát bổ sung hàng ngay cho cửa hàng Thông Bình để tránh mất doanh số.",
+  "aiAnalysis": "• Tổng quan tồn kho toàn tỉnh đạt 471 máy tại 20 siêu thị, kèm 38 máy đang trên đường giao và sức bán trung bình 7 ngày qua là 11 máy/ngày.\n• Siêu thị Thông Bình (TGDĐ 12779) có tồn kho thấp nhất nhưng sức bán tốt (chỉ còn 2 máy, avg7d = 1), trong khi các model dòng A như A6c 4GB+64GB (56 máy) và A7 Pro 5G 8GB+128GB (51 máy) đang dẫn đầu lượng tồn kho.\n• Model đang trên đường về nhiều nhất là A7 Pro 5G 8GB+128GB với tổng cộng 7 máy (gồm 3 màu Titan, 4 màu Xanh) sắp tới các siêu thị An Thạnh và Tân Phước.\n• Hành động sáng nay cho Sale: Ưu tiên cân đối hàng cho siêu thị Thông Bình để tránh đứt gãy doanh thu, đồng thời theo sát lịch giao hàng của dòng A7 Pro 5G để chuẩn bị sẵn sàng trưng bày ngay khi hàng về.",
   "sheetSynced": true,
   "sheetUrl": "https://docs.google.com/spreadsheets/d/15uI4WSki80SyUzbcO3ozGJBYL98lEh-NAe3_RkK6uVM/edit"
 }
