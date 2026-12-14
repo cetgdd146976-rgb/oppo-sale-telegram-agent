@@ -5,6 +5,7 @@ const WORKFLOWS = {
   'bao-cao-tong': { file: 'summary-agent.yml', inputs: { skip_telegram: 'true' } },
   'danh-gia-shop': { file: 'shop-eval-agent.yml', inputs: { mode: 'evening', skip_telegram: 'true' } },
   'ton-kho': { file: 'inventory-agent.yml', inputs: { skip_telegram: 'true' } },
+  'tiktok': { file: 'tiktok-agent.yml', inputs: { skip_telegram: 'true' } },
 };
 
 function jsonRes(body, status = 200) {

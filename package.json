@@ -13,6 +13,7 @@
     "agent:tonkho": "node agents/ton-kho/inventory-runner.mjs",
     "agent:baocaotong": "node agents/bao-cao-tong/summary-runner.mjs",
     "agent:danhgiashop": "node agents/danh-gia-shop/shop-eval-runner.mjs",
+    "agent:tiktok": "node agents/tiktok/tiktok-runner.mjs",
     "webhook:set": "node scripts/set-telegram-webhook.mjs"
   },
   "dependencies": {

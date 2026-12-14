@@ -380,7 +380,8 @@
         <button class="tab-btn" data-tab="bao-cao-tong"><span class="dot" id="dot-bao-cao-tong"></span>💎 2. Lũy Kế Tháng &amp; 10–20tr</button>
         <button class="tab-btn" data-tab="danh-gia-shop"><span class="dot" id="dot-danh-gia-shop"></span>🏪 3. Đánh Giá Shop PG (vs Android &amp; vivo)</button>
         <button class="tab-btn" data-tab="ton-kho"><span class="dot" id="dot-ton-kho"></span>📦 4. Tồn Kho ERP (20 Shop)</button>
-        <button class="tab-btn" data-tab="van-phong">🍌 5. Văn Phòng Minion AI</button>
+        <button class="tab-btn" data-tab="tiktok"><span class="dot" id="dot-tiktok"></span>🎵 5. TikTok Nhân Viên</button>
+        <button class="tab-btn" data-tab="van-phong">🍌 6. Văn Phòng Minion AI</button>
       </nav>
 
       <!-- TAB 1: SO BAN -->
@@ -395,14 +396,17 @@
       <!-- TAB 4: TON KHO ERP -->
       <section class="section-panel" id="panel-ton-kho"></section>
 
-      <!-- TAB 5: VAN PHONG MINION AI 2D -->
+      <!-- TAB 5: TIKTOK NHAN VIEN -->
+      <section class="section-panel" id="panel-tiktok"></section>
+
+      <!-- TAB 6: VAN PHONG MINION AI 2D -->
       <section class="section-panel" id="panel-van-phong">
         <div class="sec-header">
           <div>
-            <h2>🍌 Văn Phòng Minion AI — OPPO Đồng Tháp HQ</h2>
+            <h2>🍌 Văn Phòng Minion AI — OPPO Đồng Tháp HQ (5 Minions)</h2>
             <div class="meta">Bấm vào từng chú Minion để xem thoại vui · Bấm đúp để mở thẳng báo cáo của chú ấy!</div>
           </div>
-          <button class="btn btn-sm btn-run-all" id="btnSimOffice">🍌 Bắt cả 4 Minion chạy việc!</button>
+          <button class="btn btn-sm btn-run-all" id="btnSimOffice">🍌 Bắt cả 5 Minion chạy việc!</button>
         </div>
         <div class="office-wrap">
           <div class="canvas-wrap"><canvas id="officeCanvas"></canvas></div>
@@ -429,9 +433,10 @@
     <script>
       const REPO = 'cetgdd146976-rgb/oppo-sale-telegram-agent';
       const STATE = {
-        data: { 'so-ban': null, 'bao-cao-tong': null, 'danh-gia-shop': null, 'ton-kho': null },
-        status: { 'so-ban': 'idle', 'bao-cao-tong': 'idle', 'danh-gia-shop': 'idle', 'ton-kho': 'idle' },
+        data: { 'so-ban': null, 'bao-cao-tong': null, 'danh-gia-shop': null, 'ton-kho': null, 'tiktok': null },
+        status: { 'so-ban': 'idle', 'bao-cao-tong': 'idle', 'danh-gia-shop': 'idle', 'ton-kho': 'idle', 'tiktok': 'idle' },
         shopFilter: 'all',
+        tiktokFilter: 'all',
         pollInterval: null,
       };
 
@@ -440,6 +445,7 @@
         'bao-cao-tong': { file: 'summary-agent.yml', inputs: { skip_telegram: 'true' }, label: 'Agent Báo Cáo Tổng' },
         'danh-gia-shop': { file: 'shop-eval-agent.yml', inputs: { mode: 'evening', skip_telegram: 'true' }, label: 'Agent Đánh Giá Shop' },
         'ton-kho': { file: 'inventory-agent.yml', inputs: { skip_telegram: 'true' }, label: 'Agent Tồn Kho ERP' },
+        'tiktok': { file: 'tiktok-agent.yml', inputs: { skip_telegram: 'true' }, label: 'Agent TikTok' },
       };
 
       const esc = (s) =>
@@ -657,7 +663,7 @@
             body: JSON.stringify({ agent: 'all' }),
           });
           if (apiRes.ok) {
-            ['so-ban', 'bao-cao-tong', 'danh-gia-shop', 'ton-kho'].forEach((k) => {
+            ['so-ban', 'bao-cao-tong', 'danh-gia-shop', 'ton-kho', 'tiktok'].forEach((k) => {
               STATE.status[k] = 'running';
               const dot = document.getElementById(`dot-${k}`);
               if (dot) dot.className = 'dot running';
@@ -673,7 +679,7 @@
           document.getElementById('ghModal').classList.add('open');
           return;
         }
-        for (const key of ['so-ban', 'bao-cao-tong', 'danh-gia-shop', 'ton-kho']) {
+        for (const key of ['so-ban', 'bao-cao-tong', 'danh-gia-shop', 'ton-kho', 'tiktok']) {
           window.triggerSingle(key);
         }
       };
@@ -1054,11 +1060,136 @@
         `;
       }
 
+      // =======================
+      // RENDER TAB 5: TIKTOK NHAN VIEN
+      // =======================
+      window.setTikTokFilter = (f) => {
+        STATE.tiktokFilter = f;
+        renderTikTok();
+      };
+
+      function renderTikTok() {
+        const el = document.getElementById('panel-tiktok');
+        const d = STATE.data['tiktok'];
+        const sheetUrl = d?.sheetUrl || 'https://docs.google.com/spreadsheets/d/1xuLARk1zF_yNM4tUIKV0rgfJh5D1DGH_1Ep-ns3uo3g/edit';
+
+        if (!d || d.configured === false) {
+          el.innerHTML = `
+            <div class="sec-header">
+              <div>
+                <h2>🎵 5. Theo Dõi Kênh TikTok Nhân Viên (#oppodongthap)</h2>
+                <div class="meta">Đọc danh sách kênh &amp; Target từng tuần từ Google Sheet BÁO CÁO TIKTOK</div>
+              </div>
+              <div style="display:flex;gap:8px;flex-wrap:wrap">
+                <button class="btn btn-sm btn-run-all" onclick="triggerSingle('tiktok')">🔄 Quét TikTok ngay</button>
+                <a class="btn btn-sm" href="${esc(sheetUrl)}" target="_blank">📑 Mở Sheet BÁO CÁO TIKTOK</a>
+              </div>
+            </div>
+            <div class="card empty-state">
+              ${esc(d?.message || 'Chưa có dữ liệu quét TikTok.')}<br/><br/>
+              Điền link TikTok nhân viên &amp; Target tuần vào Sheet <b>BÁO CÁO TIKTOK</b> rồi bấm <b>🔄 Quét TikTok ngay</b>!
+            </div>`;
+          return;
+        }
+
+        const t = d.totals || {};
+        const list = d.results || [];
+        const missingStaffCount = list.filter((r) => r.missingCount > 0).length;
+
+        const filtered = list.filter((r) => {
+          if (STATE.tiktokFilter === 'missing') return r.missingCount > 0;
+          if (STATE.tiktokFilter === 'done') return r.missingCount === 0 && r.target > 0;
+          return true;
+        });
+
+        const rowsHtml = filtered
+          .map((r, idx) => {
+            const stCls = r.statusText.includes('Đạt')
+              ? 'badge-green'
+              : r.statusText.includes('Chưa đăng')
+              ? 'badge-red'
+              : 'badge-amber';
+            const missHtml =
+              r.missingCount > 0
+                ? `<span class="badge badge-red">Thiếu ${r.missingCount} clip</span>`
+                : `<span class="badge badge-green">Đủ Target</span>`;
+            const chanLink = r.username
+              ? `<a href="https://www.tiktok.com/@${esc(r.username)}" target="_blank" style="color:#38bdf8;text-decoration:none">@${esc(r.username)}</a>`
+              : esc(r.tiktokUrl);
+
+            return `<tr>
+              <td>${idx + 1}</td>
+              <td><b>${esc(r.name)}</b>${r.shop ? `<br/><span style="font-size:11px;color:#94a3b8">${esc(r.shop)}</span>` : ''}</td>
+              <td>${chanLink}</td>
+              <td><b>${r.target} clip</b></td>
+              <td><b style="font-size:14px;color:${r.weeklyCount >= r.target ? '#34d399' : '#fbbf24'}">${r.weeklyCount} clip</b></td>
+              <td>${esc(r.postedDatesText || 'Chưa đăng')}</td>
+              <td>${missHtml}</td>
+              <td><span class="badge ${stCls}">${esc(r.statusText)}</span></td>
+            </tr>`;
+          })
+          .join('');
+
+        el.innerHTML = `
+          <div class="sec-header">
+            <div>
+              <h2>🎵 5. Báo Cáo TikTok Nhân Viên — ${esc(d.weekLabel || '')}</h2>
+              <div class="meta">Cập nhật: ${esc(d.updatedAt)} · Hashtag theo dõi: <b>#oppodongthap · #OPPODONGTHAP · #OppoĐồngTháp</b></div>
+            </div>
+            <div style="display:flex;gap:8px;flex-wrap:wrap">
+              <button class="btn btn-sm btn-run-all" onclick="triggerSingle('tiktok')">🔄 Quét TikTok ngay</button>
+              <a class="btn btn-sm" href="${esc(sheetUrl)}" target="_blank">📑 Điền Link &amp; Target Tuần (Sheet)</a>
+            </div>
+          </div>
+
+          <div class="kpi-grid">
+            <div class="kpi-card violet">
+              <div class="kpi-label">Kỳ Đánh Giá &amp; Target</div>
+              <div class="kpi-value">Tuần ${d.weekNum || '-'}</div>
+              <div class="kpi-sub">Target mặc định: <b>${d.defaultTarget || 3} video/tuần</b> (${t.totalStaff || 0} NV)</div>
+            </div>
+            <div class="kpi-card green">
+              <div class="kpi-label">Tổng Video #oppodongthap Tuần Này</div>
+              <div class="kpi-value">${t.totalWeeklyVideos || 0} video</div>
+              <div class="kpi-sub">Cả team đã đăng hợp lệ</div>
+            </div>
+            <div class="kpi-card green">
+              <div class="kpi-label">Đã Đạt Target Tuần</div>
+              <div class="kpi-value">${t.achievedCount || 0} / ${t.totalStaff || 0} NV</div>
+              <div class="kpi-sub">Hoàn thành đủ số clip</div>
+            </div>
+            <div class="kpi-card ${missingStaffCount > 0 ? 'red' : 'green'}">
+              <div class="kpi-label">Chưa Đủ / Còn Thiếu</div>
+              <div class="kpi-value">Thiếu ${t.totalMissingVideos || 0} video</div>
+              <div class="kpi-sub">${missingStaffCount} nhân viên cần bổ sung (${t.zeroPostCount || 0} bạn chưa đăng)</div>
+            </div>
+          </div>
+
+          ${d.aiAnalysis ? `<div class="ai-box"><h4>🤖 Nhận xét tiến độ TikTok từ AI</h4>${esc(d.aiAnalysis)}</div>` : ''}
+
+          <div class="card">
+            <h3>📋 Tiến Độ Đăng Video #oppodongthap Của Từng Nhân Viên</h3>
+            <div class="filter-pills">
+              <button class="pill ${STATE.tiktokFilter === 'all' ? 'active' : ''}" onclick="setTikTokFilter('all')">Tất cả (${list.length})</button>
+              <button class="pill ${STATE.tiktokFilter === 'missing' ? 'active' : ''}" onclick="setTikTokFilter('missing')">🔴 Còn thiếu (${missingStaffCount})</button>
+              <button class="pill ${STATE.tiktokFilter === 'done' ? 'active' : ''}" onclick="setTikTokFilter('done')">🟢 Đạt Target (${t.achievedCount || 0})</button>
+            </div>
+            <table>
+              <thead>
+                <tr><th>#</th><th>Nhân viên (Shop)</th><th>Kênh TikTok</th><th>Target Tuần</th><th>Đã đăng</th><th>Đăng ngày mấy</th><th>Còn thiếu</th><th>Trạng thái</th></tr>
+              </thead>
+              <tbody>${rowsHtml || '<tr><td colspan="8">Chưa có danh sách nhân viên trong Sheet BÁO CÁO TIKTOK</td></tr>'}</tbody>
+            </table>
+          </div>
+        `;
+      }
+
       function renderAllPanels() {
         renderSoBan();
         renderBaoCaoTong();
         renderDanhGiaShop();
         renderTonKho();
+        renderTikTok();
       }
 
       // Modal GitHub Token
@@ -1090,31 +1221,38 @@
       const SPRITES = [
         {
           key: 'so-ban', name: 'Minion Số Bán', badge: '#10b981', overall: '#1d4ed8', eyes: 2, hair: 'sprout', acc: 'headset',
-          deskX: 150, deskY: 205, x: 150, y: 270, tx: 250, ty: 365, phase: 0, timer: 140, facing: 1, jump: 0,
+          deskX: 112, deskY: 205, x: 112, y: 270, tx: 230, ty: 365, phase: 0, timer: 140, facing: 1, jump: 0,
           speech: 'Bello sếp! Chốt số 10 hãng nè 🍌', speechTimer: 220,
           idleLines: ['Bello sếp! Chốt số 10 hãng nè 🍌', 'OPPO top 1 S.O luôn á! 🟢', 'Đi ăn chuối uống cà phê ☕🍌', 'Soi ai chưa báo số tổng 👀'],
           workLines: ['⚡ Banana! Đang quét 10 hãng...', '⚡ Đang đếm A7 Pro & Reno 16!'],
         },
         {
           key: 'ton-kho', name: 'Minion Tồn Kho', badge: '#f59e0b', overall: '#1e40af', eyes: 1, hair: 'flat', acc: 'hardhat',
-          deskX: 370, deskY: 205, x: 370, y: 270, tx: 460, ty: 415, phase: 1.5, timer: 180, facing: -1, jump: 0,
+          deskX: 296, deskY: 205, x: 296, y: 270, tx: 420, ty: 415, phase: 1.5, timer: 180, facing: -1, jump: 0,
           speech: 'Bananaaa! Canh kho 20 shop 📦', speechTimer: 200,
           idleLines: ['Bananaaa! Canh kho 20 shop 📦', 'Model nào đang về nhiều ta? 🚚', 'Đi tuần quanh kho 1 vòng...', 'Sheet tồn kho gọn gàng ✨'],
           workLines: ['⚡ Đang quét 20 siêu thị ERP...', '⚡ Đang đổ 3 tab Google Sheet!'],
         },
         {
           key: 'bao-cao-tong', name: 'Minion Báo Cáo Tổng', badge: '#8b5cf6', overall: '#2563eb', eyes: 2, hair: 'parted', acc: 'tie',
-          deskX: 590, deskY: 205, x: 590, y: 270, tx: 650, ty: 365, phase: 3, timer: 160, facing: -1, jump: 0,
+          deskX: 480, deskY: 205, x: 480, y: 270, tx: 560, ty: 365, phase: 3, timer: 160, facing: -1, jump: 0,
           speech: 'Soi phân khúc 10–20tr nè 💎', speechTimer: 240,
-          idleLines: ['Soi phân khúc 10–20tr nè 💎', 'A7 Pro + Reno 16 cố lên! 🔥', 'Data tháng 12 chuẩn 100% 📑', 'Poopaye! Nghỉ tay chút 🍌'],
-          workLines: ['⚡ Đang lọc 01 → ngày -1...', '⚡ Tách A7 Pro & Reno 16!'],
+          idleLines: ['Soi phân khúc 10–20tr nè 💎', 'A7 Pro + Reno 16 cố lên! 🔥', 'Data tháng 12 lưu nối tiếp 📑', 'Poopaye! Nghỉ tay chút 🍌'],
+          workLines: ['⚡ Đang nối tiếp Data tháng 12...', '⚡ Tách A7 Pro & Reno 16!'],
         },
         {
           key: 'danh-gia-shop', name: 'Minion Đánh Giá Shop', badge: '#ec4899', overall: '#1d4ed8', eyes: 1, hair: 'tuft', acc: 'bow',
-          deskX: 810, deskY: 205, x: 810, y: 270, tx: 750, ty: 420, phase: 2, timer: 200, facing: -1, jump: 0,
+          deskX: 664, deskY: 205, x: 664, y: 270, tx: 690, ty: 420, phase: 2, timer: 200, facing: -1, jump: 0,
           speech: 'Chấm điểm shop PG vs vivo 🏪', speechTimer: 260,
           idleLines: ['Chấm điểm shop PG vs vivo 🏪', 'Chỉ so với Android thôi nè!', 'Shop nào đỏ nhắc PG liền 🔴', 'Bello! Ai ăn chuối không? 🍌'],
           workLines: ['⚡ Đang chấm điểm từng shop PG...', '⚡ So sánh OPPO vs vivo!'],
+        },
+        {
+          key: 'tiktok', name: 'Minion TikTok', badge: '#06b6d4', overall: '#0f172a', eyes: 2, hair: 'sprout', acc: 'headset',
+          deskX: 848, deskY: 205, x: 848, y: 270, tx: 780, ty: 370, phase: 0.8, timer: 170, facing: -1, jump: 0,
+          speech: 'Quay TikTok #OppoĐồngTháp thôi! 🎵', speechTimer: 280,
+          idleLines: ['Quay TikTok #OppoĐồngTháp thôi! 🎵', 'Soi ai thiếu clip tuần này 📱', 'Bắt trend Reno 16 triệu view! 🔥', 'Nhảy TikTok ăn chuối nào 🍌🎵'],
+          workLines: ['⚡ Đang quét kênh TikTok NV...', '⚡ Đếm hashtag #oppodongthap!'],
         },
       ];
 
@@ -1440,7 +1578,7 @@
         ctx.fillText('🍌 OPPO ĐỒNG THÁP · MINION HQ', 480, 52);
         ctx.fillStyle = '#dbeafe';
         ctx.font = 'bold 11.5px -apple-system, sans-serif';
-        ctx.fillText('4 Minion AI trực chiến 24/7 · Bấm vào Minion để tương tác!', 480, 78);
+        ctx.fillText('5 Minion AI trực chiến 24/7 · Bấm vào Minion để tương tác!', 480, 78);
 
         // 5. Tham tron trung tam mau xanh-vang vui mat
         ctx.fillStyle = 'rgba(37, 99, 235, 0.14)';
@@ -1449,26 +1587,26 @@
         ctx.lineWidth = 3;
         ctx.stroke();
 
-        // 6. 4 Ban lam viec Minion
+        // 6. 5 Ban lam viec Minion
         SPRITES.forEach((a) => {
           const busy = STATE.status[a.key] === 'running' || Date.now() < simUntil;
           // Tham vuong duoi ban
-          rrect(a.deskX - 78, a.deskY - 26, 156, 102, 12, 'rgba(30, 58, 138, 0.1)', 'rgba(30, 58, 138, 0.18)', 1);
+          rrect(a.deskX - 68, a.deskY - 26, 136, 102, 12, 'rgba(30, 58, 138, 0.1)', 'rgba(30, 58, 138, 0.18)', 1);
           // Ban go sang
-          rrect(a.deskX - 66, a.deskY - 14, 132, 48, 9, '#fef3c7', '#b45309', 2);
+          rrect(a.deskX - 58, a.deskY - 14, 116, 48, 9, '#fef3c7', '#b45309', 2);
           // Man hinh may tinh
-          rrect(a.deskX - 34, a.deskY - 9, 68, 28, 5, busy && tick % 18 < 9 ? a.badge : '#1e293b', '#334155', 2);
+          rrect(a.deskX - 30, a.deskY - 9, 60, 28, 5, busy && tick % 18 < 9 ? a.badge : '#1e293b', '#334155', 2);
           // Bieu do mini tren man hinh
-          ctx.fillStyle = '#facc15'; ctx.fillRect(a.deskX - 24, a.deskY + 3, 8, 10);
-          ctx.fillStyle = '#34d399'; ctx.fillRect(a.deskX - 12, a.deskY - 2, 8, 15);
-          ctx.fillStyle = '#38bdf8'; ctx.fillRect(a.deskX, a.deskY + 1, 8, 12);
-          ctx.fillStyle = '#f472b6'; ctx.fillRect(a.deskX + 12, a.deskY - 4, 8, 17);
+          ctx.fillStyle = '#facc15'; ctx.fillRect(a.deskX - 21, a.deskY + 3, 7, 10);
+          ctx.fillStyle = '#34d399'; ctx.fillRect(a.deskX - 10, a.deskY - 2, 7, 15);
+          ctx.fillStyle = '#38bdf8'; ctx.fillRect(a.deskX + 1, a.deskY + 1, 7, 12);
+          ctx.fillStyle = '#f472b6'; ctx.fillRect(a.deskX + 12, a.deskY - 4, 7, 17);
           // Ly ca phe tren ban
-          ctx.fillStyle = '#fff'; ctx.beginPath(); ctx.arc(a.deskX + 48, a.deskY + 8, 5, 0, Math.PI * 2); ctx.fill();
-          ctx.fillStyle = '#78350f'; ctx.beginPath(); ctx.arc(a.deskX + 48, a.deskY + 8, 3, 0, Math.PI * 2); ctx.fill();
+          ctx.fillStyle = '#fff'; ctx.beginPath(); ctx.arc(a.deskX + 43, a.deskY + 8, 4.5, 0, Math.PI * 2); ctx.fill();
+          ctx.fillStyle = '#78350f'; ctx.beginPath(); ctx.arc(a.deskX + 43, a.deskY + 8, 2.8, 0, Math.PI * 2); ctx.fill();
           // Nhan tram lam viec
-          rrect(a.deskX - 62, a.deskY - 37, 124, 19, 999, a.badge);
-          ctx.fillStyle = '#ffffff'; ctx.font = 'bold 9.5px sans-serif'; ctx.textAlign = 'center';
+          rrect(a.deskX - 56, a.deskY - 37, 112, 19, 999, a.badge);
+          ctx.fillStyle = '#ffffff'; ctx.font = 'bold 8.8px sans-serif'; ctx.textAlign = 'center';
           ctx.fillText(a.name.toUpperCase(), a.deskX, a.deskY - 24.5);
 
           // Cap nhat di chuyen
