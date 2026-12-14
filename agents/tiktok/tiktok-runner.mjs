@@ -95,15 +95,25 @@ const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 async function fetchPublicCreatorVideos(rawUrl) {
   let username = extractUsername(rawUrl);
 
-  // Neu la link rut gon vt.tiktok.com / vm.tiktok.com -> follow redirect lay username
-  if (!username && /^https?:\/\//i.test(rawUrl)) {
+  // Neu la link rut gon vt.tiktok.com / vm.tiktok.com / tiktok.com/t/... -> follow redirect lay username
+  if (!username && /tiktok\.com\//i.test(rawUrl)) {
+    const targetUrl = /^https?:\/\//i.test(rawUrl) ? rawUrl : `https://${rawUrl}`;
     try {
-      const r = await fetch(rawUrl, {
+      const r = await fetch(targetUrl, {
         method: 'GET',
         redirect: 'follow',
-        headers: { 'User-Agent': 'Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36' },
+        headers: {
+          'User-Agent': 'Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36',
+          'Accept-Language': 'vi-VN,vi;q=0.9,en-US;q=0.8',
+        },
       });
       username = extractUsername(r.url);
+      if (!username) {
+        const body = await r.text();
+        const mUrl = body.match(/tiktok\.com\/@([a-zA-Z0-9._-]+)/i);
+        const mUid = body.match(/"uniqueId"\s*:\s*"([a-zA-Z0-9._-]+)"/);
+        username = mUrl?.[1] || mUid?.[1] || null;
+      }
     } catch {}
   }
 

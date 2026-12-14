@@ -104,7 +104,9 @@ function readConfigAndStaff(ss) {
       const rows = sh.getRange(1, 1, lr, lc).getValues();
       for (let rIdx = 0; rIdx < rows.length; rIdx++) {
         const row = rows[rIdx].map(function (c) { return String(c || '').trim(); });
-        const linkCell = row.find(function (c) { return /tiktok\.com\/@|^@[a-zA-Z0-9._]{2,}$/i.test(c); });
+        const linkCell = row.find(function (c) {
+          return /(?:vt\.|vm\.|www\.|m\.)?tiktok\.com\/[^\s]+|^@[a-zA-Z0-9._-]{2,}$/i.test(c);
+        });
         if (!linkCell) continue;
         const nonEmpty = row.filter(function (c) { return c && c !== linkCell && !/^\d+$/.test(c); });
         staff.push({
