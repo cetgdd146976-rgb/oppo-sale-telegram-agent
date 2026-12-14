@@ -3,8 +3,8 @@
   "mode": "evening",
   "targetDate": "2026-12-14",
   "targetDateVN": "14/12/2026",
-  "updatedAt": "09:24 14/12/2026",
-  "updatedAtIso": "2026-12-14T02:24:47.295Z",
+  "updatedAt": "09:52 14/12/2026",
+  "updatedAtIso": "2026-12-14T02:52:57.015Z",
   "ketQua": {
     "dateDisplayed": "2026-12-14",
     "kpiCards": [
@@ -222,5 +222,5 @@
       }
     }
   },
-  "aiAnalysis": "• Tổng kết ngày 14/12/2026, doanh thu và số lượng bán (S.O) của OPPO cũng như toàn thị trường Đồng Tháp hiện ghi nhận là 0 đ và 0 máy (chưa có phát sinh số liệu trong hệ thống).\n• Các hãng đối thủ như Samsung, Apple, Xiaomi, vivo... cũng ghi nhận mức doanh thu và S.O là 0 đ, chưa có hãng nào phát sinh doanh số trong ngày.\n• Đề nghị toàn đội ngũ sale ngày mai kiểm tra lại tình hình trưng bày, đôn đốc anh em bám sát cửa hàng, cập nhật dữ liệu bán hàng chính xác và đẩy mạnh kích cầu ngay từ đầu ngày."
+  "aiAnalysis": "• Doanh thu và số lượng bán (S.O) của OPPO cũng như toàn thị trường trong ngày 14/12/2026 hiện ghi nhận ở mức 0 đ và 0 máy/sản phẩm.\n• Chưa có dữ liệu phát sinh doanh số từ các hãng đối thủ như Samsung, Apple, Xiaomi hay vivo trong hôm nay.\n• Cần kiểm tra lại hệ thống đồng bộ dữ liệu hoặc đôn đốc các điểm bán cập nhật số liệu bán hàng thực tế cho ngày mai."
 }
