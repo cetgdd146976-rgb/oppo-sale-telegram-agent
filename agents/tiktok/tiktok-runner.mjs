@@ -90,6 +90,8 @@ function resolveWeekWindow(config = {}) {
  * Doc danh sach video cong khai qua Official TikTok Creator Embed (__FRONTITY_CONNECT_STATE__)
  * Sieu nhanh (<0.5s/kenh), khong can trinh duyet, khong dinh CAPTCHA tren GitHub Actions!
  */
+const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
+
 async function fetchPublicCreatorVideos(rawUrl) {
   let username = extractUsername(rawUrl);
 
@@ -109,59 +111,74 @@ async function fetchPublicCreatorVideos(rawUrl) {
     return { username: '', error: 'Không nhận diện được @username', videos: [] };
   }
 
-  try {
-    const embedUrl = `https://www.tiktok.com/embed/@${encodeURIComponent(username)}`;
-    const res = await fetch(embedUrl, {
-      headers: {
-        'User-Agent':
-          'Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36',
-        'Accept-Language': 'vi-VN,vi;q=0.9,en-US;q=0.8',
-      },
-    });
-    if (!res.ok) {
-      return { username, error: `HTTP ${res.status}`, videos: [] };
-    }
-    const html = await res.text();
-    const stateMatch = html.match(/<script[^>]*id="__FRONTITY_CONNECT_STATE__"[^>]*>([\s\S]*?)<\/script>/i);
+  const embedUrl = `https://www.tiktok.com/embed/@${encodeURIComponent(username)}`;
+  const uas = [
+    'Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36',
+    'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/130.0.0.0 Safari/537.36',
+    'Mozilla/5.0 (Macintosh; Intel Mac OS X 14_5) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/17.5 Safari/605.1.15',
+  ];
 
-    const collected = new Map();
-    let privateAccount = false;
-    let nickname = '';
+  for (let attempt = 0; attempt < 4; attempt++) {
+    try {
+      const res = await fetch(embedUrl, {
+        headers: {
+          'User-Agent': uas[attempt % uas.length],
+          'Accept-Language': 'vi-VN,vi;q=0.9,en-US;q=0.8',
+          Referer: 'https://www.google.com/',
+        },
+      });
+      if (res.status === 429) {
+        const waitMs = 4500 * (attempt + 1);
+        console.log(`[TikTok] @${username} gap 429, doi ${waitMs}ms thu lai (lan ${attempt + 1})...`);
+        await sleep(waitMs);
+        continue;
+      }
+      if (!res.ok) {
+        return { username, error: `HTTP ${res.status}`, videos: [] };
+      }
+      const html = await res.text();
+      const stateMatch = html.match(/<script[^>]*id="__FRONTITY_CONNECT_STATE__"[^>]*>([\s\S]*?)<\/script>/i);
 
-    if (stateMatch && stateMatch[1]) {
-      const state = JSON.parse(stateMatch[1]);
-      // Quet de quy tim videoList & userData trong state JSON
-      const visit = (node) => {
-        if (!node || typeof node !== 'object') return;
-        if (typeof node.privateAccount === 'boolean') privateAccount = node.privateAccount;
-        if (typeof node.nickname === 'string' && !nickname) nickname = node.nickname;
-        if (Array.isArray(node.videoList)) {
-          for (const v of node.videoList) {
-            if (!v?.id) continue;
-            const id = String(v.id);
-            collected.set(id, {
-              videoId: id,
-              caption: String(v.desc || ''),
-              date: getVietnamDateFromVideo({ videoId: id, createTime: v.createTime }),
-            });
+      const collected = new Map();
+      let privateAccount = false;
+      let nickname = '';
+
+      if (stateMatch && stateMatch[1]) {
+        const state = JSON.parse(stateMatch[1]);
+        const visit = (node) => {
+          if (!node || typeof node !== 'object') return;
+          if (typeof node.privateAccount === 'boolean') privateAccount = node.privateAccount;
+          if (typeof node.nickname === 'string' && !nickname) nickname = node.nickname;
+          if (Array.isArray(node.videoList)) {
+            for (const v of node.videoList) {
+              if (!v?.id) continue;
+              const id = String(v.id);
+              collected.set(id, {
+                videoId: id,
+                caption: String(v.desc || ''),
+                date: getVietnamDateFromVideo({ videoId: id, createTime: v.createTime }),
+              });
+            }
           }
-        }
-        for (const child of Object.values(node)) {
-          if (child && typeof child === 'object') visit(child);
-        }
-      };
-      visit(state);
-    }
+          for (const child of Object.values(node)) {
+            if (child && typeof child === 'object') visit(child);
+          }
+        };
+        visit(state);
+      }
 
-    return {
-      username,
-      nickname,
-      privateAccount,
-      videos: Array.from(collected.values()),
-    };
-  } catch (err) {
-    return { username, error: err.message, videos: [] };
+      return {
+        username,
+        nickname,
+        privateAccount,
+        videos: Array.from(collected.values()),
+      };
+    } catch (err) {
+      if (attempt === 3) return { username, error: err.message, videos: [] };
+      await sleep(3000);
+    }
   }
+  return { username, error: 'HTTP 429', videos: [] };
 }
 
 function formatDatesGrouped(videos = []) {
@@ -253,7 +270,9 @@ async function main() {
   );
 
   const results = [];
-  for (const person of staffList) {
+  for (let idx = 0; idx < staffList.length; idx++) {
+    const person = staffList[idx];
+    if (idx > 0) await sleep(2600); // Gian cach lich su 2.6s giua cac kenh tranh HTTP 429
     const targetForWeek =
       person.weekTargets?.[week.weekNum] !== null &&
       person.weekTargets?.[week.weekNum] !== undefined &&
