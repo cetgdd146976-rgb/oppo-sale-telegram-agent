@@ -1,8 +1,8 @@
 {
   "agent": "Agent TikTok",
   "configured": true,
-  "updatedAt": "19:18 14/12/2026",
-  "updatedAtIso": "2026-12-14T12:19:03.400Z",
+  "updatedAt": "19:24 14/12/2026",
+  "updatedAtIso": "2026-12-14T12:24:55.423Z",
   "weekNum": 2,
   "fromDate": "2026-12-14",
   "toDate": "2026-12-20",
@@ -11,12 +11,13 @@
   "sheetUrl": "https://docs.google.com/spreadsheets/d/1xuLARk1zF_yNM4tUIKV0rgfJh5D1DGH_1Ep-ns3uo3g/edit",
   "totals": {
     "totalStaff": 9,
-    "achievedCount": 0,
-    "zeroPostCount": 9,
-    "totalWeeklyVideos": 0,
-    "totalMissingVideos": 27
+    "achievedCount": 1,
+    "zeroPostCount": 8,
+    "totalWeeklyVideos": 3,
+    "totalMonthVideos": 20,
+    "totalMissingVideos": 24
   },
-  "aiAnalysis": "• Tổng quan tiến độ: Cả team OPPO Đồng Tháp trong Tuần 2 (14/12/2026 - 20/12/2026) chưa ghi nhận video nào được đăng, tổng số video đạt được là 0/27 (đạt 0% so với Target).\n• Khen ngợi: Hiện tại chưa có nhân viên nào hoàn thành hoặc vượt Target trong tuần này để ghi nhận khen ngợi.\n• Nhắc nhở: Toàn bộ danh sách 9 nhân viên (Đoàn Vũ Linh, Đặng Thị Diễm Trang, Nguyễn Thị Trường An, Phạm Thị Như Ý, Đặng Như Ý, Nguyễn Văn Vũ Luân, Nguyễn Thị Ngọc Khánh, Võ Hoàng Phương Linh, Nguyễn Việt Thái) đều chưa đăng bài và đang thiếu đủ 3 video theo chỉ tiêu, cần được đôn đốc và đẩy mạnh tiến độ ngay lập tức.",
+  "aiAnalysis": "• Tiến độ Tuần 2 (14/12/2026 → 20/12/2026): Toàn đội ngũ mới ghi nhận tổng cộng 3 clip #oppodongthap, hiện chỉ có Nguyễn Văn Vũ Luân đã hoàn thành target (đạt 3/3 clip).\n• Ghi nhận Nguyễn Văn Vũ Luân là nhân viên tích cực nhất tuần này (3 clip) và Nguyễn Thị Trường An dẫn đầu về tổng số clip tính từ đầu tháng (10 clip).\n• Các nhân sự chưa có clip #oppodongthap trong tuần này gồm Đoàn Vũ Linh, Phạm Thị Như Ý và Nguyễn Thị Trường An cần nhanh chóng đẩy mạnh tiến độ đăng bài.\n• Các tài khoản @changoppohongngu, @.nhuy50nguyenhue, @ngkhahh104, @oppoviettelhn và @saleoppodongthap7015 đang gặp lỗi HTTP 429 (bị giới hạn truy cập/kênh riêng tư), cần kiểm tra lại trạng thái kênh ngay.",
   "results": [
     {
       "rowNumber": 2,
@@ -25,12 +26,17 @@
       "shop": "",
       "tiktokUrl": "tiktok.com/@linh.oan27",
       "username": "linh.oan27",
+      "nickname": "Đùng Đùng",
       "target": 3,
       "weeklyCount": 0,
+      "prevWeekCount": 0,
+      "monthCount": 0,
       "missingCount": 3,
-      "postedDatesText": "Chưa đăng",
-      "totalMatchedRecent": 0,
-      "totalScanned": 0,
+      "postedDatesText": "Chưa có clip #oppodongthap",
+      "weeklyDatesOnly": "Chưa đăng",
+      "monthDatesText": "—",
+      "totalMatchedRecent": 5,
+      "totalScanned": 10,
       "statusText": "🔴 Chưa đăng"
     },
     {
@@ -40,13 +46,18 @@
       "shop": "",
       "tiktokUrl": "https://www.tiktok.com/@changoppohongngu?_r=1&_t=ZS-9C1SuEAygDv",
       "username": "changoppohongngu",
+      "nickname": "",
       "target": 3,
       "weeklyCount": 0,
+      "prevWeekCount": 0,
+      "monthCount": 0,
       "missingCount": 3,
-      "postedDatesText": "Chưa đăng",
+      "postedDatesText": "Chưa có clip #oppodongthap",
+      "weeklyDatesOnly": "Chưa đăng",
+      "monthDatesText": "—",
       "totalMatchedRecent": 0,
       "totalScanned": 0,
-      "statusText": "🔴 Chưa đăng"
+      "statusText": "⚠️ HTTP 429"
     },
     {
       "rowNumber": 4,
@@ -55,13 +66,18 @@
       "shop": "",
       "tiktokUrl": "https://www.tiktok.com/@cogaiban_oppo",
       "username": "cogaiban_oppo",
+      "nickname": "OPPObyMe",
       "target": 3,
       "weeklyCount": 0,
+      "prevWeekCount": 7,
+      "monthCount": 10,
       "missingCount": 3,
-      "postedDatesText": "Chưa đăng",
-      "totalMatchedRecent": 0,
-      "totalScanned": 0,
-      "statusText": "🔴 Chưa đăng"
+      "postedDatesText": "Tuần này chưa đăng (Trong tháng: 01/12, 05/12, 06/12, 07/12, 09/12 (2), 10/12, 11/12, 13/12 (2))",
+      "weeklyDatesOnly": "Chưa đăng",
+      "monthDatesText": "01/12, 05/12, 06/12, 07/12, 09/12 (2), 10/12, 11/12, 13/12 (2)",
+      "totalMatchedRecent": 10,
+      "totalScanned": 10,
+      "statusText": "🟠 Tuần này 0 (Tháng: 10)"
     },
     {
       "rowNumber": 5,
@@ -70,13 +86,18 @@
       "shop": "",
       "tiktokUrl": "www.tiktok.com/@ptny_2004",
       "username": "ptny_2004",
+      "nickname": "Ý OPPO TGDĐ TÂN HỒNG",
       "target": 3,
       "weeklyCount": 0,
+      "prevWeekCount": 1,
+      "monthCount": 1,
       "missingCount": 3,
-      "postedDatesText": "Chưa đăng",
-      "totalMatchedRecent": 0,
-      "totalScanned": 0,
-      "statusText": "🔴 Chưa đăng"
+      "postedDatesText": "Tuần này chưa đăng (Trong tháng: 10/12)",
+      "weeklyDatesOnly": "Chưa đăng",
+      "monthDatesText": "10/12",
+      "totalMatchedRecent": 5,
+      "totalScanned": 10,
+      "statusText": "🟠 Tuần này 0 (Tháng: 1)"
     },
     {
       "rowNumber": 6,
@@ -85,13 +106,18 @@
       "shop": "",
       "tiktokUrl": "www.tiktok.com/@.nhuy50nguyenhue",
       "username": ".nhuy50nguyenhue",
+      "nickname": "",
       "target": 3,
       "weeklyCount": 0,
+      "prevWeekCount": 0,
+      "monthCount": 0,
       "missingCount": 3,
-      "postedDatesText": "Chưa đăng",
+      "postedDatesText": "Chưa có clip #oppodongthap",
+      "weeklyDatesOnly": "Chưa đăng",
+      "monthDatesText": "—",
       "totalMatchedRecent": 0,
       "totalScanned": 0,
-      "statusText": "🔴 Chưa đăng"
+      "statusText": "⚠️ HTTP 429"
     },
     {
       "rowNumber": 8,
@@ -100,13 +126,18 @@
       "shop": "",
       "tiktokUrl": "https://www.tiktok.com/@luan_74nguyenhue",
       "username": "luan_74nguyenhue",
+      "nickname": "OPPO -Điện Máy Xanh SARAI",
       "target": 3,
-      "weeklyCount": 0,
-      "missingCount": 3,
-      "postedDatesText": "Chưa đăng",
-      "totalMatchedRecent": 0,
-      "totalScanned": 0,
-      "statusText": "🔴 Chưa đăng"
+      "weeklyCount": 3,
+      "prevWeekCount": 6,
+      "monthCount": 9,
+      "missingCount": 0,
+      "postedDatesText": "Tuần này: 14/12 (3)",
+      "weeklyDatesOnly": "14/12 (3)",
+      "monthDatesText": "12/12 (4), 13/12 (2), 14/12 (3)",
+      "totalMatchedRecent": 9,
+      "totalScanned": 11,
+      "statusText": "🟢 Đạt Target"
     },
     {
       "rowNumber": 9,
@@ -115,13 +146,18 @@
       "shop": "",
       "tiktokUrl": "tiktok.com/@ngkhahh104",
       "username": "ngkhahh104",
+      "nickname": "",
       "target": 3,
       "weeklyCount": 0,
+      "prevWeekCount": 0,
+      "monthCount": 0,
       "missingCount": 3,
-      "postedDatesText": "Chưa đăng",
+      "postedDatesText": "Chưa có clip #oppodongthap",
+      "weeklyDatesOnly": "Chưa đăng",
+      "monthDatesText": "—",
       "totalMatchedRecent": 0,
       "totalScanned": 0,
-      "statusText": "🔴 Chưa đăng"
+      "statusText": "⚠️ HTTP 429"
     },
     {
       "rowNumber": 10,
@@ -130,13 +166,18 @@
       "shop": "",
       "tiktokUrl": "https://www.tiktok.com/@oppoviettelhn",
       "username": "oppoviettelhn",
+      "nickname": "",
       "target": 3,
       "weeklyCount": 0,
+      "prevWeekCount": 0,
+      "monthCount": 0,
       "missingCount": 3,
-      "postedDatesText": "Chưa đăng",
+      "postedDatesText": "Chưa có clip #oppodongthap",
+      "weeklyDatesOnly": "Chưa đăng",
+      "monthDatesText": "—",
       "totalMatchedRecent": 0,
       "totalScanned": 0,
-      "statusText": "🔴 Chưa đăng"
+      "statusText": "⚠️ HTTP 429"
     },
     {
       "rowNumber": 13,
@@ -145,13 +186,18 @@
       "shop": "",
       "tiktokUrl": "tiktok.com/@saleoppodongthap7015",
       "username": "saleoppodongthap7015",
+      "nickname": "",
       "target": 3,
       "weeklyCount": 0,
+      "prevWeekCount": 0,
+      "monthCount": 0,
       "missingCount": 3,
-      "postedDatesText": "Chưa đăng",
+      "postedDatesText": "Chưa có clip #oppodongthap",
+      "weeklyDatesOnly": "Chưa đăng",
+      "monthDatesText": "—",
       "totalMatchedRecent": 0,
       "totalScanned": 0,
-      "statusText": "🔴 Chưa đăng"
+      "statusText": "⚠️ HTTP 429"
     }
   ]
 }
