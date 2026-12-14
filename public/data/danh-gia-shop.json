@@ -1,8 +1,8 @@
 {
   "agent": "Agent Đánh Giá Siêu Thị",
   "mode": "evening",
-  "updatedAt": "20:44 14/12/2026",
-  "updatedAtIso": "2026-12-14T13:44:12.587Z",
+  "updatedAt": "21:16 14/12/2026",
+  "updatedAtIso": "2026-12-14T14:16:12.161Z",
   "startDate": "2026-12-01",
   "endDate": "2026-12-14",
   "periodLabel": "01/12/2026 → 14/12/2026",
@@ -740,5 +740,5 @@
       "grade": "🔴 Báo động"
     }
   ],
-  "coaching": "• Top shop làm tốt nhất: TGDĐ 677 Hùng Vương (Hồng Ngự) dẫn đầu doanh số với 331.6 tr (28 máy, vượt vivo) và TGDĐ 1311 An Thạnh đạt doanh thu 149.4 tr (13 máy, áp đảo với 54.7% thị phần doanh thu).\n• Điểm mặt shop thua vivo & báo động: TGDĐ 7597 Phú Thành A đang thấp hơn vivo (chỉ bán được 1 máy / 18.6 tr trong khi vivo bán 4 máy / 31.2 tr); đặc biệt TGDĐ 12064 Tân Phước rớt hạng \"Báo động đỏ\" với 0 máy, thua cả vivo (1 máy / 8 tr).\n• Đốc thúc model trọng điểm: Nhắc nhở PG tại các shop doanh số thấp đẩy mạnh tư vấn dòng A7 Pro và Reno 16 – ví dụ các shop như Điện máy Chợ Lớn Hồng Ngự hay TGDĐ 12844 Phú Thuận B đang hoàn toàn trống số lượng bán ra ở 2 dòng này hoặc chưa khai thác hết tiềm năng.\n• Hành động thực chiến cho anh Thái: Tập trung hỗ trợ ngay lập tức cho shop Tân Phước (12064) và Phú Thành A (7597) để kéo lại thị phần Android, đồng thời nhân rộng cách làm trưng bày và bám sát khách của nhóm shop \"🟢 Tốt\" sang các điểm bán \"🟡 Cần đẩy\"."
+  "coaching": "• Khen ngợi TGDĐ Hùng Vương (Hồng Ngự) dẫn đầu doanh số với 331.6 triệu (28 máy, 2 PG) và TGDĐ An Thạnh đạt doanh thu cao thứ hai với 149.4 triệu (13 máy, tỷ trọng doanh thu 54.7%).\n• Điểm mặt shop TGDĐ Phú Thành A đang thấp hơn vivo (chỉ bán được 1 máy / 18.6 tr trong khi vivo bán 4 máy / 31.2 tr) và TGDĐ Tân Phước đang báo động đỏ (0 máy, thua vivo 1 máy / 8 tr).\n• Nhắc nhở PG tại các shop doanh số thấp đẩy mạnh tư vấn 2 model chủ lực A7 Pro và Reno 16 (ví dụ: TGDĐ Tân Phước hoàn toàn trắng tay, Điện máy Chợ Lớn Hồng Ngự chỉ có 2 máy Reno 16 và 0 máy A7 Pro).\n• Yêu cầu các PG tại shop yếu siết chặt tay nghề trưng bày và chủ động bám sát khách hàng để cải thiện thị phần Android so với Samsung và vivo trong nửa cuối tháng 12."
 }
