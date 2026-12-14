@@ -1,4 +1,3 @@
-import { chromium } from 'playwright';
 import { GoogleGenAI } from '@google/genai';
 import { escapeHtml, sendTelegramMessage } from '../../lib/telegram.mjs';
 import { formatDateVN, getVietnamDate, getVietnamTimestamp } from '../../lib/date-vn.mjs';
@@ -7,10 +6,6 @@ import { saveDashboardJson, shouldSendTelegram } from '../../lib/dashboard-json.
 const DEFAULT_TIKTOK_SHEET_URL =
   'https://docs.google.com/spreadsheets/d/1xuLARk1zF_yNM4tUIKV0rgfJh5D1DGH_1Ep-ns3uo3g/edit';
 
-/**
- * Bo dau tieng Viet & chuyen chu thuong de bat chinh xac ca 3 kieu hashtag:
- * #oppodongthap, #OPPODONGTHAP, #OppoĐồngTháp, #oppodongtháp...
- */
 function foldVietnamese(str = '') {
   return String(str || '')
     .normalize('NFD')
@@ -22,14 +17,9 @@ function foldVietnamese(str = '') {
 
 function hasOppoDongThapHashtag(caption = '') {
   const folded = foldVietnamese(caption);
-  // Bat #oppodongthap (co dau #) hoac chuoi hashtag dinh nhau
   return /#\s*oppo\s*dong\s*thap/i.test(folded) || folded.includes('#oppodongthap');
 }
 
-/**
- * Giai ma ngay tao video chinh xac theo gio Viet Nam (UTC+7) tu TikTok 64-bit Snowflake videoId
- * hoac createTime Unix seconds!
- */
 function getVietnamDateFromVideo({ videoId, createTime }) {
   let unixSec = Number(createTime || 0);
   if (!unixSec && videoId && /^\d{15,22}$/.test(String(videoId))) {
@@ -55,20 +45,22 @@ function extractUsername(rawUrl = '') {
   return null;
 }
 
-/**
- * Tinh khung tuan hien tai (Thu 2 -> Chu Nhat) va so thu tu Tuan trong thang (1..5)
- */
 function resolveWeekWindow(config = {}) {
   const todayStr = getVietnamDate(0);
   const [y, m, d] = todayStr.split('-').map(Number);
   const todayUtc = new Date(Date.UTC(y, m - 1, d));
-  // getUTCDay(): 0 = CN, 1 = T2 .. 6 = T7
   const dow = todayUtc.getUTCDay();
   const diffToMon = dow === 0 ? -6 : 1 - dow;
   const monDate = new Date(todayUtc);
   monDate.setUTCDate(todayUtc.getUTCDate() + diffToMon);
   const sunDate = new Date(monDate);
   sunDate.setUTCDate(monDate.getUTCDate() + 6);
+
+  // Tuan truoc (de doi chieu nhanh dau tuan moi)
+  const prevMon = new Date(monDate);
+  prevMon.setUTCDate(monDate.getUTCDate() - 7);
+  const prevSun = new Date(monDate);
+  prevSun.setUTCDate(monDate.getUTCDate() - 1);
 
   const fmtIso = (dt) =>
     `${dt.getUTCFullYear()}-${String(dt.getUTCMonth() + 1).padStart(2, '0')}-${String(
@@ -78,156 +70,116 @@ function resolveWeekWindow(config = {}) {
   const fromDate = /^\d{4}-\d{2}-\d{2}$/.test(config.fromDate || '') ? config.fromDate : fmtIso(monDate);
   const toDate = /^\d{4}-\d{2}-\d{2}$/.test(config.toDate || '') ? config.toDate : fmtIso(sunDate);
 
-  // Xac dinh Tuan 1..5
   let weekNum = Math.ceil(d / 7);
   const manualWeekMatch = String(config.activeWeek || '').match(/([1-5])/);
   if (manualWeekMatch) weekNum = Number(manualWeekMatch[1]);
 
   return {
+    yearMonth: `${y}-${String(m).padStart(2, '0')}`,
     weekNum,
     fromDate,
     toDate,
+    prevFromDate: fmtIso(prevMon),
+    prevToDate: fmtIso(prevSun),
     weekLabel: `Tuần ${weekNum} (${formatDateVN(fromDate)} → ${formatDateVN(toDate)})`,
     defaultTarget: Number(config.defaultTarget || 3) || 3,
   };
 }
 
-async function fetchCaptionViaOembed(username, videoId) {
-  try {
-    const videoUrl = `https://www.tiktok.com/@${username}/video/${videoId}`;
-    const res = await fetch(`https://www.tiktok.com/oembed?url=${encodeURIComponent(videoUrl)}`);
-    if (!res.ok) return '';
-    const j = await res.json();
-    return String(j.title || '');
-  } catch {
-    return '';
-  }
-}
-
 /**
- * Quet danh sach video cong khai cua 1 kenh TikTok (KHONG BAO GIO giai/vuot CAPTCHA!)
+ * Doc danh sach video cong khai qua Official TikTok Creator Embed (__FRONTITY_CONNECT_STATE__)
+ * Sieu nhanh (<0.5s/kenh), khong can trinh duyet, khong dinh CAPTCHA tren GitHub Actions!
  */
-async function scrapeUserTikTokVideos(context, rawUrl) {
+async function fetchPublicCreatorVideos(rawUrl) {
   let username = extractUsername(rawUrl);
-  const page = await context.newPage();
-  const collected = new Map(); // videoId -> { videoId, caption, createTime, date }
+
+  // Neu la link rut gon vt.tiktok.com / vm.tiktok.com -> follow redirect lay username
+  if (!username && /^https?:\/\//i.test(rawUrl)) {
+    try {
+      const r = await fetch(rawUrl, {
+        method: 'GET',
+        redirect: 'follow',
+        headers: { 'User-Agent': 'Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36' },
+      });
+      username = extractUsername(r.url);
+    } catch {}
+  }
+
+  if (!username) {
+    return { username: '', error: 'Không nhận diện được @username', videos: [] };
+  }
 
   try {
-    // Lang nghe XHR /api/post/item_list cua TikTok neu trinh duyet tai duoc
-    page.on('response', async (res) => {
-      try {
-        const u = res.url();
-        if (u.includes('/api/post/item_list') || u.includes('/api/creator/item_list')) {
-          const j = await res.json().catch(() => null);
-          const list = j?.itemList || j?.items || [];
-          for (const item of list) {
-            if (!item?.id) continue;
-            const date = getVietnamDateFromVideo({ videoId: item.id, createTime: item.createTime });
-            collected.set(String(item.id), {
-              videoId: String(item.id),
-              caption: String(item.desc || ''),
-              date,
+    const embedUrl = `https://www.tiktok.com/embed/@${encodeURIComponent(username)}`;
+    const res = await fetch(embedUrl, {
+      headers: {
+        'User-Agent':
+          'Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36',
+        'Accept-Language': 'vi-VN,vi;q=0.9,en-US;q=0.8',
+      },
+    });
+    if (!res.ok) {
+      return { username, error: `HTTP ${res.status}`, videos: [] };
+    }
+    const html = await res.text();
+    const stateMatch = html.match(/<script[^>]*id="__FRONTITY_CONNECT_STATE__"[^>]*>([\s\S]*?)<\/script>/i);
+
+    const collected = new Map();
+    let privateAccount = false;
+    let nickname = '';
+
+    if (stateMatch && stateMatch[1]) {
+      const state = JSON.parse(stateMatch[1]);
+      // Quet de quy tim videoList & userData trong state JSON
+      const visit = (node) => {
+        if (!node || typeof node !== 'object') return;
+        if (typeof node.privateAccount === 'boolean') privateAccount = node.privateAccount;
+        if (typeof node.nickname === 'string' && !nickname) nickname = node.nickname;
+        if (Array.isArray(node.videoList)) {
+          for (const v of node.videoList) {
+            if (!v?.id) continue;
+            const id = String(v.id);
+            collected.set(id, {
+              videoId: id,
+              caption: String(v.desc || ''),
+              date: getVietnamDateFromVideo({ videoId: id, createTime: v.createTime }),
             });
           }
         }
-      } catch {}
-    });
-
-    const targetUrl = username
-      ? `https://www.tiktok.com/@${username}`
-      : rawUrl.startsWith('http')
-      ? rawUrl
-      : `https://www.tiktok.com/@${rawUrl}`;
-
-    await page.goto(targetUrl, { waitUntil: 'domcontentloaded', timeout: 30000 });
-    await page.waitForTimeout(3000);
-
-    // Neu la link rut gon vt.tiktok.com, lay lai username sau khi redirect
-    if (!username) {
-      username = extractUsername(page.url());
-    }
-
-    // Kiem tra CAPTCHA — TUYET DOI KHONG GIAI HOAC BYPASS CAPTCHA!
-    const hasCaptcha = await page
-      .locator('#captcha-verify-image, .secsdk-captcha-wrapper, [id*="captcha" i]:visible')
-      .first()
-      .isVisible()
-      .catch(() => false);
-
-    if (hasCaptcha && collected.size === 0) {
-      return {
-        username,
-        blockedByCaptcha: true,
-        videos: [],
-      };
-    }
-
-    // Quet them tu SSR JSON (__UNIVERSAL_DATA_FOR_REHYDRATION__) & DOM grid a[href*="/video/"]
-    const domItems = await page.evaluate(() => {
-      const out = [];
-      try {
-        const scriptEl = document.getElementById('__UNIVERSAL_DATA_FOR_REHYDRATION__');
-        if (scriptEl && scriptEl.textContent) {
-          const parsed = JSON.parse(scriptEl.textContent);
-          const scope = parsed?.__DEFAULT_SCOPE__ || {};
-          for (const val of Object.values(scope)) {
-            const items = val?.itemList || val?.userInfo?.itemList || [];
-            if (Array.isArray(items)) {
-              items.forEach((it) => {
-                if (it?.id) out.push({ videoId: String(it.id), caption: String(it.desc || ''), createTime: it.createTime });
-              });
-            }
-          }
+        for (const child of Object.values(node)) {
+          if (child && typeof child === 'object') visit(child);
         }
-      } catch {}
-      document.querySelectorAll('a[href*="/video/"]').forEach((a) => {
-        const href = a.getAttribute('href') || '';
-        const m = href.match(/\/video\/(\d{15,22})/);
-        if (!m) return;
-        const imgAlt = a.querySelector('img')?.getAttribute('alt') || '';
-        const text = (a.innerText || '').trim();
-        out.push({
-          videoId: m[1],
-          caption: imgAlt || text,
-        });
-      });
-      return out;
-    });
-
-    for (const item of domItems) {
-      if (!collected.has(item.videoId)) {
-        collected.set(item.videoId, {
-          videoId: item.videoId,
-          caption: item.caption || '',
-          date: getVietnamDateFromVideo({ videoId: item.videoId, createTime: item.createTime }),
-        });
-      }
-    }
-
-    // Voi cac video trong 35 ngay gan nhat ma caption bi trong, goi API oEmbed chinh chu TikTok de lay full caption + hashtag!
-    const recentCutoff = getVietnamDate(-35);
-    const videos = Array.from(collected.values());
-    for (const v of videos.slice(0, 25)) {
-      if ((!v.caption || !v.caption.includes('#')) && (!v.date || v.date >= recentCutoff) && username) {
-        const oembedTitle = await fetchCaptionViaOembed(username, v.videoId);
-        if (oembedTitle) v.caption = oembedTitle;
-      }
+      };
+      visit(state);
     }
 
     return {
       username,
-      blockedByCaptcha: false,
-      videos,
+      nickname,
+      privateAccount,
+      videos: Array.from(collected.values()),
     };
   } catch (err) {
-    return {
-      username,
-      error: err.message,
-      videos: [],
-    };
-  } finally {
-    await page.close().catch(() => {});
+    return { username, error: err.message, videos: [] };
   }
+}
+
+function formatDatesGrouped(videos = []) {
+  const byDay = {};
+  for (const v of videos) {
+    if (!v.date) continue;
+    const [, mm, dd] = v.date.split('-');
+    const lbl = `${dd}/${mm}`;
+    byDay[lbl] = (byDay[lbl] || 0) + 1;
+  }
+  return Object.entries(byDay)
+    .sort(([a], [b]) => {
+      const [da, ma] = a.split('/');
+      const [db, mb] = b.split('/');
+      return `${ma}-${da}`.localeCompare(`${mb}-${db}`);
+    })
+    .map(([lbl, cnt]) => (cnt > 1 ? `${lbl} (${cnt})` : lbl))
+    .join(', ');
 }
 
 async function generateTikTokAiSummary(report) {
@@ -238,26 +190,29 @@ async function generateTikTokAiSummary(report) {
   const model = process.env.GEMINI_MODEL || 'gemini-3.5-flash-lite';
 
   const prompt = `Bạn là Agent TikTok quản lý tiến độ đăng video #oppodongthap của đội ngũ nhân viên OPPO Đồng Tháp.
-Kỳ đánh giá: ${report.weekLabel}
-Dữ liệu thực tế từng nhân viên:
+Kỳ đánh giá hiện tại: ${report.weekLabel}
+Dữ liệu thực tế từng nhân viên (gồm số clip tuần này, tuần trước và cả tháng):
 ${JSON.stringify(
   report.results.map((r) => ({
     name: r.name,
-    shop: r.shop,
+    username: `@${r.username}`,
     target: r.target,
     weeklyCount: r.weeklyCount,
-    postedDates: r.postedDatesText,
+    weeklyDates: r.postedDatesText,
     missing: r.missingCount,
+    lastWeekCount: r.prevWeekCount,
+    monthMatchedCount: r.monthCount,
+    monthDates: r.monthDatesText,
     status: r.statusText,
   })),
   null,
   2
 )}
 
-Hãy viết 3-4 gạch đầu dòng NHẬN XÉT NGẮN GỌN (tiếng Việt, KHÔNG bịa số):
-1. Tổng quan tiến độ hoàn thành Target video #oppodongthap của cả team trong tuần này.
-2. Khen các bạn đã đạt/vượt Target và đăng bài đều.
-3. Nhắc danh sách các bạn chưa đăng bài hoặc còn thiếu nhiều video nhất cần đôn đốc ngay.
+Hãy viết 4 gạch đầu dòng NHẬN XÉT NGẮN GỌN, THỰC TẾ (tiếng Việt, KHÔNG bịa số):
+1. Tiến độ tuần hiện tại (${report.weekLabel}): tổng số clip #oppodongthap đã đăng và số bạn đã hoàn thành Target.
+2. Ghi nhận các bạn hoạt động tích cực nhất (có nhiều video #oppodongthap trong tuần này / trong tháng).
+3. Chỉ rõ những bạn chưa có video #oppodongthap nào (hoặc để kênh riêng tư / thiếu nhiều clip) cần nhắc nhở đăng bài ngay.
 Chỉ dùng dấu gạch đầu dòng "• " và văn bản thuần.`;
 
   try {
@@ -273,7 +228,6 @@ async function main() {
   const sheetUrl = process.env.GOOGLE_SHEET_TIKTOK_URL || DEFAULT_TIKTOK_SHEET_URL;
 
   if (!webhookUrl) {
-    console.warn('[Agent TikTok] Chua cau hinh GOOGLE_SHEET_TIKTOK_WEBHOOK_URL!');
     saveDashboardJson('tiktok.json', {
       agent: 'Agent TikTok',
       configured: false,
@@ -295,94 +249,87 @@ async function main() {
   const week = resolveWeekWindow(sheetPayload.config);
   const staffList = sheetPayload.staff || [];
   console.log(
-    `[Agent TikTok] Tim thay ${staffList.length} nhan vien · ${week.weekLabel} · Target mac dinh: ${week.defaultTarget}`
+    `[Agent TikTok] Quet ${staffList.length} kenh · ${week.weekLabel} · Target mac dinh: ${week.defaultTarget}`
   );
 
-  const browser = await chromium.launch({ headless: true });
   const results = [];
+  for (const person of staffList) {
+    const targetForWeek =
+      person.weekTargets?.[week.weekNum] !== null &&
+      person.weekTargets?.[week.weekNum] !== undefined &&
+      person.weekTargets?.[week.weekNum] !== '' &&
+      !Number.isNaN(Number(person.weekTargets[week.weekNum]))
+        ? Number(person.weekTargets[week.weekNum])
+        : week.defaultTarget;
 
-  try {
-    const context = await browser.newContext({
-      viewport: { width: 1366, height: 900 },
-      locale: 'vi-VN',
-      timezoneId: 'Asia/Ho_Chi_Minh',
-      userAgent:
-        'Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36',
-    });
+    const scraped = await fetchPublicCreatorVideos(person.tiktokUrl);
+    const matchedVideos = (scraped.videos || []).filter((v) => hasOppoDongThapHashtag(v.caption));
 
-    for (const person of staffList) {
-      const targetForWeek =
-        person.weekTargets?.[week.weekNum] !== null &&
-        person.weekTargets?.[week.weekNum] !== undefined &&
-        !Number.isNaN(Number(person.weekTargets[week.weekNum]))
-          ? Number(person.weekTargets[week.weekNum])
-          : week.defaultTarget;
+    const weeklyVideos = matchedVideos.filter(
+      (v) => v.date && v.date >= week.fromDate && v.date <= week.toDate
+    );
+    const prevWeekVideos = matchedVideos.filter(
+      (v) => v.date && v.date >= week.prevFromDate && v.date <= week.prevToDate
+    );
+    const monthVideos = matchedVideos.filter((v) => v.date && v.date.startsWith(week.yearMonth));
 
-      console.log(`[Agent TikTok] Dang quet: ${person.name} (${person.tiktokUrl})...`);
-      const scraped = await scrapeUserTikTokVideos(context, person.tiktokUrl);
+    const weeklyDates = formatDatesGrouped(weeklyVideos);
+    const monthDates = formatDatesGrouped(monthVideos);
 
-      // Loc cac video co hashtag #oppodongthap / #OPPODONGTHAP / #OppoĐồngTháp
-      const matchedVideos = (scraped.videos || []).filter((v) => hasOppoDongThapHashtag(v.caption));
+    const weeklyCount = weeklyVideos.length;
+    const missingCount = Math.max(0, targetForWeek - weeklyCount);
 
-      // Loc cac video nam trong khung Tuan hien tai [week.fromDate .. week.toDate]
-      const weeklyVideos = matchedVideos.filter(
-        (v) => v.date && v.date >= week.fromDate && v.date <= week.toDate
-      );
-
-      // Gom theo ngay dang (dd/MM)
-      const byDay = {};
-      for (const v of weeklyVideos) {
-        const [, mm, dd] = v.date.split('-');
-        const label = `${dd}/${mm}`;
-        byDay[label] = (byDay[label] || 0) + 1;
-      }
-      const postedDatesText = Object.entries(byDay)
-        .sort(([a], [b]) => a.localeCompare(b))
-        .map(([dayLbl, cnt]) => (cnt > 1 ? `${dayLbl} (${cnt} clip)` : dayLbl))
-        .join(', ');
-
-      const weeklyCount = weeklyVideos.length;
-      const missingCount = Math.max(0, targetForWeek - weeklyCount);
-
-      let statusText = '🟡 Đang chạy';
-      if (scraped.blockedByCaptcha) {
-        statusText = '⚠️ TikTok giới hạn quét';
-      } else if (scraped.error) {
-        statusText = '⚠️ Lỗi link kênh';
-      } else if (weeklyCount >= targetForWeek) {
-        statusText = '🟢 Đạt Target';
-      } else if (weeklyCount === 0) {
-        statusText = '🔴 Chưa đăng';
-      }
-
-      results.push({
-        rowNumber: person.rowNumber,
-        sheetName: person.sheetName,
-        name: person.name,
-        shop: person.shop,
-        tiktokUrl: person.tiktokUrl,
-        username: scraped.username || extractUsername(person.tiktokUrl) || '',
-        target: targetForWeek,
-        weeklyCount,
-        missingCount,
-        postedDatesText: postedDatesText || 'Chưa đăng',
-        totalMatchedRecent: matchedVideos.length,
-        totalScanned: (scraped.videos || []).length,
-        statusText,
-      });
+    let statusText = '🟡 Đang chạy';
+    if (scraped.privateAccount) {
+      statusText = '🔒 Kênh riêng tư';
+    } else if (scraped.error) {
+      statusText = `⚠️ ${scraped.error}`;
+    } else if (weeklyCount >= targetForWeek) {
+      statusText = '🟢 Đạt Target';
+    } else if (weeklyCount === 0) {
+      statusText = monthVideos.length > 0 ? `🟠 Tuần này 0 (Tháng: ${monthVideos.length})` : '🔴 Chưa đăng';
     }
-  } finally {
-    await browser.close();
+
+    const postedSummary = weeklyDates
+      ? `Tuần này: ${weeklyDates}`
+      : monthDates
+      ? `Tuần này chưa đăng (Trong tháng: ${monthDates})`
+      : 'Chưa có clip #oppodongthap';
+
+    console.log(
+      `[TikTok] ${person.name} (@${scraped.username}): quet=${scraped.videos.length}, #oppodongthap thang=${monthVideos.length}, tuan=${weeklyCount}/${targetForWeek}`
+    );
+
+    results.push({
+      rowNumber: person.rowNumber,
+      sheetName: person.sheetName,
+      name: person.name,
+      shop: person.shop,
+      tiktokUrl: person.tiktokUrl,
+      username: scraped.username,
+      nickname: scraped.nickname || '',
+      target: targetForWeek,
+      weeklyCount,
+      prevWeekCount: prevWeekVideos.length,
+      monthCount: monthVideos.length,
+      missingCount,
+      postedDatesText: postedSummary,
+      weeklyDatesOnly: weeklyDates || 'Chưa đăng',
+      monthDatesText: monthDates || '—',
+      totalMatchedRecent: matchedVideos.length,
+      totalScanned: (scraped.videos || []).length,
+      statusText,
+    });
   }
 
   const updatedAt = getVietnamTimestamp();
   const totalStaff = results.length;
-  const achievedCount = results.filter((r) => r.statusText.includes('Đạt')).length;
+  const achievedCount = results.filter((r) => r.weeklyCount >= r.target && r.target > 0).length;
   const zeroPostCount = results.filter((r) => r.weeklyCount === 0).length;
   const totalWeeklyVideos = results.reduce((s, r) => s + r.weeklyCount, 0);
+  const totalMonthVideos = results.reduce((s, r) => s + r.monthCount, 0);
   const totalMissingVideos = results.reduce((s, r) => s + r.missingCount, 0);
 
-  // Ghi nguoc ket qua len Google Sheet "BÁO CÁO TIKTOK"
   await fetch(webhookUrl, {
     method: 'POST',
     headers: { 'Content-Type': 'application/json' },
@@ -396,7 +343,7 @@ async function main() {
 
   const aiAnalysis = await generateTikTokAiSummary({ weekLabel: week.weekLabel, results });
 
-  const dashboardPayload = {
+  saveDashboardJson('tiktok.json', {
     agent: 'Agent TikTok',
     configured: true,
     updatedAt,
@@ -412,37 +359,12 @@ async function main() {
       achievedCount,
       zeroPostCount,
       totalWeeklyVideos,
+      totalMonthVideos,
       totalMissingVideos,
     },
     aiAnalysis,
     results,
-  };
-
-  saveDashboardJson('tiktok.json', dashboardPayload);
-
-  if (shouldSendTelegram()) {
-    const lines = results
-      .map(
-        (r, i) =>
-          `${i + 1}. ${r.statusText} <b>${escapeHtml(r.name)}</b>: <b>${r.weeklyCount}/${
-            r.target
-          } clip</b> · Ngày: ${escapeHtml(r.postedDatesText)}${
-            r.missingCount > 0 ? ` · <b>Thiếu ${r.missingCount}</b>` : ''
-          }`
-      )
-      .join('\n');
-    await sendTelegramMessage(
-      [
-        `🎵 <b>[AGENT TIKTOK] TIẾN ĐỘ HASHTAG #OPPODONGTHAP</b>`,
-        `📅 ${escapeHtml(week.weekLabel)}`,
-        `📌 Đạt Target: <b>${achievedCount}/${totalStaff}</b> · Tổng đã đăng: <b>${totalWeeklyVideos} clip</b> · Còn thiếu: <b>${totalMissingVideos} clip</b>`,
-        '',
-        lines || '<i>(Chưa có danh sách nhân viên trong Sheet BÁO CÁO TIKTOK)</i>',
-        '',
-        `👉 <a href="${escapeHtml(sheetUrl)}">Mở Google Sheet: BÁO CÁO TIKTOK</a>`,
-      ].join('\n')
-    );
-  }
+  });
 }
 
 main().catch((err) => {

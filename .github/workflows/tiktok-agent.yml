@@ -29,9 +29,6 @@ jobs:
       - name: Install dependencies
         run: npm install
 
-      - name: Install Playwright Chromium
-        run: npx playwright install --with-deps chromium
-
       - name: Run Agent TikTok (Sheet BÁO CÁO TIKTOK -> Quét #oppodongthap -> Sheet & Dashboard)
         env:
           GOOGLE_SHEET_TIKTOK_URL: ${{ vars.GOOGLE_SHEET_TIKTOK_URL || 'https://docs.google.com/spreadsheets/d/1xuLARk1zF_yNM4tUIKV0rgfJh5D1DGH_1Ep-ns3uo3g/edit' }}

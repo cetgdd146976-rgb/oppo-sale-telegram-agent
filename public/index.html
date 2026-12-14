@@ -1122,7 +1122,7 @@
               <td><b>${esc(r.name)}</b>${r.shop ? `<br/><span style="font-size:11px;color:#94a3b8">${esc(r.shop)}</span>` : ''}</td>
               <td>${chanLink}</td>
               <td><b>${r.target} clip</b></td>
-              <td><b style="font-size:14px;color:${r.weeklyCount >= r.target ? '#34d399' : '#fbbf24'}">${r.weeklyCount} clip</b></td>
+              <td><b style="font-size:14px;color:${r.weeklyCount >= r.target ? '#34d399' : '#fbbf24'}">${r.weeklyCount} clip</b>${r.monthCount ? `<br/><span style="font-size:11px;color:#94a3b8">Tháng: ${r.monthCount} clip</span>` : ''}</td>
               <td>${esc(r.postedDatesText || 'Chưa đăng')}</td>
               <td>${missHtml}</td>
               <td><span class="badge ${stCls}">${esc(r.statusText)}</span></td>
@@ -1149,9 +1149,9 @@
               <div class="kpi-sub">Target mặc định: <b>${d.defaultTarget || 3} video/tuần</b> (${t.totalStaff || 0} NV)</div>
             </div>
             <div class="kpi-card green">
-              <div class="kpi-label">Tổng Video #oppodongthap Tuần Này</div>
+              <div class="kpi-label">Video #oppodongthap Tuần Này</div>
               <div class="kpi-value">${t.totalWeeklyVideos || 0} video</div>
-              <div class="kpi-sub">Cả team đã đăng hợp lệ</div>
+              <div class="kpi-sub">Lũy kế cả tháng: <b>${t.totalMonthVideos || 0} video</b></div>
             </div>
             <div class="kpi-card green">
               <div class="kpi-label">Đã Đạt Target Tuần</div>
