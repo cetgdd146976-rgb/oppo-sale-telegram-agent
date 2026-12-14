@@ -1,11 +1,11 @@
 {
   "agent": "Agent Đánh Giá Siêu Thị",
-  "mode": "evening",
-  "updatedAt": "07:02 14/12/2026",
-  "updatedAtIso": "2026-12-14T00:02:47.835Z",
+  "mode": "morning",
+  "updatedAt": "08:03 14/12/2026",
+  "updatedAtIso": "2026-12-14T01:03:11.939Z",
   "startDate": "2026-12-01",
-  "endDate": "2026-12-14",
-  "periodLabel": "01/12/2026 → 14/12/2026",
+  "endDate": "2026-12-13",
+  "periodLabel": "01/12/2026 → 13/12/2026",
   "shops": [
     {
       "shopName": "TGDĐ - 677 - TGD_DTH_HNG - Hùng Vương (Hồng Ngự)",
@@ -724,5 +724,5 @@
       "grade": "🔴 Báo động"
     }
   ],
-  "coaching": "• **Điểm sáng doanh số:** Shop TGDĐ Hùng Vương (Hồng Ngự) dẫn đầu với 22 máy, doanh thu 252.9 tr; tiếp theo là TGDĐ An Thạnh với 13 máy, doanh thu 149.4 tr và thị phần tốt.\n• **Cảnh báo tụt lại trước vivo / Báo động đỏ:** Shop TGDĐ Phú Thành A đang thấp hơn vivo (OPPO bán 1 máy / 18.6 tr trong khi vivo bán 4 máy / 31.2 tr). Đặc biệt, hai shop TGDĐ An Long (ĐMM) và TGDĐ Tân Phước đang ở mức báo động đỏ 0 máy / 0 doanh thu, riêng Tân Phước còn để vivo vượt qua (1 máy / 8 tr).\n• **Đốc thúc danh mục trọng điểm (A7 Pro & Reno 16):** Cần yêu cầu PG tại các shop yếu như TGDĐ 50 Nguyễn Huệ (chỉ 1 A7 Pro, 1 Reno 16), TGDĐ Phú Thành A (0 A7 Pro, 1 Reno 16) và Điện máy Chợ Lớn KA Hồng Ngự đẩy mạnh tư vấn ngay hai dòng máy này để cải thiện giá trị giỏ hàng.\n• **Định hướng hành động ngay cho anh Thái:** Lập tức liên hệ trực tiếp PG tại các điểm bán 0 đồng (An Long, Tân Phước) để tìm nguyên nhân mất khách vào tay đối thủ Android (Samsung, Xiaomi, vivo) và hỗ trợ trưng bày, kích cầu ngay trong tuần này."
+  "coaching": "• Top shop làm tốt nhất: TGDĐ 677 Hùng Vương (Hồng Ngự) dẫn đầu với 22 máy, doanh thu 252.9 tr; tiếp theo là TGDĐ 1311 An Thạnh (13 máy, 149.4 tr) và TGDĐ 7273 Tân Phước (9 máy, chiếm 78.6% thị phần doanh thu).\n• Các shop có PG đang thấp hơn vivo hoặc báo động đỏ cần chấn chỉnh gấp: TGDĐ 7597 Phú Thành A thua vivo (chỉ đạt 1 máy / 18.6 tr so với vivo 4 máy / 31.2 tr); TGDĐ 12064 Tân Phước và TGDĐ 2315 An Long hoàn toàn trắng tay (0 máy, 0 tr), trong đó TGDĐ 12064 còn để vivo vượt mặt.\n• Thúc giục PG tại các shop doanh thu thấp đẩy mạnh tư vấn bộ đôi chủ lực: rà soát lại TGDĐ 1073 Nguyễn Huệ (chỉ bán được 1 A7 Pro, 1 Reno 16) và các shop như 12844 Phú Thuận B, 10311 An Phong, Điện máy Chợ Lớn Hồng Ngự để kích cầu các dòng máy mới.\n• Yêu cầu các PG ở những shop năng suất kém (như 7597 Phú Thành A và 20 shop báo động) tăng cường bám sát khách hàng, trực quầy nghiêm túc để lấy lại thị phần trước đối thủ Android chính là Samsung và vivo trong nửa cuối tháng 12."
 }
