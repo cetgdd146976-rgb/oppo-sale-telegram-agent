@@ -35,7 +35,7 @@ jobs:
       - name: Run Agent TikTok (Sheet BÁO CÁO TIKTOK -> Quét #oppodongthap -> Sheet & Dashboard)
         env:
           GOOGLE_SHEET_TIKTOK_URL: ${{ vars.GOOGLE_SHEET_TIKTOK_URL || 'https://docs.google.com/spreadsheets/d/1xuLARk1zF_yNM4tUIKV0rgfJh5D1DGH_1Ep-ns3uo3g/edit' }}
-          GOOGLE_SHEET_TIKTOK_WEBHOOK_URL: ${{ secrets.GOOGLE_SHEET_TIKTOK_WEBHOOK_URL }}
+          GOOGLE_SHEET_TIKTOK_WEBHOOK_URL: ${{ secrets.GOOGLE_SHEET_TIKTOK_WEBHOOK_URL || vars.GOOGLE_SHEET_TIKTOK_WEBHOOK_URL }}
           TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
           TELEGRAM_ALLOWED_CHAT_ID: ${{ secrets.TELEGRAM_ALLOWED_CHAT_ID }}
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}

@@ -165,6 +165,21 @@ async function scrapeUserTikTokVideos(context, rawUrl) {
     // Quet them tu SSR JSON (__UNIVERSAL_DATA_FOR_REHYDRATION__) & DOM grid a[href*="/video/"]
     const domItems = await page.evaluate(() => {
       const out = [];
+      try {
+        const scriptEl = document.getElementById('__UNIVERSAL_DATA_FOR_REHYDRATION__');
+        if (scriptEl && scriptEl.textContent) {
+          const parsed = JSON.parse(scriptEl.textContent);
+          const scope = parsed?.__DEFAULT_SCOPE__ || {};
+          for (const val of Object.values(scope)) {
+            const items = val?.itemList || val?.userInfo?.itemList || [];
+            if (Array.isArray(items)) {
+              items.forEach((it) => {
+                if (it?.id) out.push({ videoId: String(it.id), caption: String(it.desc || ''), createTime: it.createTime });
+              });
+            }
+          }
+        }
+      } catch {}
       document.querySelectorAll('a[href*="/video/"]').forEach((a) => {
         const href = a.getAttribute('href') || '';
         const m = href.match(/\/video\/(\d{15,22})/);
@@ -184,7 +199,7 @@ async function scrapeUserTikTokVideos(context, rawUrl) {
         collected.set(item.videoId, {
           videoId: item.videoId,
           caption: item.caption || '',
-          date: getVietnamDateFromVideo({ videoId: item.videoId }),
+          date: getVietnamDateFromVideo({ videoId: item.videoId, createTime: item.createTime }),
         });
       }
     }
