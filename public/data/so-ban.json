@@ -3,15 +3,15 @@
   "mode": "evening",
   "targetDate": "2026-12-14",
   "targetDateVN": "14/12/2026",
-  "updatedAt": "20:56 14/12/2026",
-  "updatedAtIso": "2026-12-14T13:56:03.998Z",
+  "updatedAt": "21:31 14/12/2026",
+  "updatedAtIso": "2026-12-14T14:31:36.530Z",
   "ketQua": {
     "dateDisplayed": "2026-12-14",
     "kpiCards": [
-      "DT (PHONE + IOT) 125.160.000 đ Tổng S.O: 13 (ĐT: 12 · IOT: 1)",
-      "DT PHONE 121.280.000 đ Số bán S.O: 12 máy",
+      "DT (PHONE + IOT) 130.850.000 đ Tổng S.O: 14 (ĐT: 13 · IOT: 1)",
+      "DT PHONE 126.970.000 đ Số bán S.O: 13 máy",
       "DT IOT (X2/X4) 3.880.000 đ Số bán IOT: 1 sản phẩm",
-      "TIẾN ĐỘ TARGET 12516000000.0% 125.2 tr / 1 đ SHARE OPPO 32.3% 121.3 tr / 375 tr"
+      "TIẾN ĐỘ TARGET 13085000000.0% 130.8 tr / 1 đ SHARE OPPO 32.9% 127 tr / 385.7 tr"
     ],
     "headers": [
       "Shop / Nhân Sự",
@@ -33,9 +33,9 @@
     "teamTotals": [
       {
         "brand": "OPPO ĐT",
-        "revenueText": "121.3 tr",
-        "soText": "S.O: 12",
-        "soCount": 12,
+        "revenueText": "127 tr",
+        "soText": "S.O: 13",
+        "soCount": 13,
         "isOppoLower": true
       },
       {
@@ -47,9 +47,9 @@
       },
       {
         "brand": "ĐT + IOT",
-        "revenueText": "125.2 tr",
-        "soText": "S.O: 13",
-        "soCount": 13,
+        "revenueText": "130.8 tr",
+        "soText": "S.O: 14",
+        "soCount": 14,
         "isOppoLower": false
       },
       {
@@ -75,9 +75,9 @@
       },
       {
         "brand": "vivo",
-        "revenueText": "0 đ",
-        "soText": "S.O: 0",
-        "soCount": 0,
+        "revenueText": "5 tr",
+        "soText": "S.O: 1",
+        "soCount": 1,
         "isOppoLower": false
       },
       {
@@ -117,9 +117,9 @@
       },
       {
         "brand": "TỔNG HÃNG",
-        "revenueText": "375 tr",
-        "soText": "S.O: 28",
-        "soCount": 28,
+        "revenueText": "385.7 tr",
+        "soText": "S.O: 30",
+        "soCount": 30,
         "isOppoLower": false
       }
     ],
@@ -128,12 +128,8 @@
     "weakShops": []
   },
   "baoSo": {
-    "progressText": "Tiến độ: 7/11 PGs đã gửi báo cáo. Còn 4 PGs chưa báo số— Cần Sale nhắc nhở gấp!",
+    "progressText": "Tiến độ: 8/11 PGs đã gửi báo cáo. Còn 3 PGs chưa báo số— Cần Sale nhắc nhở gấp!",
     "unreportedPGs": [
-      {
-        "name": "NGUYỄN THỊ NGỌC KHÁNH",
-        "shop": "TGDĐ - 7303 - ĐMS_DTH_HNG - Thường Thới Tiền"
-      },
       {
         "name": "NGUYỄN THỊ TRƯỜNG AN",
         "shop": "TGDĐ - 1311 - ĐML_DTH_HNG - An Thạnh"
@@ -159,9 +155,8 @@
       "TGDĐ - 7597 - ĐMS_DTH_TNO - Phú Thành A (0 PG)",
       "TGDĐ - 9297 - ĐMS_DTH_THO - Tân Hộ Cơ (0 PG)"
     ],
-    "reportedShopsCount": 5,
+    "reportedShopsCount": 6,
     "unreportedShopsFromDropdown": [
-      "○ [CHƯA BÁO] [TGDD · FF] TGDĐ - 7303 - ĐMS_DTH_HNG - Thường Thới Tiền — 1 PGs (NGUYỄN THỊ NGỌC KHÁNH)",
       "○ [CHƯA BÁO] [ĐMX · Focus] TGDĐ - 1311 - ĐML_DTH_HNG - An Thạnh — 1 PGs (NGUYỄN THỊ TRƯỜNG AN)",
       "○ [CHƯA BÁO] [ĐMCL · Normal] Điện máy Chợ Lớn_KA Hồng Ngự — 1 PGs (TRỊNH THỊ QUỲNH NHƯ)",
       "○ [CHƯA BÁO] [TGDD · FF] TGDĐ - 2315 - ĐMM_DTH_TNO - An Long — 1 PGs (HỒ THỊ NHƯ QUỲNH)",
@@ -191,5 +186,5 @@
       }
     }
   },
-  "aiAnalysis": "• Doanh thu OPPO ngày 14/12/2026 đạt 121.3 tr với 12 máy bán ra, kèm 3.88 tr doanh thu IOT (1 sản phẩm).\n• Apple dẫn đầu thị trường với doanh thu 158 tr (4 máy), trong khi tổng doanh thu toàn thị trường đạt 375 tr (28 máy) và Share OPPO đạt 32.3%.\n• Cần tập trung đẩy mạnh thêm các dòng sản phẩm IOT và duy trì số lượng bán điện thoại để cải thiện thị phần trong ngày mai."
+  "aiAnalysis": "• Doanh thu OPPO ngày 14/12/2026 đạt 130.850.000 đ với tổng S.O 14 (13 điện thoại và 1 IoT), chiếm thị phần (Share) 32.9% trên tổng doanh thu toàn thị trường (385.7 tr).\n• Apple là hãng dẫn đầu về doanh thu trong ngày với 158 tr (S.O: 4), tiếp theo là OPPO (127 tr) và Xiaomi (57.3 tr).\n• Ngày mai cần tiếp tục đẩy mạnh tư vấn dòng điện thoại và tăng cường các sản phẩm IoT để cải thiện thêm thị phần và bám đuổi các đối thủ lớn."
 }
