@@ -1,11 +1,11 @@
 {
   "agent": "Agent Đánh Giá Siêu Thị",
-  "mode": "morning",
-  "updatedAt": "08:03 14/12/2026",
-  "updatedAtIso": "2026-12-14T01:03:11.939Z",
+  "mode": "evening",
+  "updatedAt": "09:24 14/12/2026",
+  "updatedAtIso": "2026-12-14T02:24:23.265Z",
   "startDate": "2026-12-01",
-  "endDate": "2026-12-13",
-  "periodLabel": "01/12/2026 → 13/12/2026",
+  "endDate": "2026-12-14",
+  "periodLabel": "01/12/2026 → 14/12/2026",
   "shops": [
     {
       "shopName": "TGDĐ - 677 - TGD_DTH_HNG - Hùng Vương (Hồng Ngự)",
@@ -615,6 +615,47 @@
       "grade": "🟢 Tốt"
     },
     {
+      "shopName": "TGDĐ - 2315 - ĐMM_DTH_TNO - An Long",
+      "channelGroup": "TGDDFF",
+      "pgCount": 1,
+      "pgNames": [
+        "HỒ THỊ NHƯ QUỲNH"
+      ],
+      "oppoQty": 1,
+      "oppoRevTr": 14.9,
+      "iotQty": 0,
+      "iotRevTr": 0,
+      "totalPhoneQty": 5,
+      "totalPhoneRevTr": 43.5,
+      "a7ProQty": 1,
+      "reno16Qty": 0,
+      "oppo1020Qty": 1,
+      "total1020Qty": 1,
+      "competitorRev": {
+        "Samsung": 5.9,
+        "vivo": 5.9,
+        "Realme": 16.8
+      },
+      "competitorQty": {
+        "Samsung": 1,
+        "vivo": 1,
+        "Realme": 2
+      },
+      "shareQty": 20,
+      "shareRev": 34.3,
+      "topCompetitor": {
+        "brand": "Realme",
+        "rev": 16.8,
+        "qty": 2
+      },
+      "vivoQty": 1,
+      "vivoRevTr": 5.9,
+      "diffVivoQty": 0,
+      "diffVivoRev": 9,
+      "vsVivoStatus": "✅ Cao hơn vivo",
+      "grade": "🟡 Cần đẩy"
+    },
+    {
       "shopName": "TGDĐ - 12844 - ĐMS_DTH_HNG - Phú Thuận B",
       "channelGroup": "TGDDNormal",
       "pgCount": 1,
@@ -652,35 +693,6 @@
       "diffVivoRev": 14.2,
       "vsVivoStatus": "✅ Cao hơn vivo",
       "grade": "🟡 Cần đẩy"
-    },
-    {
-      "shopName": "TGDĐ - 2315 - ĐMM_DTH_TNO - An Long",
-      "channelGroup": "TGDDFF",
-      "pgCount": 1,
-      "pgNames": [
-        "HỒ THỊ NHƯ QUỲNH"
-      ],
-      "oppoQty": 0,
-      "oppoRevTr": 0,
-      "iotQty": 0,
-      "iotRevTr": 0,
-      "totalPhoneQty": 0,
-      "totalPhoneRevTr": 0,
-      "a7ProQty": 0,
-      "reno16Qty": 0,
-      "oppo1020Qty": 0,
-      "total1020Qty": 0,
-      "competitorRev": {},
-      "competitorQty": {},
-      "shareQty": 0,
-      "shareRev": 0,
-      "topCompetitor": null,
-      "vivoQty": 0,
-      "vivoRevTr": 0,
-      "diffVivoQty": 0,
-      "diffVivoRev": 0,
-      "vsVivoStatus": "⚖️ Ngang vivo",
-      "grade": "🔴 Báo động"
     },
     {
       "shopName": "TGDĐ - 12064 - ĐMS_DTH_THO - Tân Phước",
@@ -724,5 +736,5 @@
       "grade": "🔴 Báo động"
     }
   ],
-  "coaching": "• Top shop làm tốt nhất: TGDĐ 677 Hùng Vương (Hồng Ngự) dẫn đầu với 22 máy, doanh thu 252.9 tr; tiếp theo là TGDĐ 1311 An Thạnh (13 máy, 149.4 tr) và TGDĐ 7273 Tân Phước (9 máy, chiếm 78.6% thị phần doanh thu).\n• Các shop có PG đang thấp hơn vivo hoặc báo động đỏ cần chấn chỉnh gấp: TGDĐ 7597 Phú Thành A thua vivo (chỉ đạt 1 máy / 18.6 tr so với vivo 4 máy / 31.2 tr); TGDĐ 12064 Tân Phước và TGDĐ 2315 An Long hoàn toàn trắng tay (0 máy, 0 tr), trong đó TGDĐ 12064 còn để vivo vượt mặt.\n• Thúc giục PG tại các shop doanh thu thấp đẩy mạnh tư vấn bộ đôi chủ lực: rà soát lại TGDĐ 1073 Nguyễn Huệ (chỉ bán được 1 A7 Pro, 1 Reno 16) và các shop như 12844 Phú Thuận B, 10311 An Phong, Điện máy Chợ Lớn Hồng Ngự để kích cầu các dòng máy mới.\n• Yêu cầu các PG ở những shop năng suất kém (như 7597 Phú Thành A và 20 shop báo động) tăng cường bám sát khách hàng, trực quầy nghiêm túc để lấy lại thị phần trước đối thủ Android chính là Samsung và vivo trong nửa cuối tháng 12."
+  "coaching": "• Biểu dương **TGDĐ 677 Hùng Vương (Hồng Ngự)** và **TGDĐ 1311 An Thạnh** đang dẫn đầu hệ thống với doanh số OPPO xuất sắc lần lượt đạt 252.9 tr (22 máy) và 149.4 tr (13 máy).\n• Cảnh báo các shop có PG đang tụt lại so với đối thủ vivo và mức báo động: **TGDĐ 7597 Phú Thành A** (thấp hơn vivo: bán 1 máy / 18.6 tr so với vivo 4 máy / 31.2 tr) và **TGDĐ 12064 Tân Phước** (0 máy, 0 tr, thua vivo 1 máy / 8 tr).\n• Yêu cầu các PG tại nhóm shop yếu (như TGDĐ 1073 Nguyễn Huệ, Tân Phước, Phú Thành A, An Long) rà soát lại kỹ năng tư vấn, tập trung đẩy mạnh trưng bày và tư vấn chéo 2 model trọng điểm là **A7 Pro** và **Reno 16** để kích cầu.\n• Đề nghị anh Thái trực tiếp xuống bám sát các shop gắn mác \"🟡 Cần đẩy\" và \"🔴 Báo động\" trong 3 ngày tới, kiểm tra tồn kho và đôn đốc PG cải thiện ngay thị phần doanh thu Android so với Samsung, Xiaomi và vivo."
 }
