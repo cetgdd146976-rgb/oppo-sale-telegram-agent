@@ -3,8 +3,8 @@
   "mode": "evening",
   "targetDate": "2026-12-15",
   "targetDateVN": "15/12/2026",
-  "updatedAt": "08:05 15/12/2026",
-  "updatedAtIso": "2026-12-15T01:05:33.451Z",
+  "updatedAt": "08:32 15/12/2026",
+  "updatedAtIso": "2026-12-15T01:32:53.558Z",
   "ketQua": {
     "dateDisplayed": "2026-12-15",
     "kpiCards": [
@@ -222,5 +222,5 @@
       }
     }
   },
-  "aiAnalysis": "• Tình hình kinh doanh ngày 15/12/2026 tại thị trường Đồng Tháp ghi nhận doanh thu và số lượng bán (S.O) của OPPO cũng như toàn bộ các hãng đều đang ở mức 0 đ và 0 máy.\n• Do chưa phát sinh số liệu bán hàng từ tất cả các hãng trong ngày, chưa có hãng nào vươn lên dẫn đầu hoặc tạo khoảng cách cạnh tranh.\n• Cần kiểm tra lại hệ thống ghi nhận dữ liệu, đôn đốc các điểm bán cập nhật báo cáo tồn kho và doanh số thực tế để có số liệu chính xác cho ngày mai."
+  "aiAnalysis": "• Tổng kết ngày 15/12/2026, doanh thu và số lượng bán (S.O) điện thoại lẫn IOT của OPPO và toàn bộ các hãng trên thị trường Đồng Tháp hiện đều ghi nhận mốc 0 đ / 0 máy.\n• Chưa có hãng nào phát sinh doanh số nổi bật hay dẫn đầu trong ngày hôm nay do toàn hệ thống đang ghi nhận dữ liệu trống.\n• Cần kiểm tra lại ngay tình hình cập nhật dữ liệu hệ thống POS/ERP vào sáng mai để đảm bảo báo cáo bán hàng phản ánh chính xác thực tế tại các cửa hàng."
 }
