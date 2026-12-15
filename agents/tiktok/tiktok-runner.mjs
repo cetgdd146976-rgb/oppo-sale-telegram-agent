@@ -320,12 +320,13 @@ async function main() {
     const prevMap = archive.channels[chanKey] || {};
     const mergedMap = { ...prevMap };
     for (const v of scraped.videos || []) {
-      if (!v.id) continue;
-      mergedMap[String(v.id)] = {
-        id: String(v.id),
-        date: v.date || prevMap[String(v.id)]?.date || '',
-        caption: v.caption || prevMap[String(v.id)]?.caption || '',
-        url: scraped.username ? `https://www.tiktok.com/@${scraped.username}/video/${v.id}` : '',
+      const vid = String(v.videoId || v.id || '');
+      if (!vid) continue;
+      mergedMap[vid] = {
+        id: vid,
+        date: v.date || prevMap[vid]?.date || '',
+        caption: v.caption || prevMap[vid]?.caption || '',
+        url: scraped.username ? `https://www.tiktok.com/@${scraped.username}/video/${vid}` : '',
       };
     }
     archive.channels[chanKey] = mergedMap;
