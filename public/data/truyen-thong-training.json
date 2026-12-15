@@ -1,7 +1,7 @@
 {
   "agent": "Quản lý Truyền thông & Training",
-  "updatedAt": "10:38 15/12/2026",
-  "updatedAtIso": "2026-12-15T03:38:48.112Z",
+  "updatedAt": "10:39 15/12/2026",
+  "updatedAtIso": "2026-12-15T03:39:13.959Z",
   "sourceUrls": {
     "kqtt": "https://www.otraining.io.vn/quanly_kqtt.html",
     "campaign": "https://www.otraining.io.vn/quanly.html?view=campaign"
@@ -322,57 +322,145 @@
     ]
   },
   "media": {
-    "campaignType": "fm",
-    "campaignTypeLabel": "Find Master",
-    "campaignId": 6,
-    "campaignName": "Find X10 Master",
+    "campaignType": "a2o",
+    "campaignTypeLabel": "A2O",
+    "campaignId": 2,
+    "campaignName": "Chiến binh A2O - Reno 16",
     "vung": "MIEN NAM",
     "area": "Team NGUYỄN VIỆT THÁI (DONG THAP)",
     "programs": [
       {
-        "id": 8,
-        "name": "DIỆN MẠO MỚI - TRẢI NGHIỆM MỚI",
-        "platform": "Tiktok",
+        "id": 4,
+        "name": "Review Challenge cùng Reno16 series",
+        "platform": "tiktok",
         "target": 1
       },
       {
-        "id": 9,
-        "name": "KIỆT TÁC CÔNG NGHỆ MỚI",
-        "platform": "Tiktok",
+        "id": 5,
+        "name": "IOT Challenge cùng Reno16 series",
+        "platform": "tiktok",
         "target": 1
       },
       {
-        "id": 10,
-        "name": "NÂNG TẦM TRẢI NGHIỆM THÔNG MINH",
-        "platform": "Tiktok",
+        "id": 6,
+        "name": "Siêu Sao Tư Vấn",
+        "platform": "tiktok",
         "target": 1
       }
     ],
     "summary": {
-      "total_submissions": 274,
-      "total_participants": 54,
-      "tracking_success": 268,
-      "tracking_success_hashtag": 268,
-      "tracking_failed": 5,
-      "tracking_duplicate": 1,
+      "total_submissions": 294,
+      "total_participants": 46,
+      "tracking_success": 264,
+      "tracking_success_hashtag": 264,
+      "tracking_failed": 30,
+      "tracking_duplicate": 0,
       "tracking_pending": 0,
-      "total_views": 99702,
-      "total_likes": 1693,
-      "total_shares": 115,
-      "total_comments": 134,
-      "total_favorites": 61
+      "total_views": 65312,
+      "total_likes": 1399,
+      "total_shares": 137,
+      "total_comments": 151,
+      "total_favorites": 48
     },
     "totals": {
       "totalStaff": 11,
-      "doneCount": 11,
-      "inProgressCount": 0,
-      "zeroCount": 0,
-      "totalApprovedAll": 51,
+      "doneCount": 8,
+      "inProgressCount": 1,
+      "zeroCount": 2,
+      "totalApprovedAll": 54,
       "totalTargetAll": 33,
-      "totalMissingAll": 0,
-      "problemLinkCount": 1
+      "totalMissingAll": 7,
+      "problemLinkCount": 9
     },
     "employees": [
+      {
+        "userId": 7320,
+        "employeeCode": "26067085",
+        "fullName": "TRỊNH THỊ QUỲNH NHƯ",
+        "area": "DONG THAP",
+        "vung": "MIEN NAM",
+        "fbApproved": 0,
+        "fbRejected": 0,
+        "ttApproved": 9,
+        "ttRejected": 0,
+        "totalSubmitted": 9,
+        "totalApproved": 9,
+        "totalTarget": 3,
+        "totalMissing": 0,
+        "completedPrograms": 3,
+        "totalPrograms": 3,
+        "programs": [
+          {
+            "programId": 4,
+            "programName": "Review Challenge cùng Reno16 series",
+            "submitted": 5,
+            "approved": 5,
+            "target": 1,
+            "missing": 0
+          },
+          {
+            "programId": 5,
+            "programName": "IOT Challenge cùng Reno16 series",
+            "submitted": 3,
+            "approved": 3,
+            "target": 1,
+            "missing": 0
+          },
+          {
+            "programId": 6,
+            "programName": "Siêu Sao Tư Vấn",
+            "submitted": 1,
+            "approved": 1,
+            "target": 1,
+            "missing": 0
+          }
+        ],
+        "statusText": "🟢 Hoàn thành"
+      },
+      {
+        "userId": 1484,
+        "employeeCode": "22100156",
+        "fullName": "Nguyễn Thị Ngọc Khánh",
+        "area": "DONG THAP",
+        "vung": "MIEN NAM",
+        "fbApproved": 0,
+        "fbRejected": 0,
+        "ttApproved": 8,
+        "ttRejected": 0,
+        "totalSubmitted": 8,
+        "totalApproved": 8,
+        "totalTarget": 3,
+        "totalMissing": 0,
+        "completedPrograms": 3,
+        "totalPrograms": 3,
+        "programs": [
+          {
+            "programId": 4,
+            "programName": "Review Challenge cùng Reno16 series",
+            "submitted": 3,
+            "approved": 3,
+            "target": 1,
+            "missing": 0
+          },
+          {
+            "programId": 5,
+            "programName": "IOT Challenge cùng Reno16 series",
+            "submitted": 3,
+            "approved": 3,
+            "target": 1,
+            "missing": 0
+          },
+          {
+            "programId": 6,
+            "programName": "Siêu Sao Tư Vấn",
+            "submitted": 2,
+            "approved": 2,
+            "target": 1,
+            "missing": 0
+          }
+        ],
+        "statusText": "🟢 Hoàn thành"
+      },
       {
         "userId": 7181,
         "employeeCode": "26066856",
@@ -381,34 +469,34 @@
         "vung": "MIEN NAM",
         "fbApproved": 0,
         "fbRejected": 0,
-        "ttApproved": 6,
+        "ttApproved": 8,
         "ttRejected": 0,
-        "totalSubmitted": 6,
-        "totalApproved": 6,
+        "totalSubmitted": 8,
+        "totalApproved": 8,
         "totalTarget": 3,
         "totalMissing": 0,
         "completedPrograms": 3,
         "totalPrograms": 3,
         "programs": [
           {
-            "programId": 8,
-            "programName": "DIỆN MẠO MỚI - TRẢI NGHIỆM MỚI",
-            "submitted": 1,
-            "approved": 1,
-            "target": 1,
-            "missing": 0
-          },
-          {
-            "programId": 9,
-            "programName": "KIỆT TÁC CÔNG NGHỆ MỚI",
+            "programId": 4,
+            "programName": "Review Challenge cùng Reno16 series",
             "submitted": 3,
             "approved": 3,
             "target": 1,
             "missing": 0
           },
           {
-            "programId": 10,
-            "programName": "NÂNG TẦM TRẢI NGHIỆM THÔNG MINH",
+            "programId": 5,
+            "programName": "IOT Challenge cùng Reno16 series",
+            "submitted": 3,
+            "approved": 3,
+            "target": 1,
+            "missing": 0
+          },
+          {
+            "programId": 6,
+            "programName": "Siêu Sao Tư Vấn",
             "submitted": 2,
             "approved": 2,
             "target": 1,
@@ -425,36 +513,36 @@
         "vung": "MIEN NAM",
         "fbApproved": 0,
         "fbRejected": 0,
-        "ttApproved": 5,
-        "ttRejected": 1,
-        "totalSubmitted": 6,
-        "totalApproved": 5,
+        "ttApproved": 7,
+        "ttRejected": 4,
+        "totalSubmitted": 11,
+        "totalApproved": 7,
         "totalTarget": 3,
         "totalMissing": 0,
         "completedPrograms": 3,
         "totalPrograms": 3,
         "programs": [
           {
-            "programId": 8,
-            "programName": "DIỆN MẠO MỚI - TRẢI NGHIỆM MỚI",
-            "submitted": 2,
+            "programId": 4,
+            "programName": "Review Challenge cùng Reno16 series",
+            "submitted": 4,
             "approved": 2,
             "target": 1,
             "missing": 0
           },
           {
-            "programId": 9,
-            "programName": "KIỆT TÁC CÔNG NGHỆ MỚI",
-            "submitted": 2,
-            "approved": 2,
+            "programId": 5,
+            "programName": "IOT Challenge cùng Reno16 series",
+            "submitted": 3,
+            "approved": 3,
             "target": 1,
             "missing": 0
           },
           {
-            "programId": 10,
-            "programName": "NÂNG TẦM TRẢI NGHIỆM THÔNG MINH",
-            "submitted": 2,
-            "approved": 1,
+            "programId": 6,
+            "programName": "Siêu Sao Tư Vấn",
+            "submitted": 4,
+            "approved": 2,
             "target": 1,
             "missing": 0
           }
@@ -469,168 +557,36 @@
         "vung": "MIEN NAM",
         "fbApproved": 0,
         "fbRejected": 0,
-        "ttApproved": 5,
-        "ttRejected": 0,
-        "totalSubmitted": 5,
-        "totalApproved": 5,
+        "ttApproved": 6,
+        "ttRejected": 1,
+        "totalSubmitted": 7,
+        "totalApproved": 6,
         "totalTarget": 3,
         "totalMissing": 0,
         "completedPrograms": 3,
         "totalPrograms": 3,
         "programs": [
           {
-            "programId": 8,
-            "programName": "DIỆN MẠO MỚI - TRẢI NGHIỆM MỚI",
-            "submitted": 1,
-            "approved": 1,
-            "target": 1,
-            "missing": 0
-          },
-          {
-            "programId": 9,
-            "programName": "KIỆT TÁC CÔNG NGHỆ MỚI",
+            "programId": 4,
+            "programName": "Review Challenge cùng Reno16 series",
             "submitted": 2,
             "approved": 2,
             "target": 1,
             "missing": 0
           },
           {
-            "programId": 10,
-            "programName": "NÂNG TẦM TRẢI NGHIỆM THÔNG MINH",
-            "submitted": 2,
-            "approved": 2,
-            "target": 1,
-            "missing": 0
-          }
-        ],
-        "statusText": "🟢 Hoàn thành"
-      },
-      {
-        "userId": 1140,
-        "employeeCode": "22127232",
-        "fullName": "Nguyễn Thị Trường An",
-        "area": "DONG THAP",
-        "vung": "MIEN NAM",
-        "fbApproved": 0,
-        "fbRejected": 0,
-        "ttApproved": 5,
-        "ttRejected": 0,
-        "totalSubmitted": 5,
-        "totalApproved": 5,
-        "totalTarget": 3,
-        "totalMissing": 0,
-        "completedPrograms": 3,
-        "totalPrograms": 3,
-        "programs": [
-          {
-            "programId": 8,
-            "programName": "DIỆN MẠO MỚI - TRẢI NGHIỆM MỚI",
-            "submitted": 1,
-            "approved": 1,
-            "target": 1,
-            "missing": 0
-          },
-          {
-            "programId": 9,
-            "programName": "KIỆT TÁC CÔNG NGHỆ MỚI",
-            "submitted": 2,
-            "approved": 2,
-            "target": 1,
-            "missing": 0
-          },
-          {
-            "programId": 10,
-            "programName": "NÂNG TẦM TRẢI NGHIỆM THÔNG MINH",
-            "submitted": 2,
-            "approved": 2,
-            "target": 1,
-            "missing": 0
-          }
-        ],
-        "statusText": "🟢 Hoàn thành"
-      },
-      {
-        "userId": 1484,
-        "employeeCode": "22100156",
-        "fullName": "Nguyễn Thị Ngọc Khánh",
-        "area": "DONG THAP",
-        "vung": "MIEN NAM",
-        "fbApproved": 0,
-        "fbRejected": 0,
-        "ttApproved": 5,
-        "ttRejected": 0,
-        "totalSubmitted": 5,
-        "totalApproved": 5,
-        "totalTarget": 3,
-        "totalMissing": 0,
-        "completedPrograms": 3,
-        "totalPrograms": 3,
-        "programs": [
-          {
-            "programId": 8,
-            "programName": "DIỆN MẠO MỚI - TRẢI NGHIỆM MỚI",
-            "submitted": 1,
-            "approved": 1,
-            "target": 1,
-            "missing": 0
-          },
-          {
-            "programId": 9,
-            "programName": "KIỆT TÁC CÔNG NGHỆ MỚI",
-            "submitted": 2,
-            "approved": 2,
-            "target": 1,
-            "missing": 0
-          },
-          {
-            "programId": 10,
-            "programName": "NÂNG TẦM TRẢI NGHIỆM THÔNG MINH",
-            "submitted": 2,
-            "approved": 2,
-            "target": 1,
-            "missing": 0
-          }
-        ],
-        "statusText": "🟢 Hoàn thành"
-      },
-      {
-        "userId": 7706,
-        "employeeCode": "26087577",
-        "fullName": "ĐẶNG NHƯ Ý",
-        "area": "DONG THAP",
-        "vung": "MIEN NAM",
-        "fbApproved": 0,
-        "fbRejected": 0,
-        "ttApproved": 5,
-        "ttRejected": 0,
-        "totalSubmitted": 5,
-        "totalApproved": 5,
-        "totalTarget": 3,
-        "totalMissing": 0,
-        "completedPrograms": 3,
-        "totalPrograms": 3,
-        "programs": [
-          {
-            "programId": 8,
-            "programName": "DIỆN MẠO MỚI - TRẢI NGHIỆM MỚI",
-            "submitted": 1,
-            "approved": 1,
-            "target": 1,
-            "missing": 0
-          },
-          {
-            "programId": 9,
-            "programName": "KIỆT TÁC CÔNG NGHỆ MỚI",
+            "programId": 5,
+            "programName": "IOT Challenge cùng Reno16 series",
             "submitted": 3,
-            "approved": 3,
+            "approved": 2,
             "target": 1,
             "missing": 0
           },
           {
-            "programId": 10,
-            "programName": "NÂNG TẦM TRẢI NGHIỆM THÔNG MINH",
-            "submitted": 1,
-            "approved": 1,
+            "programId": 6,
+            "programName": "Siêu Sao Tư Vấn",
+            "submitted": 2,
+            "approved": 2,
             "target": 1,
             "missing": 0
           }
@@ -638,41 +594,41 @@
         "statusText": "🟢 Hoàn thành"
       },
       {
-        "userId": 595,
-        "employeeCode": "14110205",
-        "fullName": "Đặng Thị Diễm Trang",
+        "userId": 6947,
+        "employeeCode": "26056625",
+        "fullName": "PHẠM THỊ NHƯ Ý",
         "area": "DONG THAP",
         "vung": "MIEN NAM",
         "fbApproved": 0,
         "fbRejected": 0,
-        "ttApproved": 4,
+        "ttApproved": 5,
         "ttRejected": 0,
-        "totalSubmitted": 4,
-        "totalApproved": 4,
+        "totalSubmitted": 5,
+        "totalApproved": 5,
         "totalTarget": 3,
         "totalMissing": 0,
         "completedPrograms": 3,
         "totalPrograms": 3,
         "programs": [
           {
-            "programId": 8,
-            "programName": "DIỆN MẠO MỚI - TRẢI NGHIỆM MỚI",
-            "submitted": 1,
-            "approved": 1,
-            "target": 1,
-            "missing": 0
-          },
-          {
-            "programId": 9,
-            "programName": "KIỆT TÁC CÔNG NGHỆ MỚI",
+            "programId": 4,
+            "programName": "Review Challenge cùng Reno16 series",
             "submitted": 2,
             "approved": 2,
             "target": 1,
             "missing": 0
           },
           {
-            "programId": 10,
-            "programName": "NÂNG TẦM TRẢI NGHIỆM THÔNG MINH",
+            "programId": 5,
+            "programName": "IOT Challenge cùng Reno16 series",
+            "submitted": 2,
+            "approved": 2,
+            "target": 1,
+            "missing": 0
+          },
+          {
+            "programId": 6,
+            "programName": "Siêu Sao Tư Vấn",
             "submitted": 1,
             "approved": 1,
             "target": 1,
@@ -690,8 +646,8 @@
         "fbApproved": 0,
         "fbRejected": 0,
         "ttApproved": 4,
-        "ttRejected": 0,
-        "totalSubmitted": 4,
+        "ttRejected": 2,
+        "totalSubmitted": 6,
         "totalApproved": 4,
         "totalTarget": 3,
         "totalMissing": 0,
@@ -699,24 +655,24 @@
         "totalPrograms": 3,
         "programs": [
           {
-            "programId": 8,
-            "programName": "DIỆN MẠO MỚI - TRẢI NGHIỆM MỚI",
-            "submitted": 1,
+            "programId": 4,
+            "programName": "Review Challenge cùng Reno16 series",
+            "submitted": 3,
             "approved": 1,
             "target": 1,
             "missing": 0
           },
           {
-            "programId": 9,
-            "programName": "KIỆT TÁC CÔNG NGHỆ MỚI",
+            "programId": 5,
+            "programName": "IOT Challenge cùng Reno16 series",
             "submitted": 2,
             "approved": 2,
             "target": 1,
             "missing": 0
           },
           {
-            "programId": 10,
-            "programName": "NÂNG TẦM TRẢI NGHIỆM THÔNG MINH",
+            "programId": 6,
+            "programName": "Siêu Sao Tư Vấn",
             "submitted": 1,
             "approved": 1,
             "target": 1,
@@ -726,41 +682,85 @@
         "statusText": "🟢 Hoàn thành"
       },
       {
-        "userId": 6947,
-        "employeeCode": "26056625",
-        "fullName": "PHẠM THỊ NHƯ Ý",
+        "userId": 1140,
+        "employeeCode": "22127232",
+        "fullName": "Nguyễn Thị Trường An",
         "area": "DONG THAP",
         "vung": "MIEN NAM",
         "fbApproved": 0,
         "fbRejected": 0,
         "ttApproved": 4,
-        "ttRejected": 0,
-        "totalSubmitted": 4,
+        "ttRejected": 2,
+        "totalSubmitted": 6,
         "totalApproved": 4,
         "totalTarget": 3,
-        "totalMissing": 0,
-        "completedPrograms": 3,
+        "totalMissing": 1,
+        "completedPrograms": 2,
         "totalPrograms": 3,
         "programs": [
           {
-            "programId": 8,
-            "programName": "DIỆN MẠO MỚI - TRẢI NGHIỆM MỚI",
+            "programId": 4,
+            "programName": "Review Challenge cùng Reno16 series",
             "submitted": 1,
             "approved": 1,
             "target": 1,
             "missing": 0
           },
           {
-            "programId": 9,
-            "programName": "KIỆT TÁC CÔNG NGHỆ MỚI",
-            "submitted": 2,
-            "approved": 2,
+            "programId": 5,
+            "programName": "IOT Challenge cùng Reno16 series",
+            "submitted": 3,
+            "approved": 3,
             "target": 1,
             "missing": 0
           },
           {
-            "programId": 10,
-            "programName": "NÂNG TẦM TRẢI NGHIỆM THÔNG MINH",
+            "programId": 6,
+            "programName": "Siêu Sao Tư Vấn",
+            "submitted": 2,
+            "approved": 0,
+            "target": 1,
+            "missing": 1
+          }
+        ],
+        "statusText": "🟡 Thiếu 1"
+      },
+      {
+        "userId": 595,
+        "employeeCode": "14110205",
+        "fullName": "Đặng Thị Diễm Trang",
+        "area": "DONG THAP",
+        "vung": "MIEN NAM",
+        "fbApproved": 0,
+        "fbRejected": 0,
+        "ttApproved": 3,
+        "ttRejected": 0,
+        "totalSubmitted": 3,
+        "totalApproved": 3,
+        "totalTarget": 3,
+        "totalMissing": 0,
+        "completedPrograms": 3,
+        "totalPrograms": 3,
+        "programs": [
+          {
+            "programId": 4,
+            "programName": "Review Challenge cùng Reno16 series",
+            "submitted": 1,
+            "approved": 1,
+            "target": 1,
+            "missing": 0
+          },
+          {
+            "programId": 5,
+            "programName": "IOT Challenge cùng Reno16 series",
+            "submitted": 1,
+            "approved": 1,
+            "target": 1,
+            "missing": 0
+          },
+          {
+            "programId": 6,
+            "programName": "Siêu Sao Tư Vấn",
             "submitted": 1,
             "approved": 1,
             "target": 1,
@@ -770,48 +770,48 @@
         "statusText": "🟢 Hoàn thành"
       },
       {
-        "userId": 7320,
-        "employeeCode": "26067085",
-        "fullName": "TRỊNH THỊ QUỲNH NHƯ",
+        "userId": 7706,
+        "employeeCode": "26087577",
+        "fullName": "ĐẶNG NHƯ Ý",
         "area": "DONG THAP",
         "vung": "MIEN NAM",
         "fbApproved": 0,
         "fbRejected": 0,
-        "ttApproved": 4,
+        "ttApproved": 0,
         "ttRejected": 0,
-        "totalSubmitted": 4,
-        "totalApproved": 4,
+        "totalSubmitted": 0,
+        "totalApproved": 0,
         "totalTarget": 3,
-        "totalMissing": 0,
-        "completedPrograms": 3,
+        "totalMissing": 3,
+        "completedPrograms": 0,
         "totalPrograms": 3,
         "programs": [
           {
-            "programId": 8,
-            "programName": "DIỆN MẠO MỚI - TRẢI NGHIỆM MỚI",
-            "submitted": 1,
-            "approved": 1,
+            "programId": 4,
+            "programName": "Review Challenge cùng Reno16 series",
+            "submitted": 0,
+            "approved": 0,
             "target": 1,
-            "missing": 0
+            "missing": 1
           },
           {
-            "programId": 9,
-            "programName": "KIỆT TÁC CÔNG NGHỆ MỚI",
-            "submitted": 2,
-            "approved": 2,
+            "programId": 5,
+            "programName": "IOT Challenge cùng Reno16 series",
+            "submitted": 0,
+            "approved": 0,
             "target": 1,
-            "missing": 0
+            "missing": 1
           },
           {
-            "programId": 10,
-            "programName": "NÂNG TẦM TRẢI NGHIỆM THÔNG MINH",
-            "submitted": 1,
-            "approved": 1,
+            "programId": 6,
+            "programName": "Siêu Sao Tư Vấn",
+            "submitted": 0,
+            "approved": 0,
             "target": 1,
-            "missing": 0
+            "missing": 1
           }
         ],
-        "statusText": "🟢 Hoàn thành"
+        "statusText": "🔴 Chưa làm"
       },
       {
         "userId": 7737,
@@ -821,52 +821,124 @@
         "vung": "MIEN NAM",
         "fbApproved": 0,
         "fbRejected": 0,
-        "ttApproved": 4,
+        "ttApproved": 0,
         "ttRejected": 0,
-        "totalSubmitted": 4,
-        "totalApproved": 4,
+        "totalSubmitted": 0,
+        "totalApproved": 0,
         "totalTarget": 3,
-        "totalMissing": 0,
-        "completedPrograms": 3,
+        "totalMissing": 3,
+        "completedPrograms": 0,
         "totalPrograms": 3,
         "programs": [
           {
-            "programId": 8,
-            "programName": "DIỆN MẠO MỚI - TRẢI NGHIỆM MỚI",
-            "submitted": 1,
-            "approved": 1,
+            "programId": 4,
+            "programName": "Review Challenge cùng Reno16 series",
+            "submitted": 0,
+            "approved": 0,
             "target": 1,
-            "missing": 0
+            "missing": 1
           },
           {
-            "programId": 9,
-            "programName": "KIỆT TÁC CÔNG NGHỆ MỚI",
-            "submitted": 2,
-            "approved": 2,
+            "programId": 5,
+            "programName": "IOT Challenge cùng Reno16 series",
+            "submitted": 0,
+            "approved": 0,
             "target": 1,
-            "missing": 0
+            "missing": 1
           },
           {
-            "programId": 10,
-            "programName": "NÂNG TẦM TRẢI NGHIỆM THÔNG MINH",
-            "submitted": 1,
-            "approved": 1,
+            "programId": 6,
+            "programName": "Siêu Sao Tư Vấn",
+            "submitted": 0,
+            "approved": 0,
             "target": 1,
-            "missing": 0
+            "missing": 1
           }
         ],
-        "statusText": "🟢 Hoàn thành"
+        "statusText": "🔴 Chưa làm"
       }
     ],
     "problemLinks": [
       {
+        "fullName": "Nguyễn Thị Trường An",
+        "employeeCode": "22127232",
+        "area": "DONG THAP",
+        "programName": "Siêu Sao Tư Vấn",
+        "url": "",
+        "status": "Bị trừ",
+        "reason": "Lỗi cào dữ liệu: Bài viết bị ẩn, xóa hoặc không hợp lệ."
+      },
+      {
+        "fullName": "Nguyễn Thị Trường An",
+        "employeeCode": "22127232",
+        "area": "DONG THAP",
+        "programName": "Siêu Sao Tư Vấn",
+        "url": "",
+        "status": "Bị trừ",
+        "reason": "Lỗi cào dữ liệu: Bài viết bị ẩn, xóa hoặc không hợp lệ."
+      },
+      {
         "fullName": "LA THỊ THUỲ TRANG",
         "employeeCode": "21100130",
         "area": "DONG THAP",
-        "programName": "NÂNG TẦM TRẢI NGHIỆM THÔNG MINH",
+        "programName": "Siêu Sao Tư Vấn",
         "url": "",
         "status": "Bị trừ",
-        "reason": "Video không tồn tại hoặc đã bị xoá. Vui lòng kiểm tra lại link."
+        "reason": "Lỗi cào dữ liệu: Bài viết bị ẩn, xóa hoặc không hợp lệ."
+      },
+      {
+        "fullName": "LA THỊ THUỲ TRANG",
+        "employeeCode": "21100130",
+        "area": "DONG THAP",
+        "programName": "Siêu Sao Tư Vấn",
+        "url": "",
+        "status": "Bị trừ",
+        "reason": "Lỗi cào dữ liệu: Bài viết bị ẩn, xóa hoặc không hợp lệ."
+      },
+      {
+        "fullName": "Võ Hoàng Phương Linh",
+        "employeeCode": "25084689",
+        "area": "DONG THAP",
+        "programName": "IOT Challenge cùng Reno16 series",
+        "url": "",
+        "status": "Bị trừ",
+        "reason": "Lỗi cào dữ liệu: Bài viết bị ẩn, xóa hoặc không hợp lệ."
+      },
+      {
+        "fullName": "ĐOÀN VŨ LINH",
+        "employeeCode": "19030292",
+        "area": "DONG THAP",
+        "programName": "Review Challenge cùng Reno16 series",
+        "url": "",
+        "status": "Bị trừ",
+        "reason": "Lỗi cào dữ liệu: Bài viết bị ẩn, xóa hoặc không hợp lệ."
+      },
+      {
+        "fullName": "LA THỊ THUỲ TRANG",
+        "employeeCode": "21100130",
+        "area": "DONG THAP",
+        "programName": "Review Challenge cùng Reno16 series",
+        "url": "",
+        "status": "Bị trừ",
+        "reason": "Lỗi cào dữ liệu: Bài viết bị ẩn, xóa hoặc không hợp lệ."
+      },
+      {
+        "fullName": "ĐOÀN VŨ LINH",
+        "employeeCode": "19030292",
+        "area": "DONG THAP",
+        "programName": "Review Challenge cùng Reno16 series",
+        "url": "",
+        "status": "Bị trừ",
+        "reason": "Lỗi cào dữ liệu: Bài viết bị ẩn, xóa hoặc không hợp lệ."
+      },
+      {
+        "fullName": "LA THỊ THUỲ TRANG",
+        "employeeCode": "21100130",
+        "area": "DONG THAP",
+        "programName": "Review Challenge cùng Reno16 series",
+        "url": "",
+        "status": "Bị trừ",
+        "reason": "Lỗi cào dữ liệu: Bài viết bị ẩn, xóa hoặc không hợp lệ."
       }
     ]
   },
@@ -1357,5 +1429,5 @@
     ],
     "partnerOnline": []
   },
-  "aiAnalysis": "• Truyền thông Find X10 Master (Team Nguyễn Việt Thái - Đồng Tháp): 11/11 nhân viên hoàn thành, 0 nhân viên chưa làm, còn thiếu 0 bài và có 1 link bài viết bị lỗi cần sửa.\n• Training T12 OPPO Watch5: 5/11 nhân viên hoàn thành tất cả nội dung, số lượng Check Shop Done đạt 5 và số lượng Luyện AI đạt đạt 5.\n• Gợi ý hành động ưu tiên: Nhắc nhở nhân sự có link bài viết truyền thông lỗi khẩn trương chỉnh sửa ngay hôm nay và đôn đốc 6 nhân viên còn lại hoàn thành chương trình training OPPO Watch5."
+  "aiAnalysis": "• Truyền thông A2O/Reno 16 (Team Nguyễn Việt Thái): 8/11 nhân viên hoàn thành, 2 nhân viên chưa làm, còn thiếu 7 bài và 9 link lỗi cần khắc phục ngay.\n• Training T12 OPPO Watch5: 5/11 nhân viên đã hoàn thành toàn bộ nội dung, đạt 5 Check Shop Done và 5 Luyện AI đạt.\n• Hành động ưu tiên hôm nay: Đôn đốc 2 nhân viên chưa làm hoàn thành bài truyền thông, hỗ trợ 7 bài còn thiếu và sửa gấp 9 link lỗi.\n• Tiếp tục thúc đẩy 6 nhân viên chưa hoàn thành chương trình Training T12 OPPO Watch5 đạt kết quả Check Shop Done và Luyện AI."
 }
