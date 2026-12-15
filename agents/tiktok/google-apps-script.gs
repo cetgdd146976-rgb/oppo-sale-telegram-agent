@@ -140,41 +140,75 @@ function doPost(e) {
     const results = d.results || [];
     const updatedAt = d.updatedAt || new Date().toLocaleString('vi-VN');
 
-    // 1. Ghi sang tab "Kết Quả Quét TikTok"
+    // 1. Ghi sang tab "Kết Quả Quét TikTok" theo tháng (20 video/tháng) + mục Tổng video
+    const monthTarget = Number(d.monthTarget || 20) || 20;
+    const yearMonth = d.yearMonth || '';
     let outSheet = ss.getSheetByName(OUTPUT_SHEET) || ss.insertSheet(OUTPUT_SHEET);
     outSheet.clearContents();
-    const outRows = [[
-      'STT', 'Tên nhân viên', 'Shop / Siêu thị', 'Kênh TikTok', 'Tuần đánh giá',
-      'Target Tuần', 'Đã đăng (#oppodongthap)', 'Đăng vào ngày mấy', 'Còn thiếu',
-      'Tổng clip #oppodongthap quét được', 'Trạng thái', 'Cập nhật lúc'
-    ]];
+
+    const headers = [
+      'STT', 'Tên nhân viên', 'Kênh TikTok', 'Tháng',
+      'Target Tháng', 'Đã đăng (Tháng)', 'Còn thiếu (Tháng)',
+      'Đăng ngày mấy (Tháng)', 'Tuần này', 'Tổng Video (#oppodongthap)', 'Trạng thái'
+    ];
+    for (var vIdx = 1; vIdx <= monthTarget; vIdx++) {
+      headers.push('LINK VIDEO ' + vIdx);
+    }
+    headers.push('Cập nhật lúc');
+
+    const outRows = [headers];
+    var sumMonth = 0, sumMissing = 0, sumWeek = 0, sumAll = 0;
 
     results.forEach(function (r, idx) {
-      outRows.push([
+      const mCount = Number(r.monthCount || 0);
+      const mMiss = r.monthMissing !== undefined ? Number(r.monthMissing) : Math.max(0, monthTarget - mCount);
+      const wCount = Number(r.weeklyCount || 0);
+      const allCount = Number(r.totalMatchedRecent || 0);
+      sumMonth += mCount;
+      sumMissing += mMiss;
+      sumWeek += wCount;
+      sumAll += allCount;
+
+      const row = [
         idx + 1,
         r.name,
-        r.shop,
         r.username ? '@' + r.username : r.tiktokUrl,
-        d.weekLabel || '',
-        r.target,
-        r.weeklyCount,
-        r.postedDatesText || 'Chưa đăng',
-        r.missingCount > 0 ? 'Thiếu ' + r.missingCount + ' video' : 'Đủ target',
-        r.totalMatchedRecent || 0,
+        yearMonth,
+        monthTarget,
+        mCount,
+        mMiss > 0 ? 'Thiếu ' + mMiss + ' video' : 'Đủ 20/20',
+        r.monthDatesText || 'Chưa đăng',
+        wCount + '/' + (r.target || 5),
+        allCount,
         r.statusText,
-        updatedAt,
-      ]);
+      ];
+      const links = r.monthVideoLinks || [];
+      for (var k = 0; k < monthTarget; k++) {
+        row.push(links[k] || '');
+      }
+      row.push(updatedAt);
+      outRows.push(row);
 
       // Cap nhat nguoc cot J..M tren tab "Danh Sách & Target Tuần" neu dong do nam tren tab nay
       if (r.sheetName === INPUT_SHEET && r.rowNumber >= 5) {
         inputSheet.getRange(r.rowNumber, 10, 1, 4).setValues([[
-          r.weeklyCount,
-          r.postedDatesText || 'Chưa đăng',
-          r.missingCount > 0 ? 'Thiếu ' + r.missingCount : 'Đủ',
+          mCount + '/' + monthTarget,
+          r.monthDatesText || 'Chưa đăng',
+          mMiss > 0 ? 'Thiếu ' + mMiss : 'Đủ 20',
           r.statusText,
         ]]);
       }
     });
+
+    // Dong TONG VIDEO toan team o cuoi bang
+    const totalRow = [
+      '', 'TỔNG CỘNG TEAM (' + results.length + ' NV)', '', yearMonth,
+      results.length * monthTarget, sumMonth, 'Thiếu ' + sumMissing + ' video',
+      '', sumWeek, sumAll, 'TỔNG VIDEO'
+    ];
+    for (var tIdx = 0; tIdx < monthTarget; tIdx++) totalRow.push('');
+    totalRow.push(updatedAt);
+    outRows.push(totalRow);
 
     outSheet.getRange(1, 1, outRows.length, outRows[0].length).setValues(outRows);
     outSheet.getRange(1, 1, 1, outRows[0].length)
@@ -182,8 +216,11 @@ function doPost(e) {
       .setFontColor('#FFFFFF')
       .setFontWeight('bold')
       .setHorizontalAlignment('center');
+    outSheet.getRange(outRows.length, 1, 1, outRows[0].length)
+      .setBackground('#FEF3C7')
+      .setFontWeight('bold');
     outSheet.setFrozenRows(1);
-    outSheet.autoResizeColumns(1, outRows[0].length);
+    outSheet.autoResizeColumns(1, 11);
 
     return ContentService.createTextOutput(JSON.stringify({ ok: true, updated: results.length }))
       .setMimeType(ContentService.MimeType.JSON);

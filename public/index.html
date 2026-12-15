@@ -1094,37 +1094,45 @@
 
         const t = d.totals || {};
         const list = d.results || [];
-        const missingStaffCount = list.filter((r) => r.missingCount > 0).length;
+        const mTarget = d.monthTarget || 20;
+        const missingStaffCount = list.filter((r) => (r.monthMissing ?? Math.max(0, mTarget - (r.monthCount || 0))) > 0).length;
+        const doneMonthCount = list.filter((r) => (r.monthCount || 0) >= mTarget).length;
 
         const filtered = list.filter((r) => {
-          if (STATE.tiktokFilter === 'missing') return r.missingCount > 0;
-          if (STATE.tiktokFilter === 'done') return r.missingCount === 0 && r.target > 0;
+          const mMiss = r.monthMissing ?? Math.max(0, mTarget - (r.monthCount || 0));
+          if (STATE.tiktokFilter === 'missing') return mMiss > 0;
+          if (STATE.tiktokFilter === 'done') return mMiss === 0;
           return true;
         });
 
         const rowsHtml = filtered
           .map((r, idx) => {
+            const mCount = r.monthCount || 0;
+            const mMiss = r.monthMissing ?? Math.max(0, mTarget - mCount);
             const stCls = r.statusText.includes('Đạt')
               ? 'badge-green'
               : r.statusText.includes('Chưa đăng')
               ? 'badge-red'
               : 'badge-amber';
             const missHtml =
-              r.missingCount > 0
-                ? `<span class="badge badge-red">Thiếu ${r.missingCount} clip</span>`
-                : `<span class="badge badge-green">Đủ Target</span>`;
+              mMiss > 0
+                ? `<span class="badge badge-red">Thiếu ${mMiss} / ${mTarget}</span>`
+                : `<span class="badge badge-green">Đủ ${mTarget}/${mTarget}</span>`;
             const chanLink = r.username
               ? `<a href="https://www.tiktok.com/@${esc(r.username)}" target="_blank" style="color:#38bdf8;text-decoration:none">@${esc(r.username)}</a>`
               : esc(r.tiktokUrl);
+            const vidLinksHtml = (r.monthVideos || [])
+              .map((v, i) => `<a href="${esc(v.url)}" target="_blank" style="display:inline-block;margin:2px 3px 0 0;padding:2px 6px;border-radius:6px;background:rgba(56,189,248,.14);color:#38bdf8;font-size:11px;text-decoration:none">#${i + 1} (${esc(v.dateVN || '')})</a>`)
+              .join('');
 
             return `<tr>
               <td>${idx + 1}</td>
               <td><b>${esc(r.name)}</b>${r.shop ? `<br/><span style="font-size:11px;color:#94a3b8">${esc(r.shop)}</span>` : ''}</td>
               <td>${chanLink}</td>
-              <td><b>${r.target} clip</b></td>
-              <td><b style="font-size:14px;color:${r.weeklyCount >= r.target ? '#34d399' : '#fbbf24'}">${r.weeklyCount} clip</b>${r.monthCount ? `<br/><span style="font-size:11px;color:#94a3b8">Tháng: ${r.monthCount} clip</span>` : ''}</td>
-              <td>${esc(r.postedDatesText || 'Chưa đăng')}</td>
+              <td><b style="font-size:14px;color:${mCount >= mTarget ? '#34d399' : '#fbbf24'}">${mCount} / ${mTarget}</b><br/><span style="font-size:11px;color:#94a3b8">Tuần này: ${r.weeklyCount || 0}/${r.target || 5}</span></td>
               <td>${missHtml}</td>
+              <td><b>${r.totalMatchedRecent || 0} video</b></td>
+              <td><div style="font-size:12px">${esc(r.monthDatesText || 'Chưa đăng')}</div>${vidLinksHtml ? `<div style="margin-top:4px">${vidLinksHtml}</div>` : ''}</td>
               <td><span class="badge ${stCls}">${esc(r.statusText)}</span></td>
             </tr>`;
           })
@@ -1133,50 +1141,50 @@
         el.innerHTML = `
           <div class="sec-header">
             <div>
-              <h2>🎵 5. Báo Cáo TikTok Nhân Viên — ${esc(d.weekLabel || '')}</h2>
-              <div class="meta">Cập nhật: ${esc(d.updatedAt)} · Hashtag theo dõi: <b>#oppodongthap · #OPPODONGTHAP · #OppoĐồngTháp</b></div>
+              <h2>🎵 5. Báo Cáo TikTok Tháng ${esc((d.yearMonth || '').slice(5) || '')} (Target ${mTarget} video/tháng)</h2>
+              <div class="meta">Cập nhật: ${esc(d.updatedAt)} · Nhận diện mọi hashtag <b>#oppodongthap / #OPPODONGTHAP / #OPPOĐỒNGTHÁP / #Oppođồngtháp</b> (không phân biệt hoa thường/dấu)</div>
             </div>
             <div style="display:flex;gap:8px;flex-wrap:wrap">
               <button class="btn btn-sm btn-run-all" onclick="triggerSingle('tiktok')">🔄 Quét TikTok ngay</button>
-              <a class="btn btn-sm" href="${esc(sheetUrl)}" target="_blank">📑 Điền Link &amp; Target Tuần (Sheet)</a>
+              <a class="btn btn-sm" href="${esc(sheetUrl)}" target="_blank">📑 Mở Sheet BÁO CÁO TIKTOK</a>
             </div>
           </div>
 
           <div class="kpi-grid">
             <div class="kpi-card violet">
-              <div class="kpi-label">Kỳ Đánh Giá &amp; Target</div>
-              <div class="kpi-value">Tuần ${d.weekNum || '-'}</div>
-              <div class="kpi-sub">Target mặc định: <b>${d.defaultTarget || 3} video/tuần</b> (${t.totalStaff || 0} NV)</div>
+              <div class="kpi-label">Target Tháng / Nhân Viên</div>
+              <div class="kpi-value">${mTarget} video</div>
+              <div class="kpi-sub">Đang theo dõi <b>${t.totalStaff || list.length} nhân viên</b> (${esc(d.weekLabel || '')})</div>
             </div>
             <div class="kpi-card green">
-              <div class="kpi-label">Video #oppodongthap Tuần Này</div>
-              <div class="kpi-value">${t.totalWeeklyVideos || 0} video</div>
-              <div class="kpi-sub">Lũy kế cả tháng: <b>${t.totalMonthVideos || 0} video</b></div>
+              <div class="kpi-label">Đã Đăng Tháng Này</div>
+              <div class="kpi-value">${t.totalMonthVideos || 0} video</div>
+              <div class="kpi-sub">Tuần này: <b>${t.totalWeeklyVideos || 0} video</b> · Đạt 20/20: <b>${doneMonthCount}/${t.totalStaff || list.length} NV</b></div>
             </div>
             <div class="kpi-card green">
-              <div class="kpi-label">Đã Đạt Target Tuần</div>
-              <div class="kpi-value">${t.achievedCount || 0} / ${t.totalStaff || 0} NV</div>
-              <div class="kpi-sub">Hoàn thành đủ số clip</div>
+              <div class="kpi-label">Tổng Video (#oppodongthap)</div>
+              <div class="kpi-value">${t.totalAllVideos ?? t.totalMonthVideos ?? 0} video</div>
+              <div class="kpi-sub">Tổng toàn bộ video khớp hashtag của team</div>
             </div>
             <div class="kpi-card ${missingStaffCount > 0 ? 'red' : 'green'}">
-              <div class="kpi-label">Chưa Đủ / Còn Thiếu</div>
-              <div class="kpi-value">Thiếu ${t.totalMissingVideos || 0} video</div>
-              <div class="kpi-sub">${missingStaffCount} nhân viên cần bổ sung (${t.zeroPostCount || 0} bạn chưa đăng)</div>
+              <div class="kpi-label">Còn Thiếu Tháng Này</div>
+              <div class="kpi-value">Thiếu ${t.totalMonthMissingVideos ?? 0} video</div>
+              <div class="kpi-sub">${missingStaffCount} nhân viên chưa đủ ${mTarget} video/tháng</div>
             </div>
           </div>
 
           ${d.aiAnalysis ? `<div class="ai-box"><h4>🤖 Nhận xét tiến độ TikTok từ AI</h4>${esc(d.aiAnalysis)}</div>` : ''}
 
           <div class="card">
-            <h3>📋 Tiến Độ Đăng Video #oppodongthap Của Từng Nhân Viên</h3>
+            <h3>📋 Chi Tiết Video Theo Tháng (Mỗi tháng ${mTarget} video) &amp; Mục Tổng Video</h3>
             <div class="filter-pills">
               <button class="pill ${STATE.tiktokFilter === 'all' ? 'active' : ''}" onclick="setTikTokFilter('all')">Tất cả (${list.length})</button>
-              <button class="pill ${STATE.tiktokFilter === 'missing' ? 'active' : ''}" onclick="setTikTokFilter('missing')">🔴 Còn thiếu (${missingStaffCount})</button>
-              <button class="pill ${STATE.tiktokFilter === 'done' ? 'active' : ''}" onclick="setTikTokFilter('done')">🟢 Đạt Target (${t.achievedCount || 0})</button>
+              <button class="pill ${STATE.tiktokFilter === 'missing' ? 'active' : ''}" onclick="setTikTokFilter('missing')">🔴 Chưa đủ ${mTarget} (${missingStaffCount})</button>
+              <button class="pill ${STATE.tiktokFilter === 'done' ? 'active' : ''}" onclick="setTikTokFilter('done')">🟢 Đủ ${mTarget}/${mTarget} (${doneMonthCount})</button>
             </div>
             <table>
               <thead>
-                <tr><th>#</th><th>Nhân viên (Shop)</th><th>Kênh TikTok</th><th>Target Tuần</th><th>Đã đăng</th><th>Đăng ngày mấy</th><th>Còn thiếu</th><th>Trạng thái</th></tr>
+                <tr><th>#</th><th>Nhân viên</th><th>Kênh TikTok</th><th>Tháng (/${mTarget})</th><th>Còn thiếu</th><th>Tổng Video</th><th>Ngày đăng &amp; Link Video (1→${mTarget})</th><th>Trạng thái</th></tr>
               </thead>
               <tbody>${rowsHtml || '<tr><td colspan="8">Chưa có danh sách nhân viên trong Sheet BÁO CÁO TIKTOK</td></tr>'}</tbody>
             </table>

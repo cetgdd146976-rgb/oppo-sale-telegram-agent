@@ -45,7 +45,7 @@ jobs:
         run: |
           git config user.name "OPPO Sale Agent Bot"
           git config user.email "agent-bot@users.noreply.github.com"
-          git add public/data/tiktok.json
+          git add public/data/tiktok.json data/tiktok/
           git diff --cached --quiet || git commit -m "chore(data): cap nhat Dashboard JSON (tiktok)"
           for i in 1 2 3 4; do
             git pull --rebase origin main && git push && break
