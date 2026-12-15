@@ -1,11 +1,11 @@
 {
   "agent": "Agent Đánh Giá Siêu Thị",
-  "mode": "morning",
-  "updatedAt": "08:03 15/12/2026",
-  "updatedAtIso": "2026-12-15T01:03:00.445Z",
+  "mode": "evening",
+  "updatedAt": "08:05 15/12/2026",
+  "updatedAtIso": "2026-12-15T01:05:25.585Z",
   "startDate": "2026-12-01",
-  "endDate": "2026-12-14",
-  "periodLabel": "01/12/2026 → 14/12/2026",
+  "endDate": "2026-12-15",
+  "periodLabel": "01/12/2026 → 15/12/2026",
   "shops": [
     {
       "shopName": "TGDĐ - 677 - TGD_DTH_HNG - Hùng Vương (Hồng Ngự)",
@@ -740,5 +740,5 @@
       "grade": "🔴 Báo động"
     }
   ],
-  "coaching": "• Khen ngợi TGDĐ Hùng Vương (Hồng Ngự) (28 máy, 331.6 tr, vượt Samsung) và TGDĐ An Thạnh (13 máy, 149.4 tr, chiếm 54.7% doanh thu) đang duy trì phong độ xuất sắc nhất.\n• Điểm mặt shop có PG đang thấp hơn vivo là TGDĐ Phú Thành A (OPPO chỉ 1 máy / 18.6 tr trong khi vivo đạt 4 máy / 31.2 tr) và TGDĐ Tân Phước báo động đỏ 0 máy (vivo 1 máy / 8 tr).\n• Nhắc nhở các PG tại các shop yếu (như Điện máy Chợ Lớn Hồng Ngự, An Phong, Phú Thành B, Tân Phước) cần đẩy mạnh tư vấn dòng A7 Pro và Reno 16 để cải thiện doanh số và thị phần Android.\n• Yêu cầu các PG bám sát đối thủ Android trực tiếp (Samsung, vivo, Xiaomi) tại từng điểm bán để giành lại khách hàng, đặc biệt tại các khu vực đang bị vivo vượt qua."
+  "coaching": "• Khen ngợi TGDĐ - 677 - TGD_DTH_HNG - Hùng Vương (Hồng Ngự) (28 máy, 331.6 tr, thị phần doanh thu 38.2%) và TGDĐ - 1311 - ĐML_DTH_HNG - An Thạnh (13 máy, 149.4 tr, 4 bàn thắng Reno 16) đang dẫn đầu toàn tuyến về doanh số lẫn sản lượng.\n• Điểm mặt các shop có PG đang tụt lại so với đối thủ vivo hoặc chạm mức báo động: TGDĐ - 7597 - ĐMS_DTH_TNO - Phú Thành A doanh thu thấp hơn vivo (chỉ bán 1 máy / 18.6 tr so với vivo 4 máy / 31.2 tr); đặc biệt TGDĐ - 12064 - ĐMS_DTH_THO - Tân Phước rơi vào báo động đỏ (0 máy / 0 tr, thua cả vivo 1 máy / 8 tr).\n• Nhắc nhở PG tại các shop doanh số thấp đẩy mạnh tư vấn ngay cặp đôi chủ lực A7 Pro và Reno 16 – đơn cử như Điện máy Chợ Lớn_KA Hồng Ngự, TGDĐ - 10311 - ĐMS_DTH_TBI - An Phong, TGDĐ - 7597 - ĐMS_DTH_TNO - Phú Thành A và TGDĐ - 12064 - ĐMS_DTH_THO - Tân Phước để vớt lại thị phần Android trước Samsung và vivo.\n• Yêu cầu các shop điểm mặt trên rà soát lại kỹ năng tư vấn trả góp và trưng bày, kiên quyết không để tình trạng trắng tay hoặc để vivo vượt mặt trong nửa cuối tháng 12."
 }
