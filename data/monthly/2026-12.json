@@ -1,6 +1,6 @@
 {
   "yearMonth": "2026-12",
-  "updatedAt": "2026-12-15T01:05:14.156Z",
+  "updatedAt": "2026-12-15T04:31:17.597Z",
   "savedDates": [
     "2026-12-01",
     "2026-12-02",
@@ -13,7 +13,8 @@
     "2026-12-11",
     "2026-12-12",
     "2026-12-13",
-    "2026-12-14"
+    "2026-12-14",
+    "2026-12-15"
   ],
   "byDate": {
     "2026-12-04": [
@@ -4171,6 +4172,76 @@
     "2026-12-14": [
       {
         "date": "2026-12-14",
+        "shop": "TGDĐ - 1311 - ĐML_DTH_HNG - An Thạnh",
+        "channelGroup": "ĐMXFocus",
+        "reporter": "NV: NGUYỄN THỊ TRƯỜNG AN",
+        "brand": "Samsung",
+        "model": "S25 ultra 12-256",
+        "qty": 1,
+        "revenueText": "33.4 tr",
+        "revenueTr": 33.4,
+        "unitPriceTr": 33.4,
+        "isIot": false,
+        "isNoSell": false
+      },
+      {
+        "date": "2026-12-14",
+        "shop": "TGDĐ - 1311 - ĐML_DTH_HNG - An Thạnh",
+        "channelGroup": "ĐMXFocus",
+        "reporter": "NV: NGUYỄN THỊ TRƯỜNG AN",
+        "brand": "vivo",
+        "model": "Y31D 4-128",
+        "qty": 1,
+        "revenueText": "8 tr",
+        "revenueTr": 8,
+        "unitPriceTr": 8,
+        "isIot": false,
+        "isNoSell": false
+      },
+      {
+        "date": "2026-12-14",
+        "shop": "TGDĐ - 1311 - ĐML_DTH_HNG - An Thạnh",
+        "channelGroup": "ĐMXFocus",
+        "reporter": "NV: NGUYỄN THỊ TRƯỜNG AN",
+        "brand": "vivo",
+        "model": "V80lite 6-128",
+        "qty": 1,
+        "revenueText": "13 tr",
+        "revenueTr": 13,
+        "unitPriceTr": 13,
+        "isIot": false,
+        "isNoSell": false
+      },
+      {
+        "date": "2026-12-14",
+        "shop": "TGDĐ - 1311 - ĐML_DTH_HNG - An Thạnh",
+        "channelGroup": "ĐMXFocus",
+        "reporter": "NV: NGUYỄN THỊ TRƯỜNG AN",
+        "brand": "Xiaomi",
+        "model": "Poco c71 4-64",
+        "qty": 1,
+        "revenueText": "4.4 tr",
+        "revenueTr": 4.4,
+        "unitPriceTr": 4.4,
+        "isIot": false,
+        "isNoSell": false
+      },
+      {
+        "date": "2026-12-14",
+        "shop": "TGDĐ - 1311 - ĐML_DTH_HNG - An Thạnh",
+        "channelGroup": "ĐMXFocus",
+        "reporter": "NV: NGUYỄN THỊ TRƯỜNG AN",
+        "brand": "OPPO",
+        "model": "A6C 4-128",
+        "qty": 1,
+        "revenueText": "7.1 tr",
+        "revenueTr": 7.1,
+        "unitPriceTr": 7.1,
+        "isIot": false,
+        "isNoSell": false
+      },
+      {
+        "date": "2026-12-14",
         "shop": "TGDĐ - 7303 - ĐMS_DTH_HNG - Thường Thới Tiền",
         "channelGroup": "TGDDFF",
         "reporter": "NV: NGUYỄN THỊ NGỌC KHÁNH",
@@ -4544,6 +4615,78 @@
         "revenueText": "5.7 tr",
         "revenueTr": 5.7,
         "unitPriceTr": 5.7,
+        "isIot": false,
+        "isNoSell": false
+      }
+    ],
+    "2026-12-15": [
+      {
+        "date": "2026-12-15",
+        "shop": "TGDĐ - 2315 - ĐMM_DTH_TNO - An Long",
+        "channelGroup": "TGDDFF",
+        "reporter": "NV: HỒ THỊ NHƯ QUỲNH",
+        "brand": "Samsung",
+        "model": "a18",
+        "qty": 1,
+        "revenueText": "6.6 tr",
+        "revenueTr": 6.6,
+        "unitPriceTr": 6.6,
+        "isIot": false,
+        "isNoSell": false
+      },
+      {
+        "date": "2026-12-15",
+        "shop": "TGDĐ - 2315 - ĐMM_DTH_TNO - An Long",
+        "channelGroup": "TGDDFF",
+        "reporter": "NV: HỒ THỊ NHƯ QUỲNH",
+        "brand": "Samsung",
+        "model": "a07s",
+        "qty": 1,
+        "revenueText": "4.2 tr",
+        "revenueTr": 4.2,
+        "unitPriceTr": 4.2,
+        "isIot": false,
+        "isNoSell": false
+      },
+      {
+        "date": "2026-12-15",
+        "shop": "TGDĐ - 2315 - ĐMM_DTH_TNO - An Long",
+        "channelGroup": "TGDDFF",
+        "reporter": "NV: HỒ THỊ NHƯ QUỲNH",
+        "brand": "Realme",
+        "model": "c01",
+        "qty": 1,
+        "revenueText": "5 tr",
+        "revenueTr": 5,
+        "unitPriceTr": 5,
+        "isIot": false,
+        "isNoSell": false
+      },
+      {
+        "date": "2026-12-15",
+        "shop": "TGDĐ - 2315 - ĐMM_DTH_TNO - An Long",
+        "channelGroup": "TGDDFF",
+        "reporter": "NV: HỒ THỊ NHƯ QUỲNH",
+        "brand": "Xiaomi",
+        "model": "poco c71",
+        "qty": 1,
+        "revenueText": "4.4 tr",
+        "revenueTr": 4.4,
+        "unitPriceTr": 4.4,
+        "isIot": false,
+        "isNoSell": false
+      },
+      {
+        "date": "2026-12-15",
+        "shop": "TGDĐ - 2315 - ĐMM_DTH_TNO - An Long",
+        "channelGroup": "TGDDFF",
+        "reporter": "NV: HỒ THỊ NHƯ QUỲNH",
+        "brand": "OPPO",
+        "model": "a6",
+        "qty": 1,
+        "revenueText": "9.9 tr",
+        "revenueTr": 9.9,
+        "unitPriceTr": 9.9,
         "isIot": false,
         "isNoSell": false
       }
