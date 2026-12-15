@@ -265,10 +265,12 @@ async function fetchTrainingSection({ trainingCampaignId, trainingCatalog, auth,
     for (const row of oRows) {
       const key = String(row.full_name || row.name || row.ho_ten || '').trim().toUpperCase();
       if (key) {
+        const rawScore = row.diem_tb ?? row.avg_score ?? row.score ?? '';
+        const scoreNum = rawScore !== '' && !Number.isNaN(Number(rawScore)) ? Math.round(Number(rawScore) * 10) / 10 : '';
         onlinePassMap.set(key, {
-          attempts: Number(row.attempts || row.lan_lam || row.total_attempts || 1),
-          avgScore: row.avg_score ?? row.diem_tb ?? row.score ?? '',
-          passed: Boolean(row.passed || row.is_pass || String(row.pass || '').toLowerCase() === 'pass' || Number(row.avg_score || 0) >= 80),
+          attempts: Number(row.lan_lam || row.attempts || row.total_attempts || 0),
+          avgScore: scoreNum,
+          passed: Number(row.lan_max || 0) > 0 || Boolean(row.passed || row.is_pass || String(row.pass || '').toLowerCase() === 'pass'),
         });
       }
     }
