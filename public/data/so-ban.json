@@ -3,15 +3,15 @@
   "mode": "morning",
   "targetDate": "2026-12-14",
   "targetDateVN": "14/12/2026",
-  "updatedAt": "08:48 15/12/2026",
-  "updatedAtIso": "2026-12-15T01:48:56.107Z",
+  "updatedAt": "11:31 15/12/2026",
+  "updatedAtIso": "2026-12-15T04:31:32.143Z",
   "ketQua": {
     "dateDisplayed": "2026-12-14",
     "kpiCards": [
-      "DT (PHONE + IOT) 130.850.000 đ Tổng S.O: 14 (ĐT: 13 · IOT: 1)",
-      "DT PHONE 126.970.000 đ Số bán S.O: 13 máy",
+      "DT (PHONE + IOT) 137.940.000 đ Tổng S.O: 15 (ĐT: 14 · IOT: 1)",
+      "DT PHONE 134.060.000 đ Số bán S.O: 14 máy",
       "DT IOT (X2/X4) 3.880.000 đ Số bán IOT: 1 sản phẩm",
-      "TIẾN ĐỘ TARGET 13085000000.0% 130.8 tr / 1 đ SHARE OPPO 32.9% 127 tr / 385.7 tr"
+      "TIẾN ĐỘ TARGET 13794000000.0% 137.9 tr / 1 đ SHARE OPPO 29.7% 134.1 tr / 451.5 tr"
     ],
     "headers": [
       "Shop / Nhân Sự",
@@ -33,9 +33,9 @@
     "teamTotals": [
       {
         "brand": "OPPO ĐT",
-        "revenueText": "127 tr",
-        "soText": "S.O: 13",
-        "soCount": 13,
+        "revenueText": "134.1 tr",
+        "soText": "S.O: 14",
+        "soCount": 14,
         "isOppoLower": true
       },
       {
@@ -47,16 +47,16 @@
       },
       {
         "brand": "ĐT + IOT",
-        "revenueText": "130.8 tr",
-        "soText": "S.O: 14",
-        "soCount": 14,
+        "revenueText": "137.9 tr",
+        "soText": "S.O: 15",
+        "soCount": 15,
         "isOppoLower": false
       },
       {
         "brand": "Samsung",
-        "revenueText": "16.5 tr",
-        "soText": "S.O: 3",
-        "soCount": 3,
+        "revenueText": "49.9 tr",
+        "soText": "S.O: 4",
+        "soCount": 4,
         "isOppoLower": false
       },
       {
@@ -68,16 +68,16 @@
       },
       {
         "brand": "Xiaomi",
-        "revenueText": "57.3 tr",
-        "soText": "S.O: 4",
-        "soCount": 4,
+        "revenueText": "61.6 tr",
+        "soText": "S.O: 5",
+        "soCount": 5,
         "isOppoLower": false
       },
       {
         "brand": "vivo",
-        "revenueText": "5 tr",
-        "soText": "S.O: 1",
-        "soCount": 1,
+        "revenueText": "26 tr",
+        "soText": "S.O: 3",
+        "soCount": 3,
         "isOppoLower": false
       },
       {
@@ -117,9 +117,9 @@
       },
       {
         "brand": "TỔNG HÃNG",
-        "revenueText": "385.7 tr",
-        "soText": "S.O: 30",
-        "soCount": 30,
+        "revenueText": "451.5 tr",
+        "soText": "S.O: 35",
+        "soCount": 35,
         "isOppoLower": false
       }
     ],
@@ -128,12 +128,8 @@
     "weakShops": []
   },
   "baoSo": {
-    "progressText": "Tiến độ: 8/11 PGs đã gửi báo cáo. Còn 3 PGs chưa báo số— Cần Sale nhắc nhở gấp!",
+    "progressText": "Tiến độ: 9/11 PGs đã gửi báo cáo. Còn 2 PGs chưa báo số— Cần Sale nhắc nhở gấp!",
     "unreportedPGs": [
-      {
-        "name": "NGUYỄN THỊ TRƯỜNG AN",
-        "shop": "TGDĐ - 1311 - ĐML_DTH_HNG - An Thạnh"
-      },
       {
         "name": "TRỊNH THỊ QUỲNH NHƯ",
         "shop": "Điện máy Chợ Lớn_KA Hồng Ngự"
@@ -155,9 +151,8 @@
       "TGDĐ - 7597 - ĐMS_DTH_TNO - Phú Thành A (0 PG)",
       "TGDĐ - 9297 - ĐMS_DTH_THO - Tân Hộ Cơ (0 PG)"
     ],
-    "reportedShopsCount": 6,
+    "reportedShopsCount": 7,
     "unreportedShopsFromDropdown": [
-      "○ [CHƯA BÁO] [ĐMX · Focus] TGDĐ - 1311 - ĐML_DTH_HNG - An Thạnh — 1 PGs (NGUYỄN THỊ TRƯỜNG AN)",
       "○ [CHƯA BÁO] [ĐMCL · Normal] Điện máy Chợ Lớn_KA Hồng Ngự — 1 PGs (TRỊNH THỊ QUỲNH NHƯ)",
       "○ [CHƯA BÁO] [TGDD · FF] TGDĐ - 2315 - ĐMM_DTH_TNO - An Long — 1 PGs (HỒ THỊ NHƯ QUỲNH)",
       "○ [CHƯA BÁO] [TGDD · FF] TGDĐ - 10312 - ĐMS_DTH_HNG - LKB — Shop không PGs (Sale trực tiếp báo)",
@@ -186,5 +181,5 @@
       }
     }
   },
-  "aiAnalysis": "• Doanh thu tổng của OPPO Đồng Tháp đạt 130,8 tr (Phone: 126,9 tr với 13 máy, IoT: 3,88 tr với 1 sản phẩm) trên tổng thị trường 385,7 tr / 30 S.O, đạt Market Share 32,9%.\n• Apple đang dẫn đầu thị trường với doanh thu vượt trội 158 tr (4 S.O), đứng trên OPPO về giá trị doanh thu trong ngày.\n• Xiaomi cũng là đối thủ bám sát với doanh thu 57,3 tr (4 S.O), trong khi Samsung đạt 16,5 tr (3 S.O), Realme đạt 14,1 tr (3 S.O), Honor 8 tr (2 S.O) và vivo 5 tr (1 S.O).\n• Tiến độ báo số hiện tại có 8/11 PG đã gửi báo cáo, còn 3 PG chưa báo số cần Sale nhắc nhở gấp gồm: Nguyễn Thị Trường An (TGDĐ An Thạnh), Trịnh Thị Quỳnh Như (ĐM Chợ Lớn KA Hồng Ngự) và Hồ Thị Như Quỳnh (TGDĐ An Long).\n• Cần xử lý ngay 10 shop không có PG chưa báo số (gồm các điểm bán tại LKB, Thường Phước 1, 72 Hùng Vương, An Phong, Tân Phước, Thông Bình, Phú Thuận B, Giồng Găng, Phú Thành A, Tân Hộ Cơ).\n• Tập trung đôn đốc các điểm bán và duy trì phong độ các dòng sản phẩm chủ lực như A7 Pro (đã bán 2 máy đạt 27 tr tại TGDĐ Hùng Vương Hồng Ngự) để tối ưu doanh số trong ngày."
+  "aiAnalysis": "• Tổng doanh thu toàn thị trường đạt 451.5 tr với 35 S.O, trong đó OPPO đạt 134.1 tr (14 S.O), chiếm thị phần doanh thu 29.7%.\n• Về doanh thu, Apple đang dẫn đầu toàn thị trường với 158 tr (4 S.O), vượt qua OPPO.\n• Xiaomi và Samsung bám sát và cạnh tranh mạnh với OPPO lần lượt qua các mức doanh thu 61.6 tr (5 S.O) và 49.9 tr (4 S.O).\n• Về số lượng bán (S.O), OPPO đang dẫn đầu khối lượng bán ra với 14 máy, cao hơn đáng kể so với các đối thủ như Xiaomi (5 S.O), Samsung (4 S.O) và Apple (4 S.O).\n• Hành động gấp sáng nay: Nhắc nhở ngay 2 PG chưa báo cáo là Trịnh Thị Quỳnh Như (ĐM Chợ Lớn KA Hồng Ngự) và Hồ Thị Như Quỳnh (TGDĐ An Long).\n• Tập trung đôn đốc các shop không PG chưa báo số còn lại (như TGDĐ LKB, Thường Phước 1, FPT 72 Hùng Vương và các điểm bán khác) để cập nhật chính xác doanh số."
 }
