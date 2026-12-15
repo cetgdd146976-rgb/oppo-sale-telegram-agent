@@ -6,6 +6,15 @@ on:
     paths:
       - "public/**"
       - ".github/workflows/deploy-pages.yml"
+  workflow_run:
+    workflows:
+      - "Agent Số Bán — OPPO Sale Daily"
+      - "Agent Tồn Kho — OPPO ERP Store Inventory"
+      - "Agent Báo Cáo Tổng — Lũy Kế Tháng & 10-20tr"
+      - "Agent Đánh Giá Siêu Thị (PG) — 08h02 & 21h"
+      - "Agent TikTok — Hashtag #oppodongthap"
+    types:
+      - completed
   workflow_dispatch:
 
 permissions:

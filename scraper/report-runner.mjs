@@ -221,25 +221,24 @@ async function main() {
     return;
   }
 
-  let effectiveMode = mode;
+  // Quy tac khung gio VN (GMT+7):
+  // - Tu 20h tro di (20h-21h+): lay ngay hom do (offset = 0, mode = evening)
+  // - Truoc 20h: lay ngay hom truoc -1 (offset = -1, mode = morning)
+  // Ap dung cho moi lan chay khong chi dinh --date cu the (ke ca tab cu gui mode=evening luc sang)
+  const vnHour = getVietnamHour();
+  let effectiveMode;
   let defaultOffset;
-  if (mode === 'auto' || !mode) {
-    // Quy tac khung gio VN (GMT+7): tu 20h tro di (20h-21h+) lay ngay hom nay (0), truoc 20h lay ngay hom truoc (-1)
-    const vnHour = getVietnamHour();
-    if (vnHour >= 20) {
-      effectiveMode = 'evening';
-      defaultOffset = 0;
-    } else {
-      effectiveMode = 'morning';
-      defaultOffset = -1;
-    }
-    console.log(`[Agent] Auto mode theo gio VN (${vnHour}h GMT+7) -> effectiveMode=${effectiveMode}, offset=${defaultOffset}`);
+  if (date) {
+    effectiveMode = mode === 'morning' ? 'morning' : 'evening';
+    defaultOffset = 0;
+  } else if (vnHour >= 20) {
+    effectiveMode = 'evening';
+    defaultOffset = 0;
   } else {
-    defaultOffset =
-      mode === 'morning'
-        ? Number(process.env.MORNING_DATE_OFFSET ?? -1)
-        : Number(process.env.EVENING_DATE_OFFSET ?? 0);
+    effectiveMode = 'morning';
+    defaultOffset = -1;
   }
+  console.log(`[Agent] Gio VN hien tai: ${vnHour}h (GMT+7) -> effectiveMode=${effectiveMode}, offset=${defaultOffset}`);
 
   const targetDate = date || getVietnamDate(defaultOffset);
   console.log(`[Agent] Bat dau chay mode=${effectiveMode}, targetDate=${targetDate}`);
