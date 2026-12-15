@@ -149,7 +149,7 @@ function doPost(e) {
     const headers = [
       'STT', 'Tên nhân viên', 'Kênh TikTok', 'Tháng',
       'Target Tháng', 'Đã đăng (Tháng)', 'Còn thiếu (Tháng)',
-      'Đăng ngày mấy (Tháng)', 'Tuần này', 'Tổng Video (#oppodongthap)', 'Trạng thái'
+      'Tuần này', 'Tổng Video (#oppodongthap)', 'Trạng thái'
     ];
     for (var vIdx = 1; vIdx <= monthTarget; vIdx++) {
       headers.push('LINK VIDEO ' + vIdx);
@@ -177,7 +177,6 @@ function doPost(e) {
         monthTarget,
         mCount,
         mMiss > 0 ? 'Thiếu ' + mMiss + ' video' : 'Đủ 20/20',
-        r.monthDatesText || 'Chưa đăng',
         wCount + '/' + (r.target || 5),
         allCount,
         r.statusText,
@@ -193,7 +192,7 @@ function doPost(e) {
       if (r.sheetName === INPUT_SHEET && r.rowNumber >= 5) {
         inputSheet.getRange(r.rowNumber, 10, 1, 4).setValues([[
           mCount + '/' + monthTarget,
-          r.monthDatesText || 'Chưa đăng',
+          allCount + ' video',
           mMiss > 0 ? 'Thiếu ' + mMiss : 'Đủ 20',
           r.statusText,
         ]]);
@@ -204,7 +203,7 @@ function doPost(e) {
     const totalRow = [
       '', 'TỔNG CỘNG TEAM (' + results.length + ' NV)', '', yearMonth,
       results.length * monthTarget, sumMonth, 'Thiếu ' + sumMissing + ' video',
-      '', sumWeek, sumAll, 'TỔNG VIDEO'
+      sumWeek, sumAll, 'TỔNG VIDEO'
     ];
     for (var tIdx = 0; tIdx < monthTarget; tIdx++) totalRow.push('');
     totalRow.push(updatedAt);
@@ -220,7 +219,7 @@ function doPost(e) {
       .setBackground('#FEF3C7')
       .setFontWeight('bold');
     outSheet.setFrozenRows(1);
-    outSheet.autoResizeColumns(1, 11);
+    outSheet.autoResizeColumns(1, 10);
 
     return ContentService.createTextOutput(JSON.stringify({ ok: true, updated: results.length }))
       .setMimeType(ContentService.MimeType.JSON);
