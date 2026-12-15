@@ -3,8 +3,8 @@
   "sourceOfTruth": "Kho lưu trữ nối tiếp (chờ nâng cấp Apps Script trên Data tháng 12)",
   "usedSheetAsSource": false,
   "appendedToday": 0,
-  "updatedAt": "08:01 15/12/2026",
-  "updatedAtIso": "2026-12-15T01:01:33.185Z",
+  "updatedAt": "08:05 15/12/2026",
+  "updatedAtIso": "2026-12-15T01:05:18.830Z",
   "startDate": "2026-12-01",
   "endDate": "2026-12-14",
   "periodLabel": "01/12/2026 → 14/12/2026",
@@ -224,7 +224,7 @@
       }
     }
   },
-  "aiAnalysis": "• Lũy kế tháng hiện tại: OPPO bán được 112 máy điện thoại, đạt doanh thu 1.23 tỷ đồng (tổng kèm IoT là 120 máy, 1.30 tỷ), dẫn đầu thị trường với 33.4% thị phần số lượng và 33.2% thị phần doanh thu, vượt xa các đối thủ như Samsung (16.7%) và Apple (27.9% doanh thu).\n• Phân khúc 10–20 triệu: OPPO áp đảo hoàn toàn với 55 máy, chiếm 64.0% thị phần số lượng và 65.4% thị phần doanh thu (770.1 tr), đứng trên Xiaomi (16.3%) và Samsung (14.0%).\n• Kết quả 2 model chủ lực: Reno16 đạt 20 máy bán ra với doanh thu 312.7 triệu đồng, trong khi A7 Pro đạt 23 máy với doanh thu 310.4 triệu đồng.\n• Gợi ý hành động: Tập trung đẩy mạnh các chương trình trưng bày và tư vấn trực tiếp tại điểm bán cho hai dòng chủ lực Reno16 và A7 Pro nhằm củng cố và nới rộng khoảng cách thị phần trong phân khúc 10–20 triệu.",
+  "aiAnalysis": "• Lũy kế tháng 12 (01-14/12): OPPO dẫn đầu thị trường với 112 máy bán ra (thị phần 33.4%) và 1.23 tỷ đồng doanh thu (thị phần 33.2%), vượt trội hoàn toàn so với các đối thủ như Samsung (16.7%) và vivo (13.7%).\n• Phân khúc 10–20 triệu: OPPO áp đảo hoàn toàn với 55 máy, chiếm 64.0% số lượng và 65.4% doanh thu phân khúc, dẫn đầu trước các đối thủ Xiaomi (16.3%) và Samsung (14.0%).\n• Kết quả 2 model chủ lực: Reno16 đạt 20 máy (312.7 tr) và OPPO A7 Pro đạt 23 máy (310.4 tr), đóng góp tổng cộng 43 máy và hơn 623 triệu đồng cho chuỗi sản phẩm.\n• Gợi ý hành động trọng tâm: Tiếp tục bám sát và đẩy mạnh trưng bày, tư vấn bán hàng đối với bộ đôi chủ lực Reno16 và A7 Pro để giữ vững và nới rộng khoảng cách thị phần tại phân khúc 10–20 triệu.",
   "sheetSynced": true,
   "sheetUrl": "https://docs.google.com/spreadsheets/d/10XKDigsaA6tQavaau-aQeFiHv4trN0gKxPfhr5aH8a4/edit"
 }
