@@ -1,7 +1,7 @@
 {
   "agent": "Quản lý Truyền thông & Training",
-  "updatedAt": "09:22 15/12/2026",
-  "updatedAtIso": "2026-12-15T02:22:12.409Z",
+  "updatedAt": "09:31 15/12/2026",
+  "updatedAtIso": "2026-12-15T02:31:39.835Z",
   "sourceUrls": {
     "kqtt": "https://www.otraining.io.vn/quanly_kqtt.html",
     "campaign": "https://www.otraining.io.vn/quanly.html?view=campaign"
@@ -3083,7 +3083,7 @@
           "label": "MIEN NAM",
           "total_pg": 607,
           "checkshop_pass_qty": 293,
-          "ai_consult_qty": 327,
+          "ai_consult_qty": 328,
           "pass_online_qty": 522,
           "media_by_program": {}
         },
@@ -3106,7 +3106,7 @@
         {
           "label": "MIEN DONG",
           "total_pg": 419,
-          "checkshop_pass_qty": 77,
+          "checkshop_pass_qty": 78,
           "ai_consult_qty": 109,
           "pass_online_qty": 293,
           "media_by_program": {}
@@ -3122,7 +3122,7 @@
         {
           "label": "MB1",
           "total_pg": 288,
-          "checkshop_pass_qty": 96,
+          "checkshop_pass_qty": 97,
           "ai_consult_qty": 116,
           "pass_online_qty": 237,
           "media_by_program": {}
@@ -3259,7 +3259,7 @@
         "label": "MB2",
         "total_pg": 491,
         "done_qty": 324,
-        "perfect_qty": 312
+        "perfect_qty": 313
       },
       {
         "label": "MIEN DONG",
@@ -3296,8 +3296,8 @@
     },
     "totals": {
       "totalStaff": 11,
-      "allDoneCount": 0,
-      "onlineDoneCount": 0,
+      "allDoneCount": 5,
+      "onlineDoneCount": 11,
       "aiDoneCount": 5,
       "checkDoneCount": 5,
       "partnerOnlineCount": 0
@@ -3310,21 +3310,20 @@
         "shop": "",
         "sale": "",
         "offlineDone": false,
-        "onlineDone": false,
-        "onlineScore": 74.0968,
+        "onlineDone": true,
+        "onlineScore": 74.1,
         "aiPassed": 3,
         "aiTotal": 3,
         "checkStatus": "Done",
         "checkResult": "pass",
         "checker": "",
         "completedItems": [
+          "Test Online",
           "Luyện TV AI (3/3)",
           "Check Shop"
         ],
-        "missingItems": [
-          "Test Online"
-        ],
-        "isAllDone": false
+        "missingItems": [],
+        "isAllDone": true
       },
       {
         "userId": 1484,
@@ -3333,21 +3332,20 @@
         "shop": "",
         "sale": "",
         "offlineDone": false,
-        "onlineDone": false,
-        "onlineScore": 83.4286,
+        "onlineDone": true,
+        "onlineScore": 83.4,
         "aiPassed": 3,
         "aiTotal": 3,
         "checkStatus": "Done",
         "checkResult": "pass",
         "checker": "",
         "completedItems": [
+          "Test Online",
           "Luyện TV AI (3/3)",
           "Check Shop"
         ],
-        "missingItems": [
-          "Test Online"
-        ],
-        "isAllDone": false
+        "missingItems": [],
+        "isAllDone": true
       },
       {
         "userId": 7181,
@@ -3356,21 +3354,20 @@
         "shop": "",
         "sale": "",
         "offlineDone": false,
-        "onlineDone": false,
-        "onlineScore": 43.8286,
+        "onlineDone": true,
+        "onlineScore": 43.8,
         "aiPassed": 3,
         "aiTotal": 3,
         "checkStatus": "Done",
         "checkResult": "pass",
         "checker": "",
         "completedItems": [
+          "Test Online",
           "Luyện TV AI (3/3)",
           "Check Shop"
         ],
-        "missingItems": [
-          "Test Online"
-        ],
-        "isAllDone": false
+        "missingItems": [],
+        "isAllDone": true
       },
       {
         "userId": 6947,
@@ -3379,21 +3376,20 @@
         "shop": "",
         "sale": "",
         "offlineDone": false,
-        "onlineDone": false,
-        "onlineScore": 71.4706,
+        "onlineDone": true,
+        "onlineScore": 71.5,
         "aiPassed": 3,
         "aiTotal": 3,
         "checkStatus": "Done",
         "checkResult": "pass",
         "checker": "",
         "completedItems": [
+          "Test Online",
           "Luyện TV AI (3/3)",
           "Check Shop"
         ],
-        "missingItems": [
-          "Test Online"
-        ],
-        "isAllDone": false
+        "missingItems": [],
+        "isAllDone": true
       },
       {
         "userId": 7706,
@@ -3402,21 +3398,20 @@
         "shop": "",
         "sale": "",
         "offlineDone": false,
-        "onlineDone": false,
-        "onlineScore": 118.767,
+        "onlineDone": true,
+        "onlineScore": 118.8,
         "aiPassed": 3,
         "aiTotal": 3,
         "checkStatus": "Done",
         "checkResult": "pass",
         "checker": "",
         "completedItems": [
+          "Test Online",
           "Luyện TV AI (3/3)",
           "Check Shop"
         ],
-        "missingItems": [
-          "Test Online"
-        ],
-        "isAllDone": false
+        "missingItems": [],
+        "isAllDone": true
       },
       {
         "userId": 7737,
@@ -3425,16 +3420,17 @@
         "shop": "",
         "sale": "",
         "offlineDone": false,
-        "onlineDone": false,
-        "onlineScore": 74.0333,
+        "onlineDone": true,
+        "onlineScore": 74,
         "aiPassed": 0,
         "aiTotal": 3,
         "checkStatus": "Chưa check",
         "checkResult": "-",
         "checker": "",
-        "completedItems": [],
+        "completedItems": [
+          "Test Online"
+        ],
         "missingItems": [
-          "Test Online",
           "Luyện TV AI (0/3)",
           "Check Shop"
         ],
@@ -3447,16 +3443,17 @@
         "shop": "",
         "sale": "",
         "offlineDone": false,
-        "onlineDone": false,
-        "onlineScore": 44.85,
+        "onlineDone": true,
+        "onlineScore": 44.9,
         "aiPassed": 0,
         "aiTotal": 3,
         "checkStatus": "Chưa check",
         "checkResult": "-",
         "checker": "",
-        "completedItems": [],
+        "completedItems": [
+          "Test Online"
+        ],
         "missingItems": [
-          "Test Online",
           "Luyện TV AI (0/3)",
           "Check Shop"
         ],
@@ -3469,16 +3466,17 @@
         "shop": "",
         "sale": "",
         "offlineDone": false,
-        "onlineDone": false,
-        "onlineScore": 30.9565,
+        "onlineDone": true,
+        "onlineScore": 31,
         "aiPassed": 0,
         "aiTotal": 3,
         "checkStatus": "Chưa check",
         "checkResult": "-",
         "checker": "",
-        "completedItems": [],
+        "completedItems": [
+          "Test Online"
+        ],
         "missingItems": [
-          "Test Online",
           "Luyện TV AI (0/3)",
           "Check Shop"
         ],
@@ -3491,16 +3489,17 @@
         "shop": "",
         "sale": "",
         "offlineDone": false,
-        "onlineDone": false,
-        "onlineScore": 45.5238,
+        "onlineDone": true,
+        "onlineScore": 45.5,
         "aiPassed": 1,
         "aiTotal": 3,
         "checkStatus": "Chưa check",
         "checkResult": "-",
         "checker": "",
-        "completedItems": [],
+        "completedItems": [
+          "Test Online"
+        ],
         "missingItems": [
-          "Test Online",
           "Luyện TV AI (1/3)",
           "Check Shop"
         ],
@@ -3513,16 +3512,17 @@
         "shop": "",
         "sale": "",
         "offlineDone": false,
-        "onlineDone": false,
-        "onlineScore": 33.75,
+        "onlineDone": true,
+        "onlineScore": 33.8,
         "aiPassed": 0,
         "aiTotal": 3,
         "checkStatus": "Chưa check",
         "checkResult": "-",
         "checker": "",
-        "completedItems": [],
+        "completedItems": [
+          "Test Online"
+        ],
         "missingItems": [
-          "Test Online",
           "Luyện TV AI (0/3)",
           "Check Shop"
         ],
@@ -3535,16 +3535,17 @@
         "shop": "",
         "sale": "",
         "offlineDone": false,
-        "onlineDone": false,
-        "onlineScore": 23.1429,
+        "onlineDone": true,
+        "onlineScore": 23.1,
         "aiPassed": 0,
         "aiTotal": 3,
         "checkStatus": "Chưa check",
         "checkResult": "-",
         "checker": "",
-        "completedItems": [],
+        "completedItems": [
+          "Test Online"
+        ],
         "missingItems": [
-          "Test Online",
           "Luyện TV AI (0/3)",
           "Check Shop"
         ],
@@ -3553,5 +3554,5 @@
     ],
     "partnerOnline": []
   },
-  "aiAnalysis": "• Truyền thông (A2O - Reno 16): 35/55 nhân viên hoàn thành, còn 9 nhân viên chưa làm, thiếu 44 bài và 30 link lỗi cần sửa gấp.\n• Training (T12 - OPPO Watch 5): 0/11 nhân viên hoàn thành tất cả nội dung, ghi nhận 5 shop đã check-done và 5 nhân viên luyện AI đạt.\n• Hành động ưu tiên hôm nay: Nhắc nhở 9 nhân viên chưa làm hoàn thành bài truyền thông, yêu cầu xử lý ngay 30 link lỗi và đôn đốc team hoàn thành nội dung training OPPO Watch 5."
+  "aiAnalysis": "• Truyền thông (Chiến binh A2O - Reno 16 - DONG THAP): 35/55 nhân viên hoàn thành, còn 9 nhân viên chưa làm, thiếu 44 bài và 30 link lỗi cần sửa gấp.\n• Training (T12. OPPO Watch5): 5/11 nhân viên hoàn thành tất cả, ghi nhận 5 Shop Done và 5 nhân viên đạt phần Luyện AI.\n• Gợi ý hành động ngay hôm nay: Nhắc nhở 9 nhân viên chưa làm bài truyền thông hoàn thành gấp, đồng thời hỗ trợ xử lý 30 link lỗi và đôn đốc 6 nhân viên chưa hoàn thành nội dung training Watch5."
 }
