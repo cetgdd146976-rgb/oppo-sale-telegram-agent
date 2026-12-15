@@ -1,8 +1,8 @@
 {
   "agent": "Agent Đánh Giá Siêu Thị",
-  "mode": "evening",
-  "updatedAt": "21:16 14/12/2026",
-  "updatedAtIso": "2026-12-14T14:16:12.161Z",
+  "mode": "morning",
+  "updatedAt": "08:03 15/12/2026",
+  "updatedAtIso": "2026-12-15T01:03:00.445Z",
   "startDate": "2026-12-01",
   "endDate": "2026-12-14",
   "periodLabel": "01/12/2026 → 14/12/2026",
@@ -346,6 +346,47 @@
       "grade": "🟢 Tốt"
     },
     {
+      "shopName": "TGDĐ - 7303 - ĐMS_DTH_HNG - Thường Thới Tiền",
+      "channelGroup": "TGDDFF",
+      "pgCount": 1,
+      "pgNames": [
+        "NGUYỄN THỊ NGỌC KHÁNH"
+      ],
+      "oppoQty": 6,
+      "oppoRevTr": 54.9,
+      "iotQty": 0,
+      "iotRevTr": 0,
+      "totalPhoneQty": 13,
+      "totalPhoneRevTr": 93.50000000000001,
+      "a7ProQty": 2,
+      "reno16Qty": 0,
+      "oppo1020Qty": 2,
+      "total1020Qty": 2,
+      "competitorRev": {
+        "vivo": 29.5,
+        "Realme": 4.7,
+        "Xiaomi": 4.4
+      },
+      "competitorQty": {
+        "vivo": 5,
+        "Realme": 1,
+        "Xiaomi": 1
+      },
+      "shareQty": 46.2,
+      "shareRev": 58.7,
+      "topCompetitor": {
+        "brand": "vivo",
+        "rev": 29.5,
+        "qty": 5
+      },
+      "vivoQty": 5,
+      "vivoRevTr": 29.5,
+      "diffVivoQty": 1,
+      "diffVivoRev": 25.4,
+      "vsVivoStatus": "✅ Cao hơn vivo",
+      "grade": "🟢 Tốt"
+    },
+    {
       "shopName": "TGDĐ - 2315 - ĐMM_DTH_TNO - An Long",
       "channelGroup": "TGDDFF",
       "pgCount": 1,
@@ -385,47 +426,6 @@
       "vivoRevTr": 25.7,
       "diffVivoQty": 1,
       "diffVivoRev": 26.1,
-      "vsVivoStatus": "✅ Cao hơn vivo",
-      "grade": "🟢 Tốt"
-    },
-    {
-      "shopName": "TGDĐ - 7303 - ĐMS_DTH_HNG - Thường Thới Tiền",
-      "channelGroup": "TGDDFF",
-      "pgCount": 1,
-      "pgNames": [
-        "NGUYỄN THỊ NGỌC KHÁNH"
-      ],
-      "oppoQty": 5,
-      "oppoRevTr": 49.2,
-      "iotQty": 0,
-      "iotRevTr": 0,
-      "totalPhoneQty": 11,
-      "totalPhoneRevTr": 82.80000000000001,
-      "a7ProQty": 2,
-      "reno16Qty": 0,
-      "oppo1020Qty": 2,
-      "total1020Qty": 2,
-      "competitorRev": {
-        "vivo": 24.5,
-        "Realme": 4.7,
-        "Xiaomi": 4.4
-      },
-      "competitorQty": {
-        "vivo": 4,
-        "Realme": 1,
-        "Xiaomi": 1
-      },
-      "shareQty": 45.5,
-      "shareRev": 59.4,
-      "topCompetitor": {
-        "brand": "vivo",
-        "rev": 24.5,
-        "qty": 4
-      },
-      "vivoQty": 4,
-      "vivoRevTr": 24.5,
-      "diffVivoQty": 1,
-      "diffVivoRev": 24.7,
       "vsVivoStatus": "✅ Cao hơn vivo",
       "grade": "🟢 Tốt"
     },
@@ -740,5 +740,5 @@
       "grade": "🔴 Báo động"
     }
   ],
-  "coaching": "• Khen ngợi TGDĐ Hùng Vương (Hồng Ngự) dẫn đầu doanh số với 331.6 triệu (28 máy, 2 PG) và TGDĐ An Thạnh đạt doanh thu cao thứ hai với 149.4 triệu (13 máy, tỷ trọng doanh thu 54.7%).\n• Điểm mặt shop TGDĐ Phú Thành A đang thấp hơn vivo (chỉ bán được 1 máy / 18.6 tr trong khi vivo bán 4 máy / 31.2 tr) và TGDĐ Tân Phước đang báo động đỏ (0 máy, thua vivo 1 máy / 8 tr).\n• Nhắc nhở PG tại các shop doanh số thấp đẩy mạnh tư vấn 2 model chủ lực A7 Pro và Reno 16 (ví dụ: TGDĐ Tân Phước hoàn toàn trắng tay, Điện máy Chợ Lớn Hồng Ngự chỉ có 2 máy Reno 16 và 0 máy A7 Pro).\n• Yêu cầu các PG tại shop yếu siết chặt tay nghề trưng bày và chủ động bám sát khách hàng để cải thiện thị phần Android so với Samsung và vivo trong nửa cuối tháng 12."
+  "coaching": "• Khen ngợi TGDĐ Hùng Vương (Hồng Ngự) (28 máy, 331.6 tr, vượt Samsung) và TGDĐ An Thạnh (13 máy, 149.4 tr, chiếm 54.7% doanh thu) đang duy trì phong độ xuất sắc nhất.\n• Điểm mặt shop có PG đang thấp hơn vivo là TGDĐ Phú Thành A (OPPO chỉ 1 máy / 18.6 tr trong khi vivo đạt 4 máy / 31.2 tr) và TGDĐ Tân Phước báo động đỏ 0 máy (vivo 1 máy / 8 tr).\n• Nhắc nhở các PG tại các shop yếu (như Điện máy Chợ Lớn Hồng Ngự, An Phong, Phú Thành B, Tân Phước) cần đẩy mạnh tư vấn dòng A7 Pro và Reno 16 để cải thiện doanh số và thị phần Android.\n• Yêu cầu các PG bám sát đối thủ Android trực tiếp (Samsung, vivo, Xiaomi) tại từng điểm bán để giành lại khách hàng, đặc biệt tại các khu vực đang bị vivo vượt qua."
 }
