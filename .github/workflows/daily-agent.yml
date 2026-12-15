@@ -5,11 +5,12 @@ on:
   workflow_dispatch:
     inputs:
       mode:
-        description: 'Che do bao cao (morning = 08h sang, evening = 21h toi, weekly = tuan)'
+        description: 'Che do bao cao (auto = truoc 20h lay ngay -1, tu 20h-21h lay hom nay; morning / evening / weekly)'
         required: true
-        default: 'evening'
+        default: 'auto'
         type: choice
         options:
+          - auto
           - morning
           - evening
           - weekly

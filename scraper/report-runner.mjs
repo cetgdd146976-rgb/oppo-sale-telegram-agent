@@ -9,7 +9,7 @@ import { saveDashboardJson, shouldSendTelegram } from '../lib/dashboard-json.mjs
 
 function parseArgs() {
   const args = process.argv.slice(2);
-  const out = { mode: 'evening', date: null, dryRun: false };
+  const out = { mode: 'auto', date: null, dryRun: false };
   for (const arg of args) {
     if (arg.startsWith('--mode=')) out.mode = arg.split('=')[1];
     else if (arg.startsWith('--date=')) out.date = arg.split('=')[1];
@@ -203,6 +203,16 @@ async function runWeeklySummary(dryRun) {
   else console.log(msg);
 }
 
+function getVietnamHour() {
+  const parts = new Intl.DateTimeFormat('en-US', {
+    timeZone: 'Asia/Ho_Chi_Minh',
+    hour: '2-digit',
+    hour12: false,
+  }).formatToParts(new Date());
+  const h = Number(parts.find((p) => p.type === 'hour')?.value ?? 0);
+  return h === 24 ? 0 : h;
+}
+
 async function main() {
   const { mode, date, dryRun } = parseArgs();
 
@@ -211,13 +221,28 @@ async function main() {
     return;
   }
 
-  const defaultOffset =
-    mode === 'morning'
-      ? Number(process.env.MORNING_DATE_OFFSET ?? -1)
-      : Number(process.env.EVENING_DATE_OFFSET ?? 0);
+  let effectiveMode = mode;
+  let defaultOffset;
+  if (mode === 'auto' || !mode) {
+    // Quy tac khung gio VN (GMT+7): tu 20h tro di (20h-21h+) lay ngay hom nay (0), truoc 20h lay ngay hom truoc (-1)
+    const vnHour = getVietnamHour();
+    if (vnHour >= 20) {
+      effectiveMode = 'evening';
+      defaultOffset = 0;
+    } else {
+      effectiveMode = 'morning';
+      defaultOffset = -1;
+    }
+    console.log(`[Agent] Auto mode theo gio VN (${vnHour}h GMT+7) -> effectiveMode=${effectiveMode}, offset=${defaultOffset}`);
+  } else {
+    defaultOffset =
+      mode === 'morning'
+        ? Number(process.env.MORNING_DATE_OFFSET ?? -1)
+        : Number(process.env.EVENING_DATE_OFFSET ?? 0);
+  }
 
   const targetDate = date || getVietnamDate(defaultOffset);
-  console.log(`[Agent] Bat dau chay mode=${mode}, targetDate=${targetDate}`);
+  console.log(`[Agent] Bat dau chay mode=${effectiveMode}, targetDate=${targetDate}`);
 
   const data = await fetchDashboardData({
     targetDate,
@@ -225,20 +250,20 @@ async function main() {
   });
 
   const aiAnalysis =
-    mode === 'morning'
+    effectiveMode === 'morning'
       ? await generateMorningAnalysis(data)
       : await generateEveningAnalysis(data);
 
   const reportHtml =
-    mode === 'morning'
+    effectiveMode === 'morning'
       ? buildMorningReportHtml(data, aiAnalysis)
       : buildEveningReportHtml(data, aiAnalysis);
 
-  saveMarkdownArchive(mode, targetDate, reportHtml);
+  saveMarkdownArchive(effectiveMode, targetDate, reportHtml);
 
   saveDashboardJson('so-ban.json', {
     agent: 'Agent Số Bán',
-    mode,
+    mode: effectiveMode,
     targetDate,
     targetDateVN: formatDateVN(targetDate),
     updatedAt: getVietnamTimestamp(),
@@ -250,7 +275,7 @@ async function main() {
 
   await saveDailyReport({
     reportDate: targetDate,
-    reportType: mode === 'morning' ? 'morning' : 'evening',
+    reportType: effectiveMode === 'morning' ? 'morning' : 'evening',
     summaryText: reportHtml,
     aiAnalysis,
     rawData: data,
