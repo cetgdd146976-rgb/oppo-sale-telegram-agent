@@ -421,20 +421,10 @@ async function main() {
   const trainingCatalog = Array.isArray(trainCampRes.json) ? trainCampRes.json : [];
   const locations = locRes.json || {};
 
-  // 1. Quet Truyen thong (quanly_kqtt.html - khong can login)
-  console.log(`[Agent 6] Quet Truyen thong: type=${mediaCampaignType}, id=${mediaCampaignId || 'auto'}, vung=${vung}, area=${area}`);
-  const media = await fetchMediaSection({
-    campaignType: mediaCampaignType,
-    campaignId: mediaCampaignId,
-    vung,
-    area,
-    mediaCatalog,
-  });
-
-  // 2. Dang nhap & Quet Chien dich Training (quanly.html?view=campaign -> noibo & doitac)
+  // 1. Dang nhap & Quet Chien dich Training (quanly.html?view=campaign -> noibo & doitac)
   const username = process.env.OTRAINING_USERNAME || process.env.DASHBOARD_USERNAME || '';
   const password = process.env.OTRAINING_PASSWORD || process.env.DASHBOARD_PASSWORD || '';
-  console.log('[Agent 6] Dang nhap otraining.io.vn de quet Chien dich Training...');
+  console.log('[Agent 6] Dang nhap otraining.io.vn de lay danh sach team & Chien dich Training...');
   const auth = await loginOTraining(username, password);
   if (!auth.ok) console.warn('[Agent 6] Canh bao dang nhap Training:', auth.error);
 
@@ -445,6 +435,75 @@ async function main() {
     area,
     saleFilter: trainingSale,
   });
+
+  // Lay danh sach dung team cua Sale dang nhap (NGUYEN VIET THAI) tu Training + /api/manager/employees
+  const myTeamIds = new Set();
+  const myTeamNames = new Set();
+  const normName = (s) => String(s || '').trim().toUpperCase().replace(/\s+/g, ' ');
+  for (const s of training.internalStaff || []) {
+    if (s.userId) myTeamIds.add(String(s.userId));
+    if (s.fullName) myTeamNames.add(normName(s.fullName));
+  }
+  if (auth.ok && auth.user) {
+    const u = auth.user;
+    const authHeaders = { 'x-user-info': encodeURIComponent(JSON.stringify(u)) };
+    if (auth.cookie) authHeaders.Cookie = auth.cookie;
+    const mgrQs = new URLSearchParams({
+      userId: String(u.id || u.userId || 7307),
+      userType: String(u.type || u.user_type || 'Sale'),
+      userArea: String(area || u.area || 'DONG THAP'),
+      source: 'local',
+      page: '1',
+      limit: '200',
+      targetRole: 'PG',
+    });
+    const mgrRes = await fetchJson(`${BASE_URL}/api/manager/employees?${mgrQs.toString()}`, authHeaders);
+    const mgrRows = mgrRes.json?.employees || mgrRes.json?.data || [];
+    for (const r of mgrRows) {
+      if (r.id || r.user_id) myTeamIds.add(String(r.id || r.user_id));
+      if (r.full_name || r.ho_ten) myTeamNames.add(normName(r.full_name || r.ho_ten));
+    }
+  }
+
+  // Loc Doi tac Online chi giu Sale dang nhap neu co cot sale
+  if (auth.ok && auth.user?.full_name && Array.isArray(training.partnerOnline)) {
+    const mySaleNorm = normName(auth.user.full_name);
+    const filteredPartner = training.partnerOnline.filter((p) => !p.sale || normName(p.sale) === mySaleNorm);
+    training.partnerOnline = filteredPartner;
+    if (training.totals) training.totals.partnerOnlineCount = filteredPartner.length;
+  }
+
+  // 2. Quet Truyen thong (quanly_kqtt.html) va chi loc rieng TEAM cua Sale dang nhap
+  console.log(`[Agent 6] Quet Truyen thong: type=${mediaCampaignType}, id=${mediaCampaignId || 'auto'}, vung=${vung}, area=${area} (loc team=${myTeamIds.size} NV)`);
+  const media = await fetchMediaSection({
+    campaignType: mediaCampaignType,
+    campaignId: mediaCampaignId,
+    vung,
+    area,
+    mediaCatalog,
+  });
+
+  if (myTeamIds.size > 0 || myTeamNames.size > 0) {
+    const isInMyTeam = (uid, name) =>
+      (uid && myTeamIds.has(String(uid))) || (name && myTeamNames.has(normName(name)));
+    const teamEmps = (media.employees || []).filter((e) => isInMyTeam(e.userId, e.fullName));
+    const teamProbs = (media.problemLinks || []).filter((l) => isInMyTeam(l.userId, l.fullName));
+    const doneCount = teamEmps.filter((e) => e.totalTarget > 0 && e.totalMissing === 0).length;
+    const zeroCount = teamEmps.filter((e) => e.totalApproved === 0 && e.totalSubmitted === 0).length;
+    media.employees = teamEmps;
+    media.problemLinks = teamProbs;
+    media.area = `Team ${auth.user?.full_name || 'Của Tôi'} (${area})`;
+    media.totals = {
+      totalStaff: teamEmps.length,
+      doneCount,
+      inProgressCount: teamEmps.length - doneCount - zeroCount,
+      zeroCount,
+      totalApprovedAll: teamEmps.reduce((s, e) => s + e.totalApproved, 0),
+      totalTargetAll: teamEmps.reduce((s, e) => s + e.totalTarget, 0),
+      totalMissingAll: teamEmps.reduce((s, e) => s + e.totalMissing, 0),
+      problemLinkCount: teamProbs.length,
+    };
+  }
 
   const aiAnalysis = await generateAiInsight(media, training);
   const updatedAt = getVietnamTimestamp();
