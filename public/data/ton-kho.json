@@ -1,14 +1,14 @@
 {
   "agent": "Agent Tồn Kho",
-  "updatedAt": "20:45 14/12/2026",
-  "updatedAtIso": "2026-12-14T13:45:38.129Z",
-  "fromDate": "2026-12-07",
-  "toDate": "2026-12-14",
+  "updatedAt": "08:06 15/12/2026",
+  "updatedAtIso": "2026-12-15T01:06:33.140Z",
+  "fromDate": "2026-12-08",
+  "toDate": "2026-12-15",
   "totals": {
     "storeCount": 20,
-    "totalStock": 476,
-    "totalInTransit": 61,
-    "totalAvgActivated7d": 13
+    "totalStock": 474,
+    "totalInTransit": 76,
+    "totalAvgActivated7d": 12
   },
   "stores": [
     {
@@ -18,7 +18,7 @@
       "province": "Đồng Tháp",
       "area": "DONG THAP",
       "inTransit": 15,
-      "currentStock": 104,
+      "currentStock": 103,
       "avgActivated7d": 4,
       "estimatedDays": 26
     },
@@ -50,7 +50,7 @@
       "storeName": "TGDĐ - 1311 - ĐML_DTH_HNG - An Thạnh",
       "province": "Đồng Tháp",
       "area": "DONG THAP",
-      "inTransit": 4,
+      "inTransit": 9,
       "currentStock": 39,
       "avgActivated7d": 1,
       "estimatedDays": 39
@@ -61,8 +61,8 @@
       "storeName": "TGDĐ - 2315 - ĐMM_DTH_TNO - An Long",
       "province": "Đồng Tháp",
       "area": "DONG THAP",
-      "inTransit": 0,
-      "currentStock": 34,
+      "inTransit": 5,
+      "currentStock": 33,
       "avgActivated7d": 0,
       "estimatedDays": null
     },
@@ -107,8 +107,8 @@
       "area": "DONG THAP",
       "inTransit": 2,
       "currentStock": 16,
-      "avgActivated7d": 1,
-      "estimatedDays": 16
+      "avgActivated7d": 0,
+      "estimatedDays": null
     },
     {
       "rowIndex": 9,
@@ -138,7 +138,7 @@
       "storeName": "TGDĐ - 9297 - ĐMS_DTH_THO - Tân Hộ Cơ",
       "province": "Đồng Tháp",
       "area": "DONG THAP",
-      "inTransit": 0,
+      "inTransit": 5,
       "currentStock": 13,
       "avgActivated7d": 0,
       "estimatedDays": null
@@ -234,52 +234,40 @@
   ],
   "topModelsInStock": [
     {
-      "model": "A7 Pro 5G 8GB+128GB",
-      "totalQty": 64,
-      "storeCount": 12,
-      "colorBreakdown": "Xanh: 30, Titan: 34"
+      "model": "A6c 4GB+64GB",
+      "totalQty": 54,
+      "storeCount": 10,
+      "colorBreakdown": "Tím: 17, Nâu: 37"
     },
     {
-      "model": "A6c 4GB+64GB",
-      "totalQty": 56,
-      "storeCount": 11,
-      "colorBreakdown": "Tím: 20, Nâu: 36"
+      "model": "A7 Pro 5G 8GB+128GB",
+      "totalQty": 51,
+      "storeCount": 10,
+      "colorBreakdown": "Xanh: 25, Titan: 26"
     },
     {
       "model": "A6 6GB+128GB",
-      "totalQty": 32,
-      "storeCount": 7,
-      "colorBreakdown": "Xanh đậm: 9, Gold: 14, Hồng: 9"
-    },
-    {
-      "model": "A6x 4GB+128GB",
-      "totalQty": 23,
-      "storeCount": 8,
-      "colorBreakdown": "Tím: 17, Titan tím: 6"
+      "totalQty": 30,
+      "storeCount": 6,
+      "colorBreakdown": "Xanh đậm: 8, Gold: 12, Hồng: 10"
     },
     {
       "model": "A7 Pro 5G 6GB+256GB",
-      "totalQty": 17,
-      "storeCount": 10,
-      "colorBreakdown": "Titan: 10, Xanh: 7"
+      "totalQty": 19,
+      "storeCount": 9,
+      "colorBreakdown": "Titan: 11, Xanh: 8"
+    },
+    {
+      "model": "A6x 4GB+128GB",
+      "totalQty": 18,
+      "storeCount": 8,
+      "colorBreakdown": "Tím: 12, Titan tím: 6"
     },
     {
       "model": "A6c 4GB+128GB",
-      "totalQty": 8,
-      "storeCount": 2,
-      "colorBreakdown": "Nâu: 6, Tím: 2"
-    },
-    {
-      "model": "A6x 6GB+256GB",
-      "totalQty": 5,
-      "storeCount": 3,
-      "colorBreakdown": "Titan tím: 5"
-    },
-    {
-      "model": "A7 Pro 5G 8GB+256GB",
-      "totalQty": 4,
-      "storeCount": 2,
-      "colorBreakdown": "Xanh: 1, Titan: 3"
+      "totalQty": 17,
+      "storeCount": 4,
+      "colorBreakdown": "Nâu: 10, Tím: 7"
     },
     {
       "model": "A6t 4GB+128GB",
@@ -288,75 +276,51 @@
       "colorBreakdown": "Xanh: 1, Tím: 3"
     },
     {
+      "model": "A7 Pro 5G 8GB+256GB",
+      "totalQty": 2,
+      "storeCount": 1,
+      "colorBreakdown": "Xanh: 1, Titan: 1"
+    },
+    {
       "model": "Reno16 F 5G 8GB+256GB",
-      "totalQty": 3,
+      "totalQty": 2,
       "storeCount": 2,
-      "colorBreakdown": "Trắng: 3"
+      "colorBreakdown": "Trắng: 2"
+    },
+    {
+      "model": "A6x 6GB+256GB",
+      "totalQty": 2,
+      "storeCount": 2,
+      "colorBreakdown": "Titan tím: 2"
+    },
+    {
+      "model": "A6t 6GB+256GB",
+      "totalQty": 1,
+      "storeCount": 1,
+      "colorBreakdown": "Xanh: 1"
     }
   ],
   "topModelsInTransit": [
     {
-      "model": "A6c 4GB+128GB",
-      "totalQty": 10,
-      "storeCount": 1,
-      "storesList": "TGDĐ - 1311 - ĐML_DTH_HNG - An Thạnh",
-      "colorBreakdown": "Nâu: 3, Tím: 7"
-    },
-    {
       "model": "A6c 4GB+64GB",
-      "totalQty": 10,
-      "storeCount": 2,
-      "storesList": "TGDĐ - 1311 - ĐML_DTH_HNG - An Thạnh | TGDĐ - 10311 - ĐMS_DTH_TBI - An Phong",
-      "colorBreakdown": "Nâu: 8, Tím: 2"
+      "totalQty": 19,
+      "storeCount": 6,
+      "storesList": "TGDĐ - 2537 - ĐML_DTH_THO - 74 Nguyễn Huệ | TGDĐ - 9255 - TGD_DTH_TNO - An Long | TGDĐ - 9297 - ĐMS_DTH_THO - Tân Hộ Cơ | TGDĐ - 7273 - ĐMS_DTH_THO - Tân Phước (Chợ Giồng Găng) | TGDĐ - 10311 - ĐMS_DTH_TBI - An Phong | TGDĐ - 7257 - ĐMS_DTH_TNO - Phú Hiệp",
+      "colorBreakdown": "Tím: 13, Nâu: 6"
     },
     {
       "model": "A6x 4GB+128GB",
       "totalQty": 7,
-      "storeCount": 2,
-      "storesList": "TGDĐ - 1311 - ĐML_DTH_HNG - An Thạnh | TGDĐ - 10311 - ĐMS_DTH_TBI - An Phong",
-      "colorBreakdown": "Tím: 5, Titan tím: 2"
-    },
-    {
-      "model": "Reno16 F 5G 8GB+256GB",
-      "totalQty": 5,
-      "storeCount": 1,
-      "storesList": "TGDĐ - 1311 - ĐML_DTH_HNG - An Thạnh",
-      "colorBreakdown": "Trắng: 5"
-    },
-    {
-      "model": "A7 Pro 5G 8GB+128GB",
-      "totalQty": 4,
-      "storeCount": 1,
-      "storesList": "TGDĐ - 1311 - ĐML_DTH_HNG - An Thạnh",
-      "colorBreakdown": "Titan: 4"
+      "storeCount": 5,
+      "storesList": "TGDĐ - 2537 - ĐML_DTH_THO - 74 Nguyễn Huệ | TGDĐ - 9255 - TGD_DTH_TNO - An Long | TGDĐ - 12776 - ĐMS_DTH_HNG - Thường Phước 1 | TGDĐ - 7273 - ĐMS_DTH_THO - Tân Phước (Chợ Giồng Găng) | TGDĐ - 10311 - ĐMS_DTH_TBI - An Phong",
+      "colorBreakdown": "Titan tím: 3, Tím: 4"
     },
     {
       "model": "A6 6GB+128GB",
-      "totalQty": 2,
-      "storeCount": 1,
-      "storesList": "TGDĐ - 1311 - ĐML_DTH_HNG - An Thạnh",
-      "colorBreakdown": "Gold: 2"
-    },
-    {
-      "model": "A7 Pro 5G 8GB+256GB",
       "totalQty": 1,
       "storeCount": 1,
-      "storesList": "TGDĐ - 1311 - ĐML_DTH_HNG - An Thạnh",
-      "colorBreakdown": "Xanh: 1"
-    },
-    {
-      "model": "Find X10 12GB+512GB",
-      "totalQty": 1,
-      "storeCount": 1,
-      "storesList": "TGDĐ - 1311 - ĐML_DTH_HNG - An Thạnh",
-      "colorBreakdown": "Xám titan: 1"
-    },
-    {
-      "model": "Find X10 12GB+256GB",
-      "totalQty": 1,
-      "storeCount": 1,
-      "storesList": "TGDĐ - 1311 - ĐML_DTH_HNG - An Thạnh",
-      "colorBreakdown": "Xám titan: 1"
+      "storesList": "TGDĐ - 12776 - ĐMS_DTH_HNG - Thường Phước 1",
+      "colorBreakdown": "Hồng: 1"
     }
   ],
   "fastSellingStores": [
@@ -367,7 +331,7 @@
       "province": "Đồng Tháp",
       "area": "DONG THAP",
       "inTransit": 15,
-      "currentStock": 104,
+      "currentStock": 103,
       "avgActivated7d": 4,
       "estimatedDays": 26
     },
@@ -405,17 +369,6 @@
       "estimatedDays": 13
     },
     {
-      "rowIndex": 8,
-      "storeId": "30981",
-      "storeName": "TGDĐ - 12776 - ĐMS_DTH_HNG - Thường Phước 1",
-      "province": "Đồng Tháp",
-      "area": "DONG THAP",
-      "inTransit": 2,
-      "currentStock": 16,
-      "avgActivated7d": 1,
-      "estimatedDays": 16
-    },
-    {
       "rowIndex": 7,
       "storeId": "29644",
       "storeName": "TGDĐ - 9255 - TGD_DTH_TNO - An Long",
@@ -443,7 +396,7 @@
       "storeName": "TGDĐ - 1311 - ĐML_DTH_HNG - An Thạnh",
       "province": "Đồng Tháp",
       "area": "DONG THAP",
-      "inTransit": 4,
+      "inTransit": 9,
       "currentStock": 39,
       "avgActivated7d": 1,
       "estimatedDays": 39
@@ -460,7 +413,7 @@
       "estimatedDays": 47
     }
   ],
-  "aiAnalysis": "• Tổng quan 20 siêu thị có 476 máy tồn kho và 61 máy đang trên đường, với tốc độ kích hoạt trung bình 7 ngày qua đạt 13 máy.\n• Cần lưu ý siêu thị TGDĐ - 12779 - ĐMS_DTH_THO - Thông Bình tồn rất thấp chỉ 2 máy nhưng bán chạy (DOI = 2), trong khi Hùng Vương (Hồng Ngự) tồn cao nhất 104 máy.\n• Các model đang tồn kho nhiều nhất là A7 Pro 5G 8GB+128GB (64 máy) và A6c 4GB+64GB (56 máy); hàng trên đường về nhiều nhất là A6c 4GB+128GB (10 máy) và A6c 4GB+64GB (10 máy).\n• Gợi ý hành động sáng nay: Sale tiến hành thúc đẩy bán hàng hoặc điều phối giảm tồn cho siêu thị Hùng Vương (Hồng Ngự), đồng thời lập tức bổ sung hàng gấp cho siêu thị Thông Bình tránh tình trạng mất doanh số do hết mã bán chạy.",
+  "aiAnalysis": "",
   "sheetSynced": true,
   "sheetUrl": "https://docs.google.com/spreadsheets/d/15uI4WSki80SyUzbcO3ozGJBYL98lEh-NAe3_RkK6uVM/edit"
 }
