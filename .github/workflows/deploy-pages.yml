@@ -13,6 +13,7 @@ on:
       - "Agent Báo Cáo Tổng — Lũy Kế Tháng & 10-20tr"
       - "Agent Đánh Giá Siêu Thị (PG) — 08h02 & 21h"
       - "Agent TikTok — Hashtag #oppodongthap"
+      - "Agent Truyền Thông & Training — OTraining"
     types:
       - completed
   workflow_dispatch:

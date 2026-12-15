@@ -1,0 +1,494 @@
+import { GoogleGenAI } from '@google/genai';
+import { getVietnamTimestamp } from '../../lib/date-vn.mjs';
+import { saveDashboardJson, shouldSendTelegram } from '../../lib/dashboard-json.mjs';
+import { escapeHtml, sendTelegramMessage } from '../../lib/telegram.mjs';
+
+const BASE_URL = 'https://www.otraining.io.vn';
+
+async function fetchJson(url, cookie = '') {
+  const headers = {
+    'User-Agent': 'Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36',
+    Accept: 'application/json',
+  };
+  if (cookie) headers.Cookie = cookie;
+  const res = await fetch(url, { headers });
+  const text = await res.text();
+  let json = null;
+  try {
+    json = JSON.parse(text);
+  } catch {}
+  return { ok: res.ok, status: res.status, json, text };
+}
+
+async function loginOTraining(username, password) {
+  if (!username || !password) {
+    return { ok: false, error: 'Chưa cấu hình OTRAINING_USERNAME / OTRAINING_PASSWORD trên GitHub Secrets.' };
+  }
+  const res = await fetch(`${BASE_URL}/api/login`, {
+    method: 'POST',
+    headers: {
+      'Content-Type': 'application/json',
+      'User-Agent': 'Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36',
+    },
+    body: JSON.stringify({ username: String(username).trim(), password: String(password).trim() }),
+  });
+
+  const rawCookies =
+    typeof res.headers.getSetCookie === 'function'
+      ? res.headers.getSetCookie()
+      : res.headers.get('set-cookie')
+      ? [res.headers.get('set-cookie')]
+      : [];
+  const cookieHeader = rawCookies.map((c) => c.split(';')[0]).filter(Boolean).join('; ');
+  const data = await res.json().catch(() => ({}));
+
+  if (!res.ok || !data.success) {
+    return { ok: false, error: data.message || `Đăng nhập thất bại (HTTP ${res.status})` };
+  }
+  return { ok: true, user: data.user || {}, cookie: cookieHeader };
+}
+
+function normalizeCampaignList(mediaResp) {
+  const a2o = (mediaResp?.a2o_campaigns || []).map((c) => ({ ...c, campaignType: 'a2o', typeLabel: 'A2O' }));
+  const fm = (mediaResp?.fm_campaigns || []).map((c) => ({ ...c, campaignType: 'fm', typeLabel: 'Find Master' }));
+  const internal = (mediaResp?.internal_campaigns || []).map((c) => ({
+    ...c,
+    campaignType: 'internal',
+    typeLabel: 'Nội bộ (chung)',
+  }));
+  return { a2o, fm, internal, all: [...a2o, ...fm, ...internal] };
+}
+
+async function fetchMediaSection({ campaignType, campaignId, vung, area, mediaCatalog }) {
+  const listForType = mediaCatalog[campaignType] || mediaCatalog.a2o || [];
+  let selected =
+    listForType.find((c) => String(c.id) === String(campaignId)) ||
+    listForType[listForType.length - 1] ||
+    mediaCatalog.all[mediaCatalog.all.length - 1];
+
+  if (!selected) {
+    return { error: 'Không tìm thấy chiến dịch Truyền thông nào.', employees: [], problemLinks: [] };
+  }
+
+  const qs = new URLSearchParams({
+    campaignType: selected.campaignType,
+    campaignId: String(selected.id),
+  });
+  if (vung) qs.set('vung', vung);
+  if (area) qs.set('area', area);
+
+  const [sumRes, probRes] = await Promise.all([
+    fetchJson(`${BASE_URL}/api/media-dashboard/summary?${qs.toString()}`),
+    fetchJson(`${BASE_URL}/api/media-dashboard/problem-links?${qs.toString()}&page=1&limit=100`),
+  ]);
+
+  // Fetch tat ca trang nhan vien (limit=100)
+  const allEmployees = [];
+  let page = 1;
+  let totalPages = 1;
+  while (page <= totalPages && page <= 10) {
+    const empRes = await fetchJson(
+      `${BASE_URL}/api/media-dashboard/employees?${qs.toString()}&search=&page=${page}&limit=100`
+    );
+    if (!empRes.ok || !empRes.json?.employees) break;
+    allEmployees.push(...empRes.json.employees);
+    totalPages = Number(empRes.json.totalPages || 1);
+    page++;
+  }
+
+  const activePrograms = (selected.programs || []).map((p) => ({
+    id: p.id,
+    name: p.name,
+    platform: p.platform || '',
+    target: Number(p.target_count || p.target || 1),
+  }));
+
+  const employees = allEmployees.map((e) => {
+    const progMap = new Map((e.programs || []).map((p) => [String(p.program_id), p]));
+    const programDetails = activePrograms.map((ap) => {
+      const p = progMap.get(String(ap.id));
+      const approved = Number(p?.approved || 0);
+      const submitted = Number(p?.submitted || 0);
+      const target = Number(p?.target || ap.target || 1);
+      const missing = Math.max(0, target - approved);
+      return {
+        programId: ap.id,
+        programName: ap.name,
+        submitted,
+        approved,
+        target,
+        missing,
+      };
+    });
+
+    const totalTarget = programDetails.reduce((s, p) => s + p.target, 0);
+    const totalApproved = programDetails.reduce((s, p) => s + p.approved, 0);
+    const totalSubmitted = programDetails.reduce((s, p) => s + p.submitted, 0);
+    const totalMissing = programDetails.reduce((s, p) => s + p.missing, 0);
+    const completedPrograms = programDetails.filter((p) => p.missing === 0 && p.target > 0).length;
+
+    let statusText = '🟡 Đang làm';
+    if (totalTarget > 0 && totalMissing === 0) statusText = '🟢 Hoàn thành';
+    else if (totalApproved === 0 && totalSubmitted === 0) statusText = '🔴 Chưa làm';
+    else if (totalMissing > 0) statusText = `🟡 Thiếu ${totalMissing}`;
+
+    return {
+      userId: e.user_id,
+      employeeCode: e.employee_code || '',
+      fullName: e.full_name || '',
+      area: e.area || '',
+      vung: e.vung || '',
+      fbApproved: Number(e.facebook_count || 0),
+      fbRejected: Number(e.facebook_rejected_count || 0),
+      ttApproved: Number(e.tiktok_count || 0),
+      ttRejected: Number(e.tiktok_rejected_count || 0),
+      totalSubmitted,
+      totalApproved,
+      totalTarget,
+      totalMissing,
+      completedPrograms,
+      totalPrograms: programDetails.length,
+      programs: programDetails,
+      statusText,
+    };
+  });
+
+  employees.sort((a, b) => b.totalApproved - a.totalApproved || a.totalMissing - b.totalMissing);
+
+  const problemLinks = (probRes.json?.links || probRes.json?.data || probRes.json?.problem_links || []).slice(0, 80).map((l) => ({
+    fullName: l.full_name || l.employee_name || '',
+    employeeCode: l.employee_code || '',
+    area: l.area || '',
+    programName: l.program_name || '',
+    url: l.url || l.link || '',
+    status: l.status || l.tracking_status || 'Bị trừ',
+    reason: l.reason || l.reject_reason || l.error_message || '',
+  }));
+
+  const doneCount = employees.filter((e) => e.totalTarget > 0 && e.totalMissing === 0).length;
+  const zeroCount = employees.filter((e) => e.totalApproved === 0 && e.totalSubmitted === 0).length;
+  const totalMissingAll = employees.reduce((s, e) => s + e.totalMissing, 0);
+
+  return {
+    campaignType: selected.campaignType,
+    campaignTypeLabel: selected.typeLabel,
+    campaignId: selected.id,
+    campaignName: selected.name,
+    vung: vung || 'Tất cả Vùng',
+    area: area || 'Tất cả Khu vực',
+    programs: activePrograms,
+    summary: sumRes.json?.summary || {},
+    totals: {
+      totalStaff: employees.length,
+      doneCount,
+      inProgressCount: employees.length - doneCount - zeroCount,
+      zeroCount,
+      totalApprovedAll: employees.reduce((s, e) => s + e.totalApproved, 0),
+      totalTargetAll: employees.reduce((s, e) => s + e.totalTarget, 0),
+      totalMissingAll,
+      problemLinkCount: problemLinks.length,
+    },
+    employees,
+    problemLinks,
+  };
+}
+
+async function fetchTrainingSection({ trainingCampaignId, trainingCatalog, auth, area, saleFilter }) {
+  if (!auth.ok) {
+    return {
+      authenticated: false,
+      error: auth.error,
+      campaignId: trainingCampaignId || null,
+      internalStaff: [],
+      partnerOnline: [],
+    };
+  }
+
+  const user = auth.user || {};
+  const userArea = area || user.area || 'DONG THAP';
+  const userType = user.user_type || user.role || 'Sale';
+  const userId = user.id || user.userId || 7307;
+
+  let selected =
+    trainingCatalog.find((c) => String(c.id) === String(trainingCampaignId)) ||
+    trainingCatalog.find((c) => (c.internal_lessons?.length || 0) > 0 || (c.partner_lessons?.length || 0) > 0) ||
+    trainingCatalog[0];
+
+  if (!selected) {
+    return { authenticated: true, error: 'Không tìm thấy chiến dịch Training.', internalStaff: [], partnerOnline: [] };
+  }
+
+  const cId = selected.id;
+  const commonQs = new URLSearchParams({
+    campaignId: String(cId),
+    activeStatus: 'all',
+    typeFilter: 'all',
+    userArea,
+    userType,
+    userId: String(userId),
+  });
+  if (saleFilter) commonQs.set('sale', saleFilter);
+
+  // 1. Lay danh sach Check Shop / Coaching / Luyen tu van AI (Noi bo)
+  const coachingAll = [];
+  let cPage = 1;
+  let cTotalPages = 1;
+  while (cPage <= cTotalPages && cPage <= 10) {
+    const r = await fetchJson(
+      `${BASE_URL}/api/internal/coaching/list?${commonQs.toString()}&page=${cPage}&limit=100&statusFilter=all&aiPassFilter=all`,
+      auth.cookie
+    );
+    const rows = r.json?.data || r.json?.employees || r.json?.list || [];
+    if (!r.ok || !Array.isArray(rows) || rows.length === 0) break;
+    coachingAll.push(...rows);
+    cTotalPages = Number(r.json?.totalPages || r.json?.pagination?.totalPages || 1);
+    cPage++;
+  }
+
+  // 2. Lay danh sach Test Online Noi bo (bai hoc dau tien cua chien dich)
+  const firstInternalLesson = (selected.internal_lessons || [])[0];
+  const onlinePassMap = new Map();
+  let internalOnlineSummary = null;
+  if (firstInternalLesson) {
+    const onQs = new URLSearchParams(commonQs);
+    onQs.set('lessonId', String(firstInternalLesson.id));
+    const [oSum, oDet] = await Promise.all([
+      fetchJson(`${BASE_URL}/api/internal/training-online/summary?${onQs.toString()}`, auth.cookie),
+      fetchJson(`${BASE_URL}/api/internal/training-online/details?${onQs.toString()}&page=1&limit=200`, auth.cookie),
+    ]);
+    internalOnlineSummary = oSum.json || null;
+    const oRows = oDet.json?.data || oDet.json?.details || oDet.json?.results || [];
+    for (const row of oRows) {
+      const key = String(row.full_name || row.name || row.ho_ten || '').trim().toUpperCase();
+      if (key) {
+        onlinePassMap.set(key, {
+          attempts: Number(row.attempts || row.lan_lam || row.total_attempts || 1),
+          avgScore: row.avg_score ?? row.diem_tb ?? row.score ?? '',
+          passed: Boolean(row.passed || row.is_pass || String(row.pass || '').toLowerCase() === 'pass' || Number(row.avg_score || 0) >= 80),
+        });
+      }
+    }
+  }
+
+  // 3. Lay tong quat Noi bo + Doi tac Online
+  const [tongQuatRes, partnerTongQuatRes] = await Promise.all([
+    fetchJson(`${BASE_URL}/api/internal/tongquat-summary?${commonQs.toString()}`, auth.cookie),
+    fetchJson(`${BASE_URL}/api/doitac/tongquat-summary?campaignId=${cId}&userArea=${encodeURIComponent(userArea)}&userType=${encodeURIComponent(userType)}`, auth.cookie),
+  ]);
+
+  let partnerOnlineSummary = null;
+  const partnerOnline = [];
+  const firstPartnerLesson = (selected.partner_lessons || [])[0];
+  if (firstPartnerLesson) {
+    const pQs = new URLSearchParams({
+      campaignId: String(cId),
+      lessonId: String(firstPartnerLesson.id),
+      userArea,
+      userType,
+    });
+    const [pSum, pDet] = await Promise.all([
+      fetchJson(`${BASE_URL}/api/partner/training-online/summary?${pQs.toString()}`, auth.cookie),
+      fetchJson(`${BASE_URL}/api/partner/training-online/details?${pQs.toString()}&page=1&limit=200`, auth.cookie),
+    ]);
+    partnerOnlineSummary = pSum.json || null;
+    const pRows = pDet.json?.data || pDet.json?.details || pDet.json?.results || [];
+    for (const row of pRows) {
+      partnerOnline.push({
+        fullName: row.full_name || row.ho_ten || row.name || '',
+        shop: row.shop_name || row.store_name || row.shop || '',
+        sale: row.sale_name || row.sale || '',
+        score: row.max_score ?? row.score ?? row.diem_tb ?? '',
+        attempts: Number(row.attempts || row.lan_lam || 1),
+        passed: Number(row.max_score ?? row.score ?? 0) >= 100 || Boolean(row.passed || row.is_pass),
+      });
+    }
+  }
+
+  // Gop tien do Tung Nhan Vien (Noi bo)
+  const internalStaff = coachingAll.map((r) => {
+    const fullName = r.full_name || r.ho_ten || r.name || '';
+    const online = onlinePassMap.get(fullName.trim().toUpperCase()) || null;
+    const aiPassed = Number(r.ai_passed_count ?? r.ai_pass_count ?? r.luyen_tv_pass ?? 0);
+    const aiTotal = Number(r.ai_total_count ?? r.luyen_tv_total ?? 3) || 3;
+    const checkStatusRaw = String(r.status || r.check_status || r.trang_thai || 'Chưa check').trim();
+    const checkResult = String(r.result || r.ket_qua || '').trim();
+    const offlineDone = Boolean(r.offline_attended || r.training_offline || r.da_hoc_offline);
+    const checkDone = /done|pass|hoàn thành/i.test(checkStatusRaw) || /pass/i.test(checkResult);
+    const onlineDone = Boolean(online?.passed || r.online_passed);
+    const aiDone = aiPassed >= aiTotal;
+
+    const completedItems = [];
+    const missingItems = [];
+    if (firstInternalLesson) {
+      if (onlineDone) completedItems.push('Test Online');
+      else missingItems.push('Test Online');
+    }
+    if (offlineDone) completedItems.push('Offline');
+    if (aiDone) completedItems.push(`Luyện TV AI (${aiPassed}/${aiTotal})`);
+    else missingItems.push(`Luyện TV AI (${aiPassed}/${aiTotal})`);
+    if (checkDone) completedItems.push('Check Shop');
+    else missingItems.push('Check Shop');
+
+    return {
+      userId: r.user_id || r.id || '',
+      employeeCode: r.employee_code || r.ma_nv || '',
+      fullName,
+      shop: r.shop_name || r.store_name || '',
+      sale: r.sale_name || r.sale || '',
+      offlineDone,
+      onlineDone,
+      onlineScore: online?.avgScore ?? '',
+      aiPassed,
+      aiTotal,
+      checkStatus: checkStatusRaw,
+      checkResult: checkResult || '-',
+      checker: r.checker_name || r.nguoi_check || '',
+      completedItems,
+      missingItems,
+      isAllDone: missingItems.length === 0,
+    };
+  });
+
+  internalStaff.sort((a, b) => Number(b.isAllDone) - Number(a.isAllDone) || a.missingItems.length - b.missingItems.length);
+
+  return {
+    authenticated: true,
+    loggedInUser: user.full_name || user.username || '',
+    campaignId: cId,
+    campaignName: selected.name,
+    userArea,
+    saleFilter: saleFilter || '',
+    internalLessonName: firstInternalLesson?.name || '',
+    partnerLessonName: firstPartnerLesson?.name || '',
+    tongQuat: tongQuatRes.json || null,
+    partnerTongQuat: partnerTongQuatRes.json || null,
+    internalOnlineSummary,
+    partnerOnlineSummary,
+    totals: {
+      totalStaff: internalStaff.length,
+      allDoneCount: internalStaff.filter((s) => s.isAllDone).length,
+      onlineDoneCount: internalStaff.filter((s) => s.onlineDone).length,
+      aiDoneCount: internalStaff.filter((s) => s.aiPassed >= s.aiTotal).length,
+      checkDoneCount: internalStaff.filter((s) => /done|pass/i.test(s.checkStatus) || /pass/i.test(s.checkResult)).length,
+      partnerOnlineCount: partnerOnline.length,
+    },
+    internalStaff,
+    partnerOnline,
+  };
+}
+
+async function generateAiInsight(media, training) {
+  const apiKey = process.env.GEMINI_API_KEY;
+  if (!apiKey) return '';
+  try {
+    const ai = new GoogleGenAI({ apiKey });
+    const model = process.env.GEMINI_MODEL || 'gemini-3.5-flash-lite';
+    const prompt = `Bạn là Agent Quản lý Truyền thông & Training OPPO Đồng Tháp.
+Tóm tắt ngắn gọn 3-4 gạch đầu dòng (tiếng Việt, KHÔNG bịa số):
+1. Truyền thông (${media.campaignName} - ${media.area}): ${media.totals?.doneCount || 0}/${media.totals?.totalStaff || 0} NV hoàn thành, ${media.totals?.zeroCount || 0} NV chưa làm, còn thiếu ${media.totals?.totalMissingAll || 0} bài, ${media.totals?.problemLinkCount || 0} link lỗi.
+2. Training (${training.campaignName || 'Chưa đăng nhập'}): ${training.authenticated ? `${training.totals?.allDoneCount || 0}/${training.totals?.totalStaff || 0} NV hoàn thành hết, Check Shop Done: ${training.totals?.checkDoneCount || 0}, Luyện AI đạt: ${training.totals?.aiDoneCount || 0}` : training.error}.
+3. Gợi ý hành động ưu tiên nhắc team ngay hôm nay.
+Chỉ dùng dấu gạch đầu dòng "• " và văn bản thuần.`;
+    const res = await ai.models.generateContent({ model, contents: prompt });
+    return (res.text || '').trim();
+  } catch {
+    return '';
+  }
+}
+
+async function main() {
+  const mediaCampaignType = (process.env.MEDIA_CAMPAIGN_TYPE || 'a2o').trim().toLowerCase();
+  const mediaCampaignId = (process.env.MEDIA_CAMPAIGN_ID || '').trim();
+  const vung = (process.env.MEDIA_VUNG || 'MIEN NAM').trim();
+  const area = (process.env.MEDIA_AREA || 'DONG THAP').trim();
+  const trainingCampaignId = (process.env.TRAINING_CAMPAIGN_ID || '').trim();
+  const trainingSale = (process.env.TRAINING_SALE || '').trim();
+
+  console.log('[Agent 6] Dang tai danh muc chien dich & dia ly tu otraining.io.vn...');
+  const [mediaCampRes, locRes, trainCampRes] = await Promise.all([
+    fetchJson(`${BASE_URL}/api/media-dashboard/campaigns`),
+    fetchJson(`${BASE_URL}/api/staff/fm/locations`),
+    fetchJson(`${BASE_URL}/api/campaigns-with-lessons-combined`),
+  ]);
+
+  const mediaCatalog = normalizeCampaignList(mediaCampRes.json || {});
+  const trainingCatalog = Array.isArray(trainCampRes.json) ? trainCampRes.json : [];
+  const locations = locRes.json || {};
+
+  // 1. Quet Truyen thong (quanly_kqtt.html - khong can login)
+  console.log(`[Agent 6] Quet Truyen thong: type=${mediaCampaignType}, id=${mediaCampaignId || 'auto'}, vung=${vung}, area=${area}`);
+  const media = await fetchMediaSection({
+    campaignType: mediaCampaignType,
+    campaignId: mediaCampaignId,
+    vung,
+    area,
+    mediaCatalog,
+  });
+
+  // 2. Dang nhap & Quet Chien dich Training (quanly.html?view=campaign -> noibo & doitac)
+  const username = process.env.OTRAINING_USERNAME || process.env.DASHBOARD_USERNAME || '';
+  const password = process.env.OTRAINING_PASSWORD || process.env.DASHBOARD_PASSWORD || '';
+  console.log('[Agent 6] Dang nhap otraining.io.vn de quet Chien dich Training...');
+  const auth = await loginOTraining(username, password);
+  if (!auth.ok) console.warn('[Agent 6] Canh bao dang nhap Training:', auth.error);
+
+  const training = await fetchTrainingSection({
+    trainingCampaignId,
+    trainingCatalog,
+    auth,
+    area,
+    saleFilter: trainingSale,
+  });
+
+  const aiAnalysis = await generateAiInsight(media, training);
+  const updatedAt = getVietnamTimestamp();
+
+  const payload = {
+    agent: 'Quản lý Truyền thông & Training',
+    updatedAt,
+    updatedAtIso: new Date().toISOString(),
+    sourceUrls: {
+      kqtt: `${BASE_URL}/quanly_kqtt.html`,
+      campaign: `${BASE_URL}/quanly.html?view=campaign`,
+    },
+    catalogs: {
+      media: {
+        a2o: mediaCatalog.a2o.map((c) => ({ id: c.id, name: c.name })),
+        fm: mediaCatalog.fm.map((c) => ({ id: c.id, name: c.name })),
+        internal: mediaCatalog.internal.map((c) => ({ id: c.id, name: c.name })),
+      },
+      training: trainingCatalog.map((c) => ({
+        id: c.id,
+        name: c.name,
+        hasInternal: (c.internal_lessons || []).length > 0,
+        hasPartner: (c.partner_lessons || []).length > 0,
+      })),
+      locations,
+    },
+    media,
+    training,
+    aiAnalysis,
+  };
+
+  saveDashboardJson('truyen-thong-training.json', payload);
+  console.log(
+    `[Agent 6] XONG! Truyen thong (${media.campaignName}): ${media.totals?.doneCount}/${media.totals?.totalStaff} NV xong | Training (${training.campaignName || '-'}): auth=${training.authenticated}, staff=${training.totals?.totalStaff || 0}`
+  );
+
+  if (shouldSendTelegram()) {
+    const msg = [
+      `🎓 <b>AGENT 6 — TRUYỀN THÔNG &amp; TRAINING</b>`,
+      `⏱ ${escapeHtml(updatedAt)} · Khu vực: <b>${escapeHtml(area)}</b>`,
+      `📣 <b>Truyền thông (${escapeHtml(media.campaignName || '')}):</b> ${media.totals?.doneCount || 0}/${media.totals?.totalStaff || 0} NV xong · Thiếu ${media.totals?.totalMissingAll || 0} bài · ${media.totals?.problemLinkCount || 0} link lỗi`,
+      training.authenticated
+        ? `🎯 <b>Training (${escapeHtml(training.campaignName || '')}):</b> ${training.totals?.allDoneCount || 0}/${training.totals?.totalStaff || 0} NV hoàn thành hết`
+        : `⚠️ <b>Training:</b> ${escapeHtml(training.error || 'Chưa đăng nhập')}`,
+    ].join('\n');
+    await sendTelegramMessage(msg);
+  }
+}
+
+main().catch((err) => {
+  console.error('[Agent 6] Loi nghiem trong:', err);
+  process.exit(1);
+});

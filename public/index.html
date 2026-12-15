@@ -381,7 +381,8 @@
         <button class="tab-btn" data-tab="danh-gia-shop"><span class="dot" id="dot-danh-gia-shop"></span>🏪 3. Đánh Giá Shop PG (vs Android &amp; vivo)</button>
         <button class="tab-btn" data-tab="ton-kho"><span class="dot" id="dot-ton-kho"></span>📦 4. Tồn Kho ERP (20 Shop)</button>
         <button class="tab-btn" data-tab="tiktok"><span class="dot" id="dot-tiktok"></span>🎵 5. TikTok Nhân Viên</button>
-        <button class="tab-btn" data-tab="van-phong">🍌 6. Văn Phòng Minion AI</button>
+        <button class="tab-btn" data-tab="truyen-thong-training"><span class="dot" id="dot-truyen-thong-training"></span>🎓 6. Truyền Thông &amp; Training</button>
+        <button class="tab-btn" data-tab="van-phong">🍌 7. Văn Phòng Minion AI</button>
       </nav>
 
       <!-- TAB 1: SO BAN -->
@@ -399,14 +400,17 @@
       <!-- TAB 5: TIKTOK NHAN VIEN -->
       <section class="section-panel" id="panel-tiktok"></section>
 
-      <!-- TAB 6: VAN PHONG MINION AI 2D -->
+      <!-- TAB 6: TRUYEN THONG & TRAINING -->
+      <section class="section-panel" id="panel-truyen-thong-training"></section>
+
+      <!-- TAB 7: VAN PHONG MINION AI 2D -->
       <section class="section-panel" id="panel-van-phong">
         <div class="sec-header">
           <div>
-            <h2>🍌 Văn Phòng Minion AI — OPPO Đồng Tháp HQ (5 Minions)</h2>
+            <h2>🍌 Văn Phòng Minion AI — OPPO Đồng Tháp HQ (6 Minions)</h2>
             <div class="meta">Bấm vào từng chú Minion để xem thoại vui · Bấm đúp để mở thẳng báo cáo của chú ấy!</div>
           </div>
-          <button class="btn btn-sm btn-run-all" id="btnSimOffice">🍌 Bắt cả 5 Minion chạy việc!</button>
+          <button class="btn btn-sm btn-run-all" id="btnSimOffice">🍌 Bắt cả 6 Minion chạy việc!</button>
         </div>
         <div class="office-wrap">
           <div class="canvas-wrap"><canvas id="officeCanvas"></canvas></div>
@@ -433,10 +437,14 @@
     <script>
       const REPO = 'cetgdd146976-rgb/oppo-sale-telegram-agent';
       const STATE = {
-        data: { 'so-ban': null, 'bao-cao-tong': null, 'danh-gia-shop': null, 'ton-kho': null, 'tiktok': null },
-        status: { 'so-ban': 'idle', 'bao-cao-tong': 'idle', 'danh-gia-shop': 'idle', 'ton-kho': 'idle', 'tiktok': 'idle' },
+        data: { 'so-ban': null, 'bao-cao-tong': null, 'danh-gia-shop': null, 'ton-kho': null, 'tiktok': null, 'truyen-thong-training': null },
+        status: { 'so-ban': 'idle', 'bao-cao-tong': 'idle', 'danh-gia-shop': 'idle', 'ton-kho': 'idle', 'tiktok': 'idle', 'truyen-thong-training': 'idle' },
         shopFilter: 'all',
         tiktokFilter: 'all',
+        otSubTab: 'media',
+        otMediaFilter: 'all',
+        otTrainFilter: 'all',
+        otTrainSale: '',
         pollInterval: null,
       };
 
@@ -446,6 +454,7 @@
         'danh-gia-shop': { file: 'shop-eval-agent.yml', inputs: { mode: 'evening', skip_telegram: 'true' }, label: 'Agent Đánh Giá Shop' },
         'ton-kho': { file: 'inventory-agent.yml', inputs: { skip_telegram: 'true' }, label: 'Agent Tồn Kho ERP' },
         'tiktok': { file: 'tiktok-agent.yml', inputs: { skip_telegram: 'true' }, label: 'Agent TikTok' },
+        'truyen-thong-training': { file: 'otraining-agent.yml', inputs: { media_campaign_type: 'a2o', vung: 'MIEN NAM', area: 'DONG THAP', skip_telegram: 'true' }, label: 'Agent Truyền Thông & Training' },
       };
 
       const esc = (s) =>
@@ -605,26 +614,29 @@
         }
       }
 
-      window.triggerSingle = async (key) => {
+      window.triggerSingle = async (key, customInputs = null) => {
         const wf = WORKFLOWS[key];
+        const mergedInputs = customInputs ? { ...wf.inputs, ...customInputs } : wf.inputs;
         STATE.status[key] = 'running';
         const dot = document.getElementById(`dot-${key}`);
         if (dot) dot.className = 'dot running';
         document.getElementById('runBanner').classList.add('show');
         document.getElementById('runBannerText').textContent = `⚡ Đang kích hoạt ${wf.label}...`;
 
-        // 1. Uu tien goi qua Netlify Backend API (chay duoc ngay tren moi dien thoai khong can nhap token!)
-        try {
-          const apiRes = await fetch('/api/dashboard', {
-            method: 'POST',
-            headers: { 'Content-Type': 'application/json' },
-            body: JSON.stringify({ agent: key }),
-          });
-          if (apiRes.ok) {
-            setTimeout(checkWorkflowStatuses, 4000);
-            return;
-          }
-        } catch {}
+        // 1. Uu tien goi qua Netlify Backend API (neu khong truyen customInputs)
+        if (!customInputs) {
+          try {
+            const apiRes = await fetch('/api/dashboard', {
+              method: 'POST',
+              headers: { 'Content-Type': 'application/json' },
+              body: JSON.stringify({ agent: key }),
+            });
+            if (apiRes.ok) {
+              setTimeout(checkWorkflowStatuses, 4000);
+              return;
+            }
+          } catch {}
+        }
 
         // 2. Fallback dung GitHub Token luu trong trinh duyet
         const token = localStorage.getItem('oppo_gh_token') || '';
@@ -643,7 +655,7 @@
                 Accept: 'application/vnd.github+json',
                 'Content-Type': 'application/json',
               },
-              body: JSON.stringify({ ref: 'main', inputs: wf.inputs }),
+              body: JSON.stringify({ ref: 'main', inputs: mergedInputs }),
             }
           );
           if (!res.ok) throw new Error(`HTTP ${res.status}`);
@@ -1249,12 +1261,389 @@
         `;
       }
 
+      // =======================
+      // TAB 6: TRUYEN THONG & TRAINING (OTRAINING.IO.VN)
+      // =======================
+      window.setOtSubTab = (t) => { STATE.otSubTab = t; renderTruyenThongTraining(); };
+      window.setOtMediaFilter = (f) => { STATE.otMediaFilter = f; renderTruyenThongTraining(); };
+      window.setOtTrainFilter = (f) => { STATE.otTrainFilter = f; renderTruyenThongTraining(); };
+      window.setOtTrainSale = (s) => { STATE.otTrainSale = s; renderTruyenThongTraining(); };
+
+      window.onOtMediaTypeChange = () => {
+        const d = STATE.data['truyen-thong-training'];
+        const typeEl = document.getElementById('otMediaTypeSel');
+        const campEl = document.getElementById('otMediaCampSel');
+        if (!d || !typeEl || !campEl) return;
+        const list = d.catalogs?.media?.[typeEl.value] || [];
+        campEl.innerHTML = list.map((c) => `<option value="${esc(c.id)}">${esc(c.name)}</option>`).join('');
+      };
+
+      window.onOtVungChange = () => {
+        const d = STATE.data['truyen-thong-training'];
+        const vungEl = document.getElementById('otVungSel');
+        const areaEl = document.getElementById('otAreaSel');
+        if (!d || !vungEl || !areaEl) return;
+        const loc = d.catalogs?.locations || {};
+        const areasMap = loc.areasByVung || loc.areas_by_vung || {};
+        const areas = vungEl.value ? (areasMap[vungEl.value] || []) : Object.values(areasMap).flat();
+        areaEl.innerHTML = `<option value="">Tất cả Khu vực</option>` + areas.map((a) => `<option value="${esc(a)}">${esc(a)}</option>`).join('');
+      };
+
+      window.runOTrainingSelected = () => {
+        const media_campaign_type = document.getElementById('otMediaTypeSel')?.value || 'a2o';
+        const media_campaign_id = document.getElementById('otMediaCampSel')?.value || '';
+        const vung = document.getElementById('otVungSel')?.value || 'MIEN NAM';
+        const area = document.getElementById('otAreaSel')?.value || 'DONG THAP';
+        const training_campaign_id = document.getElementById('otTrainCampSel')?.value || '';
+        triggerSingle('truyen-thong-training', {
+          media_campaign_type,
+          media_campaign_id,
+          vung,
+          area,
+          training_campaign_id,
+          skip_telegram: 'true',
+        });
+      };
+
+      window.copyOtText = async (elId, btnId) => {
+        const text = document.getElementById(elId)?.textContent || '';
+        const btn = document.getElementById(btnId);
+        try {
+          if (navigator.clipboard?.writeText) await navigator.clipboard.writeText(text);
+          else {
+            const ta = document.createElement('textarea');
+            ta.value = text;
+            document.body.appendChild(ta);
+            ta.select();
+            document.execCommand('copy');
+            ta.remove();
+          }
+          if (btn) {
+            const old = btn.textContent;
+            btn.textContent = '✅ Đã sao chép! Dán vào Group ngay';
+            setTimeout(() => { btn.textContent = old; }, 2500);
+          }
+        } catch {
+          alert('Hãy bôi đen khung văn bản bên dưới để copy nhé!');
+        }
+      };
+
+      function renderTruyenThongTraining() {
+        const el = document.getElementById('panel-truyen-thong-training');
+        const d = STATE.data['truyen-thong-training'];
+        if (!d) {
+          el.innerHTML = `
+            <div class="sec-header">
+              <div>
+                <h2>🎓 6. Quản Lý Truyền Thông &amp; Training (OTraining)</h2>
+                <div class="meta">Nguồn: quanly_kqtt.html &amp; quanly.html?view=campaign</div>
+              </div>
+              <button class="btn btn-sm btn-run-all" onclick="triggerSingle('truyen-thong-training')">🔄 Quét OTraining ngay</button>
+            </div>
+            <div class="card empty-state">Chưa có dữ liệu Agent 6. Bấm <b>🔄 Quét OTraining ngay</b> để tải danh sách chiến dịch &amp; tiến độ nhân viên!</div>`;
+          return;
+        }
+
+        const m = d.media || {};
+        const tr = d.training || {};
+        const cats = d.catalogs || {};
+        const mediaTypes = [
+          { val: 'a2o', label: 'A2O' },
+          { val: 'fm', label: 'Find Master' },
+          { val: 'internal', label: 'Nội bộ (chung)' },
+        ];
+        const curType = m.campaignType || 'a2o';
+        const mediaCampOptions = (cats.media?.[curType] || [])
+          .map((c) => `<option value="${esc(c.id)}" ${String(c.id) === String(m.campaignId) ? 'selected' : ''}>${esc(c.name)}</option>`)
+          .join('');
+        const trainCampOptions = (cats.training || [])
+          .map((c) => `<option value="${esc(c.id)}" ${String(c.id) === String(tr.campaignId) ? 'selected' : ''}>${esc(c.name)}${c.hasInternal || c.hasPartner ? '' : ' (chưa có bài)'}</option>`)
+          .join('');
+
+        const loc = cats.locations || {};
+        const vungs = loc.vungs || ['HCM', 'MB1', 'MB2', 'MIEN DONG', 'MIEN NAM', 'MIEN TRUNG'];
+        const areasMap = loc.areasByVung || loc.areas_by_vung || { 'MIEN NAM': ['AN GIANG', 'CA MAU', 'CAN THO', 'DONG THAP', 'KIEN GIANG', 'TIEN GIANG', 'VINH LONG'] };
+        const curVung = m.vung && m.vung !== 'Tất cả Vùng' ? m.vung : 'MIEN NAM';
+        const curArea = m.area && m.area !== 'Tất cả Khu vực' ? m.area : 'DONG THAP';
+        const areaList = areasMap[curVung] || [curArea];
+
+        const selectorStyle = 'background:#0f172a;color:#f8fafc;border:1px solid var(--border);border-radius:8px;padding:7px 10px;font-size:12px;min-width:150px';
+
+        const mt = m.totals || {};
+        const mList = m.employees || [];
+        const mFiltered = mList.filter((e) => {
+          if (STATE.otMediaFilter === 'missing') return e.totalMissing > 0;
+          if (STATE.otMediaFilter === 'done') return e.totalTarget > 0 && e.totalMissing === 0;
+          if (STATE.otMediaFilter === 'zero') return e.totalApproved === 0 && e.totalSubmitted === 0;
+          return true;
+        });
+
+        const mediaGroupLines = [
+          `📣 THỐNG KÊ TRUYỀN THÔNG — ${m.campaignName || ''} (${m.area || ''})`,
+          `⏰ Cập nhật: ${d.updatedAt || ''}`,
+          `✅ Hoàn thành đủ: ${mt.doneCount || 0}/${mt.totalStaff || 0} NV | 🟡 Đang làm: ${mt.inProgressCount || 0} | 🔴 Chưa làm: ${mt.zeroCount || 0}`,
+          `📌 Tổng bài duyệt: ${mt.totalApprovedAll || 0} | Còn thiếu: ${mt.totalMissingAll || 0} bài | Link lỗi: ${mt.problemLinkCount || 0}`,
+        ];
+        const mMissStaff = mList.filter((e) => e.totalMissing > 0);
+        if (mMissStaff.length > 0) {
+          mediaGroupLines.push('', `⚠️ CÁC BẠN CÒN THIẾU (${mMissStaff.length} NV):`);
+          mMissStaff.slice(0, 25).forEach((e, i) => {
+            mediaGroupLines.push(`${i + 1}. ${e.fullName}: đã duyệt ${e.totalApproved}/${e.totalTarget} (thiếu ${e.totalMissing})`);
+          });
+          if (mMissStaff.length > 25) mediaGroupLines.push(`... và ${mMissStaff.length - 25} bạn khác.`);
+        }
+        const mediaGroupText = mediaGroupLines.join('\n');
+
+        const mediaRowsHtml = mFiltered.map((e, i) => {
+          const stCls = e.totalTarget > 0 && e.totalMissing === 0 ? 'badge-green' : e.totalApproved === 0 ? 'badge-red' : 'badge-amber';
+          const progHtml = (e.programs || [])
+            .map((p) => `<span style="display:inline-block;margin:2px 4px 0 0;padding:2px 6px;border-radius:6px;font-size:11px;background:${p.missing === 0 ? 'rgba(16,185,129,.15);color:#34d399' : 'rgba(239,68,68,.15);color:#f87171'}">${esc(p.programName.slice(0, 22))}: <b>${p.approved}/${p.target}</b></span>`)
+            .join('');
+          return `<tr>
+            <td>${i + 1}</td>
+            <td><b>${esc(e.fullName)}</b><br/><span style="font-size:11px;color:#94a3b8">${esc(e.employeeCode)} · ${esc(e.area)}</span></td>
+            <td>FB: <b>${e.fbApproved}</b>${e.fbRejected ? ` <span style="color:#f87171">(-${e.fbRejected})</span>` : ''}<br/>TT: <b>${e.ttApproved}</b>${e.ttRejected ? ` <span style="color:#f87171">(-${e.ttRejected})</span>` : ''}</td>
+            <td><b style="color:${e.totalMissing === 0 ? '#34d399' : '#fbbf24'}">${e.totalApproved} / ${e.totalTarget}</b></td>
+            <td>${e.totalMissing > 0 ? `<span class="badge badge-red">Thiếu ${e.totalMissing}</span>` : `<span class="badge badge-green">Đủ</span>`}</td>
+            <td>${progHtml || '—'}</td>
+            <td><span class="badge ${stCls}">${esc(e.statusText)}</span></td>
+          </tr>`;
+        }).join('');
+
+        const probRowsHtml = (m.problemLinks || []).slice(0, 30).map((l, i) => `<tr>
+          <td>${i + 1}</td>
+          <td><b>${esc(l.fullName)}</b><br/><span style="font-size:11px;color:#94a3b8">${esc(l.employeeCode)}</span></td>
+          <td>${esc(l.programName)}</td>
+          <td><span class="badge badge-red">${esc(l.status)}</span></td>
+          <td style="font-size:12px">${esc(l.reason || '—')}</td>
+          <td>${l.url ? `<a href="${esc(l.url)}" target="_blank" style="color:#38bdf8">Mở link</a>` : '—'}</td>
+        </tr>`).join('');
+
+        const tt = tr.totals || {};
+        const trListAll = tr.internalStaff || [];
+        const salesSet = Array.from(new Set(trListAll.map((s) => s.sale).filter(Boolean))).sort();
+        const trList = trListAll.filter((s) => {
+          if (STATE.otTrainSale && s.sale !== STATE.otTrainSale) return false;
+          if (STATE.otTrainFilter === 'done') return s.isAllDone;
+          if (STATE.otTrainFilter === 'missing') return !s.isAllDone;
+          return true;
+        });
+
+        const trainGroupLines = [
+          `🎯 TIẾN ĐỘ CHIẾN DỊCH TRAINING: ${tr.campaignName || ''}`,
+          `⏰ Cập nhật: ${d.updatedAt || ''} · Khu vực: ${tr.userArea || curArea}${STATE.otTrainSale ? ` · Sale: ${STATE.otTrainSale}` : ''}`,
+          `✅ Hoàn thành tất cả: ${trList.filter((s) => s.isAllDone).length}/${trList.length} NV`,
+          `📝 Online Pass: ${trList.filter((s) => s.onlineDone).length} | 🤖 Luyện AI đủ: ${trList.filter((s) => s.aiPassed >= s.aiTotal).length} | 🏪 Check Shop Done: ${trList.filter((s) => /done|pass/i.test(s.checkStatus) || /pass/i.test(s.checkResult)).length}`,
+        ];
+        const trMissing = trList.filter((s) => !s.isAllDone);
+        if (trMissing.length > 0) {
+          trainGroupLines.push('', `⚠️ CÒN THIẾU HẠNG MỤC (${trMissing.length} NV):`);
+          trMissing.slice(0, 25).forEach((s, i) => {
+            trainGroupLines.push(`${i + 1}. ${s.fullName}: thiếu ${s.missingItems.join(', ')}`);
+          });
+        }
+        const trainGroupText = trainGroupLines.join('\n');
+
+        const trainRowsHtml = trList.map((s, i) => `<tr>
+          <td>${i + 1}</td>
+          <td><b>${esc(s.fullName)}</b>${s.sale ? `<br/><span style="font-size:11px;color:#94a3b8">Sale: ${esc(s.sale)}</span>` : ''}</td>
+          <td>${s.onlineDone ? `<span class="badge badge-green">Pass${s.onlineScore ? ` (${esc(s.onlineScore)})` : ''}</span>` : `<span class="badge badge-red">Chưa pass</span>`}</td>
+          <td><span class="badge ${s.aiPassed >= s.aiTotal ? 'badge-green' : 'badge-amber'}">${s.aiPassed}/${s.aiTotal}</span></td>
+          <td><span class="badge ${/done|pass/i.test(s.checkStatus) || /pass/i.test(s.checkResult) ? 'badge-green' : 'badge-amber'}">${esc(s.checkStatus)}</span></td>
+          <td style="font-size:12px;color:#34d399">${esc(s.completedItems.join(', ') || '—')}</td>
+          <td style="font-size:12px;color:#f87171">${esc(s.missingItems.join(', ') || 'Đã hoàn thành ✅')}</td>
+        </tr>`).join('');
+
+        const partnerRowsHtml = (tr.partnerOnline || []).slice(0, 50).map((p, i) => `<tr>
+          <td>${i + 1}</td>
+          <td><b>${esc(p.fullName)}</b></td>
+          <td>${esc(p.shop || '—')}</td>
+          <td>${esc(p.sale || '—')}</td>
+          <td><b>${esc(p.score)}</b> (${p.attempts} lần)</td>
+          <td><span class="badge ${p.passed ? 'badge-green' : 'badge-amber'}">${p.passed ? 'Đạt' : 'Chưa đạt'}</span></td>
+        </tr>`).join('');
+
+        el.innerHTML = `
+          <div class="sec-header">
+            <div>
+              <h2>🎓 6. Quản Lý Truyền Thông &amp; Training (OTraining)</h2>
+              <div class="meta">Cập nhật: ${esc(d.updatedAt)} · Chọn địa chỉ &amp; chiến dịch bên dưới để hướng dẫn Agent quét đúng mục tiêu</div>
+            </div>
+            <div style="display:flex;gap:8px;flex-wrap:wrap">
+              <a class="btn btn-sm" href="https://www.otraining.io.vn/quanly_kqtt.html" target="_blank">🌐 Mở KQTT gốc</a>
+              <a class="btn btn-sm" href="https://www.otraining.io.vn/quanly.html?view=campaign" target="_blank">🌐 Mở Chiến dịch gốc</a>
+            </div>
+          </div>
+
+          <div class="card" style="border-color:rgba(59,130,246,.45)">
+            <h3 style="margin-bottom:10px">🧭 Khu Lựa Chọn Địa Chỉ &amp; Chiến Dịch (Giống trang OTraining)</h3>
+            <div style="display:flex;gap:10px;flex-wrap:wrap;align-items:flex-end">
+              <div>
+                <div style="font-size:11px;color:#94a3b8;margin-bottom:4px">Loại chiến dịch TT</div>
+                <select id="otMediaTypeSel" style="${selectorStyle}" onchange="onOtMediaTypeChange()">
+                  ${mediaTypes.map((x) => `<option value="${x.val}" ${x.val === curType ? 'selected' : ''}>${x.label}</option>`).join('')}
+                </select>
+              </div>
+              <div>
+                <div style="font-size:11px;color:#94a3b8;margin-bottom:4px">Chiến dịch Truyền thông</div>
+                <select id="otMediaCampSel" style="${selectorStyle}">${mediaCampOptions}</select>
+              </div>
+              <div>
+                <div style="font-size:11px;color:#94a3b8;margin-bottom:4px">Vùng (Miền)</div>
+                <select id="otVungSel" style="${selectorStyle}" onchange="onOtVungChange()">
+                  <option value="">Tất cả Vùng</option>
+                  ${vungs.map((v) => `<option value="${esc(v)}" ${v === curVung ? 'selected' : ''}>${esc(v)}</option>`).join('')}
+                </select>
+              </div>
+              <div>
+                <div style="font-size:11px;color:#94a3b8;margin-bottom:4px">Khu vực</div>
+                <select id="otAreaSel" style="${selectorStyle}">
+                  <option value="">Tất cả Khu vực</option>
+                  ${areaList.map((a) => `<option value="${esc(a)}" ${a === curArea ? 'selected' : ''}>${esc(a)}</option>`).join('')}
+                </select>
+              </div>
+              <div>
+                <div style="font-size:11px;color:#94a3b8;margin-bottom:4px">Chiến dịch Training (view=campaign)</div>
+                <select id="otTrainCampSel" style="${selectorStyle}">${trainCampOptions}</select>
+              </div>
+              <button class="btn btn-sm btn-run-all" onclick="runOTrainingSelected()">🚀 Quét Chiến Dịch Đang Chọn</button>
+            </div>
+          </div>
+
+          <div class="filter-pills" style="margin-bottom:14px">
+            <button class="pill ${STATE.otSubTab === 'media' ? 'active' : ''}" onclick="setOtSubTab('media')">📣 1. Kết Quả Truyền Thông (${mt.totalStaff || 0} NV)</button>
+            <button class="pill ${STATE.otSubTab === 'training' ? 'active' : ''}" onclick="setOtSubTab('training')">🎯 2. Chiến Dịch Training — Nội Bộ (${tt.totalStaff || 0} NV)</button>
+            <button class="pill ${STATE.otSubTab === 'partner' ? 'active' : ''}" onclick="setOtSubTab('partner')">🤝 3. Chiến Dịch Training — Đối Tác (${tt.partnerOnlineCount || 0})</button>
+          </div>
+
+          ${d.aiAnalysis ? `<div class="ai-box"><h4>🤖 Nhận xét Truyền thông &amp; Training từ AI</h4>${esc(d.aiAnalysis)}</div>` : ''}
+
+          ${STATE.otSubTab === 'media' ? `
+            <div class="kpi-grid">
+              <div class="kpi-card violet">
+                <div class="kpi-label">Chiến Dịch Truyền Thông</div>
+                <div class="kpi-value" style="font-size:16px">${esc(m.campaignName || '-')}</div>
+                <div class="kpi-sub">Khu vực: <b>${esc(m.area || '')}</b> (${mt.totalStaff || 0} NV)</div>
+              </div>
+              <div class="kpi-card green">
+                <div class="kpi-label">Đã Hoàn Thành Đủ</div>
+                <div class="kpi-value">${mt.doneCount || 0} / ${mt.totalStaff || 0} NV</div>
+                <div class="kpi-sub">Tổng bài đã duyệt: <b>${mt.totalApprovedAll || 0}</b></div>
+              </div>
+              <div class="kpi-card ${mt.totalMissingAll > 0 ? 'red' : 'green'}">
+                <div class="kpi-label">Còn Thiếu</div>
+                <div class="kpi-value">Thiếu ${mt.totalMissingAll || 0} bài</div>
+                <div class="kpi-sub">Chưa làm bài nào: <b>${mt.zeroCount || 0} NV</b></div>
+              </div>
+              <div class="kpi-card ${mt.problemLinkCount > 0 ? 'amber' : 'green'}">
+                <div class="kpi-label">Link Lỗi / Bị Trừ</div>
+                <div class="kpi-value">${mt.problemLinkCount || 0} link</div>
+                <div class="kpi-sub">Cần nhắc nhân viên kiểm tra lại</div>
+              </div>
+            </div>
+
+            <div class="card" style="border-color:rgba(16,185,129,.4)">
+              <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:10px">
+                <h3 style="margin:0">📢 Mẫu Thống Kê Truyền Thông Gửi Group</h3>
+                <button class="btn btn-sm btn-run-all" id="btnCopyOtMedia" onclick="copyOtText('otMediaGroupMsg','btnCopyOtMedia')">📋 Sao chép gửi Group</button>
+              </div>
+              <pre id="otMediaGroupMsg" style="margin:0;padding:12px 14px;border-radius:10px;background:rgba(2,6,23,.72);border:1px solid var(--border);color:#e2e8f0;font-family:inherit;font-size:13px;line-height:1.55;white-space:pre-wrap;user-select:all">${esc(mediaGroupText)}</pre>
+            </div>
+
+            <div class="card">
+              <h3>📋 Chi Tiết Nhân Viên Đã Làm Bao Nhiêu — Thiếu Bao Nhiêu</h3>
+              <div class="filter-pills">
+                <button class="pill ${STATE.otMediaFilter === 'all' ? 'active' : ''}" onclick="setOtMediaFilter('all')">Tất cả (${mList.length})</button>
+                <button class="pill ${STATE.otMediaFilter === 'missing' ? 'active' : ''}" onclick="setOtMediaFilter('missing')">🔴 Còn thiếu (${mMissStaff.length})</button>
+                <button class="pill ${STATE.otMediaFilter === 'zero' ? 'active' : ''}" onclick="setOtMediaFilter('zero')">⚫ Chưa làm (${mt.zeroCount || 0})</button>
+                <button class="pill ${STATE.otMediaFilter === 'done' ? 'active' : ''}" onclick="setOtMediaFilter('done')">🟢 Hoàn thành (${mt.doneCount || 0})</button>
+              </div>
+              <table>
+                <thead><tr><th>#</th><th>Nhân viên</th><th>FB / TikTok</th><th>Đã duyệt / Target</th><th>Thiếu</th><th>Chi tiết từng chương trình</th><th>Trạng thái</th></tr></thead>
+                <tbody>${mediaRowsHtml || '<tr><td colspan="7">Không có dữ liệu</td></tr>'}</tbody>
+              </table>
+            </div>
+
+            ${(m.problemLinks || []).length > 0 ? `
+              <div class="card">
+                <h3>⚠️ Danh Sách Link Lỗi / Bị Trừ Cần Nhắc Sửa (${m.problemLinks.length})</h3>
+                <table>
+                  <thead><tr><th>#</th><th>Nhân viên</th><th>Chương trình</th><th>Trạng thái</th><th>Lý do</th><th>Link</th></tr></thead>
+                  <tbody>${probRowsHtml}</tbody>
+                </table>
+              </div>` : ''}
+          ` : STATE.otSubTab === 'training' ? `
+            ${!tr.authenticated ? `
+              <div class="card empty-state">
+                ⚠️ <b>Chưa đăng nhập được mục Chiến dịch Training:</b> ${esc(tr.error || '')}<br/><br/>
+                Fen vào GitHub Repo → <b>Settings → Secrets and variables → Actions</b> thêm 2 Secret mới là
+                <b>OTRAINING_USERNAME</b> và <b>OTRAINING_PASSWORD</b> rồi bấm <b>🚀 Quét Chiến Dịch Đang Chọn</b> nhé!
+              </div>
+            ` : `
+              <div class="kpi-grid">
+                <div class="kpi-card violet">
+                  <div class="kpi-label">Chiến Dịch Training</div>
+                  <div class="kpi-value" style="font-size:16px">${esc(tr.campaignName || '-')}</div>
+                  <div class="kpi-sub">Bài học: <b>${esc(tr.internalLessonName || '—')}</b></div>
+                </div>
+                <div class="kpi-card green">
+                  <div class="kpi-label">Hoàn Thành Tất Cả</div>
+                  <div class="kpi-value">${tt.allDoneCount || 0} / ${tt.totalStaff || 0} NV</div>
+                  <div class="kpi-sub">Đủ Online + Luyện AI + Check Shop</div>
+                </div>
+                <div class="kpi-card blue">
+                  <div class="kpi-label">Test Online &amp; Luyện AI</div>
+                  <div class="kpi-value">${tt.onlineDoneCount || 0} / ${tt.aiDoneCount || 0}</div>
+                  <div class="kpi-sub">Pass Online / Đủ kịch bản AI</div>
+                </div>
+                <div class="kpi-card amber">
+                  <div class="kpi-label">Check Shop Done</div>
+                  <div class="kpi-value">${tt.checkDoneCount || 0} / ${tt.totalStaff || 0}</div>
+                  <div class="kpi-sub">Đã hoàn tất check thực tế</div>
+                </div>
+              </div>
+
+              <div class="card" style="border-color:rgba(16,185,129,.4)">
+                <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:10px">
+                  <h3 style="margin:0">📢 Mẫu Thống Kê Training Gửi Group</h3>
+                  <button class="btn btn-sm btn-run-all" id="btnCopyOtTrain" onclick="copyOtText('otTrainGroupMsg','btnCopyOtTrain')">📋 Sao chép gửi Group</button>
+                </div>
+                <pre id="otTrainGroupMsg" style="margin:0;padding:12px 14px;border-radius:10px;background:rgba(2,6,23,.72);border:1px solid var(--border);color:#e2e8f0;font-family:inherit;font-size:13px;line-height:1.55;white-space:pre-wrap;user-select:all">${esc(trainGroupText)}</pre>
+              </div>
+
+              <div class="card">
+                <h3>📋 Trong Chiến Dịch Này Ai Đã Hoàn Thành Gì — Còn Thiếu Gì</h3>
+                <div class="filter-pills" style="align-items:center">
+                  <button class="pill ${STATE.otTrainFilter === 'all' ? 'active' : ''}" onclick="setOtTrainFilter('all')">Tất cả (${trList.length})</button>
+                  <button class="pill ${STATE.otTrainFilter === 'missing' ? 'active' : ''}" onclick="setOtTrainFilter('missing')">🔴 Còn thiếu (${trMissing.length})</button>
+                  <button class="pill ${STATE.otTrainFilter === 'done' ? 'active' : ''}" onclick="setOtTrainFilter('done')">🟢 Hoàn thành (${trList.filter((s) => s.isAllDone).length})</button>
+                  ${salesSet.length > 0 ? `<select style="${selectorStyle};margin-left:auto" onchange="setOtTrainSale(this.value)"><option value="">Tất cả Sale</option>${salesSet.map((sl) => `<option value="${esc(sl)}" ${sl === STATE.otTrainSale ? 'selected' : ''}>Sale: ${esc(sl)}</option>`).join('')}</select>` : ''}
+                </div>
+                <table>
+                  <thead><tr><th>#</th><th>Nhân viên</th><th>Test Online</th><th>Luyện TV AI</th><th>Check Shop</th><th>Đã hoàn thành</th><th>Còn thiếu</th></tr></thead>
+                  <tbody>${trainRowsHtml || '<tr><td colspan="7">Không có dữ liệu nhân viên trong chiến dịch này</td></tr>'}</tbody>
+                </table>
+              </div>
+            `}
+          ` : `
+            <div class="card">
+              <h3>🤝 Tiến Độ Đối Tác Online — ${esc(tr.campaignName || '')} (${esc(tr.partnerLessonName || 'Chưa có bài đối tác')})</h3>
+              <table>
+                <thead><tr><th>#</th><th>Nhân viên Đối tác</th><th>Siêu thị</th><th>Sale phụ trách</th><th>Điểm / Lần làm</th><th>Kết quả</th></tr></thead>
+                <tbody>${partnerRowsHtml || '<tr><td colspan="6">Chưa có dữ liệu Đối tác Online cho chiến dịch này</td></tr>'}</tbody>
+              </table>
+            </div>
+          `}
+        `;
+      }
+
       function renderAllPanels() {
         renderSoBan();
         renderBaoCaoTong();
         renderDanhGiaShop();
         renderTonKho();
         renderTikTok();
+        renderTruyenThongTraining();
       }
 
       // Modal GitHub Token
@@ -1314,10 +1703,17 @@
         },
         {
           key: 'tiktok', name: 'Minion TikTok', badge: '#06b6d4', overall: '#0f172a', eyes: 2, hair: 'sprout', acc: 'headset',
-          deskX: 848, deskY: 205, x: 848, y: 270, tx: 780, ty: 370, phase: 0.8, timer: 170, facing: -1, jump: 0,
+          deskX: 780, deskY: 205, x: 780, y: 270, tx: 720, ty: 370, phase: 0.8, timer: 170, facing: -1, jump: 0,
           speech: 'Quay TikTok #OppoĐồngTháp thôi! 🎵', speechTimer: 280,
-          idleLines: ['Quay TikTok #OppoĐồngTháp thôi! 🎵', 'Soi ai thiếu clip tuần này 📱', 'Bắt trend Reno 16 triệu view! 🔥', 'Nhảy TikTok ăn chuối nào 🍌🎵'],
-          workLines: ['⚡ Đang quét kênh TikTok NV...', '⚡ Đếm hashtag #oppodongthap!'],
+          idleLines: ['Quay TikTok #OppoĐồngTháp thôi! 🎵', 'Soi ai thiếu clip tháng này 📱', 'Bắt trend Reno 16 triệu view! 🔥', 'Nhảy TikTok ăn chuối nào 🍌🎵'],
+          workLines: ['⚡ Đang quét 12 kênh TikTok...', '⚡ Đếm hashtag #oppodongthap!'],
+        },
+        {
+          key: 'truyen-thong-training', name: 'Minion Training', badge: '#3b82f6', overall: '#1e3a8a', eyes: 2, hair: 'parted', acc: 'tie',
+          deskX: 880, deskY: 205, x: 880, y: 270, tx: 810, ty: 410, phase: 2.4, timer: 190, facing: -1, jump: 0,
+          speech: 'Soi KQTT & Check Shop chiến dịch! 🎓', speechTimer: 300,
+          idleLines: ['Soi KQTT & Check Shop chiến dịch! 🎓', 'Ai chưa pass Test Online vậy? 📝', 'Luyện tư vấn AI 3/3 nào! 🤖', 'Đổi chiến dịch là quét liền 🚀'],
+          workLines: ['⚡ Đang quét Truyền thông KQTT...', '⚡ Kiểm tra tiến độ Training chiến dịch!'],
         },
       ];
 

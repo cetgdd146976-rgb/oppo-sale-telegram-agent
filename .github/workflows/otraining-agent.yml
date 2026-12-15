@@ -1,0 +1,91 @@
+name: Agent Truyền Thông & Training — OTraining
+
+on:
+  workflow_dispatch:
+    inputs:
+      media_campaign_type:
+        description: 'Loại chiến dịch Truyền thông (a2o, fm, internal)'
+        required: false
+        default: 'a2o'
+        type: string
+      media_campaign_id:
+        description: 'ID chiến dịch Truyền thông (để trống = mới nhất)'
+        required: false
+        default: ''
+        type: string
+      vung:
+        description: 'Vùng (VD: MIEN NAM)'
+        required: false
+        default: 'MIEN NAM'
+        type: string
+      area:
+        description: 'Khu vực (VD: DONG THAP)'
+        required: false
+        default: 'DONG THAP'
+        type: string
+      training_campaign_id:
+        description: 'ID chiến dịch Training trên quanly.html?view=campaign (để trống = mới nhất có bài)'
+        required: false
+        default: ''
+        type: string
+      training_sale:
+        description: 'Lọc theo tên Sale (để trống = tất cả trong Khu vực)'
+        required: false
+        default: ''
+        type: string
+      skip_telegram:
+        description: 'Bỏ qua gửi Telegram (true = chỉ cập nhật Dashboard)'
+        required: false
+        default: 'true'
+        type: string
+
+permissions:
+  contents: write
+
+jobs:
+  run-otraining-agent:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js 20
+        uses: actions/setup-node@v4
+        with:
+          node-version: 20
+
+      - name: Install dependencies
+        run: npm install
+
+      - name: Run Agent 6 (Truyền thông KQTT & Training Chiến dịch)
+        env:
+          OTRAINING_USERNAME: ${{ secrets.OTRAINING_USERNAME }}
+          OTRAINING_PASSWORD: ${{ secrets.OTRAINING_PASSWORD }}
+          DASHBOARD_USERNAME: ${{ secrets.DASHBOARD_USERNAME }}
+          DASHBOARD_PASSWORD: ${{ secrets.DASHBOARD_PASSWORD }}
+          MEDIA_CAMPAIGN_TYPE: ${{ github.event.inputs.media_campaign_type || 'a2o' }}
+          MEDIA_CAMPAIGN_ID: ${{ github.event.inputs.media_campaign_id || '' }}
+          MEDIA_VUNG: ${{ github.event.inputs.vung || 'MIEN NAM' }}
+          MEDIA_AREA: ${{ github.event.inputs.area || 'DONG THAP' }}
+          TRAINING_CAMPAIGN_ID: ${{ github.event.inputs.training_campaign_id || '' }}
+          TRAINING_SALE: ${{ github.event.inputs.training_sale || '' }}
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          GEMINI_MODEL: ${{ vars.GEMINI_MODEL || 'gemini-3.5-flash-lite' }}
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          TELEGRAM_ALLOWED_CHAT_ID: ${{ secrets.TELEGRAM_ALLOWED_CHAT_ID }}
+          SKIP_TELEGRAM: ${{ github.event.inputs.skip_telegram || 'true' }}
+        run: node agents/truyen-thong-training/otraining-runner.mjs
+
+      - name: Commit Dashboard JSON to repo
+        if: success()
+        run: |
+          git config user.name "OPPO Sale Agent Bot"
+          git config user.email "agent-bot@users.noreply.github.com"
+          git add public/data/truyen-thong-training.json
+          git diff --cached --quiet || git commit -m "chore(data): cap nhat Dashboard JSON (truyen-thong-training)"
+          for i in 1 2 3 4; do
+            git pull --rebase origin main && git push && break
+            sleep 3
+          done
