@@ -1138,10 +1138,59 @@
           })
           .join('');
 
+        const monthNumStr = (d.yearMonth || '').slice(5) || '';
+        const sortedForGroup = [...list].sort((a, b) => (b.monthCount || 0) - (a.monthCount || 0));
+        const activeList = sortedForGroup.filter((r) => (r.monthCount || 0) > 0);
+        const zeroList = sortedForGroup.filter((r) => (r.monthCount || 0) === 0);
+
+        const groupLines = [
+          `📊 THỐNG KÊ TIKTOK THÁNG ${monthNumStr} (#OppoĐồngTháp)`,
+          `⏰ Cập nhật: ${d.updatedAt || ''}`,
+          `🎯 Target: ${mTarget} video/tháng | 👥 Team: ${list.length} NV`,
+          `🎬 Tổng tháng ${monthNumStr}: ${t.totalMonthVideos || 0} video (Tổng toàn kênh: ${t.totalAllVideos ?? t.totalMonthVideos ?? 0} video)`,
+          '',
+          '📌 TIẾN ĐỘ TỪNG BẠN:',
+          ...activeList.map((r, i) => {
+            const mc = r.monthCount || 0;
+            const mm = r.monthMissing ?? Math.max(0, mTarget - mc);
+            const icon = mc >= mTarget ? '🟢' : mc >= Math.ceil(mTarget / 2) ? '🔵' : '🟡';
+            const tail = mm > 0 ? `thiếu ${mm}` : 'ĐỦ TARGET ✅';
+            return `${i + 1}. ${icon} ${r.name}: ${mc}/${mTarget} video (${tail})`;
+          }),
+        ];
+        if (zeroList.length > 0) {
+          groupLines.push('', `🔴 CHƯA ĐĂNG THÁNG ${monthNumStr} (${zeroList.length} bạn):`);
+          zeroList.forEach((r) => groupLines.push(`• ${r.name}: 0/${mTarget} (thiếu ${mTarget})`));
+        }
+        groupLines.push('', '💪 Cả nhà nhớ gắn hashtag #OppoĐồngTháp đầy đủ nhé!');
+        const groupMsgText = groupLines.join('\n');
+
+        window.copyTikTokGroupMsg = async () => {
+          const btn = document.getElementById('btnCopyTikTokGroup');
+          try {
+            if (navigator.clipboard && navigator.clipboard.writeText) {
+              await navigator.clipboard.writeText(groupMsgText);
+            } else {
+              const ta = document.createElement('textarea');
+              ta.value = groupMsgText;
+              document.body.appendChild(ta);
+              ta.select();
+              document.execCommand('copy');
+              ta.remove();
+            }
+            if (btn) {
+              btn.textContent = '✅ Đã sao chép! Dán vào Group ngay';
+              setTimeout(() => { btn.textContent = '📋 Sao chép gửi Group'; }, 2500);
+            }
+          } catch {
+            alert('Không tự sao chép được, bạn chọn bôi đen khung bên dưới để copy nhé!');
+          }
+        };
+
         el.innerHTML = `
           <div class="sec-header">
             <div>
-              <h2>🎵 5. Báo Cáo TikTok Tháng ${esc((d.yearMonth || '').slice(5) || '')} (Target ${mTarget} video/tháng)</h2>
+              <h2>🎵 5. Báo Cáo TikTok Tháng ${esc(monthNumStr)} (Target ${mTarget} video/tháng)</h2>
               <div class="meta">Cập nhật: ${esc(d.updatedAt)} · Nhận diện mọi hashtag <b>#oppodongthap / #OPPODONGTHAP / #OPPOĐỒNGTHÁP / #Oppođồngtháp</b> (không phân biệt hoa thường/dấu)</div>
             </div>
             <div style="display:flex;gap:8px;flex-wrap:wrap">
@@ -1171,6 +1220,14 @@
               <div class="kpi-value">Thiếu ${t.totalMonthMissingVideos ?? 0} video</div>
               <div class="kpi-sub">${missingStaffCount} nhân viên chưa đủ ${mTarget} video/tháng</div>
             </div>
+          </div>
+
+          <div class="card" style="border-color:rgba(16,185,129,.4)">
+            <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:10px">
+              <h3 style="margin:0">📢 Mẫu Thống Kê Gửi Group (Ngắn gọn · Dễ hiểu · Rõ ràng)</h3>
+              <button class="btn btn-sm btn-run-all" id="btnCopyTikTokGroup" onclick="copyTikTokGroupMsg()">📋 Sao chép gửi Group</button>
+            </div>
+            <pre id="tiktokGroupMsg" style="margin:0;padding:12px 14px;border-radius:10px;background:rgba(2,6,23,.72);border:1px solid var(--border);color:#e2e8f0;font-family:inherit;font-size:13px;line-height:1.55;white-space:pre-wrap;user-select:all">${esc(groupMsgText)}</pre>
           </div>
 
           ${d.aiAnalysis ? `<div class="ai-box"><h4>🤖 Nhận xét tiến độ TikTok từ AI</h4>${esc(d.aiAnalysis)}</div>` : ''}
