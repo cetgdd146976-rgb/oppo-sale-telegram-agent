@@ -1,6 +1,6 @@
 {
   "yearMonth": "2026-12",
-  "updatedAt": "2026-12-14T13:44:07.435Z",
+  "updatedAt": "2026-12-15T01:01:26.189Z",
   "savedDates": [
     "2026-12-01",
     "2026-12-02",
@@ -4169,6 +4169,34 @@
       }
     ],
     "2026-12-14": [
+      {
+        "date": "2026-12-14",
+        "shop": "TGDĐ - 7303 - ĐMS_DTH_HNG - Thường Thới Tiền",
+        "channelGroup": "TGDDFF",
+        "reporter": "NV: NGUYỄN THỊ NGỌC KHÁNH",
+        "brand": "vivo",
+        "model": "Y05 4-64",
+        "qty": 1,
+        "revenueText": "5 tr",
+        "revenueTr": 5,
+        "unitPriceTr": 5,
+        "isIot": false,
+        "isNoSell": false
+      },
+      {
+        "date": "2026-12-14",
+        "shop": "TGDĐ - 7303 - ĐMS_DTH_HNG - Thường Thới Tiền",
+        "channelGroup": "TGDDFF",
+        "reporter": "NV: NGUYỄN THỊ NGỌC KHÁNH",
+        "brand": "OPPO",
+        "model": "A6C 4-64",
+        "qty": 1,
+        "revenueText": "5.7 tr",
+        "revenueTr": 5.7,
+        "unitPriceTr": 5.7,
+        "isIot": false,
+        "isNoSell": false
+      },
       {
         "date": "2026-12-14",
         "shop": "TGDĐ - 9255 - TGD_DTH_TNO - An Long",

@@ -3,8 +3,8 @@
   "sourceOfTruth": "Kho lưu trữ nối tiếp (chờ nâng cấp Apps Script trên Data tháng 12)",
   "usedSheetAsSource": false,
   "appendedToday": 0,
-  "updatedAt": "20:44 14/12/2026",
-  "updatedAtIso": "2026-12-14T13:44:13.347Z",
+  "updatedAt": "08:01 15/12/2026",
+  "updatedAtIso": "2026-12-15T01:01:33.185Z",
   "startDate": "2026-12-01",
   "endDate": "2026-12-14",
   "periodLabel": "01/12/2026 → 14/12/2026",
@@ -22,31 +22,31 @@
     "2026-12-13",
     "2026-12-14"
   ],
-  "totalRows": 320,
+  "totalRows": 322,
   "mtd": {
-    "totalPhoneQty": 333,
-    "totalPhoneRevTr": 3700.9,
-    "totalPhoneRevText": "3.70 tỷ",
+    "totalPhoneQty": 335,
+    "totalPhoneRevTr": 3711.6,
+    "totalPhoneRevText": "3.71 tỷ",
     "totalIotQty": 8,
     "totalIotRevTr": 65.2,
     "totalIotRevText": "65.2 tr",
     "oppoPhone": {
       "brand": "OPPO",
-      "qty": 111,
-      "qtyShare": "33.3%",
-      "revTr": 1227.3,
+      "qty": 112,
+      "qtyShare": "33.4%",
+      "revTr": 1233,
       "revText": "1.23 tỷ",
       "revShare": "33.2%"
     },
-    "oppoTotalWithIotQty": 119,
-    "oppoTotalWithIotRevTr": 1292.5,
-    "oppoTotalWithIotRevText": "1.29 tỷ",
+    "oppoTotalWithIotQty": 120,
+    "oppoTotalWithIotRevTr": 1298.2,
+    "oppoTotalWithIotRevText": "1.30 tỷ",
     "brands": [
       {
         "brand": "OPPO",
-        "qty": 111,
-        "qtyShare": "33.3%",
-        "revTr": 1227.3,
+        "qty": 112,
+        "qtyShare": "33.4%",
+        "revTr": 1233,
         "revText": "1.23 tỷ",
         "revShare": "33.2%"
       },
@@ -61,31 +61,31 @@
       {
         "brand": "Samsung",
         "qty": 56,
-        "qtyShare": "16.8%",
+        "qtyShare": "16.7%",
         "revTr": 443.1,
         "revText": "443.1 tr",
-        "revShare": "12.0%"
+        "revShare": "11.9%"
       },
       {
         "brand": "Xiaomi",
         "qty": 42,
-        "qtyShare": "12.6%",
+        "qtyShare": "12.5%",
         "revTr": 354.6,
         "revText": "354.6 tr",
         "revShare": "9.6%"
       },
       {
         "brand": "vivo",
-        "qty": 45,
-        "qtyShare": "13.5%",
-        "revTr": 345.5,
-        "revText": "345.5 tr",
-        "revShare": "9.3%"
+        "qty": 46,
+        "qtyShare": "13.7%",
+        "revTr": 350.5,
+        "revText": "350.5 tr",
+        "revShare": "9.4%"
       },
       {
         "brand": "Realme",
         "qty": 41,
-        "qtyShare": "12.3%",
+        "qtyShare": "12.2%",
         "revTr": 247,
         "revText": "247 tr",
         "revShare": "6.7%"
@@ -224,7 +224,7 @@
       }
     }
   },
-  "aiAnalysis": "• Lũy kế tháng hiện tại (01/12 - 14/12): OPPO bán được 111 ĐTDĐ (doanh thu 1.23 tỷ, chiếm thị phần 33.3% lượng và 33.2% doanh thu), đứng vị trí số 1 thị trường Đồng Tháp. Tổng kèm IoT đạt 119 máy (1.29 tỷ).\n• Phân khúc 10–20 triệu: OPPO dẫn đầu tuyệt đối với 55 máy (chiếm 64.0% thị phần lượng) và 770.1 tr doanh thu (65.4%), vượt trội so với Xiaomi (16.3%) và Samsung (14.0%).\n• Model chủ lực: Reno 16 đạt 20 máy (312.7 tr) và OPPO A7 Pro đạt 23 máy (310.4 tr), đóng góp phần lớn doanh thu phân khúc cao của hãng.\n• Hành động trọng tâm: Tập trung đẩy mạnh trưng bày và kích cầu các phiên bản bán chạy của bộ đôi Reno 16 và A7 Pro để giữ vững và nới rộng khoảng cách thị phần 10–20tr trước các đối thủ.",
+  "aiAnalysis": "• Lũy kế tháng hiện tại: OPPO bán được 112 máy điện thoại, đạt doanh thu 1.23 tỷ đồng (tổng kèm IoT là 120 máy, 1.30 tỷ), dẫn đầu thị trường với 33.4% thị phần số lượng và 33.2% thị phần doanh thu, vượt xa các đối thủ như Samsung (16.7%) và Apple (27.9% doanh thu).\n• Phân khúc 10–20 triệu: OPPO áp đảo hoàn toàn với 55 máy, chiếm 64.0% thị phần số lượng và 65.4% thị phần doanh thu (770.1 tr), đứng trên Xiaomi (16.3%) và Samsung (14.0%).\n• Kết quả 2 model chủ lực: Reno16 đạt 20 máy bán ra với doanh thu 312.7 triệu đồng, trong khi A7 Pro đạt 23 máy với doanh thu 310.4 triệu đồng.\n• Gợi ý hành động: Tập trung đẩy mạnh các chương trình trưng bày và tư vấn trực tiếp tại điểm bán cho hai dòng chủ lực Reno16 và A7 Pro nhằm củng cố và nới rộng khoảng cách thị phần trong phân khúc 10–20 triệu.",
   "sheetSynced": true,
   "sheetUrl": "https://docs.google.com/spreadsheets/d/10XKDigsaA6tQavaau-aQeFiHv4trN0gKxPfhr5aH8a4/edit"
 }
