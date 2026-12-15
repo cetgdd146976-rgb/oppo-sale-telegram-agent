@@ -1,8 +1,8 @@
 {
   "agent": "Agent TikTok",
   "configured": true,
-  "updatedAt": "06:47 15/12/2026",
-  "updatedAtIso": "2026-12-14T23:47:28.669Z",
+  "updatedAt": "07:49 15/12/2026",
+  "updatedAtIso": "2026-12-15T00:49:42.278Z",
   "weekNum": 3,
   "fromDate": "2026-12-14",
   "toDate": "2026-12-20",
@@ -17,7 +17,7 @@
     "totalMonthVideos": 63,
     "totalMissingVideos": 42
   },
-  "aiAnalysis": "• **Tiến độ tuần hiện tại (14/12 - 20/12/2026):** Toàn đội ngũ đã đăng tổng cộng 18 clip #oppodongthap, hiện mới có 1 nhân sự hoàn thành Target tuần (Trương Thị Như Quỳnh với 5 clip).\n• **Ghi nhận tích cực:** Trương Thị Như Quỳnh dẫn đầu tuần này với 5 clip; tính lũy kế trong tháng, các bạn có tổng số clip cao là Nguyễn Thị Trường An (10 clip), Võ Hoàng Phương Linh (9 clip), Nguyễn Văn Vũ Luân (9 clip) và Nguyễn Thị Ngọc Khánh (8 clip).\n• **Cần nhắc nhở gấp:** Các nhân sự chưa có clip nào hoặc chưa ghi nhận bài đăng #oppodongthap trong tuần này gồm Đoàn Vũ Linh, Đặng Thị Diễm Trang, Trịnh Thị Quỳnh Như và La Thị Thùy Trang (tuần này 0 clip), cần đẩy nhanh tiến độ đăng bài ngay.",
+  "aiAnalysis": "• Tiến độ Tuần 3 (14/12/2026 → 20/12/2026): Toàn đội đã đăng tổng cộng 18 clip #oppodongthap, hiện mới có 1 nhân viên hoàn thành Target (Trương Thị Như Quỳnh đạt 5/5 clip).\n• Các nhân viên hoạt động tích cực nhất tuần này: Trương Thị Như Quỳnh (5 clip), Võ Hoàng Phương Linh (4 clip), Nguyễn Văn Vũ Luân (3 clip) và Nguyễn Thị Ngọc Khánh (2 clip).\n• Các nhân viên chưa có clip #oppodongthap nào trong tuần cần lưu ý và đẩy mạnh đăng bài ngay: Đoàn Vũ Linh, Đặng Thị Diễm Trang, La Thị Thùy Trang và Trịnh Thị Quỳnh Như.\n• Các nhân viên đang duy trì tiến độ cần tiếp tục tăng tốc để đạt target 5 clip/tuần gồm: Nguyễn Thị Trường An, Phạm Thị Như Ý, Đặng Như Ý, Nguyễn Việt Thái (mỗi bạn 1 clip).",
   "results": [
     {
       "rowNumber": 2,
