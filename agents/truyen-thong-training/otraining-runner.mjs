@@ -5,12 +5,12 @@ import { escapeHtml, sendTelegramMessage } from '../../lib/telegram.mjs';
 
 const BASE_URL = 'https://www.otraining.io.vn';
 
-async function fetchJson(url, cookie = '') {
+async function fetchJson(url, authHeaders = {}) {
   const headers = {
     'User-Agent': 'Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36',
     Accept: 'application/json',
+    ...authHeaders,
   };
-  if (cookie) headers.Cookie = cookie;
   const res = await fetch(url, { headers });
   const text = await res.text();
   let json = null;
@@ -206,8 +206,12 @@ async function fetchTrainingSection({ trainingCampaignId, trainingCatalog, auth,
 
   const user = auth.user || {};
   const userArea = area || user.area || 'DONG THAP';
-  const userType = user.user_type || user.role || 'Sale';
+  const userType = user.type || user.user_type || user.role || 'Sale';
   const userId = user.id || user.userId || 7307;
+  const authHeaders = {
+    'x-user-info': encodeURIComponent(JSON.stringify(user)),
+  };
+  if (auth.cookie) authHeaders.Cookie = auth.cookie;
 
   let selected =
     trainingCatalog.find((c) => String(c.id) === String(trainingCampaignId)) ||
@@ -236,7 +240,7 @@ async function fetchTrainingSection({ trainingCampaignId, trainingCatalog, auth,
   while (cPage <= cTotalPages && cPage <= 10) {
     const r = await fetchJson(
       `${BASE_URL}/api/internal/coaching/list?${commonQs.toString()}&page=${cPage}&limit=100&statusFilter=all&aiPassFilter=all`,
-      auth.cookie
+      authHeaders
     );
     const rows = r.json?.data || r.json?.employees || r.json?.list || [];
     if (!r.ok || !Array.isArray(rows) || rows.length === 0) break;
@@ -253,8 +257,8 @@ async function fetchTrainingSection({ trainingCampaignId, trainingCatalog, auth,
     const onQs = new URLSearchParams(commonQs);
     onQs.set('lessonId', String(firstInternalLesson.id));
     const [oSum, oDet] = await Promise.all([
-      fetchJson(`${BASE_URL}/api/internal/training-online/summary?${onQs.toString()}`, auth.cookie),
-      fetchJson(`${BASE_URL}/api/internal/training-online/details?${onQs.toString()}&page=1&limit=200`, auth.cookie),
+      fetchJson(`${BASE_URL}/api/internal/training-online/summary?${onQs.toString()}`, authHeaders),
+      fetchJson(`${BASE_URL}/api/internal/training-online/details?${onQs.toString()}&page=1&limit=200`, authHeaders),
     ]);
     internalOnlineSummary = oSum.json || null;
     const oRows = oDet.json?.data || oDet.json?.details || oDet.json?.results || [];
@@ -272,8 +276,8 @@ async function fetchTrainingSection({ trainingCampaignId, trainingCatalog, auth,
 
   // 3. Lay tong quat Noi bo + Doi tac Online
   const [tongQuatRes, partnerTongQuatRes] = await Promise.all([
-    fetchJson(`${BASE_URL}/api/internal/tongquat-summary?${commonQs.toString()}`, auth.cookie),
-    fetchJson(`${BASE_URL}/api/doitac/tongquat-summary?campaignId=${cId}&userArea=${encodeURIComponent(userArea)}&userType=${encodeURIComponent(userType)}`, auth.cookie),
+    fetchJson(`${BASE_URL}/api/internal/tongquat-summary?${commonQs.toString()}`, authHeaders),
+    fetchJson(`${BASE_URL}/api/doitac/tongquat-summary?campaignId=${cId}&userArea=${encodeURIComponent(userArea)}&userType=${encodeURIComponent(userType)}`, authHeaders),
   ]);
 
   let partnerOnlineSummary = null;
@@ -287,8 +291,8 @@ async function fetchTrainingSection({ trainingCampaignId, trainingCatalog, auth,
       userType,
     });
     const [pSum, pDet] = await Promise.all([
-      fetchJson(`${BASE_URL}/api/partner/training-online/summary?${pQs.toString()}`, auth.cookie),
-      fetchJson(`${BASE_URL}/api/partner/training-online/details?${pQs.toString()}&page=1&limit=200`, auth.cookie),
+      fetchJson(`${BASE_URL}/api/partner/training-online/summary?${pQs.toString()}`, authHeaders),
+      fetchJson(`${BASE_URL}/api/partner/training-online/details?${pQs.toString()}&page=1&limit=200`, authHeaders),
     ]);
     partnerOnlineSummary = pSum.json || null;
     const pRows = pDet.json?.data || pDet.json?.details || pDet.json?.results || [];
