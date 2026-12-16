@@ -1,6 +1,6 @@
 {
   "yearMonth": "2026-12",
-  "updatedAt": "2026-12-15T14:03:40.365Z",
+  "updatedAt": "2026-12-16T01:00:58.768Z",
   "savedDates": [
     "2026-12-01",
     "2026-12-02",
@@ -4620,6 +4620,48 @@
       }
     ],
     "2026-12-15": [
+      {
+        "date": "2026-12-15",
+        "shop": "TGDĐ - 7303 - ĐMS_DTH_HNG - Thường Thới Tiền",
+        "channelGroup": "TGDDFF",
+        "reporter": "NV: NGUYỄN THỊ NGỌC KHÁNH",
+        "brand": "OPPO",
+        "model": "A6C 4-64",
+        "qty": 1,
+        "revenueText": "5.7 tr",
+        "revenueTr": 5.7,
+        "unitPriceTr": 5.7,
+        "isIot": false,
+        "isNoSell": false
+      },
+      {
+        "date": "2026-12-15",
+        "shop": "TGDĐ - 7303 - ĐMS_DTH_HNG - Thường Thới Tiền",
+        "channelGroup": "TGDDFF",
+        "reporter": "NV: NGUYỄN THỊ NGỌC KHÁNH",
+        "brand": "OPPO",
+        "model": "A7PRO 8-128",
+        "qty": 1,
+        "revenueText": "13.5 tr",
+        "revenueTr": 13.5,
+        "unitPriceTr": 13.5,
+        "isIot": false,
+        "isNoSell": false
+      },
+      {
+        "date": "2026-12-15",
+        "shop": "TGDĐ - 1073 - TGD_DTH_THO - 50 Nguyễn Huệ",
+        "channelGroup": "TGDDFocus",
+        "reporter": "NV: ĐẶNG NHƯ Ý",
+        "brand": "Samsung",
+        "model": "A17",
+        "qty": 1,
+        "revenueText": "5.2 tr",
+        "revenueTr": 5.2,
+        "unitPriceTr": 5.2,
+        "isIot": false,
+        "isNoSell": false
+      },
       {
         "date": "2026-12-15",
         "shop": "TGDĐ - 1073 - TGD_DTH_THO - 50 Nguyễn Huệ",
