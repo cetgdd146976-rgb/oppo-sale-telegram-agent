@@ -1,8 +1,8 @@
 {
   "agent": "Agent Đánh Giá Siêu Thị",
   "mode": "evening",
-  "updatedAt": "08:56 16/12/2026",
-  "updatedAtIso": "2026-12-16T01:56:46.494Z",
+  "updatedAt": "21:16 16/12/2026",
+  "updatedAtIso": "2026-12-16T14:16:16.700Z",
   "startDate": "2026-12-01",
   "endDate": "2026-12-16",
   "periodLabel": "01/12/2026 → 16/12/2026",
@@ -192,12 +192,12 @@
       "pgNames": [
         "NGUYỄN VĂN VŨ LUÂN"
       ],
-      "oppoQty": 7,
-      "oppoRevTr": 79.1,
+      "oppoQty": 8,
+      "oppoRevTr": 86.2,
       "iotQty": 2,
       "iotRevTr": 19.9,
-      "totalPhoneQty": 20,
-      "totalPhoneRevTr": 174.1,
+      "totalPhoneQty": 21,
+      "totalPhoneRevTr": 181.2,
       "a7ProQty": 4,
       "reno16Qty": 0,
       "oppo1020Qty": 5,
@@ -212,8 +212,8 @@
         "vivo": 5,
         "Xiaomi": 1
       },
-      "shareQty": 35,
-      "shareRev": 45.4,
+      "shareQty": 38.1,
+      "shareRev": 47.6,
       "topCompetitor": {
         "brand": "Realme",
         "rev": 50.5,
@@ -221,10 +221,53 @@
       },
       "vivoQty": 5,
       "vivoRevTr": 33.5,
-      "diffVivoQty": 2,
-      "diffVivoRev": 45.6,
+      "diffVivoQty": 3,
+      "diffVivoRev": 52.7,
       "vsVivoStatus": "✅ Cao hơn vivo",
       "grade": "🟢 Tốt"
+    },
+    {
+      "shopName": "TGDĐ - 2315 - ĐMM_DTH_TNO - An Long",
+      "channelGroup": "TGDDFF",
+      "pgCount": 1,
+      "pgNames": [
+        "HỒ THỊ NHƯ QUỲNH"
+      ],
+      "oppoQty": 8,
+      "oppoRevTr": 85.39999999999999,
+      "iotQty": 2,
+      "iotRevTr": 23,
+      "totalPhoneQty": 41,
+      "totalPhoneRevTr": 329.8999999999999,
+      "a7ProQty": 1,
+      "reno16Qty": 2,
+      "oppo1020Qty": 3,
+      "total1020Qty": 6,
+      "competitorRev": {
+        "vivo": 50.699999999999996,
+        "Xiaomi": 70.1,
+        "Samsung": 64.30000000000001,
+        "Realme": 59.39999999999999
+      },
+      "competitorQty": {
+        "vivo": 7,
+        "Xiaomi": 8,
+        "Samsung": 10,
+        "Realme": 8
+      },
+      "shareQty": 19.5,
+      "shareRev": 25.9,
+      "topCompetitor": {
+        "brand": "Xiaomi",
+        "rev": 70.1,
+        "qty": 8
+      },
+      "vivoQty": 7,
+      "vivoRevTr": 50.7,
+      "diffVivoQty": 1,
+      "diffVivoRev": 34.7,
+      "vsVivoStatus": "✅ Cao hơn vivo",
+      "grade": "🟡 Cần đẩy"
     },
     {
       "shopName": "TGDĐ - 7303 - ĐMS_DTH_HNG - Thường Thới Tiền",
@@ -321,34 +364,34 @@
       "oppoRevTr": 69.1,
       "iotQty": 1,
       "iotRevTr": 3.9,
-      "totalPhoneQty": 21,
-      "totalPhoneRevTr": 150.6,
+      "totalPhoneQty": 23,
+      "totalPhoneRevTr": 163.9,
       "a7ProQty": 0,
       "reno16Qty": 2,
       "oppo1020Qty": 2,
       "total1020Qty": 3,
       "competitorRev": {
+        "Xiaomi": 32.7,
+        "Samsung": 30.900000000000002,
         "Honor": 3.9,
-        "Xiaomi": 28.2,
-        "Samsung": 22.099999999999998,
         "Tecno": 3.7,
         "vivo": 12,
         "Realme": 11.6
       },
       "competitorQty": {
+        "Xiaomi": 5,
+        "Samsung": 5,
         "Honor": 1,
-        "Xiaomi": 4,
-        "Samsung": 4,
         "Tecno": 1,
         "vivo": 2,
         "Realme": 2
       },
-      "shareQty": 33.3,
-      "shareRev": 45.9,
+      "shareQty": 30.4,
+      "shareRev": 42.2,
       "topCompetitor": {
         "brand": "Xiaomi",
-        "rev": 28.2,
-        "qty": 4
+        "rev": 32.7,
+        "qty": 5
       },
       "vivoQty": 2,
       "vivoRevTr": 12,
@@ -385,49 +428,6 @@
       "diffVivoRev": 63,
       "vsVivoStatus": "✅ Cao hơn vivo",
       "grade": "🟢 Tốt"
-    },
-    {
-      "shopName": "TGDĐ - 2315 - ĐMM_DTH_TNO - An Long",
-      "channelGroup": "TGDDFF",
-      "pgCount": 1,
-      "pgNames": [
-        "HỒ THỊ NHƯ QUỲNH"
-      ],
-      "oppoQty": 5,
-      "oppoRevTr": 59.8,
-      "iotQty": 2,
-      "iotRevTr": 23,
-      "totalPhoneQty": 27,
-      "totalPhoneRevTr": 214.50000000000003,
-      "a7ProQty": 1,
-      "reno16Qty": 2,
-      "oppo1020Qty": 3,
-      "total1020Qty": 6,
-      "competitorRev": {
-        "Realme": 53.4,
-        "Samsung": 31.1,
-        "vivo": 45.699999999999996,
-        "Xiaomi": 24.5
-      },
-      "competitorQty": {
-        "Realme": 7,
-        "Samsung": 5,
-        "vivo": 6,
-        "Xiaomi": 4
-      },
-      "shareQty": 18.5,
-      "shareRev": 27.9,
-      "topCompetitor": {
-        "brand": "Realme",
-        "rev": 53.4,
-        "qty": 7
-      },
-      "vivoQty": 6,
-      "vivoRevTr": 45.7,
-      "diffVivoQty": -1,
-      "diffVivoRev": 14.1,
-      "vsVivoStatus": "✅ Cao hơn vivo",
-      "grade": "🟡 Cần đẩy"
     },
     {
       "shopName": "TGDĐ - 9297 - ĐMS_DTH_THO - Tân Hộ Cơ",
@@ -740,5 +740,5 @@
       "grade": "🔴 Báo động"
     }
   ],
-  "coaching": "• Khen ngợi TGDĐ Hùng Vương (Hồng Ngự) (36 máy, 415.5 tr) và TGDĐ An Thạnh (16 máy, 179.5 tr) dẫn đầu hệ thống, duy trì thị phần doanh thu xuất sắc lần lượt 40% và 47%.\n• Điểm mặt TGDĐ Phú Thành A (chỉ bán 1 máy/18.6 tr, thấp hơn vivo 4 máy/31.2 tr) và TGDĐ Tân Phước (0 máy/0 tr, thấp hơn vivo 1 máy/8 tr) cần chấn chỉnh ngay.\n• Nhắc nhở PG tại các shop doanh số thấp đẩy mạnh tư vấn dòng A7 Pro và Reno 16 để cải thiện giá trị giỏ hàng và doanh thu phân khúc cận cao cấp.\n• Yêu cầu rà soát sát sao hoạt động trưng bày và kỹ năng bám đuổi khách hàng của PG tại các điểm bán đang bị đối thủ Android (vivo, Xiaomi, Realme) vượt mặt."
+  "coaching": "• Khen ngợi TGDĐ Hùng Vương (Hồng Ngự) dẫn đầu toàn tuyến với 36 máy, doanh thu 415.5 triệu, vượt trội mọi đối thủ Android (Xiaomi 225 tr) và TGDĐ An Thạnh đạt 16 máy, doanh thu 179.5 triệu.\n• Điểm mặt các shop có PG đang thấp hơn vivo: TGDĐ Phú Thành A thua vivo (OPPO 1 máy/18.6 tr vs vivo 4 máy/31.2 tr) và TGDĐ Tân Phước cảnh báo đỏ 0 máy, thua vivo (1 máy/8 tr).\n• Nhắc nhở nghiêm túc PG tại các shop doanh số thấp (như Phú Thành A, An Phong, Phú Thuận B, Tân Phước) đẩy mạnh tư vấn dòng A7 Pro và Reno 16 vì số lượng bán ra hiện tại rất hạn chế hoặc bằng không.\n• Yêu cầu giám sát sát sao các shop dán nhãn \"Cần đẩy\" và \"Báo động\", tập trung giành lại thị phần Android từ tay Xiaomi và vivo tại các điểm bán trọng điểm."
 }
