@@ -1,11 +1,11 @@
 {
   "agent": "Agent Đánh Giá Siêu Thị",
-  "mode": "morning",
-  "updatedAt": "08:02 16/12/2026",
-  "updatedAtIso": "2026-12-16T01:02:49.916Z",
+  "mode": "evening",
+  "updatedAt": "08:56 16/12/2026",
+  "updatedAtIso": "2026-12-16T01:56:46.494Z",
   "startDate": "2026-12-01",
-  "endDate": "2026-12-15",
-  "periodLabel": "01/12/2026 → 15/12/2026",
+  "endDate": "2026-12-16",
+  "periodLabel": "01/12/2026 → 16/12/2026",
   "shops": [
     {
       "shopName": "TGDĐ - 677 - TGD_DTH_HNG - Hùng Vương (Hồng Ngự)",
@@ -66,35 +66,35 @@
       "oppoRevTr": 179.5,
       "iotQty": 1,
       "iotRevTr": 9.2,
-      "totalPhoneQty": 35,
-      "totalPhoneRevTr": 362.1000000000001,
+      "totalPhoneQty": 37,
+      "totalPhoneRevTr": 381.60000000000014,
       "a7ProQty": 2,
       "reno16Qty": 4,
       "oppo1020Qty": 11,
-      "total1020Qty": 15,
+      "total1020Qty": 16,
       "competitorRev": {
+        "Realme": 29.6,
+        "vivo": 81.5,
         "Samsung": 79.6,
-        "vivo": 66.5,
-        "Xiaomi": 11.4,
-        "Realme": 25.1
+        "Xiaomi": 11.4
       },
       "competitorQty": {
+        "Realme": 5,
+        "vivo": 8,
         "Samsung": 6,
-        "vivo": 7,
-        "Xiaomi": 2,
-        "Realme": 4
+        "Xiaomi": 2
       },
-      "shareQty": 45.7,
-      "shareRev": 49.6,
+      "shareQty": 43.2,
+      "shareRev": 47,
       "topCompetitor": {
-        "brand": "Samsung",
-        "rev": 79.6,
-        "qty": 6
+        "brand": "vivo",
+        "rev": 81.5,
+        "qty": 8
       },
-      "vivoQty": 7,
-      "vivoRevTr": 66.5,
-      "diffVivoQty": 9,
-      "diffVivoRev": 113,
+      "vivoQty": 8,
+      "vivoRevTr": 81.5,
+      "diffVivoQty": 8,
+      "diffVivoRev": 98,
       "vsVivoStatus": "✅ Cao hơn vivo",
       "grade": "🟢 Tốt"
     },
@@ -358,61 +358,18 @@
       "grade": "🟢 Tốt"
     },
     {
-      "shopName": "TGDĐ - 2315 - ĐMM_DTH_TNO - An Long",
-      "channelGroup": "TGDDFF",
-      "pgCount": 1,
-      "pgNames": [
-        "HỒ THỊ NHƯ QUỲNH"
-      ],
-      "oppoQty": 5,
-      "oppoRevTr": 61.7,
-      "iotQty": 0,
-      "iotRevTr": 0,
-      "totalPhoneQty": 17,
-      "totalPhoneRevTr": 139.3,
-      "a7ProQty": 1,
-      "reno16Qty": 2,
-      "oppo1020Qty": 3,
-      "total1020Qty": 4,
-      "competitorRev": {
-        "Samsung": 16.700000000000003,
-        "Realme": 27.700000000000003,
-        "Xiaomi": 7.5,
-        "vivo": 25.700000000000003
-      },
-      "competitorQty": {
-        "Samsung": 3,
-        "Realme": 4,
-        "Xiaomi": 2,
-        "vivo": 3
-      },
-      "shareQty": 29.4,
-      "shareRev": 44.3,
-      "topCompetitor": {
-        "brand": "Realme",
-        "rev": 27.700000000000003,
-        "qty": 4
-      },
-      "vivoQty": 3,
-      "vivoRevTr": 25.7,
-      "diffVivoQty": 2,
-      "diffVivoRev": 36,
-      "vsVivoStatus": "✅ Cao hơn vivo",
-      "grade": "🟢 Tốt"
-    },
-    {
       "shopName": "Viettel - DTP20, X, 02 Hùng Vương, Hồng Ngự",
       "channelGroup": "VTSNormal",
       "pgCount": 1,
       "pgNames": [
         "VÕ HOÀNG PHƯƠNG LINH"
       ],
-      "oppoQty": 7,
-      "oppoRevTr": 56.5,
+      "oppoQty": 8,
+      "oppoRevTr": 63,
       "iotQty": 0,
       "iotRevTr": 0,
-      "totalPhoneQty": 7,
-      "totalPhoneRevTr": 56.5,
+      "totalPhoneQty": 8,
+      "totalPhoneRevTr": 63,
       "a7ProQty": 0,
       "reno16Qty": 1,
       "oppo1020Qty": 1,
@@ -424,10 +381,53 @@
       "topCompetitor": null,
       "vivoQty": 0,
       "vivoRevTr": 0,
-      "diffVivoQty": 7,
-      "diffVivoRev": 56.5,
+      "diffVivoQty": 8,
+      "diffVivoRev": 63,
       "vsVivoStatus": "✅ Cao hơn vivo",
       "grade": "🟢 Tốt"
+    },
+    {
+      "shopName": "TGDĐ - 2315 - ĐMM_DTH_TNO - An Long",
+      "channelGroup": "TGDDFF",
+      "pgCount": 1,
+      "pgNames": [
+        "HỒ THỊ NHƯ QUỲNH"
+      ],
+      "oppoQty": 5,
+      "oppoRevTr": 59.8,
+      "iotQty": 2,
+      "iotRevTr": 23,
+      "totalPhoneQty": 27,
+      "totalPhoneRevTr": 214.50000000000003,
+      "a7ProQty": 1,
+      "reno16Qty": 2,
+      "oppo1020Qty": 3,
+      "total1020Qty": 6,
+      "competitorRev": {
+        "Realme": 53.4,
+        "Samsung": 31.1,
+        "vivo": 45.699999999999996,
+        "Xiaomi": 24.5
+      },
+      "competitorQty": {
+        "Realme": 7,
+        "Samsung": 5,
+        "vivo": 6,
+        "Xiaomi": 4
+      },
+      "shareQty": 18.5,
+      "shareRev": 27.9,
+      "topCompetitor": {
+        "brand": "Realme",
+        "rev": 53.4,
+        "qty": 7
+      },
+      "vivoQty": 6,
+      "vivoRevTr": 45.7,
+      "diffVivoQty": -1,
+      "diffVivoRev": 14.1,
+      "vsVivoStatus": "✅ Cao hơn vivo",
+      "grade": "🟡 Cần đẩy"
     },
     {
       "shopName": "TGDĐ - 9297 - ĐMS_DTH_THO - Tân Hộ Cơ",
@@ -740,5 +740,5 @@
       "grade": "🔴 Báo động"
     }
   ],
-  "coaching": "• Biểu dương siêu thị TGDĐ 677 Hùng Vương (Hồng Ngự) (36 máy, 415.5 triệu) và TGDĐ 1311 An Thạnh (16 máy, 179.5 triệu) dẫn đầu toàn tuyến về doanh số lẫn sản lượng.\n• Điểm mặt các shop PG đang để vivo vượt mặt hoặc chững lại: TGDĐ 7597 Phú Thành A (thấp hơn vivo 4 máy / 31.2 triệu) và TGDĐ 12064 Tân Phước (0 máy, thua vivo 1 máy / 8 triệu).\n• Yêu cầu PG tại các shop yếu, doanh số thấp tập trung đẩy mạnh tư vấn ngay bộ đôi A7 Pro và Reno 16 để kích cầu và nâng cao thị phần Android.\n• Quản lý và PG bám sát đối thủ cạnh tranh trực tiếp tại điểm bán (Xiaomi, Samsung, vivo), tận dụng triệt để các chương trình trưng bày để tối ưu hóa lượng khách chốt đơn."
+  "coaching": "• Khen ngợi TGDĐ Hùng Vương (Hồng Ngự) (36 máy, 415.5 tr) và TGDĐ An Thạnh (16 máy, 179.5 tr) dẫn đầu hệ thống, duy trì thị phần doanh thu xuất sắc lần lượt 40% và 47%.\n• Điểm mặt TGDĐ Phú Thành A (chỉ bán 1 máy/18.6 tr, thấp hơn vivo 4 máy/31.2 tr) và TGDĐ Tân Phước (0 máy/0 tr, thấp hơn vivo 1 máy/8 tr) cần chấn chỉnh ngay.\n• Nhắc nhở PG tại các shop doanh số thấp đẩy mạnh tư vấn dòng A7 Pro và Reno 16 để cải thiện giá trị giỏ hàng và doanh thu phân khúc cận cao cấp.\n• Yêu cầu rà soát sát sao hoạt động trưng bày và kỹ năng bám đuổi khách hàng của PG tại các điểm bán đang bị đối thủ Android (vivo, Xiaomi, Realme) vượt mặt."
 }
