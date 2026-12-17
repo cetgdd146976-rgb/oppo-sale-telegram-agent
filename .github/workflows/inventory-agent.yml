@@ -39,7 +39,7 @@ jobs:
           ERP_COOKIE: ${{ secrets.ERP_COOKIE }}
           ERP_STORAGE_STATE_B64: ${{ secrets.ERP_STORAGE_STATE_B64 }}
           GOOGLE_SHEET_URL: ${{ vars.GOOGLE_SHEET_URL || 'https://docs.google.com/spreadsheets/d/15uI4WSki80SyUzbcO3ozGJBYL98lEh-NAe3_RkK6uVM/edit' }}
-          GOOGLE_SHEET_WEBHOOK_URL: ${{ secrets.GOOGLE_SHEET_WEBHOOK_URL }}
+          GOOGLE_SHEET_WEBHOOK_URL: ${{ vars.GOOGLE_SHEET_WEBHOOK_URL || secrets.GOOGLE_SHEET_WEBHOOK_URL }}
           GOOGLE_SHEET_WEBHOOK_SECRET: ${{ secrets.GOOGLE_SHEET_WEBHOOK_SECRET }}
           TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
           TELEGRAM_ALLOWED_CHAT_ID: ${{ secrets.TELEGRAM_ALLOWED_CHAT_ID }}
