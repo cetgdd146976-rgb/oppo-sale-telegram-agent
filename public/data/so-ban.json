@@ -1,10 +1,10 @@
 {
   "agent": "Agent Số Bán",
-  "mode": "evening",
+  "mode": "morning",
   "targetDate": "2026-12-16",
   "targetDateVN": "16/12/2026",
-  "updatedAt": "21:38 16/12/2026",
-  "updatedAtIso": "2026-12-16T14:38:54.974Z",
+  "updatedAt": "08:00 17/12/2026",
+  "updatedAtIso": "2026-12-17T01:00:09.241Z",
   "ketQua": {
     "dateDisplayed": "2026-12-16",
     "kpiCards": [
@@ -131,10 +131,6 @@
     "progressText": "",
     "unreportedPGs": [
       {
-        "name": "NGUYỄN THỊ NGỌC KHÁNH",
-        "shop": "TGDĐ - 7303 - ĐMS_DTH_HNG - Thường Thới Tiền"
-      },
-      {
         "name": "TRỊNH THỊ QUỲNH NHƯ",
         "shop": "Điện máy Chợ Lớn_KA Hồng Ngự"
       }
@@ -153,7 +149,6 @@
     ],
     "reportedShopsCount": 6,
     "unreportedShopsFromDropdown": [
-      "○ [CHƯA BÁO] [TGDD · FF] TGDĐ - 7303 - ĐMS_DTH_HNG - Thường Thới Tiền — 1 PGs (NGUYỄN THỊ NGỌC KHÁNH)",
       "○ [CHƯA BÁO] [ĐMCL · Normal] Điện máy Chợ Lớn_KA Hồng Ngự — 1 PGs (TRỊNH THỊ QUỲNH NHƯ)",
       "○ [CHƯA BÁO] [TGDD · FF] TGDĐ - 10312 - ĐMS_DTH_HNG - LKB — Shop không PGs (Sale trực tiếp báo)",
       "○ [CHƯA BÁO] [TGDD · FF] TGDĐ - 12776 - ĐMS_DTH_HNG - Thường Phước 1 — Shop không PGs (Sale trực tiếp báo)",
@@ -183,5 +178,5 @@
       }
     }
   },
-  "aiAnalysis": "• Doanh thu OPPO ngày 16/12/2026 đạt 176.810.000 đ với 19 máy bán ra, chiếm thị phần lớn 48.0% trên tổng toàn thị trường (368.2 tr).\n• OPPO hiện đang dẫn đầu thị trường về cả doanh thu lẫn số lượng bán (S.O: 19 máy), vượt trội hơn các đối thủ như Apple (84 tr), Xiaomi (51.5 tr) hay Samsung (24.3 tr).\n• Mảng IOT của OPPO hôm nay chưa phát sinh doanh thu (0 đ / 0 sản phẩm), cần tập trung đẩy mạnh tư vấn kèm IOT vào ngày mai để tối ưu hóa giá trị giỏ hàng."
+  "aiAnalysis": "• Vị thế OPPO: Dẫn đầu thị trường về doanh thu (176.8 tr, chiếm 48% share tổng 368.2 tr) và số lượng bán (19 S.O / 34 S.O toàn thị trường).\n• So sánh đối thủ: Apple đứng thứ hai về doanh thu với 84 tr (2 S.O), Xiaomi mạnh về số lượng với 6 S.O (doanh thu 51.5 tr), các hãng khác như Samsung (24.3 tr), Realme (26.6 tr) bám phía sau.\n• Điểm hạn chế cần lưu ý: Mảng IOT (X2/X4) doanh thu và số lượng bán đang bằng 0, cần tìm giải pháp thúc đẩy ngay.\n• Hành động ưu tiên 1: Đốc thúc PG Trịnh Thị Quỳnh Như tại Điện máy Chợ Lớn_KA Hồng Ngự và các điểm bán không có PG (TGDĐ LKB, Thường Phước 1, FPT 72 Hùng Vương, An Phong, Tân Phước, Thông Bình, Phú Thuận B, Giồng Găng, Phú Thành A, Tân Hộ Cơ) hoàn thành báo số gấp.\n• Hành động ưu tiên 2: Tập trung đẩy mạnh các dòng máy chủ lực đang có tín hiệu tốt như A7 Pro (đã bán 3 máy, doanh thu 40.5 tr) để gia tăng thêm sản lượng."
 }
