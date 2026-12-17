@@ -3,15 +3,15 @@
   "mode": "evening",
   "targetDate": "2026-12-17",
   "targetDateVN": "17/12/2026",
-  "updatedAt": "21:16 17/12/2026",
-  "updatedAtIso": "2026-12-17T14:16:34.152Z",
+  "updatedAt": "21:48 17/12/2026",
+  "updatedAtIso": "2026-12-17T14:48:24.891Z",
   "ketQua": {
     "dateDisplayed": "2026-12-17",
     "kpiCards": [
       "DT (PHONE + IOT) 67.380.000 đ Tổng S.O: 9 (ĐT: 8 · IOT: 1)",
       "DT PHONE 63.820.000 đ Số bán S.O: 8 máy",
       "DT IOT (X2/X4) 3.560.000 đ Số bán IOT: 1 sản phẩm",
-      "TIẾN ĐỘ TARGET 6738000000.0% 67.4 tr / 1 đ SHARE OPPO 44.6% 63.8 tr / 143 tr"
+      "TIẾN ĐỘ TARGET 6738000000.0% 67.4 tr / 1 đ SHARE OPPO 16.1% 63.8 tr / 397.4 tr"
     ],
     "headers": [
       "Shop / Nhân Sự",
@@ -36,7 +36,7 @@
         "revenueText": "63.8 tr",
         "soText": "S.O: 8",
         "soCount": 8,
-        "isOppoLower": false
+        "isOppoLower": true
       },
       {
         "brand": "IOT (X2/X4)",
@@ -54,37 +54,37 @@
       },
       {
         "brand": "Samsung",
-        "revenueText": "45.2 tr",
-        "soText": "S.O: 2",
-        "soCount": 2,
+        "revenueText": "73.2 tr",
+        "soText": "S.O: 5",
+        "soCount": 5,
         "isOppoLower": false
       },
       {
         "brand": "Apple",
-        "revenueText": "34 tr",
+        "revenueText": "221.4 tr",
+        "soText": "S.O: 5",
+        "soCount": 5,
+        "isOppoLower": false
+      },
+      {
+        "brand": "Xiaomi",
+        "revenueText": "25.2 tr",
+        "soText": "S.O: 3",
+        "soCount": 3,
+        "isOppoLower": false
+      },
+      {
+        "brand": "vivo",
+        "revenueText": "5 tr",
         "soText": "S.O: 1",
         "soCount": 1,
         "isOppoLower": false
       },
       {
-        "brand": "Xiaomi",
-        "revenueText": "0 đ",
-        "soText": "S.O: 0",
-        "soCount": 0,
-        "isOppoLower": false
-      },
-      {
-        "brand": "vivo",
-        "revenueText": "0 đ",
-        "soText": "S.O: 0",
-        "soCount": 0,
-        "isOppoLower": false
-      },
-      {
         "brand": "Realme",
-        "revenueText": "0 đ",
-        "soText": "S.O: 0",
-        "soCount": 0,
+        "revenueText": "8.8 tr",
+        "soText": "S.O: 1",
+        "soCount": 1,
         "isOppoLower": false
       },
       {
@@ -117,9 +117,9 @@
       },
       {
         "brand": "TỔNG HÃNG",
-        "revenueText": "143 tr",
-        "soText": "S.O: 11",
-        "soCount": 11,
+        "revenueText": "397.4 tr",
+        "soText": "S.O: 23",
+        "soCount": 23,
         "isOppoLower": false
       }
     ],
@@ -181,5 +181,5 @@
       }
     }
   },
-  "aiAnalysis": "• Doanh thu OPPO ngày 17/12/2026 đạt 63.8 tr với số bán (S.O) 8 máy điện thoại và 1 sản phẩm IOT (tổng DT PHONE + IOT là 67.38 tr, S.O: 9).\n• OPPO đang chiếm Share lớn với 44.6% (63.8 tr / 143 tr tổng toàn thị trường các hãng).\n• Cạnh tranh trong ngày: Samsung đạt 45.2 tr (S.O: 2) và Apple đạt 34 tr (S.O: 1).\n• Gợi ý cho ngày mai: Tiếp tục duy trì đà bán tốt ở mảng điện thoại và đẩy mạnh thêm doanh số phụ kiện IOT để gia tăng giá trị giỏ hàng."
+  "aiAnalysis": ""
 }
