@@ -363,9 +363,11 @@
       <div class="top-actions">
         <div class="clock-pill" id="vnClock">🕒 --:--:-- (GMT+7)</div>
         <button class="btn" id="btnInstallPwa" style="display:none;background:#1d4ed8;border-color:transparent;color:#fff">📲 Cài App Android</button>
-        <button class="btn" id="btnReloadData">🔄 Tải lại số mới nhất</button>
+        <button class="btn" onclick="switchExtraPanel('lich-doi-ngu')">📅 Lịch Đội Ngũ</button>
+        <button class="btn" onclick="switchExtraPanel('van-phong')">🍌 Văn Phòng 2D</button>
+        <button class="btn" id="btnReloadData">🔄 Tải lại</button>
         <button class="btn btn-run-all" id="btnRunAll">🚀 CHẠY TOÀN BỘ BÁO CÁO</button>
-        <button class="btn" id="btnGithub">🔑 Kết nối GitHub</button>
+        <button class="btn" id="btnGithub">🔑 GitHub</button>
       </div>
     </header>
 
@@ -375,23 +377,23 @@
         <span id="runBannerTimer">Tự động cập nhật mỗi 8 giây</span>
       </div>
 
-      <nav class="tabs-bar">
-        <button class="tab-btn" data-tab="truong-nhom" style="border-color:rgba(245,158,11,.45)"><span class="dot" id="dot-truong-nhom"></span>👑 Trưởng Nhóm (SALE &amp; TRAINER)</button>
-        <button class="tab-btn active" data-tab="so-ban"><span class="dot" id="dot-so-ban"></span>🟢 1. Số Bán &amp; Chưa Báo Số</button>
-        <button class="tab-btn" data-tab="bao-cao-tong"><span class="dot" id="dot-bao-cao-tong"></span>💎 2. Lũy Kế Tháng &amp; 10–20tr</button>
-        <button class="tab-btn" data-tab="danh-gia-shop"><span class="dot" id="dot-danh-gia-shop"></span>🏪 3. Đánh Giá Shop PG (vs Android &amp; vivo)</button>
-        <button class="tab-btn" data-tab="ton-kho"><span class="dot" id="dot-ton-kho"></span>📦 4. Tồn Kho ERP (20 Shop)</button>
-        <button class="tab-btn" data-tab="tiktok"><span class="dot" id="dot-tiktok"></span>🎵 5. TikTok Nhân Viên</button>
-        <button class="tab-btn" data-tab="truyen-thong-training"><span class="dot" id="dot-truyen-thong-training"></span>🎓 6. Truyền Thông &amp; Training</button>
-        <button class="tab-btn" data-tab="lich-doi-ngu"><span class="dot" id="dot-lich-doi-ngu"></span>📅 7. Lịch Đội Ngũ</button>
-        <button class="tab-btn" data-tab="van-phong">🍌 Văn Phòng Minion AI</button>
+      <nav class="tabs-bar" style="gap:12px">
+        <button class="tab-btn active" id="mainBtn-sale" onclick="switchLeader('sale')" style="flex:1;justify-content:center;padding:13px 18px;font-size:15px;border-color:rgba(245,158,11,.45)">
+          <span class="dot" id="dot-truong-nhom"></span>💼 Trưởng Nhóm SALE (Agent 1 · 2 · 3 · 4)
+        </button>
+        <button class="tab-btn" id="mainBtn-trainer" onclick="switchLeader('trainer')" style="flex:1;justify-content:center;padding:13px 18px;font-size:15px;border-color:rgba(139,92,246,.45)">
+          <span class="dot" id="dot-leader-trainer"></span>🎓 Trưởng Nhóm TRAINER (Agent 5 · 6)
+        </button>
       </nav>
 
-      <!-- TAB TRUONG NHOM -->
-      <section class="section-panel" id="panel-truong-nhom"></section>
+      <div class="filter-pills" id="leaderSubNav" style="margin-bottom:16px"></div>
 
-      <!-- TAB 1: SO BAN -->
-      <section class="section-panel active" id="panel-so-ban"></section>
+      <!-- PANEL TRUONG NHOM SALE & TRAINER -->
+      <section class="section-panel active" id="panel-leader-sale"></section>
+      <section class="section-panel" id="panel-leader-trainer"></section>
+
+      <!-- CAC AGENT THANH VIEN (MO KHI BAM CHI TIET TRONG NHOM) -->
+      <section class="section-panel" id="panel-so-ban"></section>
 
       <!-- TAB 2: BAO CAO TONG -->
       <section class="section-panel" id="panel-bao-cao-tong"></section>
@@ -491,15 +493,67 @@
       updateClock();
       setInterval(updateClock, 1000);
 
-      // Tab switching
-      document.querySelectorAll('.tab-btn').forEach((btn) => {
-        btn.addEventListener('click', () => {
-          document.querySelectorAll('.tab-btn').forEach((b) => b.classList.remove('active'));
-          document.querySelectorAll('.section-panel').forEach((p) => p.classList.remove('active'));
-          btn.classList.add('active');
-          document.getElementById(`panel-${btn.dataset.tab}`).classList.add('active');
-        });
-      });
+      // Dieu huong 2 Truong Nhom chinh (SALE & TRAINER) + xem chi tiet tung Agent con khi can
+      STATE.activeLeader = 'sale';
+      STATE.activePanel = 'leader-sale';
+
+      const LEADER_SUBS = {
+        sale: [
+          { panel: 'leader-sale', label: '📋 Báo Cáo Tổng Hợp SALE' },
+          { panel: 'so-ban', label: '🟢 1. Số Bán' },
+          { panel: 'bao-cao-tong', label: '💎 2. Lũy Kế 10–20tr' },
+          { panel: 'danh-gia-shop', label: '🏪 3. Đánh Giá Shop' },
+          { panel: 'ton-kho', label: '📦 4. Tồn Kho ERP' },
+        ],
+        trainer: [
+          { panel: 'leader-trainer', label: '📋 Báo Cáo Tổng Hợp TRAINER' },
+          { panel: 'tiktok', label: '🎵 5. TikTok Nhân Viên' },
+          { panel: 'truyen-thong-training', label: '🎓 6. Truyền Thông & Training' },
+        ],
+      };
+
+      function updateNavUI() {
+        document.getElementById('mainBtn-sale')?.classList.toggle('active', STATE.activeLeader === 'sale');
+        document.getElementById('mainBtn-trainer')?.classList.toggle('active', STATE.activeLeader === 'trainer');
+
+        document.querySelectorAll('.section-panel').forEach((p) => p.classList.remove('active'));
+        document.getElementById(`panel-${STATE.activePanel}`)?.classList.add('active');
+
+        const subEl = document.getElementById('leaderSubNav');
+        if (!subEl) return;
+        const subs = LEADER_SUBS[STATE.activeLeader] || [];
+        if (!subs.length) {
+          subEl.innerHTML = '';
+          return;
+        }
+        subEl.innerHTML = subs
+          .map(
+            (s) =>
+              `<button class="pill ${STATE.activePanel === s.panel ? 'active' : ''}" onclick="openSubPanel('${s.panel}')">${s.label}</button>`
+          )
+          .join('');
+      }
+
+      window.switchLeader = (groupKey) => {
+        STATE.activeLeader = groupKey;
+        STATE.activePanel = groupKey === 'trainer' ? 'leader-trainer' : 'leader-sale';
+        updateNavUI();
+      };
+
+      window.openSubPanel = (panelKey) => {
+        if (['tiktok', 'truyen-thong-training', 'leader-trainer'].includes(panelKey)) STATE.activeLeader = 'trainer';
+        else if (['so-ban', 'bao-cao-tong', 'danh-gia-shop', 'ton-kho', 'leader-sale'].includes(panelKey)) STATE.activeLeader = 'sale';
+        STATE.activePanel = panelKey;
+        updateNavUI();
+      };
+
+      window.switchExtraPanel = (panelKey) => {
+        STATE.activeLeader = '';
+        STATE.activePanel = panelKey;
+        updateNavUI();
+      };
+
+      updateNavUI();
 
       // Doc JSON truc tiep tu GitHub Contents API (co token -> 0 giay tre) hoac fallback ./data/*.json
       async function loadJsonFile(key) {
@@ -1858,8 +1912,9 @@
       // TAB TRUONG NHOM: SALE (AGENT 1-4) & TRAINER (AGENT 5-6)
       // =======================
       window.openAgentTab = (tabKey) => {
-        const btn = document.querySelector(`.tab-btn[data-tab="${tabKey}"]`);
-        if (btn) btn.click();
+        if (tabKey === 'truong-nhom') window.switchLeader('sale');
+        else if (tabKey === 'lich-doi-ngu' || tabKey === 'van-phong') window.switchExtraPanel(tabKey);
+        else window.openSubPanel(tabKey);
       };
 
       window.runLeaderGroup = (group, runMembers) => {
@@ -1922,43 +1977,39 @@
       }
 
       function renderTruongNhom() {
-        const el = document.getElementById('panel-truong-nhom');
-        if (!el) return;
+        const elSale = document.getElementById('panel-leader-sale');
+        const elTrainer = document.getElementById('panel-leader-trainer');
         const d = STATE.data['truong-nhom'];
-        if (!d || !d.groups) {
-          el.innerHTML = `
-            <div class="sec-header">
-              <div>
-                <h2>👑 Ban Chỉ Huy Trưởng Nhóm AI (SALE &amp; TRAINER)</h2>
-                <div class="meta">Trưởng nhóm SALE (Agent 1, 2, 3, 4) · Trưởng nhóm TRAINER (Agent 5, 6)</div>
-              </div>
-              <div style="display:flex;gap:8px;flex-wrap:wrap">
-                <button class="btn btn-sm btn-run-all" onclick="runLeaderGroup('all', true)">⚡ Giao việc toàn bộ &amp; Tổng hợp</button>
-                <button class="btn btn-sm" onclick="runLeaderGroup('all', false)">🔄 Tổng hợp nhanh</button>
-              </div>
+        const emptyHtml = (title, groupKey) => `
+          <div class="sec-header">
+            <div><h2>${title}</h2></div>
+            <div style="display:flex;gap:8px;flex-wrap:wrap">
+              <button class="btn btn-sm btn-run-all" onclick="runLeaderGroup('${groupKey}', true)">⚡ Giao việc cả nhóm &amp; Tổng hợp</button>
+              <button class="btn btn-sm" onclick="runLeaderGroup('${groupKey}', false)">🔄 Tổng hợp nhanh</button>
             </div>
-            <div class="card empty-state">Đang chuẩn bị dữ liệu Trưởng nhóm... Bấm <b>🔄 Tổng hợp nhanh</b> để gom báo cáo ngay!</div>`;
+          </div>
+          <div class="card empty-state">Đang tải báo cáo tổng hợp... Bấm <b>🔄 Tổng hợp nhanh</b> để gom ngay!</div>`;
+
+        if (!d || !d.groups) {
+          if (elSale) elSale.innerHTML = emptyHtml('💼 Trưởng Nhóm SALE (Agent 1 · 2 · 3 · 4)', 'sale');
+          if (elTrainer) elTrainer.innerHTML = emptyHtml('🎓 Trưởng Nhóm TRAINER (Agent 5 · 6)', 'trainer');
           return;
         }
 
-        const sale = d.groups.sale;
-        const trainer = d.groups.trainer;
-
-        el.innerHTML = `
-          <div class="sec-header">
-            <div>
-              <h2>👑 Ban Chỉ Huy Trưởng Nhóm AI — OPPO Đồng Tháp</h2>
-              <div class="meta">Cập nhật: ${esc(d.updatedAt || '—')} · Quản lý công việc từng nhóm &amp; gom thành 1 bản báo cáo tổng hợp duy nhất (các Agent 1→7 vẫn chạy độc lập bình thường)</div>
-            </div>
-            <div style="display:flex;gap:8px;flex-wrap:wrap">
-              <button class="btn btn-sm btn-run-all" onclick="runLeaderGroup('all', true)">👑 Giao Việc Cả 2 Nhóm &amp; Tổng Hợp</button>
-              <button class="btn btn-sm" onclick="runLeaderGroup('all', false)">🔄 Tổng Hợp Nhanh Từ Số Hiện Có</button>
-            </div>
-          </div>
-
-          ${renderLeaderGroupCard(sale, 'rgba(245,158,11,.5)', 'Quản lý Agent 1 (Số Bán), Agent 2 (Báo Cáo Tổng), Agent 3 (Đánh Giá Shop), Agent 4 (Tồn Kho)')}
-          ${renderLeaderGroupCard(trainer, 'rgba(139,92,246,.5)', 'Quản lý Agent 5 (TikTok), Agent 6 (Truyền Thông & Training)')}
-        `;
+        if (elSale) {
+          elSale.innerHTML = renderLeaderGroupCard(
+            d.groups.sale,
+            'rgba(245,158,11,.5)',
+            'Quản lý & tổng hợp Agent 1 (Số Bán), Agent 2 (Báo Cáo Tổng), Agent 3 (Đánh Giá Shop), Agent 4 (Tồn Kho)'
+          );
+        }
+        if (elTrainer) {
+          elTrainer.innerHTML = renderLeaderGroupCard(
+            d.groups.trainer,
+            'rgba(139,92,246,.5)',
+            'Quản lý & tổng hợp Agent 5 (TikTok), Agent 6 (Truyền Thông & Training)'
+          );
+        }
       }
 
       function renderAllPanels() {
@@ -2049,7 +2100,7 @@
           workLines: ['⚡ Đang giao việc cho Agent 1, 2, 3, 4...', '⚡ Đang tổng hợp 1 báo cáo SALE duy nhất!'],
         },
         {
-          key: 'truong-nhom', name: '👑 Trưởng Nhóm TRAINER', badge: '#a855f7', overall: '#581c87', eyes: 2, hair: 'parted', acc: 'tie',
+          key: 'leader-trainer', name: '👑 Trưởng Nhóm TRAINER', badge: '#a855f7', overall: '#581c87', eyes: 2, hair: 'parted', acc: 'tie',
           deskX: 660, deskY: 325, x: 660, y: 340, tx: 600, ty: 440, phase: 1.9, timer: 165, facing: -1, jump: 0,
           speech: 'Chỉ huy Agent 5-6! Soi TikTok & Training 🎓👑', speechTimer: 280,
           idleLines: ['Chỉ huy Agent 5-6! Soi TikTok & Training 🎓👑', 'Gom TikTok + Truyền thông + Watch5 vào 1 bản!', 'Kiểm tra ai thiếu clip & Check Shop nào 📋', 'Nhóm TRAINER báo cáo sếp Thái rõ ràng!'],
@@ -2098,8 +2149,8 @@
         const my = ((e.clientY - rect.top) / rect.height) * H;
         for (const a of SPRITES) {
           if (Math.hypot(mx - a.x, my - (a.y - 24)) < 38) {
-            const tabBtn = document.querySelector(`.tab-btn[data-tab="${a.key}"]`);
-            if (tabBtn) tabBtn.click();
+            if (a.key === 'leader-trainer') window.switchLeader('trainer');
+            else window.openAgentTab(a.key);
             return;
           }
         }
