@@ -15,6 +15,7 @@ on:
       - "Agent TikTok — Hashtag #oppodongthap"
       - "Agent Truyền Thông & Training — OTraining"
       - "Agent Lịch Đội Ngũ — Đồng Bộ Ca Làm Việc"
+      - "Trưởng Nhóm Agent — SALE & TRAINER"
     types:
       - completed
   workflow_dispatch:

@@ -376,6 +376,7 @@
       </div>
 
       <nav class="tabs-bar">
+        <button class="tab-btn" data-tab="truong-nhom" style="border-color:rgba(245,158,11,.45)"><span class="dot" id="dot-truong-nhom"></span>👑 Trưởng Nhóm (SALE &amp; TRAINER)</button>
         <button class="tab-btn active" data-tab="so-ban"><span class="dot" id="dot-so-ban"></span>🟢 1. Số Bán &amp; Chưa Báo Số</button>
         <button class="tab-btn" data-tab="bao-cao-tong"><span class="dot" id="dot-bao-cao-tong"></span>💎 2. Lũy Kế Tháng &amp; 10–20tr</button>
         <button class="tab-btn" data-tab="danh-gia-shop"><span class="dot" id="dot-danh-gia-shop"></span>🏪 3. Đánh Giá Shop PG (vs Android &amp; vivo)</button>
@@ -383,8 +384,11 @@
         <button class="tab-btn" data-tab="tiktok"><span class="dot" id="dot-tiktok"></span>🎵 5. TikTok Nhân Viên</button>
         <button class="tab-btn" data-tab="truyen-thong-training"><span class="dot" id="dot-truyen-thong-training"></span>🎓 6. Truyền Thông &amp; Training</button>
         <button class="tab-btn" data-tab="lich-doi-ngu"><span class="dot" id="dot-lich-doi-ngu"></span>📅 7. Lịch Đội Ngũ</button>
-        <button class="tab-btn" data-tab="van-phong">🍌 8. Văn Phòng Minion AI</button>
+        <button class="tab-btn" data-tab="van-phong">🍌 Văn Phòng Minion AI</button>
       </nav>
+
+      <!-- TAB TRUONG NHOM -->
+      <section class="section-panel" id="panel-truong-nhom"></section>
 
       <!-- TAB 1: SO BAN -->
       <section class="section-panel active" id="panel-so-ban"></section>
@@ -411,10 +415,10 @@
       <section class="section-panel" id="panel-van-phong">
         <div class="sec-header">
           <div>
-            <h2>🍌 Văn Phòng Minion AI — OPPO Đồng Tháp HQ (7 Minions)</h2>
+            <h2>🍌 Văn Phòng Minion AI — OPPO Đồng Tháp HQ (2 Trưởng Nhóm + 7 Agent)</h2>
             <div class="meta">Bấm vào từng chú Minion để xem thoại vui · Bấm đúp để mở thẳng báo cáo của chú ấy!</div>
           </div>
-          <button class="btn btn-sm btn-run-all" id="btnSimOffice">🍌 Bắt cả 7 Minion chạy việc!</button>
+          <button class="btn btn-sm btn-run-all" id="btnSimOffice">🍌 Bắt cả 9 Minion chạy việc!</button>
         </div>
         <div class="office-wrap">
           <div class="canvas-wrap"><canvas id="officeCanvas"></canvas></div>
@@ -441,8 +445,8 @@
     <script>
       const REPO = 'cetgdd146976-rgb/oppo-sale-telegram-agent';
       const STATE = {
-        data: { 'so-ban': null, 'bao-cao-tong': null, 'danh-gia-shop': null, 'ton-kho': null, 'tiktok': null, 'truyen-thong-training': null, 'lich-doi-ngu': null },
-        status: { 'so-ban': 'idle', 'bao-cao-tong': 'idle', 'danh-gia-shop': 'idle', 'ton-kho': 'idle', 'tiktok': 'idle', 'truyen-thong-training': 'idle', 'lich-doi-ngu': 'idle' },
+        data: { 'truong-nhom': null, 'so-ban': null, 'bao-cao-tong': null, 'danh-gia-shop': null, 'ton-kho': null, 'tiktok': null, 'truyen-thong-training': null, 'lich-doi-ngu': null },
+        status: { 'truong-nhom': 'idle', 'so-ban': 'idle', 'bao-cao-tong': 'idle', 'danh-gia-shop': 'idle', 'ton-kho': 'idle', 'tiktok': 'idle', 'truyen-thong-training': 'idle', 'lich-doi-ngu': 'idle' },
         shopFilter: 'all',
         tiktokFilter: 'all',
         otSubTab: 'media',
@@ -455,6 +459,7 @@
       };
 
       const WORKFLOWS = {
+        'truong-nhom': { file: 'leader-agent.yml', inputs: { group: 'all', run_members: 'false' }, label: 'Trưởng Nhóm SALE & TRAINER' },
         'so-ban': { file: 'daily-agent.yml', inputs: { mode: 'auto', skip_telegram: 'true' }, label: 'Agent Số Bán' },
         'bao-cao-tong': { file: 'summary-agent.yml', inputs: { skip_telegram: 'true' }, label: 'Agent Báo Cáo Tổng' },
         'danh-gia-shop': { file: 'shop-eval-agent.yml', inputs: { mode: 'evening', skip_telegram: 'true' }, label: 'Agent Đánh Giá Shop' },
@@ -1849,7 +1854,115 @@
         `;
       }
 
+      // =======================
+      // TAB TRUONG NHOM: SALE (AGENT 1-4) & TRAINER (AGENT 5-6)
+      // =======================
+      window.openAgentTab = (tabKey) => {
+        const btn = document.querySelector(`.tab-btn[data-tab="${tabKey}"]`);
+        if (btn) btn.click();
+      };
+
+      window.runLeaderGroup = (group, runMembers) => {
+        triggerSingle('truong-nhom', {
+          group,
+          run_members: runMembers ? 'true' : 'false',
+        });
+      };
+
+      function renderLeaderGroupCard(g, accentColor, descText) {
+        if (!g) {
+          return `<div class="card"><h3>Chưa có dữ liệu nhóm</h3></div>`;
+        }
+        const healthHtml = (g.health || [])
+          .map((h) => {
+            const cls = h.ok ? 'badge-green' : 'badge-amber';
+            const statusLbl = h.ok ? '🟢 Ổn định' : `⚠️ ${(h.issues || [])[0] || 'Kiểm tra'}`;
+            return `<div onclick="openAgentTab('${esc(h.key)}')" title="Bấm để mở chi tiết ${esc(h.label)}" style="cursor:pointer;padding:10px 12px;border-radius:10px;background:rgba(15,23,42,.75);border:1px solid var(--border);display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap">
+              <div>
+                <div style="font-weight:700;font-size:13px">#${h.no}. ${esc(h.label)}</div>
+                <div style="font-size:11px;color:#94a3b8">Cập nhật: ${esc(h.updatedAt || '—')}</div>
+              </div>
+              <span class="badge ${cls}">${esc(statusLbl)}</span>
+            </div>`;
+          })
+          .join('');
+
+        const msgId = `leaderMsg_${g.key}`;
+        const btnId = `btnCopyLeader_${g.key}`;
+
+        return `
+          <div class="card" style="border-color:${accentColor}">
+            <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:12px;flex-wrap:wrap;margin-bottom:14px">
+              <div>
+                <h3 style="margin:0;font-size:18px">${esc(g.icon)} ${esc(g.title)}</h3>
+                <div style="font-size:12px;color:#94a3b8;margin-top:4px">${esc(descText)} · Cập nhật: <b>${esc(g.updatedAt || '—')}</b></div>
+              </div>
+              <div style="display:flex;gap:8px;flex-wrap:wrap">
+                <button class="btn btn-sm btn-run-all" onclick="runLeaderGroup('${esc(g.key)}', true)">⚡ Giao việc cả nhóm &amp; Tổng hợp</button>
+                <button class="btn btn-sm" onclick="runLeaderGroup('${esc(g.key)}', false)">🔄 Tổng hợp nhanh</button>
+              </div>
+            </div>
+
+            <div style="margin-bottom:14px">
+              <div style="font-size:12px;font-weight:700;color:#cbd5e1;margin-bottom:8px">🤖 Tình trạng các Agent thuộc quyền (${g.okCount || 0}/${g.totalMembers || 0} hoạt động tốt — bấm để mở chi tiết):</div>
+              <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:8px">${healthHtml}</div>
+            </div>
+
+            ${g.aiComment ? `<div class="ai-box" style="margin-bottom:14px"><h4>👑 Đánh giá &amp; Chỉ đạo từ ${esc(g.title)}</h4>${esc(g.aiComment)}</div>` : ''}
+
+            <div>
+              <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:8px">
+                <div style="font-size:13px;font-weight:700;color:#34d399">📋 Báo Cáo Tổng Hợp Duy Nhất Của ${esc(g.title)}</div>
+                <button class="btn btn-sm btn-run-all" id="${btnId}" onclick="copyOtText('${msgId}','${btnId}')">📋 Sao chép gửi Group</button>
+              </div>
+              <pre id="${msgId}" style="margin:0;padding:12px 14px;border-radius:10px;background:rgba(2,6,23,.78);border:1px solid var(--border);color:#e2e8f0;font-family:inherit;font-size:13px;line-height:1.55;white-space:pre-wrap;user-select:all">${esc(g.reportText || '')}</pre>
+            </div>
+          </div>
+        `;
+      }
+
+      function renderTruongNhom() {
+        const el = document.getElementById('panel-truong-nhom');
+        if (!el) return;
+        const d = STATE.data['truong-nhom'];
+        if (!d || !d.groups) {
+          el.innerHTML = `
+            <div class="sec-header">
+              <div>
+                <h2>👑 Ban Chỉ Huy Trưởng Nhóm AI (SALE &amp; TRAINER)</h2>
+                <div class="meta">Trưởng nhóm SALE (Agent 1, 2, 3, 4) · Trưởng nhóm TRAINER (Agent 5, 6)</div>
+              </div>
+              <div style="display:flex;gap:8px;flex-wrap:wrap">
+                <button class="btn btn-sm btn-run-all" onclick="runLeaderGroup('all', true)">⚡ Giao việc toàn bộ &amp; Tổng hợp</button>
+                <button class="btn btn-sm" onclick="runLeaderGroup('all', false)">🔄 Tổng hợp nhanh</button>
+              </div>
+            </div>
+            <div class="card empty-state">Đang chuẩn bị dữ liệu Trưởng nhóm... Bấm <b>🔄 Tổng hợp nhanh</b> để gom báo cáo ngay!</div>`;
+          return;
+        }
+
+        const sale = d.groups.sale;
+        const trainer = d.groups.trainer;
+
+        el.innerHTML = `
+          <div class="sec-header">
+            <div>
+              <h2>👑 Ban Chỉ Huy Trưởng Nhóm AI — OPPO Đồng Tháp</h2>
+              <div class="meta">Cập nhật: ${esc(d.updatedAt || '—')} · Quản lý công việc từng nhóm &amp; gom thành 1 bản báo cáo tổng hợp duy nhất (các Agent 1→7 vẫn chạy độc lập bình thường)</div>
+            </div>
+            <div style="display:flex;gap:8px;flex-wrap:wrap">
+              <button class="btn btn-sm btn-run-all" onclick="runLeaderGroup('all', true)">👑 Giao Việc Cả 2 Nhóm &amp; Tổng Hợp</button>
+              <button class="btn btn-sm" onclick="runLeaderGroup('all', false)">🔄 Tổng Hợp Nhanh Từ Số Hiện Có</button>
+            </div>
+          </div>
+
+          ${renderLeaderGroupCard(sale, 'rgba(245,158,11,.5)', 'Quản lý Agent 1 (Số Bán), Agent 2 (Báo Cáo Tổng), Agent 3 (Đánh Giá Shop), Agent 4 (Tồn Kho)')}
+          ${renderLeaderGroupCard(trainer, 'rgba(139,92,246,.5)', 'Quản lý Agent 5 (TikTok), Agent 6 (Truyền Thông & Training)')}
+        `;
+      }
+
       function renderAllPanels() {
+        renderTruongNhom();
         renderSoBan();
         renderBaoCaoTong();
         renderDanhGiaShop();
@@ -1927,6 +2040,20 @@
           speech: 'Soi KQTT & Check Shop chiến dịch! 🎓', speechTimer: 300,
           idleLines: ['Soi KQTT & Check Shop chiến dịch! 🎓', 'Ai chưa pass Test Online vậy? 📝', 'Luyện tư vấn AI 3/3 nào! 🤖', 'Đổi chiến dịch là quét liền 🚀'],
           workLines: ['⚡ Đang quét Truyền thông KQTT...', '⚡ Kiểm tra tiến độ Training chiến dịch!'],
+        },
+        {
+          key: 'truong-nhom', name: '👑 Trưởng Nhóm SALE', badge: '#f59e0b', overall: '#991b1b', eyes: 2, hair: 'parted', acc: 'tie',
+          deskX: 300, deskY: 325, x: 300, y: 340, tx: 360, ty: 440, phase: 0.4, timer: 150, facing: 1, jump: 0,
+          speech: 'Chỉ huy Agent 1-2-3-4! Chốt báo cáo SALE 💼👑', speechTimer: 260,
+          idleLines: ['Chỉ huy Agent 1-2-3-4! Chốt báo cáo SALE 💼👑', 'Gom Số bán + Lũy kế + Shop + Tồn kho vào 1 bản!', 'Đi kiểm tra 4 lính SALE làm việc nào 👀', 'Báo cáo tổng SALE sẵn sàng gửi sếp Thái!'],
+          workLines: ['⚡ Đang giao việc cho Agent 1, 2, 3, 4...', '⚡ Đang tổng hợp 1 báo cáo SALE duy nhất!'],
+        },
+        {
+          key: 'truong-nhom', name: '👑 Trưởng Nhóm TRAINER', badge: '#a855f7', overall: '#581c87', eyes: 2, hair: 'parted', acc: 'tie',
+          deskX: 660, deskY: 325, x: 660, y: 340, tx: 600, ty: 440, phase: 1.9, timer: 165, facing: -1, jump: 0,
+          speech: 'Chỉ huy Agent 5-6! Soi TikTok & Training 🎓👑', speechTimer: 280,
+          idleLines: ['Chỉ huy Agent 5-6! Soi TikTok & Training 🎓👑', 'Gom TikTok + Truyền thông + Watch5 vào 1 bản!', 'Kiểm tra ai thiếu clip & Check Shop nào 📋', 'Nhóm TRAINER báo cáo sếp Thái rõ ràng!'],
+          workLines: ['⚡ Đang giao việc cho Agent 5 & Agent 6...', '⚡ Đang tổng hợp báo cáo nhóm TRAINER!'],
         },
         {
           key: 'lich-doi-ngu', name: 'Minion Lịch Làm', badge: '#14b8a6', overall: '#0f766e', eyes: 1, hair: 'tuft', acc: 'hardhat',

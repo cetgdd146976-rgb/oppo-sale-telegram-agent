@@ -1,0 +1,68 @@
+name: Trưởng Nhóm Agent — SALE & TRAINER
+
+on:
+  workflow_dispatch:
+    inputs:
+      group:
+        description: 'Nhóm (sale = Agent 1-4, trainer = Agent 5-6, all = cả 2)'
+        required: false
+        default: 'all'
+        type: choice
+        options:
+          - all
+          - sale
+          - trainer
+      run_members:
+        description: 'true = Trưởng nhóm giao việc (chạy các Agent trong nhóm) rồi tổng hợp; false = chỉ tổng hợp số liệu hiện có'
+        required: false
+        default: 'true'
+        type: string
+
+permissions:
+  contents: write
+  actions: write
+
+concurrency:
+  group: truong-nhom-${{ github.event.inputs.group || 'all' }}
+  cancel-in-progress: false
+
+jobs:
+  run-leader:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js 20
+        uses: actions/setup-node@v4
+        with:
+          node-version: 20
+
+      - name: Install dependencies
+        run: npm install
+
+      - name: Run Trưởng nhóm (giao việc + tổng hợp 1 báo cáo)
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          LEADER_GROUP: ${{ github.event.inputs.group || 'all' }}
+          RUN_MEMBERS: ${{ github.event.inputs.run_members || 'true' }}
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          GEMINI_MODEL: ${{ vars.GEMINI_MODEL || 'gemini-3.5-flash-lite' }}
+        run: node agents/truong-nhom/leader-runner.mjs
+
+      - name: Commit Dashboard JSON to repo
+        if: success()
+        run: |
+          git config user.name "OPPO Sale Agent Bot"
+          git config user.email "agent-bot@users.noreply.github.com"
+          cp public/data/truong-nhom.json /tmp/truong-nhom.json
+          for i in 1 2 3 4 5; do
+            git fetch origin main && git reset --hard origin/main
+            cp /tmp/truong-nhom.json public/data/truong-nhom.json
+            git add public/data/truong-nhom.json
+            git diff --cached --quiet && break
+            git commit -m "chore(data): cap nhat Dashboard JSON (truong-nhom)" && git push origin HEAD:main && break
+            sleep 4
+          done
