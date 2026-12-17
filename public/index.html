@@ -521,9 +521,16 @@
 
         const subEl = document.getElementById('leaderSubNav');
         if (!subEl) return;
+        // Chi hien thanh quay lai khi dang mo xem chi tiet 1 Agent con; man hinh chinh chi de dung 2 Truong Nhom cho gon
+        if (STATE.activePanel === 'leader-sale' || STATE.activePanel === 'leader-trainer') {
+          subEl.innerHTML = '';
+          subEl.style.display = 'none';
+          return;
+        }
+        subEl.style.display = 'flex';
         const subs = LEADER_SUBS[STATE.activeLeader] || [];
         if (!subs.length) {
-          subEl.innerHTML = '';
+          subEl.innerHTML = `<button class="pill active" onclick="switchLeader('sale')">⬅ Quay lại 2 Trưởng Nhóm</button>`;
           return;
         }
         subEl.innerHTML = subs
