@@ -1,0 +1,2441 @@
+{
+  "agent": "Agent Lịch Đội Ngũ",
+  "sourceUrl": "https://oppo-lich-doi-ngu.netlify.app/",
+  "updatedAt": "08:08 17/12/2026",
+  "updatedAtIso": "2026-12-17T01:08:16.496Z",
+  "cloudUpdatedAt": "2026-12-16T14:36:00.06+00:00",
+  "todayIso": "2026-12-17",
+  "currentMonday": "2026-12-14",
+  "stores": [
+    {
+      "id": "tgd-677",
+      "name": "TGDĐ - 677 - TGD_DTH_HNG - Hùng Vương (Hồng Ngự)",
+      "shortName": "TGDĐ Hùng Vương (HN)",
+      "brand": "TGDĐ",
+      "staff": [
+        {
+          "id": "doan-linh",
+          "name": "ĐOÀN VŨ LINH"
+        },
+        {
+          "id": "diem-trang",
+          "name": "ĐẶNG THỊ DIỄM TRANG"
+        }
+      ]
+    },
+    {
+      "id": "tgd-1311",
+      "name": "TGDĐ - 1311 - ĐML_DTH_HNG - An Thạnh",
+      "shortName": "ĐML An Thạnh",
+      "brand": "TGDĐ",
+      "staff": [
+        {
+          "id": "truong-an",
+          "name": "NGUYỄN THỊ TRƯỜNG AN"
+        }
+      ]
+    },
+    {
+      "id": "tgd-1073",
+      "name": "TGDĐ - 1073 - TGD_DTH_THO - 50 Nguyễn Huệ",
+      "shortName": "TGDĐ 50 Nguyễn Huệ",
+      "brand": "TGDĐ",
+      "staff": [
+        {
+          "id": "nhu-y-pham",
+          "name": "PHẠM THỊ NHƯ Ý"
+        },
+        {
+          "id": "nhu-y-dang",
+          "name": "ĐẶNG NHƯ Ý"
+        }
+      ]
+    },
+    {
+      "id": "tgd-2315",
+      "name": "TGDĐ - 2315 - ĐMM_DTH_TNO - An Long",
+      "shortName": "ĐMM An Long (2315)",
+      "brand": "TGDĐ",
+      "staff": [
+        {
+          "id": "nhu-quynh",
+          "name": "HỒ THỊ NHƯ QUỲNH"
+        }
+      ]
+    },
+    {
+      "id": "tgd-2537",
+      "name": "TGDĐ - 2537 - ĐML_DTH_THO - 74 Nguyễn Huệ",
+      "shortName": "ĐML 74 Nguyễn Huệ",
+      "brand": "TGDĐ",
+      "staff": [
+        {
+          "id": "vu-luan",
+          "name": "NGUYỄN VĂN VŨ LUÂN"
+        }
+      ]
+    },
+    {
+      "id": "tgd-7303",
+      "name": "TGDĐ - 7303 - ĐMS_DTH_HNG - Thường Thới Tiền",
+      "shortName": "ĐMS Thường Thới Tiền",
+      "brand": "TGDĐ",
+      "staff": [
+        {
+          "id": "ngoc-khanh",
+          "name": "NGUYỄN THỊ NGỌC KHÁNH"
+        }
+      ]
+    },
+    {
+      "id": "viettel-dtp20",
+      "name": "Viettel - DTP20, X, 02 Hùng Vương, Hồng Ngự",
+      "shortName": "Viettel 02 Hùng Vương",
+      "brand": "Viettel",
+      "staff": [
+        {
+          "id": "phuong-linh",
+          "name": "VÕ HOÀNG PHƯƠNG LINH"
+        }
+      ]
+    },
+    {
+      "id": "tgd-9255",
+      "name": "TGDĐ - 9255 - TGD_DTH_TNO - An Long",
+      "shortName": "TGDĐ An Long (9255)",
+      "brand": "TGDĐ",
+      "staff": [
+        {
+          "id": "thuy-trang",
+          "name": "LA THỊ THÙY TRANG"
+        }
+      ]
+    },
+    {
+      "id": "dmcl-hongngu",
+      "name": "Điện máy Chợ Lớn_KA Hồng Ngự",
+      "shortName": "ĐMCL KA Hồng Ngự",
+      "brand": "Điện máy Chợ Lớn",
+      "staff": [
+        {
+          "id": "quynh-nhu",
+          "name": "TRỊNH THỊ QUỲNH NHƯ"
+        }
+      ]
+    }
+  ],
+  "totalEntries": 171,
+  "entries": {
+    "tgd-2537|vu-luan|2026-11-30": "Sáng",
+    "tgd-2537|vu-luan|2026-12-01": "Chiều",
+    "tgd-2537|vu-luan|2026-12-02": "Sáng",
+    "tgd-2537|vu-luan|2026-12-03": "Chiều",
+    "tgd-2537|vu-luan|2026-12-04": "Sáng",
+    "tgd-2537|vu-luan|2026-12-05": "Chiều",
+    "tgd-2537|vu-luan|2026-12-06": "Sáng",
+    "tgd-2537|vu-luan|2026-12-07": "Chiều",
+    "tgd-2537|vu-luan|2026-12-08": "OFF",
+    "tgd-2537|vu-luan|2026-12-09": "Sáng",
+    "tgd-2537|vu-luan|2026-12-10": "Sáng",
+    "tgd-2537|vu-luan|2026-12-11": "Chiều",
+    "tgd-2537|vu-luan|2026-12-12": "Full",
+    "tgd-2537|vu-luan|2026-12-13": "Chiều",
+    "tgd-2537|vu-luan|2026-12-14": "Chiều",
+    "tgd-2537|vu-luan|2026-12-15": "Sáng",
+    "tgd-2537|vu-luan|2026-12-16": "OFF",
+    "tgd-2537|vu-luan|2026-12-17": "Chiều",
+    "tgd-2537|vu-luan|2026-12-18": "Sáng",
+    "tgd-2537|vu-luan|2026-12-19": "Chiều",
+    "tgd-2537|vu-luan|2026-12-20": "Sáng",
+    "tgd-677|tri-nhan|2026-11-30": "Chiều",
+    "tgd-677|doan-linh|2026-12-01": "Chiều",
+    "tgd-677|doan-linh|2026-12-02": "Sáng",
+    "tgd-677|doan-linh|2026-12-03": "Chiều",
+    "tgd-677|doan-linh|2026-12-04": "Sáng",
+    "tgd-677|doan-linh|2026-12-05": "Chiều",
+    "tgd-677|doan-linh|2026-12-06": "Sáng",
+    "tgd-1311|truong-an|2026-11-30": "Gẫy",
+    "tgd-1311|truong-an|2026-12-01": "Gẫy",
+    "tgd-1311|truong-an|2026-12-02": "Gẫy",
+    "tgd-1311|truong-an|2026-12-03": "Gẫy",
+    "tgd-1311|truong-an|2026-12-04": "Gẫy",
+    "tgd-1311|truong-an|2026-12-05": "Gẫy",
+    "tgd-1311|truong-an|2026-12-06": "Gẫy",
+    "tgd-1311|truong-an|2026-12-07": "Gẫy",
+    "tgd-1311|truong-an|2026-12-08": "OFF",
+    "tgd-1311|truong-an|2026-12-09": "Gẫy",
+    "tgd-1311|truong-an|2026-12-10": "Gẫy",
+    "tgd-1311|truong-an|2026-12-11": "Gẫy",
+    "tgd-1311|truong-an|2026-12-12": "Gẫy",
+    "tgd-1311|truong-an|2026-12-13": "Gẫy",
+    "tgd-1311|truong-an|2026-12-14": "Sáng",
+    "tgd-1311|truong-an|2026-12-15": "Sáng",
+    "tgd-1311|truong-an|2026-12-16": "Chiều",
+    "tgd-1311|truong-an|2026-12-17": "Gẫy",
+    "tgd-1311|truong-an|2026-12-18": "Gẫy",
+    "tgd-1311|truong-an|2026-12-19": "Gẫy",
+    "tgd-1311|truong-an|2026-12-20": "Gẫy",
+    "tgd-2315|nhu-quynh|2026-11-30": "Sáng",
+    "tgd-2315|nhu-quynh|2026-12-01": "OFF",
+    "tgd-2315|nhu-quynh|2026-12-02": "Chiều",
+    "tgd-2315|nhu-quynh|2026-12-03": "Gẫy",
+    "tgd-2315|nhu-quynh|2026-12-04": "Sáng",
+    "tgd-2315|nhu-quynh|2026-12-05": "Full",
+    "tgd-2315|nhu-quynh|2026-12-06": "Full",
+    "tgd-677|diem-trang|2026-11-30": "Gẫy",
+    "tgd-677|diem-trang|2026-12-01": "Sáng",
+    "tgd-677|diem-trang|2026-12-02": "Chiều",
+    "tgd-677|diem-trang|2026-12-03": "Sáng",
+    "tgd-677|diem-trang|2026-12-04": "Chiều",
+    "tgd-677|diem-trang|2026-12-05": "Sáng",
+    "tgd-677|diem-trang|2026-12-06": "Chiều",
+    "tgd-1073|nhu-y-dang|2026-11-30": "Chiều",
+    "tgd-1073|nhu-y-dang|2026-12-01": "Chiều",
+    "tgd-1073|nhu-y-dang|2026-12-02": "Sáng",
+    "tgd-1073|nhu-y-dang|2026-12-03": "Sáng",
+    "tgd-1073|nhu-y-dang|2026-12-04": "Chiều",
+    "tgd-1073|nhu-y-dang|2026-12-05": "Chiều",
+    "tgd-1073|nhu-y-dang|2026-12-06": "Gẫy",
+    "tgd-1073|nhu-y-dang|2026-12-14": "Sáng",
+    "tgd-1073|nhu-y-dang|2026-12-15": "Chiều",
+    "tgd-1073|nhu-y-dang|2026-12-16": "OFF",
+    "tgd-1073|nhu-y-dang|2026-12-17": "Gẫy",
+    "tgd-1073|nhu-y-dang|2026-12-18": "Chiều",
+    "tgd-1073|nhu-y-dang|2026-12-19": "Sáng",
+    "tgd-1073|nhu-y-dang|2026-12-20": "Chiều",
+    "tgd-1073|nhu-y-pham|2026-11-30": "Sáng",
+    "tgd-1073|nhu-y-pham|2026-12-01": "Sáng",
+    "tgd-1073|nhu-y-pham|2026-12-02": "Chiều",
+    "tgd-1073|nhu-y-pham|2026-12-03": "Chiều",
+    "tgd-1073|nhu-y-pham|2026-12-04": "Sáng",
+    "tgd-1073|nhu-y-pham|2026-12-05": "Sáng",
+    "tgd-1073|nhu-y-pham|2026-12-06": "OFF",
+    "tgd-1073|nhu-y-pham|2026-12-14": "Chiều",
+    "tgd-1073|nhu-y-pham|2026-12-15": "Sáng",
+    "tgd-1073|nhu-y-pham|2026-12-16": "Gẫy",
+    "tgd-1073|nhu-y-pham|2026-12-17": "OFF",
+    "tgd-1073|nhu-y-pham|2026-12-18": "Sáng",
+    "tgd-1073|nhu-y-pham|2026-12-19": "Chiều",
+    "tgd-1073|nhu-y-pham|2026-12-20": "Sáng",
+    "tgd-7303|ngoc-khanh|2026-11-30": "Gẫy",
+    "tgd-7303|ngoc-khanh|2026-12-01": "Sáng",
+    "tgd-7303|ngoc-khanh|2026-12-02": "Gẫy",
+    "tgd-7303|ngoc-khanh|2026-12-03": "Chiều",
+    "tgd-7303|ngoc-khanh|2026-12-04": "OFF",
+    "tgd-7303|ngoc-khanh|2026-12-05": "Gẫy",
+    "tgd-7303|ngoc-khanh|2026-12-06": "Chiều",
+    "tgd-7303|ngoc-khanh|2026-12-07": "Sáng",
+    "tgd-7303|ngoc-khanh|2026-12-08": "OFF",
+    "tgd-7303|ngoc-khanh|2026-12-09": "Gẫy",
+    "tgd-7303|ngoc-khanh|2026-12-10": "Gẫy",
+    "tgd-7303|ngoc-khanh|2026-12-11": "Sáng",
+    "tgd-7303|ngoc-khanh|2026-12-12": "Chiều",
+    "tgd-7303|ngoc-khanh|2026-12-13": "Gẫy",
+    "tgd-7303|ngoc-khanh|2026-12-14": "Sáng",
+    "tgd-7303|ngoc-khanh|2026-12-15": "Gẫy",
+    "tgd-7303|ngoc-khanh|2026-12-16": "Chiều",
+    "tgd-7303|ngoc-khanh|2026-12-17": "OFF",
+    "tgd-7303|ngoc-khanh|2026-12-18": "Gẫy",
+    "tgd-7303|ngoc-khanh|2026-12-19": "Chiều",
+    "tgd-7303|ngoc-khanh|2026-12-20": "Gẫy",
+    "tgd-9255|thuy-trang|2026-11-30": "OFF",
+    "tgd-9255|thuy-trang|2026-12-01": "Sáng",
+    "tgd-9255|thuy-trang|2026-12-02": "Sáng",
+    "tgd-9255|thuy-trang|2026-12-03": "Chiều",
+    "tgd-9255|thuy-trang|2026-12-04": "Gẫy",
+    "tgd-9255|thuy-trang|2026-12-05": "Chiều",
+    "tgd-9255|thuy-trang|2026-12-06": "Chiều",
+    "tgd-9255|thuy-trang|2026-12-07": "Sáng",
+    "tgd-9255|thuy-trang|2026-12-08": "OFF",
+    "tgd-9255|thuy-trang|2026-12-09": "Chiều",
+    "tgd-9255|thuy-trang|2026-12-10": "Gẫy",
+    "tgd-9255|thuy-trang|2026-12-11": "Gẫy",
+    "tgd-9255|thuy-trang|2026-12-12": "Chiều",
+    "tgd-9255|thuy-trang|2026-12-13": "Sáng",
+    "tgd-9255|thuy-trang|2026-12-14": "OFF",
+    "tgd-9255|thuy-trang|2026-12-15": "Gẫy",
+    "tgd-9255|thuy-trang|2026-12-16": "Sáng",
+    "tgd-9255|thuy-trang|2026-12-17": "OFF",
+    "tgd-9255|thuy-trang|2026-12-18": "Gẫy",
+    "tgd-9255|thuy-trang|2026-12-19": "Chiều",
+    "tgd-9255|thuy-trang|2026-12-20": "Chiều",
+    "cho-lon-ka-hong-ngu|quynh-nhu|2026-11-30": "Chiều",
+    "cho-lon-ka-hong-ngu|quynh-nhu|2026-12-01": "Full",
+    "cho-lon-ka-hong-ngu|quynh-nhu|2026-12-02": "Sáng",
+    "cho-lon-ka-hong-ngu|quynh-nhu|2026-12-07": "Chiều",
+    "cho-lon-ka-hong-ngu|quynh-nhu|2026-12-08": "OFF",
+    "cho-lon-ka-hong-ngu|quynh-nhu|2026-12-09": "Sáng",
+    "cho-lon-ka-hong-ngu|quynh-nhu|2026-12-10": "OFF",
+    "cho-lon-ka-hong-ngu|quynh-nhu|2026-12-11": "Chiều",
+    "cho-lon-ka-hong-ngu|quynh-nhu|2026-12-12": "Gẫy",
+    "cho-lon-ka-hong-ngu|quynh-nhu|2026-12-13": "Gẫy",
+    "cho-lon-ka-hong-ngu|quynh-nhu|2026-12-14": "Sáng",
+    "cho-lon-ka-hong-ngu|quynh-nhu|2026-12-15": "Full",
+    "cho-lon-ka-hong-ngu|quynh-nhu|2026-12-16": "OFF",
+    "cho-lon-ka-hong-ngu|quynh-nhu|2026-12-17": "Gẫy",
+    "cho-lon-ka-hong-ngu|quynh-nhu|2026-12-18": "Gẫy",
+    "cho-lon-ka-hong-ngu|quynh-nhu|2026-12-19": "Gẫy",
+    "cho-lon-ka-hong-ngu|quynh-nhu|2026-12-20": "Gẫy",
+    "viettel-dtp20|hoang-phuong-linh|2026-11-30": "Gẫy",
+    "viettel-dtp20|hoang-phuong-linh|2026-12-01": "Gẫy",
+    "viettel-dtp20|hoang-phuong-linh|2026-12-02": "Gẫy",
+    "viettel-dtp20|hoang-phuong-linh|2026-12-03": "OFF",
+    "viettel-dtp20|hoang-phuong-linh|2026-12-04": "Gẫy",
+    "viettel-dtp20|hoang-phuong-linh|2026-12-05": "Gẫy",
+    "viettel-dtp20|hoang-phuong-linh|2026-12-06": "Gẫy",
+    "viettel-dtp20|hoang-phuong-linh|2026-12-07": "Gẫy",
+    "viettel-dtp20|hoang-phuong-linh|2026-12-08": "OFF",
+    "viettel-dtp20|hoang-phuong-linh|2026-12-09": "Gẫy",
+    "viettel-dtp20|hoang-phuong-linh|2026-12-10": "Gẫy",
+    "viettel-dtp20|hoang-phuong-linh|2026-12-11": "Gẫy",
+    "viettel-dtp20|hoang-phuong-linh|2026-12-12": "Gẫy",
+    "viettel-dtp20|hoang-phuong-linh|2026-12-13": "Gẫy",
+    "viettel-dtp20|hoang-phuong-linh|2026-12-14": "Gẫy",
+    "viettel-dtp20|hoang-phuong-linh|2026-12-15": "Gẫy",
+    "viettel-dtp20|hoang-phuong-linh|2026-12-16": "OFF",
+    "viettel-dtp20|hoang-phuong-linh|2026-12-17": "OFF",
+    "viettel-dtp20|hoang-phuong-linh|2026-12-18": "Gẫy",
+    "viettel-dtp20|hoang-phuong-linh|2026-12-19": "Gẫy",
+    "viettel-dtp20|hoang-phuong-linh|2026-12-20": "Gẫy"
+  },
+  "today": {
+    "date": "2026-12-17",
+    "dateVN": "17/12/2026",
+    "workingCount": 3,
+    "offCount": 3,
+    "emptyCount": 5,
+    "items": [
+      {
+        "storeId": "tgd-677",
+        "storeName": "TGDĐ - 677 - TGD_DTH_HNG - Hùng Vương (Hồng Ngự)",
+        "shortStore": "TGDĐ Hùng Vương (HN)",
+        "staffId": "doan-linh",
+        "staffName": "ĐOÀN VŨ LINH",
+        "shift": "Chưa điền"
+      },
+      {
+        "storeId": "tgd-677",
+        "storeName": "TGDĐ - 677 - TGD_DTH_HNG - Hùng Vương (Hồng Ngự)",
+        "shortStore": "TGDĐ Hùng Vương (HN)",
+        "staffId": "diem-trang",
+        "staffName": "ĐẶNG THỊ DIỄM TRANG",
+        "shift": "Chưa điền"
+      },
+      {
+        "storeId": "tgd-1311",
+        "storeName": "TGDĐ - 1311 - ĐML_DTH_HNG - An Thạnh",
+        "shortStore": "ĐML An Thạnh",
+        "staffId": "truong-an",
+        "staffName": "NGUYỄN THỊ TRƯỜNG AN",
+        "shift": "Gẫy"
+      },
+      {
+        "storeId": "tgd-1073",
+        "storeName": "TGDĐ - 1073 - TGD_DTH_THO - 50 Nguyễn Huệ",
+        "shortStore": "TGDĐ 50 Nguyễn Huệ",
+        "staffId": "nhu-y-pham",
+        "staffName": "PHẠM THỊ NHƯ Ý",
+        "shift": "OFF"
+      },
+      {
+        "storeId": "tgd-1073",
+        "storeName": "TGDĐ - 1073 - TGD_DTH_THO - 50 Nguyễn Huệ",
+        "shortStore": "TGDĐ 50 Nguyễn Huệ",
+        "staffId": "nhu-y-dang",
+        "staffName": "ĐẶNG NHƯ Ý",
+        "shift": "Gẫy"
+      },
+      {
+        "storeId": "tgd-2315",
+        "storeName": "TGDĐ - 2315 - ĐMM_DTH_TNO - An Long",
+        "shortStore": "ĐMM An Long (2315)",
+        "staffId": "nhu-quynh",
+        "staffName": "HỒ THỊ NHƯ QUỲNH",
+        "shift": "Chưa điền"
+      },
+      {
+        "storeId": "tgd-2537",
+        "storeName": "TGDĐ - 2537 - ĐML_DTH_THO - 74 Nguyễn Huệ",
+        "shortStore": "ĐML 74 Nguyễn Huệ",
+        "staffId": "vu-luan",
+        "staffName": "NGUYỄN VĂN VŨ LUÂN",
+        "shift": "Chiều"
+      },
+      {
+        "storeId": "tgd-7303",
+        "storeName": "TGDĐ - 7303 - ĐMS_DTH_HNG - Thường Thới Tiền",
+        "shortStore": "ĐMS Thường Thới Tiền",
+        "staffId": "ngoc-khanh",
+        "staffName": "NGUYỄN THỊ NGỌC KHÁNH",
+        "shift": "OFF"
+      },
+      {
+        "storeId": "viettel-dtp20",
+        "storeName": "Viettel - DTP20, X, 02 Hùng Vương, Hồng Ngự",
+        "shortStore": "Viettel 02 Hùng Vương",
+        "staffId": "phuong-linh",
+        "staffName": "VÕ HOÀNG PHƯƠNG LINH",
+        "shift": "Chưa điền"
+      },
+      {
+        "storeId": "tgd-9255",
+        "storeName": "TGDĐ - 9255 - TGD_DTH_TNO - An Long",
+        "shortStore": "TGDĐ An Long (9255)",
+        "staffId": "thuy-trang",
+        "staffName": "LA THỊ THÙY TRANG",
+        "shift": "OFF"
+      },
+      {
+        "storeId": "dmcl-hongngu",
+        "storeName": "Điện máy Chợ Lớn_KA Hồng Ngự",
+        "shortStore": "ĐMCL KA Hồng Ngự",
+        "staffId": "quynh-nhu",
+        "staffName": "TRỊNH THỊ QUỲNH NHƯ",
+        "shift": "Chưa điền"
+      }
+    ]
+  },
+  "tomorrow": {
+    "date": "2026-12-18",
+    "dateVN": "18/12/2026",
+    "workingCount": 6,
+    "offCount": 0,
+    "emptyCount": 5,
+    "items": [
+      {
+        "storeId": "tgd-677",
+        "storeName": "TGDĐ - 677 - TGD_DTH_HNG - Hùng Vương (Hồng Ngự)",
+        "shortStore": "TGDĐ Hùng Vương (HN)",
+        "staffId": "doan-linh",
+        "staffName": "ĐOÀN VŨ LINH",
+        "shift": "Chưa điền"
+      },
+      {
+        "storeId": "tgd-677",
+        "storeName": "TGDĐ - 677 - TGD_DTH_HNG - Hùng Vương (Hồng Ngự)",
+        "shortStore": "TGDĐ Hùng Vương (HN)",
+        "staffId": "diem-trang",
+        "staffName": "ĐẶNG THỊ DIỄM TRANG",
+        "shift": "Chưa điền"
+      },
+      {
+        "storeId": "tgd-1311",
+        "storeName": "TGDĐ - 1311 - ĐML_DTH_HNG - An Thạnh",
+        "shortStore": "ĐML An Thạnh",
+        "staffId": "truong-an",
+        "staffName": "NGUYỄN THỊ TRƯỜNG AN",
+        "shift": "Gẫy"
+      },
+      {
+        "storeId": "tgd-1073",
+        "storeName": "TGDĐ - 1073 - TGD_DTH_THO - 50 Nguyễn Huệ",
+        "shortStore": "TGDĐ 50 Nguyễn Huệ",
+        "staffId": "nhu-y-pham",
+        "staffName": "PHẠM THỊ NHƯ Ý",
+        "shift": "Sáng"
+      },
+      {
+        "storeId": "tgd-1073",
+        "storeName": "TGDĐ - 1073 - TGD_DTH_THO - 50 Nguyễn Huệ",
+        "shortStore": "TGDĐ 50 Nguyễn Huệ",
+        "staffId": "nhu-y-dang",
+        "staffName": "ĐẶNG NHƯ Ý",
+        "shift": "Chiều"
+      },
+      {
+        "storeId": "tgd-2315",
+        "storeName": "TGDĐ - 2315 - ĐMM_DTH_TNO - An Long",
+        "shortStore": "ĐMM An Long (2315)",
+        "staffId": "nhu-quynh",
+        "staffName": "HỒ THỊ NHƯ QUỲNH",
+        "shift": "Chưa điền"
+      },
+      {
+        "storeId": "tgd-2537",
+        "storeName": "TGDĐ - 2537 - ĐML_DTH_THO - 74 Nguyễn Huệ",
+        "shortStore": "ĐML 74 Nguyễn Huệ",
+        "staffId": "vu-luan",
+        "staffName": "NGUYỄN VĂN VŨ LUÂN",
+        "shift": "Sáng"
+      },
+      {
+        "storeId": "tgd-7303",
+        "storeName": "TGDĐ - 7303 - ĐMS_DTH_HNG - Thường Thới Tiền",
+        "shortStore": "ĐMS Thường Thới Tiền",
+        "staffId": "ngoc-khanh",
+        "staffName": "NGUYỄN THỊ NGỌC KHÁNH",
+        "shift": "Gẫy"
+      },
+      {
+        "storeId": "viettel-dtp20",
+        "storeName": "Viettel - DTP20, X, 02 Hùng Vương, Hồng Ngự",
+        "shortStore": "Viettel 02 Hùng Vương",
+        "staffId": "phuong-linh",
+        "staffName": "VÕ HOÀNG PHƯƠNG LINH",
+        "shift": "Chưa điền"
+      },
+      {
+        "storeId": "tgd-9255",
+        "storeName": "TGDĐ - 9255 - TGD_DTH_TNO - An Long",
+        "shortStore": "TGDĐ An Long (9255)",
+        "staffId": "thuy-trang",
+        "staffName": "LA THỊ THÙY TRANG",
+        "shift": "Gẫy"
+      },
+      {
+        "storeId": "dmcl-hongngu",
+        "storeName": "Điện máy Chợ Lớn_KA Hồng Ngự",
+        "shortStore": "ĐMCL KA Hồng Ngự",
+        "staffId": "quynh-nhu",
+        "staffName": "TRỊNH THỊ QUỲNH NHƯ",
+        "shift": "Chưa điền"
+      }
+    ]
+  },
+  "weeks": [
+    {
+      "monday": "2026-11-30",
+      "sunday": "2026-12-06",
+      "label": "30/11 – 06/12",
+      "days": [
+        {
+          "iso": "2026-11-30",
+          "label": "T2",
+          "short": "30/11"
+        },
+        {
+          "iso": "2026-12-01",
+          "label": "T3",
+          "short": "01/12"
+        },
+        {
+          "iso": "2026-12-02",
+          "label": "T4",
+          "short": "02/12"
+        },
+        {
+          "iso": "2026-12-03",
+          "label": "T5",
+          "short": "03/12"
+        },
+        {
+          "iso": "2026-12-04",
+          "label": "T6",
+          "short": "04/12"
+        },
+        {
+          "iso": "2026-12-05",
+          "label": "T7",
+          "short": "05/12"
+        },
+        {
+          "iso": "2026-12-06",
+          "label": "CN",
+          "short": "06/12"
+        }
+      ],
+      "filledShifts": 62,
+      "totalSlots": 77,
+      "rows": [
+        {
+          "storeId": "tgd-677",
+          "storeName": "TGDĐ - 677 - TGD_DTH_HNG - Hùng Vương (Hồng Ngự)",
+          "shortStore": "TGDĐ Hùng Vương (HN)",
+          "brand": "TGDĐ",
+          "staffId": "doan-linh",
+          "staffName": "ĐOÀN VŨ LINH",
+          "shifts": [
+            {
+              "date": "2026-11-30",
+              "shift": ""
+            },
+            {
+              "date": "2026-12-01",
+              "shift": "Chiều"
+            },
+            {
+              "date": "2026-12-02",
+              "shift": "Sáng"
+            },
+            {
+              "date": "2026-12-03",
+              "shift": "Chiều"
+            },
+            {
+              "date": "2026-12-04",
+              "shift": "Sáng"
+            },
+            {
+              "date": "2026-12-05",
+              "shift": "Chiều"
+            },
+            {
+              "date": "2026-12-06",
+              "shift": "Sáng"
+            }
+          ],
+          "filledCount": 6,
+          "offCount": 0
+        },
+        {
+          "storeId": "tgd-677",
+          "storeName": "TGDĐ - 677 - TGD_DTH_HNG - Hùng Vương (Hồng Ngự)",
+          "shortStore": "TGDĐ Hùng Vương (HN)",
+          "brand": "TGDĐ",
+          "staffId": "diem-trang",
+          "staffName": "ĐẶNG THỊ DIỄM TRANG",
+          "shifts": [
+            {
+              "date": "2026-11-30",
+              "shift": "Gẫy"
+            },
+            {
+              "date": "2026-12-01",
+              "shift": "Sáng"
+            },
+            {
+              "date": "2026-12-02",
+              "shift": "Chiều"
+            },
+            {
+              "date": "2026-12-03",
+              "shift": "Sáng"
+            },
+            {
+              "date": "2026-12-04",
+              "shift": "Chiều"
+            },
+            {
+              "date": "2026-12-05",
+              "shift": "Sáng"
+            },
+            {
+              "date": "2026-12-06",
+              "shift": "Chiều"
+            }
+          ],
+          "filledCount": 7,
+          "offCount": 0
+        },
+        {
+          "storeId": "tgd-1311",
+          "storeName": "TGDĐ - 1311 - ĐML_DTH_HNG - An Thạnh",
+          "shortStore": "ĐML An Thạnh",
+          "brand": "TGDĐ",
+          "staffId": "truong-an",
+          "staffName": "NGUYỄN THỊ TRƯỜNG AN",
+          "shifts": [
+            {
+              "date": "2026-11-30",
+              "shift": "Gẫy"
+            },
+            {
+              "date": "2026-12-01",
+              "shift": "Gẫy"
+            },
+            {
+              "date": "2026-12-02",
+              "shift": "Gẫy"
+            },
+            {
+              "date": "2026-12-03",
+              "shift": "Gẫy"
+            },
+            {
+              "date": "2026-12-04",
+              "shift": "Gẫy"
+            },
+            {
+              "date": "2026-12-05",
+              "shift": "Gẫy"
+            },
+            {
+              "date": "2026-12-06",
+              "shift": "Gẫy"
+            }
+          ],
+          "filledCount": 7,
+          "offCount": 0
+        },
+        {
+          "storeId": "tgd-1073",
+          "storeName": "TGDĐ - 1073 - TGD_DTH_THO - 50 Nguyễn Huệ",
+          "shortStore": "TGDĐ 50 Nguyễn Huệ",
+          "brand": "TGDĐ",
+          "staffId": "nhu-y-pham",
+          "staffName": "PHẠM THỊ NHƯ Ý",
+          "shifts": [
+            {
+              "date": "2026-11-30",
+              "shift": "Sáng"
+            },
+            {
+              "date": "2026-12-01",
+              "shift": "Sáng"
+            },
+            {
+              "date": "2026-12-02",
+              "shift": "Chiều"
+            },
+            {
+              "date": "2026-12-03",
+              "shift": "Chiều"
+            },
+            {
+              "date": "2026-12-04",
+              "shift": "Sáng"
+            },
+            {
+              "date": "2026-12-05",
+              "shift": "Sáng"
+            },
+            {
+              "date": "2026-12-06",
+              "shift": "OFF"
+            }
+          ],
+          "filledCount": 7,
+          "offCount": 1
+        },
+        {
+          "storeId": "tgd-1073",
+          "storeName": "TGDĐ - 1073 - TGD_DTH_THO - 50 Nguyễn Huệ",
+          "shortStore": "TGDĐ 50 Nguyễn Huệ",
+          "brand": "TGDĐ",
+          "staffId": "nhu-y-dang",
+          "staffName": "ĐẶNG NHƯ Ý",
+          "shifts": [
+            {
+              "date": "2026-11-30",
+              "shift": "Chiều"
+            },
+            {
+              "date": "2026-12-01",
+              "shift": "Chiều"
+            },
+            {
+              "date": "2026-12-02",
+              "shift": "Sáng"
+            },
+            {
+              "date": "2026-12-03",
+              "shift": "Sáng"
+            },
+            {
+              "date": "2026-12-04",
+              "shift": "Chiều"
+            },
+            {
+              "date": "2026-12-05",
+              "shift": "Chiều"
+            },
+            {
+              "date": "2026-12-06",
+              "shift": "Gẫy"
+            }
+          ],
+          "filledCount": 7,
+          "offCount": 0
+        },
+        {
+          "storeId": "tgd-2315",
+          "storeName": "TGDĐ - 2315 - ĐMM_DTH_TNO - An Long",
+          "shortStore": "ĐMM An Long (2315)",
+          "brand": "TGDĐ",
+          "staffId": "nhu-quynh",
+          "staffName": "HỒ THỊ NHƯ QUỲNH",
+          "shifts": [
+            {
+              "date": "2026-11-30",
+              "shift": "Sáng"
+            },
+            {
+              "date": "2026-12-01",
+              "shift": "OFF"
+            },
+            {
+              "date": "2026-12-02",
+              "shift": "Chiều"
+            },
+            {
+              "date": "2026-12-03",
+              "shift": "Gẫy"
+            },
+            {
+              "date": "2026-12-04",
+              "shift": "Sáng"
+            },
+            {
+              "date": "2026-12-05",
+              "shift": "Full"
+            },
+            {
+              "date": "2026-12-06",
+              "shift": "Full"
+            }
+          ],
+          "filledCount": 7,
+          "offCount": 1
+        },
+        {
+          "storeId": "tgd-2537",
+          "storeName": "TGDĐ - 2537 - ĐML_DTH_THO - 74 Nguyễn Huệ",
+          "shortStore": "ĐML 74 Nguyễn Huệ",
+          "brand": "TGDĐ",
+          "staffId": "vu-luan",
+          "staffName": "NGUYỄN VĂN VŨ LUÂN",
+          "shifts": [
+            {
+              "date": "2026-11-30",
+              "shift": "Sáng"
+            },
+            {
+              "date": "2026-12-01",
+              "shift": "Chiều"
+            },
+            {
+              "date": "2026-12-02",
+              "shift": "Sáng"
+            },
+            {
+              "date": "2026-12-03",
+              "shift": "Chiều"
+            },
+            {
+              "date": "2026-12-04",
+              "shift": "Sáng"
+            },
+            {
+              "date": "2026-12-05",
+              "shift": "Chiều"
+            },
+            {
+              "date": "2026-12-06",
+              "shift": "Sáng"
+            }
+          ],
+          "filledCount": 7,
+          "offCount": 0
+        },
+        {
+          "storeId": "tgd-7303",
+          "storeName": "TGDĐ - 7303 - ĐMS_DTH_HNG - Thường Thới Tiền",
+          "shortStore": "ĐMS Thường Thới Tiền",
+          "brand": "TGDĐ",
+          "staffId": "ngoc-khanh",
+          "staffName": "NGUYỄN THỊ NGỌC KHÁNH",
+          "shifts": [
+            {
+              "date": "2026-11-30",
+              "shift": "Gẫy"
+            },
+            {
+              "date": "2026-12-01",
+              "shift": "Sáng"
+            },
+            {
+              "date": "2026-12-02",
+              "shift": "Gẫy"
+            },
+            {
+              "date": "2026-12-03",
+              "shift": "Chiều"
+            },
+            {
+              "date": "2026-12-04",
+              "shift": "OFF"
+            },
+            {
+              "date": "2026-12-05",
+              "shift": "Gẫy"
+            },
+            {
+              "date": "2026-12-06",
+              "shift": "Chiều"
+            }
+          ],
+          "filledCount": 7,
+          "offCount": 1
+        },
+        {
+          "storeId": "viettel-dtp20",
+          "storeName": "Viettel - DTP20, X, 02 Hùng Vương, Hồng Ngự",
+          "shortStore": "Viettel 02 Hùng Vương",
+          "brand": "Viettel",
+          "staffId": "phuong-linh",
+          "staffName": "VÕ HOÀNG PHƯƠNG LINH",
+          "shifts": [
+            {
+              "date": "2026-11-30",
+              "shift": ""
+            },
+            {
+              "date": "2026-12-01",
+              "shift": ""
+            },
+            {
+              "date": "2026-12-02",
+              "shift": ""
+            },
+            {
+              "date": "2026-12-03",
+              "shift": ""
+            },
+            {
+              "date": "2026-12-04",
+              "shift": ""
+            },
+            {
+              "date": "2026-12-05",
+              "shift": ""
+            },
+            {
+              "date": "2026-12-06",
+              "shift": ""
+            }
+          ],
+          "filledCount": 0,
+          "offCount": 0
+        },
+        {
+          "storeId": "tgd-9255",
+          "storeName": "TGDĐ - 9255 - TGD_DTH_TNO - An Long",
+          "shortStore": "TGDĐ An Long (9255)",
+          "brand": "TGDĐ",
+          "staffId": "thuy-trang",
+          "staffName": "LA THỊ THÙY TRANG",
+          "shifts": [
+            {
+              "date": "2026-11-30",
+              "shift": "OFF"
+            },
+            {
+              "date": "2026-12-01",
+              "shift": "Sáng"
+            },
+            {
+              "date": "2026-12-02",
+              "shift": "Sáng"
+            },
+            {
+              "date": "2026-12-03",
+              "shift": "Chiều"
+            },
+            {
+              "date": "2026-12-04",
+              "shift": "Gẫy"
+            },
+            {
+              "date": "2026-12-05",
+              "shift": "Chiều"
+            },
+            {
+              "date": "2026-12-06",
+              "shift": "Chiều"
+            }
+          ],
+          "filledCount": 7,
+          "offCount": 1
+        },
+        {
+          "storeId": "dmcl-hongngu",
+          "storeName": "Điện máy Chợ Lớn_KA Hồng Ngự",
+          "shortStore": "ĐMCL KA Hồng Ngự",
+          "brand": "Điện máy Chợ Lớn",
+          "staffId": "quynh-nhu",
+          "staffName": "TRỊNH THỊ QUỲNH NHƯ",
+          "shifts": [
+            {
+              "date": "2026-11-30",
+              "shift": ""
+            },
+            {
+              "date": "2026-12-01",
+              "shift": ""
+            },
+            {
+              "date": "2026-12-02",
+              "shift": ""
+            },
+            {
+              "date": "2026-12-03",
+              "shift": ""
+            },
+            {
+              "date": "2026-12-04",
+              "shift": ""
+            },
+            {
+              "date": "2026-12-05",
+              "shift": ""
+            },
+            {
+              "date": "2026-12-06",
+              "shift": ""
+            }
+          ],
+          "filledCount": 0,
+          "offCount": 0
+        }
+      ]
+    },
+    {
+      "monday": "2026-12-07",
+      "sunday": "2026-12-13",
+      "label": "07/12 – 13/12",
+      "days": [
+        {
+          "iso": "2026-12-07",
+          "label": "T2",
+          "short": "07/12"
+        },
+        {
+          "iso": "2026-12-08",
+          "label": "T3",
+          "short": "08/12"
+        },
+        {
+          "iso": "2026-12-09",
+          "label": "T4",
+          "short": "09/12"
+        },
+        {
+          "iso": "2026-12-10",
+          "label": "T5",
+          "short": "10/12"
+        },
+        {
+          "iso": "2026-12-11",
+          "label": "T6",
+          "short": "11/12"
+        },
+        {
+          "iso": "2026-12-12",
+          "label": "T7",
+          "short": "12/12"
+        },
+        {
+          "iso": "2026-12-13",
+          "label": "CN",
+          "short": "13/12"
+        }
+      ],
+      "filledShifts": 28,
+      "totalSlots": 77,
+      "rows": [
+        {
+          "storeId": "tgd-677",
+          "storeName": "TGDĐ - 677 - TGD_DTH_HNG - Hùng Vương (Hồng Ngự)",
+          "shortStore": "TGDĐ Hùng Vương (HN)",
+          "brand": "TGDĐ",
+          "staffId": "doan-linh",
+          "staffName": "ĐOÀN VŨ LINH",
+          "shifts": [
+            {
+              "date": "2026-12-07",
+              "shift": ""
+            },
+            {
+              "date": "2026-12-08",
+              "shift": ""
+            },
+            {
+              "date": "2026-12-09",
+              "shift": ""
+            },
+            {
+              "date": "2026-12-10",
+              "shift": ""
+            },
+            {
+              "date": "2026-12-11",
+              "shift": ""
+            },
+            {
+              "date": "2026-12-12",
+              "shift": ""
+            },
+            {
+              "date": "2026-12-13",
+              "shift": ""
+            }
+          ],
+          "filledCount": 0,
+          "offCount": 0
+        },
+        {
+          "storeId": "tgd-677",
+          "storeName": "TGDĐ - 677 - TGD_DTH_HNG - Hùng Vương (Hồng Ngự)",
+          "shortStore": "TGDĐ Hùng Vương (HN)",
+          "brand": "TGDĐ",
+          "staffId": "diem-trang",
+          "staffName": "ĐẶNG THỊ DIỄM TRANG",
+          "shifts": [
+            {
+              "date": "2026-12-07",
+              "shift": ""
+            },
+            {
+              "date": "2026-12-08",
+              "shift": ""
+            },
+            {
+              "date": "2026-12-09",
+              "shift": ""
+            },
+            {
+              "date": "2026-12-10",
+              "shift": ""
+            },
+            {
+              "date": "2026-12-11",
+              "shift": ""
+            },
+            {
+              "date": "2026-12-12",
+              "shift": ""
+            },
+            {
+              "date": "2026-12-13",
+              "shift": ""
+            }
+          ],
+          "filledCount": 0,
+          "offCount": 0
+        },
+        {
+          "storeId": "tgd-1311",
+          "storeName": "TGDĐ - 1311 - ĐML_DTH_HNG - An Thạnh",
+          "shortStore": "ĐML An Thạnh",
+          "brand": "TGDĐ",
+          "staffId": "truong-an",
+          "staffName": "NGUYỄN THỊ TRƯỜNG AN",
+          "shifts": [
+            {
+              "date": "2026-12-07",
+              "shift": "Gẫy"
+            },
+            {
+              "date": "2026-12-08",
+              "shift": "OFF"
+            },
+            {
+              "date": "2026-12-09",
+              "shift": "Gẫy"
+            },
+            {
+              "date": "2026-12-10",
+              "shift": "Gẫy"
+            },
+            {
+              "date": "2026-12-11",
+              "shift": "Gẫy"
+            },
+            {
+              "date": "2026-12-12",
+              "shift": "Gẫy"
+            },
+            {
+              "date": "2026-12-13",
+              "shift": "Gẫy"
+            }
+          ],
+          "filledCount": 7,
+          "offCount": 1
+        },
+        {
+          "storeId": "tgd-1073",
+          "storeName": "TGDĐ - 1073 - TGD_DTH_THO - 50 Nguyễn Huệ",
+          "shortStore": "TGDĐ 50 Nguyễn Huệ",
+          "brand": "TGDĐ",
+          "staffId": "nhu-y-pham",
+          "staffName": "PHẠM THỊ NHƯ Ý",
+          "shifts": [
+            {
+              "date": "2026-12-07",
+              "shift": ""
+            },
+            {
+              "date": "2026-12-08",
+              "shift": ""
+            },
+            {
+              "date": "2026-12-09",
+              "shift": ""
+            },
+            {
+              "date": "2026-12-10",
+              "shift": ""
+            },
+            {
+              "date": "2026-12-11",
+              "shift": ""
+            },
+            {
+              "date": "2026-12-12",
+              "shift": ""
+            },
+            {
+              "date": "2026-12-13",
+              "shift": ""
+            }
+          ],
+          "filledCount": 0,
+          "offCount": 0
+        },
+        {
+          "storeId": "tgd-1073",
+          "storeName": "TGDĐ - 1073 - TGD_DTH_THO - 50 Nguyễn Huệ",
+          "shortStore": "TGDĐ 50 Nguyễn Huệ",
+          "brand": "TGDĐ",
+          "staffId": "nhu-y-dang",
+          "staffName": "ĐẶNG NHƯ Ý",
+          "shifts": [
+            {
+              "date": "2026-12-07",
+              "shift": ""
+            },
+            {
+              "date": "2026-12-08",
+              "shift": ""
+            },
+            {
+              "date": "2026-12-09",
+              "shift": ""
+            },
+            {
+              "date": "2026-12-10",
+              "shift": ""
+            },
+            {
+              "date": "2026-12-11",
+              "shift": ""
+            },
+            {
+              "date": "2026-12-12",
+              "shift": ""
+            },
+            {
+              "date": "2026-12-13",
+              "shift": ""
+            }
+          ],
+          "filledCount": 0,
+          "offCount": 0
+        },
+        {
+          "storeId": "tgd-2315",
+          "storeName": "TGDĐ - 2315 - ĐMM_DTH_TNO - An Long",
+          "shortStore": "ĐMM An Long (2315)",
+          "brand": "TGDĐ",
+          "staffId": "nhu-quynh",
+          "staffName": "HỒ THỊ NHƯ QUỲNH",
+          "shifts": [
+            {
+              "date": "2026-12-07",
+              "shift": ""
+            },
+            {
+              "date": "2026-12-08",
+              "shift": ""
+            },
+            {
+              "date": "2026-12-09",
+              "shift": ""
+            },
+            {
+              "date": "2026-12-10",
+              "shift": ""
+            },
+            {
+              "date": "2026-12-11",
+              "shift": ""
+            },
+            {
+              "date": "2026-12-12",
+              "shift": ""
+            },
+            {
+              "date": "2026-12-13",
+              "shift": ""
+            }
+          ],
+          "filledCount": 0,
+          "offCount": 0
+        },
+        {
+          "storeId": "tgd-2537",
+          "storeName": "TGDĐ - 2537 - ĐML_DTH_THO - 74 Nguyễn Huệ",
+          "shortStore": "ĐML 74 Nguyễn Huệ",
+          "brand": "TGDĐ",
+          "staffId": "vu-luan",
+          "staffName": "NGUYỄN VĂN VŨ LUÂN",
+          "shifts": [
+            {
+              "date": "2026-12-07",
+              "shift": "Chiều"
+            },
+            {
+              "date": "2026-12-08",
+              "shift": "OFF"
+            },
+            {
+              "date": "2026-12-09",
+              "shift": "Sáng"
+            },
+            {
+              "date": "2026-12-10",
+              "shift": "Sáng"
+            },
+            {
+              "date": "2026-12-11",
+              "shift": "Chiều"
+            },
+            {
+              "date": "2026-12-12",
+              "shift": "Full"
+            },
+            {
+              "date": "2026-12-13",
+              "shift": "Chiều"
+            }
+          ],
+          "filledCount": 7,
+          "offCount": 1
+        },
+        {
+          "storeId": "tgd-7303",
+          "storeName": "TGDĐ - 7303 - ĐMS_DTH_HNG - Thường Thới Tiền",
+          "shortStore": "ĐMS Thường Thới Tiền",
+          "brand": "TGDĐ",
+          "staffId": "ngoc-khanh",
+          "staffName": "NGUYỄN THỊ NGỌC KHÁNH",
+          "shifts": [
+            {
+              "date": "2026-12-07",
+              "shift": "Sáng"
+            },
+            {
+              "date": "2026-12-08",
+              "shift": "OFF"
+            },
+            {
+              "date": "2026-12-09",
+              "shift": "Gẫy"
+            },
+            {
+              "date": "2026-12-10",
+              "shift": "Gẫy"
+            },
+            {
+              "date": "2026-12-11",
+              "shift": "Sáng"
+            },
+            {
+              "date": "2026-12-12",
+              "shift": "Chiều"
+            },
+            {
+              "date": "2026-12-13",
+              "shift": "Gẫy"
+            }
+          ],
+          "filledCount": 7,
+          "offCount": 1
+        },
+        {
+          "storeId": "viettel-dtp20",
+          "storeName": "Viettel - DTP20, X, 02 Hùng Vương, Hồng Ngự",
+          "shortStore": "Viettel 02 Hùng Vương",
+          "brand": "Viettel",
+          "staffId": "phuong-linh",
+          "staffName": "VÕ HOÀNG PHƯƠNG LINH",
+          "shifts": [
+            {
+              "date": "2026-12-07",
+              "shift": ""
+            },
+            {
+              "date": "2026-12-08",
+              "shift": ""
+            },
+            {
+              "date": "2026-12-09",
+              "shift": ""
+            },
+            {
+              "date": "2026-12-10",
+              "shift": ""
+            },
+            {
+              "date": "2026-12-11",
+              "shift": ""
+            },
+            {
+              "date": "2026-12-12",
+              "shift": ""
+            },
+            {
+              "date": "2026-12-13",
+              "shift": ""
+            }
+          ],
+          "filledCount": 0,
+          "offCount": 0
+        },
+        {
+          "storeId": "tgd-9255",
+          "storeName": "TGDĐ - 9255 - TGD_DTH_TNO - An Long",
+          "shortStore": "TGDĐ An Long (9255)",
+          "brand": "TGDĐ",
+          "staffId": "thuy-trang",
+          "staffName": "LA THỊ THÙY TRANG",
+          "shifts": [
+            {
+              "date": "2026-12-07",
+              "shift": "Sáng"
+            },
+            {
+              "date": "2026-12-08",
+              "shift": "OFF"
+            },
+            {
+              "date": "2026-12-09",
+              "shift": "Chiều"
+            },
+            {
+              "date": "2026-12-10",
+              "shift": "Gẫy"
+            },
+            {
+              "date": "2026-12-11",
+              "shift": "Gẫy"
+            },
+            {
+              "date": "2026-12-12",
+              "shift": "Chiều"
+            },
+            {
+              "date": "2026-12-13",
+              "shift": "Sáng"
+            }
+          ],
+          "filledCount": 7,
+          "offCount": 1
+        },
+        {
+          "storeId": "dmcl-hongngu",
+          "storeName": "Điện máy Chợ Lớn_KA Hồng Ngự",
+          "shortStore": "ĐMCL KA Hồng Ngự",
+          "brand": "Điện máy Chợ Lớn",
+          "staffId": "quynh-nhu",
+          "staffName": "TRỊNH THỊ QUỲNH NHƯ",
+          "shifts": [
+            {
+              "date": "2026-12-07",
+              "shift": ""
+            },
+            {
+              "date": "2026-12-08",
+              "shift": ""
+            },
+            {
+              "date": "2026-12-09",
+              "shift": ""
+            },
+            {
+              "date": "2026-12-10",
+              "shift": ""
+            },
+            {
+              "date": "2026-12-11",
+              "shift": ""
+            },
+            {
+              "date": "2026-12-12",
+              "shift": ""
+            },
+            {
+              "date": "2026-12-13",
+              "shift": ""
+            }
+          ],
+          "filledCount": 0,
+          "offCount": 0
+        }
+      ]
+    },
+    {
+      "monday": "2026-12-14",
+      "sunday": "2026-12-20",
+      "label": "14/12 – 20/12",
+      "days": [
+        {
+          "iso": "2026-12-14",
+          "label": "T2",
+          "short": "14/12"
+        },
+        {
+          "iso": "2026-12-15",
+          "label": "T3",
+          "short": "15/12"
+        },
+        {
+          "iso": "2026-12-16",
+          "label": "T4",
+          "short": "16/12"
+        },
+        {
+          "iso": "2026-12-17",
+          "label": "T5",
+          "short": "17/12"
+        },
+        {
+          "iso": "2026-12-18",
+          "label": "T6",
+          "short": "18/12"
+        },
+        {
+          "iso": "2026-12-19",
+          "label": "T7",
+          "short": "19/12"
+        },
+        {
+          "iso": "2026-12-20",
+          "label": "CN",
+          "short": "20/12"
+        }
+      ],
+      "filledShifts": 42,
+      "totalSlots": 77,
+      "rows": [
+        {
+          "storeId": "tgd-677",
+          "storeName": "TGDĐ - 677 - TGD_DTH_HNG - Hùng Vương (Hồng Ngự)",
+          "shortStore": "TGDĐ Hùng Vương (HN)",
+          "brand": "TGDĐ",
+          "staffId": "doan-linh",
+          "staffName": "ĐOÀN VŨ LINH",
+          "shifts": [
+            {
+              "date": "2026-12-14",
+              "shift": ""
+            },
+            {
+              "date": "2026-12-15",
+              "shift": ""
+            },
+            {
+              "date": "2026-12-16",
+              "shift": ""
+            },
+            {
+              "date": "2026-12-17",
+              "shift": ""
+            },
+            {
+              "date": "2026-12-18",
+              "shift": ""
+            },
+            {
+              "date": "2026-12-19",
+              "shift": ""
+            },
+            {
+              "date": "2026-12-20",
+              "shift": ""
+            }
+          ],
+          "filledCount": 0,
+          "offCount": 0
+        },
+        {
+          "storeId": "tgd-677",
+          "storeName": "TGDĐ - 677 - TGD_DTH_HNG - Hùng Vương (Hồng Ngự)",
+          "shortStore": "TGDĐ Hùng Vương (HN)",
+          "brand": "TGDĐ",
+          "staffId": "diem-trang",
+          "staffName": "ĐẶNG THỊ DIỄM TRANG",
+          "shifts": [
+            {
+              "date": "2026-12-14",
+              "shift": ""
+            },
+            {
+              "date": "2026-12-15",
+              "shift": ""
+            },
+            {
+              "date": "2026-12-16",
+              "shift": ""
+            },
+            {
+              "date": "2026-12-17",
+              "shift": ""
+            },
+            {
+              "date": "2026-12-18",
+              "shift": ""
+            },
+            {
+              "date": "2026-12-19",
+              "shift": ""
+            },
+            {
+              "date": "2026-12-20",
+              "shift": ""
+            }
+          ],
+          "filledCount": 0,
+          "offCount": 0
+        },
+        {
+          "storeId": "tgd-1311",
+          "storeName": "TGDĐ - 1311 - ĐML_DTH_HNG - An Thạnh",
+          "shortStore": "ĐML An Thạnh",
+          "brand": "TGDĐ",
+          "staffId": "truong-an",
+          "staffName": "NGUYỄN THỊ TRƯỜNG AN",
+          "shifts": [
+            {
+              "date": "2026-12-14",
+              "shift": "Sáng"
+            },
+            {
+              "date": "2026-12-15",
+              "shift": "Sáng"
+            },
+            {
+              "date": "2026-12-16",
+              "shift": "Chiều"
+            },
+            {
+              "date": "2026-12-17",
+              "shift": "Gẫy"
+            },
+            {
+              "date": "2026-12-18",
+              "shift": "Gẫy"
+            },
+            {
+              "date": "2026-12-19",
+              "shift": "Gẫy"
+            },
+            {
+              "date": "2026-12-20",
+              "shift": "Gẫy"
+            }
+          ],
+          "filledCount": 7,
+          "offCount": 0
+        },
+        {
+          "storeId": "tgd-1073",
+          "storeName": "TGDĐ - 1073 - TGD_DTH_THO - 50 Nguyễn Huệ",
+          "shortStore": "TGDĐ 50 Nguyễn Huệ",
+          "brand": "TGDĐ",
+          "staffId": "nhu-y-pham",
+          "staffName": "PHẠM THỊ NHƯ Ý",
+          "shifts": [
+            {
+              "date": "2026-12-14",
+              "shift": "Chiều"
+            },
+            {
+              "date": "2026-12-15",
+              "shift": "Sáng"
+            },
+            {
+              "date": "2026-12-16",
+              "shift": "Gẫy"
+            },
+            {
+              "date": "2026-12-17",
+              "shift": "OFF"
+            },
+            {
+              "date": "2026-12-18",
+              "shift": "Sáng"
+            },
+            {
+              "date": "2026-12-19",
+              "shift": "Chiều"
+            },
+            {
+              "date": "2026-12-20",
+              "shift": "Sáng"
+            }
+          ],
+          "filledCount": 7,
+          "offCount": 1
+        },
+        {
+          "storeId": "tgd-1073",
+          "storeName": "TGDĐ - 1073 - TGD_DTH_THO - 50 Nguyễn Huệ",
+          "shortStore": "TGDĐ 50 Nguyễn Huệ",
+          "brand": "TGDĐ",
+          "staffId": "nhu-y-dang",
+          "staffName": "ĐẶNG NHƯ Ý",
+          "shifts": [
+            {
+              "date": "2026-12-14",
+              "shift": "Sáng"
+            },
+            {
+              "date": "2026-12-15",
+              "shift": "Chiều"
+            },
+            {
+              "date": "2026-12-16",
+              "shift": "OFF"
+            },
+            {
+              "date": "2026-12-17",
+              "shift": "Gẫy"
+            },
+            {
+              "date": "2026-12-18",
+              "shift": "Chiều"
+            },
+            {
+              "date": "2026-12-19",
+              "shift": "Sáng"
+            },
+            {
+              "date": "2026-12-20",
+              "shift": "Chiều"
+            }
+          ],
+          "filledCount": 7,
+          "offCount": 1
+        },
+        {
+          "storeId": "tgd-2315",
+          "storeName": "TGDĐ - 2315 - ĐMM_DTH_TNO - An Long",
+          "shortStore": "ĐMM An Long (2315)",
+          "brand": "TGDĐ",
+          "staffId": "nhu-quynh",
+          "staffName": "HỒ THỊ NHƯ QUỲNH",
+          "shifts": [
+            {
+              "date": "2026-12-14",
+              "shift": ""
+            },
+            {
+              "date": "2026-12-15",
+              "shift": ""
+            },
+            {
+              "date": "2026-12-16",
+              "shift": ""
+            },
+            {
+              "date": "2026-12-17",
+              "shift": ""
+            },
+            {
+              "date": "2026-12-18",
+              "shift": ""
+            },
+            {
+              "date": "2026-12-19",
+              "shift": ""
+            },
+            {
+              "date": "2026-12-20",
+              "shift": ""
+            }
+          ],
+          "filledCount": 0,
+          "offCount": 0
+        },
+        {
+          "storeId": "tgd-2537",
+          "storeName": "TGDĐ - 2537 - ĐML_DTH_THO - 74 Nguyễn Huệ",
+          "shortStore": "ĐML 74 Nguyễn Huệ",
+          "brand": "TGDĐ",
+          "staffId": "vu-luan",
+          "staffName": "NGUYỄN VĂN VŨ LUÂN",
+          "shifts": [
+            {
+              "date": "2026-12-14",
+              "shift": "Chiều"
+            },
+            {
+              "date": "2026-12-15",
+              "shift": "Sáng"
+            },
+            {
+              "date": "2026-12-16",
+              "shift": "OFF"
+            },
+            {
+              "date": "2026-12-17",
+              "shift": "Chiều"
+            },
+            {
+              "date": "2026-12-18",
+              "shift": "Sáng"
+            },
+            {
+              "date": "2026-12-19",
+              "shift": "Chiều"
+            },
+            {
+              "date": "2026-12-20",
+              "shift": "Sáng"
+            }
+          ],
+          "filledCount": 7,
+          "offCount": 1
+        },
+        {
+          "storeId": "tgd-7303",
+          "storeName": "TGDĐ - 7303 - ĐMS_DTH_HNG - Thường Thới Tiền",
+          "shortStore": "ĐMS Thường Thới Tiền",
+          "brand": "TGDĐ",
+          "staffId": "ngoc-khanh",
+          "staffName": "NGUYỄN THỊ NGỌC KHÁNH",
+          "shifts": [
+            {
+              "date": "2026-12-14",
+              "shift": "Sáng"
+            },
+            {
+              "date": "2026-12-15",
+              "shift": "Gẫy"
+            },
+            {
+              "date": "2026-12-16",
+              "shift": "Chiều"
+            },
+            {
+              "date": "2026-12-17",
+              "shift": "OFF"
+            },
+            {
+              "date": "2026-12-18",
+              "shift": "Gẫy"
+            },
+            {
+              "date": "2026-12-19",
+              "shift": "Chiều"
+            },
+            {
+              "date": "2026-12-20",
+              "shift": "Gẫy"
+            }
+          ],
+          "filledCount": 7,
+          "offCount": 1
+        },
+        {
+          "storeId": "viettel-dtp20",
+          "storeName": "Viettel - DTP20, X, 02 Hùng Vương, Hồng Ngự",
+          "shortStore": "Viettel 02 Hùng Vương",
+          "brand": "Viettel",
+          "staffId": "phuong-linh",
+          "staffName": "VÕ HOÀNG PHƯƠNG LINH",
+          "shifts": [
+            {
+              "date": "2026-12-14",
+              "shift": ""
+            },
+            {
+              "date": "2026-12-15",
+              "shift": ""
+            },
+            {
+              "date": "2026-12-16",
+              "shift": ""
+            },
+            {
+              "date": "2026-12-17",
+              "shift": ""
+            },
+            {
+              "date": "2026-12-18",
+              "shift": ""
+            },
+            {
+              "date": "2026-12-19",
+              "shift": ""
+            },
+            {
+              "date": "2026-12-20",
+              "shift": ""
+            }
+          ],
+          "filledCount": 0,
+          "offCount": 0
+        },
+        {
+          "storeId": "tgd-9255",
+          "storeName": "TGDĐ - 9255 - TGD_DTH_TNO - An Long",
+          "shortStore": "TGDĐ An Long (9255)",
+          "brand": "TGDĐ",
+          "staffId": "thuy-trang",
+          "staffName": "LA THỊ THÙY TRANG",
+          "shifts": [
+            {
+              "date": "2026-12-14",
+              "shift": "OFF"
+            },
+            {
+              "date": "2026-12-15",
+              "shift": "Gẫy"
+            },
+            {
+              "date": "2026-12-16",
+              "shift": "Sáng"
+            },
+            {
+              "date": "2026-12-17",
+              "shift": "OFF"
+            },
+            {
+              "date": "2026-12-18",
+              "shift": "Gẫy"
+            },
+            {
+              "date": "2026-12-19",
+              "shift": "Chiều"
+            },
+            {
+              "date": "2026-12-20",
+              "shift": "Chiều"
+            }
+          ],
+          "filledCount": 7,
+          "offCount": 2
+        },
+        {
+          "storeId": "dmcl-hongngu",
+          "storeName": "Điện máy Chợ Lớn_KA Hồng Ngự",
+          "shortStore": "ĐMCL KA Hồng Ngự",
+          "brand": "Điện máy Chợ Lớn",
+          "staffId": "quynh-nhu",
+          "staffName": "TRỊNH THỊ QUỲNH NHƯ",
+          "shifts": [
+            {
+              "date": "2026-12-14",
+              "shift": ""
+            },
+            {
+              "date": "2026-12-15",
+              "shift": ""
+            },
+            {
+              "date": "2026-12-16",
+              "shift": ""
+            },
+            {
+              "date": "2026-12-17",
+              "shift": ""
+            },
+            {
+              "date": "2026-12-18",
+              "shift": ""
+            },
+            {
+              "date": "2026-12-19",
+              "shift": ""
+            },
+            {
+              "date": "2026-12-20",
+              "shift": ""
+            }
+          ],
+          "filledCount": 0,
+          "offCount": 0
+        }
+      ]
+    },
+    {
+      "monday": "2026-12-21",
+      "sunday": "2026-12-27",
+      "label": "21/12 – 27/12",
+      "days": [
+        {
+          "iso": "2026-12-21",
+          "label": "T2",
+          "short": "21/12"
+        },
+        {
+          "iso": "2026-12-22",
+          "label": "T3",
+          "short": "22/12"
+        },
+        {
+          "iso": "2026-12-23",
+          "label": "T4",
+          "short": "23/12"
+        },
+        {
+          "iso": "2026-12-24",
+          "label": "T5",
+          "short": "24/12"
+        },
+        {
+          "iso": "2026-12-25",
+          "label": "T6",
+          "short": "25/12"
+        },
+        {
+          "iso": "2026-12-26",
+          "label": "T7",
+          "short": "26/12"
+        },
+        {
+          "iso": "2026-12-27",
+          "label": "CN",
+          "short": "27/12"
+        }
+      ],
+      "filledShifts": 0,
+      "totalSlots": 77,
+      "rows": [
+        {
+          "storeId": "tgd-677",
+          "storeName": "TGDĐ - 677 - TGD_DTH_HNG - Hùng Vương (Hồng Ngự)",
+          "shortStore": "TGDĐ Hùng Vương (HN)",
+          "brand": "TGDĐ",
+          "staffId": "doan-linh",
+          "staffName": "ĐOÀN VŨ LINH",
+          "shifts": [
+            {
+              "date": "2026-12-21",
+              "shift": ""
+            },
+            {
+              "date": "2026-12-22",
+              "shift": ""
+            },
+            {
+              "date": "2026-12-23",
+              "shift": ""
+            },
+            {
+              "date": "2026-12-24",
+              "shift": ""
+            },
+            {
+              "date": "2026-12-25",
+              "shift": ""
+            },
+            {
+              "date": "2026-12-26",
+              "shift": ""
+            },
+            {
+              "date": "2026-12-27",
+              "shift": ""
+            }
+          ],
+          "filledCount": 0,
+          "offCount": 0
+        },
+        {
+          "storeId": "tgd-677",
+          "storeName": "TGDĐ - 677 - TGD_DTH_HNG - Hùng Vương (Hồng Ngự)",
+          "shortStore": "TGDĐ Hùng Vương (HN)",
+          "brand": "TGDĐ",
+          "staffId": "diem-trang",
+          "staffName": "ĐẶNG THỊ DIỄM TRANG",
+          "shifts": [
+            {
+              "date": "2026-12-21",
+              "shift": ""
+            },
+            {
+              "date": "2026-12-22",
+              "shift": ""
+            },
+            {
+              "date": "2026-12-23",
+              "shift": ""
+            },
+            {
+              "date": "2026-12-24",
+              "shift": ""
+            },
+            {
+              "date": "2026-12-25",
+              "shift": ""
+            },
+            {
+              "date": "2026-12-26",
+              "shift": ""
+            },
+            {
+              "date": "2026-12-27",
+              "shift": ""
+            }
+          ],
+          "filledCount": 0,
+          "offCount": 0
+        },
+        {
+          "storeId": "tgd-1311",
+          "storeName": "TGDĐ - 1311 - ĐML_DTH_HNG - An Thạnh",
+          "shortStore": "ĐML An Thạnh",
+          "brand": "TGDĐ",
+          "staffId": "truong-an",
+          "staffName": "NGUYỄN THỊ TRƯỜNG AN",
+          "shifts": [
+            {
+              "date": "2026-12-21",
+              "shift": ""
+            },
+            {
+              "date": "2026-12-22",
+              "shift": ""
+            },
+            {
+              "date": "2026-12-23",
+              "shift": ""
+            },
+            {
+              "date": "2026-12-24",
+              "shift": ""
+            },
+            {
+              "date": "2026-12-25",
+              "shift": ""
+            },
+            {
+              "date": "2026-12-26",
+              "shift": ""
+            },
+            {
+              "date": "2026-12-27",
+              "shift": ""
+            }
+          ],
+          "filledCount": 0,
+          "offCount": 0
+        },
+        {
+          "storeId": "tgd-1073",
+          "storeName": "TGDĐ - 1073 - TGD_DTH_THO - 50 Nguyễn Huệ",
+          "shortStore": "TGDĐ 50 Nguyễn Huệ",
+          "brand": "TGDĐ",
+          "staffId": "nhu-y-pham",
+          "staffName": "PHẠM THỊ NHƯ Ý",
+          "shifts": [
+            {
+              "date": "2026-12-21",
+              "shift": ""
+            },
+            {
+              "date": "2026-12-22",
+              "shift": ""
+            },
+            {
+              "date": "2026-12-23",
+              "shift": ""
+            },
+            {
+              "date": "2026-12-24",
+              "shift": ""
+            },
+            {
+              "date": "2026-12-25",
+              "shift": ""
+            },
+            {
+              "date": "2026-12-26",
+              "shift": ""
+            },
+            {
+              "date": "2026-12-27",
+              "shift": ""
+            }
+          ],
+          "filledCount": 0,
+          "offCount": 0
+        },
+        {
+          "storeId": "tgd-1073",
+          "storeName": "TGDĐ - 1073 - TGD_DTH_THO - 50 Nguyễn Huệ",
+          "shortStore": "TGDĐ 50 Nguyễn Huệ",
+          "brand": "TGDĐ",
+          "staffId": "nhu-y-dang",
+          "staffName": "ĐẶNG NHƯ Ý",
+          "shifts": [
+            {
+              "date": "2026-12-21",
+              "shift": ""
+            },
+            {
+              "date": "2026-12-22",
+              "shift": ""
+            },
+            {
+              "date": "2026-12-23",
+              "shift": ""
+            },
+            {
+              "date": "2026-12-24",
+              "shift": ""
+            },
+            {
+              "date": "2026-12-25",
+              "shift": ""
+            },
+            {
+              "date": "2026-12-26",
+              "shift": ""
+            },
+            {
+              "date": "2026-12-27",
+              "shift": ""
+            }
+          ],
+          "filledCount": 0,
+          "offCount": 0
+        },
+        {
+          "storeId": "tgd-2315",
+          "storeName": "TGDĐ - 2315 - ĐMM_DTH_TNO - An Long",
+          "shortStore": "ĐMM An Long (2315)",
+          "brand": "TGDĐ",
+          "staffId": "nhu-quynh",
+          "staffName": "HỒ THỊ NHƯ QUỲNH",
+          "shifts": [
+            {
+              "date": "2026-12-21",
+              "shift": ""
+            },
+            {
+              "date": "2026-12-22",
+              "shift": ""
+            },
+            {
+              "date": "2026-12-23",
+              "shift": ""
+            },
+            {
+              "date": "2026-12-24",
+              "shift": ""
+            },
+            {
+              "date": "2026-12-25",
+              "shift": ""
+            },
+            {
+              "date": "2026-12-26",
+              "shift": ""
+            },
+            {
+              "date": "2026-12-27",
+              "shift": ""
+            }
+          ],
+          "filledCount": 0,
+          "offCount": 0
+        },
+        {
+          "storeId": "tgd-2537",
+          "storeName": "TGDĐ - 2537 - ĐML_DTH_THO - 74 Nguyễn Huệ",
+          "shortStore": "ĐML 74 Nguyễn Huệ",
+          "brand": "TGDĐ",
+          "staffId": "vu-luan",
+          "staffName": "NGUYỄN VĂN VŨ LUÂN",
+          "shifts": [
+            {
+              "date": "2026-12-21",
+              "shift": ""
+            },
+            {
+              "date": "2026-12-22",
+              "shift": ""
+            },
+            {
+              "date": "2026-12-23",
+              "shift": ""
+            },
+            {
+              "date": "2026-12-24",
+              "shift": ""
+            },
+            {
+              "date": "2026-12-25",
+              "shift": ""
+            },
+            {
+              "date": "2026-12-26",
+              "shift": ""
+            },
+            {
+              "date": "2026-12-27",
+              "shift": ""
+            }
+          ],
+          "filledCount": 0,
+          "offCount": 0
+        },
+        {
+          "storeId": "tgd-7303",
+          "storeName": "TGDĐ - 7303 - ĐMS_DTH_HNG - Thường Thới Tiền",
+          "shortStore": "ĐMS Thường Thới Tiền",
+          "brand": "TGDĐ",
+          "staffId": "ngoc-khanh",
+          "staffName": "NGUYỄN THỊ NGỌC KHÁNH",
+          "shifts": [
+            {
+              "date": "2026-12-21",
+              "shift": ""
+            },
+            {
+              "date": "2026-12-22",
+              "shift": ""
+            },
+            {
+              "date": "2026-12-23",
+              "shift": ""
+            },
+            {
+              "date": "2026-12-24",
+              "shift": ""
+            },
+            {
+              "date": "2026-12-25",
+              "shift": ""
+            },
+            {
+              "date": "2026-12-26",
+              "shift": ""
+            },
+            {
+              "date": "2026-12-27",
+              "shift": ""
+            }
+          ],
+          "filledCount": 0,
+          "offCount": 0
+        },
+        {
+          "storeId": "viettel-dtp20",
+          "storeName": "Viettel - DTP20, X, 02 Hùng Vương, Hồng Ngự",
+          "shortStore": "Viettel 02 Hùng Vương",
+          "brand": "Viettel",
+          "staffId": "phuong-linh",
+          "staffName": "VÕ HOÀNG PHƯƠNG LINH",
+          "shifts": [
+            {
+              "date": "2026-12-21",
+              "shift": ""
+            },
+            {
+              "date": "2026-12-22",
+              "shift": ""
+            },
+            {
+              "date": "2026-12-23",
+              "shift": ""
+            },
+            {
+              "date": "2026-12-24",
+              "shift": ""
+            },
+            {
+              "date": "2026-12-25",
+              "shift": ""
+            },
+            {
+              "date": "2026-12-26",
+              "shift": ""
+            },
+            {
+              "date": "2026-12-27",
+              "shift": ""
+            }
+          ],
+          "filledCount": 0,
+          "offCount": 0
+        },
+        {
+          "storeId": "tgd-9255",
+          "storeName": "TGDĐ - 9255 - TGD_DTH_TNO - An Long",
+          "shortStore": "TGDĐ An Long (9255)",
+          "brand": "TGDĐ",
+          "staffId": "thuy-trang",
+          "staffName": "LA THỊ THÙY TRANG",
+          "shifts": [
+            {
+              "date": "2026-12-21",
+              "shift": ""
+            },
+            {
+              "date": "2026-12-22",
+              "shift": ""
+            },
+            {
+              "date": "2026-12-23",
+              "shift": ""
+            },
+            {
+              "date": "2026-12-24",
+              "shift": ""
+            },
+            {
+              "date": "2026-12-25",
+              "shift": ""
+            },
+            {
+              "date": "2026-12-26",
+              "shift": ""
+            },
+            {
+              "date": "2026-12-27",
+              "shift": ""
+            }
+          ],
+          "filledCount": 0,
+          "offCount": 0
+        },
+        {
+          "storeId": "dmcl-hongngu",
+          "storeName": "Điện máy Chợ Lớn_KA Hồng Ngự",
+          "shortStore": "ĐMCL KA Hồng Ngự",
+          "brand": "Điện máy Chợ Lớn",
+          "staffId": "quynh-nhu",
+          "staffName": "TRỊNH THỊ QUỲNH NHƯ",
+          "shifts": [
+            {
+              "date": "2026-12-21",
+              "shift": ""
+            },
+            {
+              "date": "2026-12-22",
+              "shift": ""
+            },
+            {
+              "date": "2026-12-23",
+              "shift": ""
+            },
+            {
+              "date": "2026-12-24",
+              "shift": ""
+            },
+            {
+              "date": "2026-12-25",
+              "shift": ""
+            },
+            {
+              "date": "2026-12-26",
+              "shift": ""
+            },
+            {
+              "date": "2026-12-27",
+              "shift": ""
+            }
+          ],
+          "filledCount": 0,
+          "offCount": 0
+        }
+      ]
+    }
+  ]
+}

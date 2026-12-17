@@ -382,7 +382,8 @@
         <button class="tab-btn" data-tab="ton-kho"><span class="dot" id="dot-ton-kho"></span>📦 4. Tồn Kho ERP (20 Shop)</button>
         <button class="tab-btn" data-tab="tiktok"><span class="dot" id="dot-tiktok"></span>🎵 5. TikTok Nhân Viên</button>
         <button class="tab-btn" data-tab="truyen-thong-training"><span class="dot" id="dot-truyen-thong-training"></span>🎓 6. Truyền Thông &amp; Training</button>
-        <button class="tab-btn" data-tab="van-phong">🍌 7. Văn Phòng Minion AI</button>
+        <button class="tab-btn" data-tab="lich-doi-ngu"><span class="dot" id="dot-lich-doi-ngu"></span>📅 7. Lịch Đội Ngũ</button>
+        <button class="tab-btn" data-tab="van-phong">🍌 8. Văn Phòng Minion AI</button>
       </nav>
 
       <!-- TAB 1: SO BAN -->
@@ -403,14 +404,17 @@
       <!-- TAB 6: TRUYEN THONG & TRAINING -->
       <section class="section-panel" id="panel-truyen-thong-training"></section>
 
-      <!-- TAB 7: VAN PHONG MINION AI 2D -->
+      <!-- TAB 7: LICH DOI NGU -->
+      <section class="section-panel" id="panel-lich-doi-ngu"></section>
+
+      <!-- TAB 8: VAN PHONG MINION AI 2D -->
       <section class="section-panel" id="panel-van-phong">
         <div class="sec-header">
           <div>
-            <h2>🍌 Văn Phòng Minion AI — OPPO Đồng Tháp HQ (6 Minions)</h2>
+            <h2>🍌 Văn Phòng Minion AI — OPPO Đồng Tháp HQ (7 Minions)</h2>
             <div class="meta">Bấm vào từng chú Minion để xem thoại vui · Bấm đúp để mở thẳng báo cáo của chú ấy!</div>
           </div>
-          <button class="btn btn-sm btn-run-all" id="btnSimOffice">🍌 Bắt cả 6 Minion chạy việc!</button>
+          <button class="btn btn-sm btn-run-all" id="btnSimOffice">🍌 Bắt cả 7 Minion chạy việc!</button>
         </div>
         <div class="office-wrap">
           <div class="canvas-wrap"><canvas id="officeCanvas"></canvas></div>
@@ -437,14 +441,16 @@
     <script>
       const REPO = 'cetgdd146976-rgb/oppo-sale-telegram-agent';
       const STATE = {
-        data: { 'so-ban': null, 'bao-cao-tong': null, 'danh-gia-shop': null, 'ton-kho': null, 'tiktok': null, 'truyen-thong-training': null },
-        status: { 'so-ban': 'idle', 'bao-cao-tong': 'idle', 'danh-gia-shop': 'idle', 'ton-kho': 'idle', 'tiktok': 'idle', 'truyen-thong-training': 'idle' },
+        data: { 'so-ban': null, 'bao-cao-tong': null, 'danh-gia-shop': null, 'ton-kho': null, 'tiktok': null, 'truyen-thong-training': null, 'lich-doi-ngu': null },
+        status: { 'so-ban': 'idle', 'bao-cao-tong': 'idle', 'danh-gia-shop': 'idle', 'ton-kho': 'idle', 'tiktok': 'idle', 'truyen-thong-training': 'idle', 'lich-doi-ngu': 'idle' },
         shopFilter: 'all',
         tiktokFilter: 'all',
         otSubTab: 'media',
         otMediaFilter: 'all',
         otTrainFilter: 'all',
         otTrainSale: '',
+        lichWeek: '',
+        lichGroupMode: 'today',
         pollInterval: null,
       };
 
@@ -455,6 +461,7 @@
         'ton-kho': { file: 'inventory-agent.yml', inputs: { skip_telegram: 'true' }, label: 'Agent Tồn Kho ERP' },
         'tiktok': { file: 'tiktok-agent.yml', inputs: { skip_telegram: 'true' }, label: 'Agent TikTok' },
         'truyen-thong-training': { file: 'otraining-agent.yml', inputs: { media_campaign_type: 'a2o', vung: 'MIEN NAM', area: 'DONG THAP', skip_telegram: 'true' }, label: 'Agent Truyền Thông & Training' },
+        'lich-doi-ngu': { file: 'schedule-agent.yml', inputs: { skip_telegram: 'true' }, label: 'Agent Lịch Đội Ngũ' },
       };
 
       const esc = (s) =>
@@ -1637,6 +1644,211 @@
         `;
       }
 
+      // =======================
+      // TAB 7: LICH DOI NGU (DONG BO TU OPPO-LICH-DOI-NGU.NETLIFY.APP)
+      // =======================
+      const LICH_SB_URL = 'https://vttyeplynzpnjuehhbjt.supabase.co/rest/v1/schedules?week_key=eq.shared-schedule&select=*';
+      const LICH_SB_KEY = 'sb_publishable_I1cSWdvmvO7kRsw7FEjS_A_ha44kvPn';
+
+      window.setLichWeek = (mon) => { STATE.lichWeek = mon; renderLichDoiNgu(); };
+      window.setLichGroupMode = (m) => { STATE.lichGroupMode = m; renderLichDoiNgu(); };
+
+      window.syncLichRealtime = async () => {
+        const btn = document.getElementById('btnLichLiveSync');
+        if (btn) btn.textContent = '⏳ Đang đồng bộ...';
+        try {
+          const r = await fetch(LICH_SB_URL + '&t=' + Date.now(), {
+            headers: { apikey: LICH_SB_KEY, Authorization: 'Bearer ' + LICH_SB_KEY },
+          });
+          if (!r.ok) throw new Error('HTTP ' + r.status);
+          const rows = await r.json();
+          const entries = rows?.[0]?.entries || {};
+          const d = STATE.data['lich-doi-ngu'];
+          if (d && d.weeks) {
+            d.entries = entries;
+            d.updatedAt = new Intl.DateTimeFormat('vi-VN', {
+              timeZone: 'Asia/Ho_Chi_Minh', hour: '2-digit', minute: '2-digit', day: '2-digit', month: '2-digit', year: 'numeric',
+            }).format(new Date()) + ' (Live)';
+            d.weeks.forEach((w) => {
+              let filled = 0;
+              w.rows.forEach((row) => {
+                row.shifts.forEach((s) => {
+                  s.shift = String(entries[`${row.storeId}|${row.staffId}|${s.date}`] || '').trim();
+                  if (s.shift) filled++;
+                });
+                row.filledCount = row.shifts.filter((s) => s.shift).length;
+                row.offCount = row.shifts.filter((s) => s.shift === 'OFF').length;
+              });
+              w.filledShifts = filled;
+            });
+            if (d.today?.items) {
+              d.today.items.forEach((it) => {
+                it.shift = String(entries[`${it.storeId}|${it.staffId}|${d.today.date}`] || '').trim() || 'Chưa điền';
+              });
+              d.today.workingCount = d.today.items.filter((i) => i.shift !== 'OFF' && i.shift !== 'Chưa điền').length;
+              d.today.offCount = d.today.items.filter((i) => i.shift === 'OFF').length;
+              d.today.emptyCount = d.today.items.filter((i) => i.shift === 'Chưa điền').length;
+            }
+            renderLichDoiNgu();
+          } else {
+            triggerSingle('lich-doi-ngu');
+          }
+        } catch (err) {
+          alert('Không đồng bộ trực tiếp được: ' + err.message);
+          if (btn) btn.textContent = '⚡ Đồng bộ trực tiếp ngay';
+        }
+      };
+
+      function shiftBadgeHtml(shift) {
+        const s = String(shift || '').trim();
+        if (!s || s === 'Chưa điền') return `<span style="color:#64748b;font-size:12px">—</span>`;
+        const map = {
+          'Sáng': 'background:rgba(245,158,11,.18);color:#fbbf24',
+          'Chiều': 'background:rgba(59,130,246,.2);color:#60a5fa',
+          'Gẫy': 'background:rgba(139,92,246,.22);color:#c084fc',
+          'Full': 'background:rgba(16,185,129,.2);color:#34d399',
+          'OFF': 'background:rgba(239,68,68,.2);color:#f87171',
+        };
+        const st = map[s] || 'background:rgba(148,163,184,.2);color:#e2e8f0';
+        return `<span style="display:inline-block;padding:3px 8px;border-radius:7px;font-weight:700;font-size:11px;${st}">${esc(s)}</span>`;
+      }
+
+      function renderLichDoiNgu() {
+        const el = document.getElementById('panel-lich-doi-ngu');
+        const d = STATE.data['lich-doi-ngu'];
+        if (!d || !d.weeks?.length) {
+          el.innerHTML = `
+            <div class="sec-header">
+              <div>
+                <h2>📅 7. Lịch Làm Việc Đội Ngũ (9 Siêu Thị · 11 Nhân Sự)</h2>
+                <div class="meta">Đồng bộ trực tiếp từ oppo-lich-doi-ngu.netlify.app</div>
+              </div>
+              <button class="btn btn-sm btn-run-all" onclick="triggerSingle('lich-doi-ngu')">🔄 Đồng bộ lịch ngay</button>
+            </div>
+            <div class="card empty-state">Chưa có dữ liệu lịch đội ngũ. Bấm <b>🔄 Đồng bộ lịch ngay</b> để tải lịch mới nhất!</div>`;
+          return;
+        }
+
+        const weeks = d.weeks;
+        const activeWeek =
+          weeks.find((w) => w.monday === STATE.lichWeek) ||
+          weeks.find((w) => w.monday === d.currentMonday) ||
+          weeks[weeks.length - 1];
+        const wIdx = weeks.indexOf(activeWeek);
+        const today = d.today || { items: [] };
+
+        const todayMsgLines = [
+          `📅 LỊCH LÀM VIỆC ĐỘI NGŨ HÔM NAY (${today.dateVN || ''})`,
+          `🟢 Đi làm: ${today.workingCount || 0} | 🔴 OFF: ${today.offCount || 0} | ⚪ Chưa điền: ${today.emptyCount || 0}`,
+          '',
+          ...(today.items || []).map((i, idx) => {
+            const ic = i.shift === 'OFF' ? '🔴' : i.shift === 'Chưa điền' ? '⚪' : '🟢';
+            return `${idx + 1}. ${ic} ${i.staffName} (${i.shortStore}): ${i.shift}`;
+          }),
+        ];
+        const weekMsgLines = [
+          `📅 LỊCH CHI TIẾT TUẦN ${activeWeek.label} (9 SIÊU THỊ · 11 NV)`,
+          `✅ Đã điền: ${activeWeek.filledShifts}/${activeWeek.totalSlots} ca`,
+          '',
+          ...activeWeek.rows.map((r, idx) => {
+            const detail = r.shifts.map((s, k) => `${activeWeek.days[k].label}:${s.shift || '-'}`).join(' · ');
+            return `${idx + 1}. ${r.staffName} (${r.shortStore}): ${detail}`;
+          }),
+        ];
+        const groupText = STATE.lichGroupMode === 'week' ? weekMsgLines.join('\n') : todayMsgLines.join('\n');
+
+        const headerDaysHtml = activeWeek.days
+          .map((day) => {
+            const isToday = day.iso === d.todayIso;
+            return `<th style="text-align:center;${isToday ? 'background:rgba(16,185,129,.22);color:#34d399' : ''}">${esc(day.label)}<br/><span style="font-size:10px;opacity:.85">${esc(day.short)}</span></th>`;
+          })
+          .join('');
+
+        const rowsHtml = activeWeek.rows
+          .map((r, idx) => {
+            const cells = r.shifts
+              .map((s) => {
+                const isToday = s.date === d.todayIso;
+                return `<td style="text-align:center;${isToday ? 'background:rgba(16,185,129,.08)' : ''}">${shiftBadgeHtml(s.shift)}</td>`;
+              })
+              .join('');
+            return `<tr>
+              <td>${idx + 1}</td>
+              <td><b>${esc(r.staffName)}</b><br/><span style="font-size:11px;color:#94a3b8">${esc(r.shortStore)}</span></td>
+              ${cells}
+              <td style="text-align:center"><b>${r.filledCount}/7</b>${r.offCount ? `<br/><span style="font-size:10px;color:#f87171">${r.offCount} OFF</span>` : ''}</td>
+            </tr>`;
+          })
+          .join('');
+
+        el.innerHTML = `
+          <div class="sec-header">
+            <div>
+              <h2>📅 7. Lịch Chi Tiết Đội Ngũ — Tuần ${esc(activeWeek.label)}</h2>
+              <div class="meta">Cập nhật: ${esc(d.updatedAt)} · Nguồn: <b>oppo-lich-doi-ngu.netlify.app</b> (9 Siêu thị · 11 Nhân sự)</div>
+            </div>
+            <div style="display:flex;gap:8px;flex-wrap:wrap">
+              <button class="btn btn-sm btn-run-all" id="btnLichLiveSync" onclick="syncLichRealtime()">⚡ Đồng bộ trực tiếp ngay</button>
+              <a class="btn btn-sm" href="${esc(d.sourceUrl || 'https://oppo-lich-doi-ngu.netlify.app/')}" target="_blank">✏️ Mở Web Chỉnh Lịch</a>
+            </div>
+          </div>
+
+          <div class="kpi-grid">
+            <div class="kpi-card green">
+              <div class="kpi-label">Đi Làm Hôm Nay (${esc(today.dateVN || '')})</div>
+              <div class="kpi-value">${today.workingCount || 0} / 11 NV</div>
+              <div class="kpi-sub">Đang có ca trực tại siêu thị</div>
+            </div>
+            <div class="kpi-card red">
+              <div class="kpi-label">Nghỉ OFF Hôm Nay</div>
+              <div class="kpi-value">${today.offCount || 0} NV</div>
+              <div class="kpi-sub">${esc((today.items || []).filter((i) => i.shift === 'OFF').map((i) => i.staffName).join(', ') || 'Không có ai OFF')}</div>
+            </div>
+            <div class="kpi-card ${today.emptyCount > 0 ? 'amber' : 'green'}">
+              <div class="kpi-label">Chưa Điền Ca Hôm Nay</div>
+              <div class="kpi-value">${today.emptyCount || 0} NV</div>
+              <div class="kpi-sub">Nhắc nhân sự cập nhật trên web lịch</div>
+            </div>
+            <div class="kpi-card violet">
+              <div class="kpi-label">Tiến Độ Điền Lịch Tuần Này</div>
+              <div class="kpi-value">${activeWeek.filledShifts} / ${activeWeek.totalSlots} ca</div>
+              <div class="kpi-sub">Tuần ${esc(activeWeek.label)}</div>
+            </div>
+          </div>
+
+          <div class="card" style="border-color:rgba(16,185,129,.4)">
+            <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:10px">
+              <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap">
+                <h3 style="margin:0">📢 Mẫu Lịch Gửi Group</h3>
+                <button class="pill ${STATE.lichGroupMode === 'today' ? 'active' : ''}" onclick="setLichGroupMode('today')">Lịch Hôm Nay</button>
+                <button class="pill ${STATE.lichGroupMode === 'week' ? 'active' : ''}" onclick="setLichGroupMode('week')">Lịch Cả Tuần</button>
+              </div>
+              <button class="btn btn-sm btn-run-all" id="btnCopyLichGroup" onclick="copyOtText('lichGroupMsg','btnCopyLichGroup')">📋 Sao chép gửi Group</button>
+            </div>
+            <pre id="lichGroupMsg" style="margin:0;padding:12px 14px;border-radius:10px;background:rgba(2,6,23,.72);border:1px solid var(--border);color:#e2e8f0;font-family:inherit;font-size:13px;line-height:1.55;white-space:pre-wrap;user-select:all">${esc(groupText)}</pre>
+          </div>
+
+          <div class="card">
+            <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:12px">
+              <h3 style="margin:0">🗓️ Bảng Lịch Chi Tiết 9 Siêu Thị · 11 Nhân Sự</h3>
+              <div style="display:flex;gap:6px;align-items:center;flex-wrap:wrap">
+                ${wIdx > 0 ? `<button class="btn btn-sm" onclick="setLichWeek('${esc(weeks[wIdx - 1].monday)}')">◀ Tuần trước</button>` : ''}
+                <select style="background:#0f172a;color:#f8fafc;border:1px solid var(--border);border-radius:8px;padding:6px 10px;font-size:12px" onchange="setLichWeek(this.value)">
+                  ${weeks.map((w) => `<option value="${esc(w.monday)}" ${w.monday === activeWeek.monday ? 'selected' : ''}>Tuần ${esc(w.label)} (${w.filledShifts} ca)</option>`).join('')}
+                </select>
+                ${wIdx < weeks.length - 1 ? `<button class="btn btn-sm" onclick="setLichWeek('${esc(weeks[wIdx + 1].monday)}')">Tuần sau ▶</button>` : ''}
+              </div>
+            </div>
+            <table>
+              <thead>
+                <tr><th>#</th><th>Nhân sự / Siêu thị</th>${headerDaysHtml}<th style="text-align:center">Đã điền</th></tr>
+              </thead>
+              <tbody>${rowsHtml}</tbody>
+            </table>
+          </div>
+        `;
+      }
+
       function renderAllPanels() {
         renderSoBan();
         renderBaoCaoTong();
@@ -1644,6 +1856,7 @@
         renderTonKho();
         renderTikTok();
         renderTruyenThongTraining();
+        renderLichDoiNgu();
       }
 
       // Modal GitHub Token
@@ -1710,10 +1923,17 @@
         },
         {
           key: 'truyen-thong-training', name: 'Minion Training', badge: '#3b82f6', overall: '#1e3a8a', eyes: 2, hair: 'parted', acc: 'tie',
-          deskX: 880, deskY: 205, x: 880, y: 270, tx: 810, ty: 410, phase: 2.4, timer: 190, facing: -1, jump: 0,
+          deskX: 820, deskY: 205, x: 820, y: 270, tx: 760, ty: 410, phase: 2.4, timer: 190, facing: -1, jump: 0,
           speech: 'Soi KQTT & Check Shop chiến dịch! 🎓', speechTimer: 300,
           idleLines: ['Soi KQTT & Check Shop chiến dịch! 🎓', 'Ai chưa pass Test Online vậy? 📝', 'Luyện tư vấn AI 3/3 nào! 🤖', 'Đổi chiến dịch là quét liền 🚀'],
           workLines: ['⚡ Đang quét Truyền thông KQTT...', '⚡ Kiểm tra tiến độ Training chiến dịch!'],
+        },
+        {
+          key: 'lich-doi-ngu', name: 'Minion Lịch Làm', badge: '#14b8a6', overall: '#0f766e', eyes: 1, hair: 'tuft', acc: 'hardhat',
+          deskX: 900, deskY: 205, x: 900, y: 270, tx: 840, ty: 365, phase: 1.1, timer: 165, facing: -1, jump: 0,
+          speech: 'Hôm nay ai làm Sáng, ai OFF nè? 📅', speechTimer: 260,
+          idleLines: ['Hôm nay ai làm Sáng, ai OFF nè? 📅', 'Đồng bộ lịch 9 siêu thị 0.3s! ⚡', 'Ai chưa điền ca nhắc liền nha 👀', 'Bello! Lịch tuần gọn gàng 🍌'],
+          workLines: ['⚡ Đang đồng bộ lịch 9 siêu thị...', '⚡ Kiểm tra ai OFF hôm nay!'],
         },
       ];
 
