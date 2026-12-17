@@ -128,8 +128,68 @@ function doPost(e) {
     s3.getRange(1, 1, rows3.length, 6).setValues(rows3);
     styleHeader(s3, 6, '#B45309');
 
+    // =========================================================
+    // TAB 4: CHI TIẾT TỒN TỪNG SIÊU THỊ (MODEL - GB - MÀU - SL)
+    // =========================================================
+    const s4 = getOrCreateSheet(ss, 'Chi tiết Tồn từng Siêu Thị');
+    const rows4 = [
+      [
+        'Siêu thị (Store)',
+        'Model',
+        'Dung lượng (GB)',
+        'Màu sắc',
+        'Tồn tại shop (Máy)',
+        'Đang về (Máy)',
+        'Tổng (Tồn + Về)',
+        'Cập nhật lúc',
+      ],
+    ];
+    var sumStock4 = 0;
+    var sumTransit4 = 0;
+
+    (data.storeModelDetails || []).forEach(function (r) {
+      var sq = Number(r.stockQty || 0);
+      var tq = Number(r.inTransitQty || 0);
+      sumStock4 += sq;
+      sumTransit4 += tq;
+      rows4.push([
+        r.storeName || '',
+        r.model || r.fullModel || '',
+        r.storage || '',
+        r.color || '',
+        sq,
+        tq,
+        sq + tq,
+        updatedAt,
+      ]);
+    });
+
+    if (rows4.length > 1) {
+      rows4.push([
+        'TỔNG CỘNG (' + (rows4.length - 1) + ' DÒNG CHI TIẾT)',
+        '',
+        '',
+        '',
+        sumStock4,
+        sumTransit4,
+        sumStock4 + sumTransit4,
+        updatedAt,
+      ]);
+    }
+
+    s4.getRange(1, 1, rows4.length, 8).setValues(rows4);
+    styleHeader(s4, 8, '#6D28D9');
+    if (rows4.length > 1) {
+      s4.getRange(rows4.length, 1, 1, 8).setBackground('#F3E8FF').setFontWeight('bold');
+    }
+
     return ContentService.createTextOutput(
-      JSON.stringify({ ok: true, stores: (data.stores || []).length, updatedAt: updatedAt })
+      JSON.stringify({
+        ok: true,
+        stores: (data.stores || []).length,
+        detailRows: (data.storeModelDetails || []).length,
+        updatedAt: updatedAt,
+      })
     ).setMimeType(ContentService.MimeType.JSON);
   } catch (err) {
     return ContentService.createTextOutput(JSON.stringify({ ok: false, error: String(err) })).setMimeType(

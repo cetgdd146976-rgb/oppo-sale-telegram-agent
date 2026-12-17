@@ -7,6 +7,15 @@ import { saveDashboardJson, shouldSendTelegram } from '../../lib/dashboard-json.
 const DEFAULT_SHEET_URL =
   'https://docs.google.com/spreadsheets/d/15uI4WSki80SyUzbcO3ozGJBYL98lEh-NAe3_RkK6uVM/edit';
 
+function splitModelAndStorage(rawModel = '') {
+  const s = String(rawModel || '').trim();
+  const m = s.match(/^(.*?)\s+(\d+\s*GB\s*\+\s*\d+\s*(?:GB|TB)|\d+\s*(?:GB|TB))$/i);
+  if (m) {
+    return { modelName: m[1].trim(), storage: m[2].replace(/\s+/g, '').toUpperCase() };
+  }
+  return { modelName: s, storage: '' };
+}
+
 function aggregateInventory(raw) {
   const stores = raw.stores || [];
   let totalStock = 0;
@@ -15,7 +24,7 @@ function aggregateInventory(raw) {
 
   const modelStockMap = new Map();
   const modelTransitMap = new Map();
-  const storeModelRows = [];
+  const storeModelMap = new Map();
 
   for (const s of stores) {
     totalStock += s.currentStock || 0;
@@ -29,13 +38,19 @@ function aggregateInventory(raw) {
       prev.colors[item.color] = (prev.colors[item.color] || 0) + item.qty;
       modelStockMap.set(key, prev);
 
-      storeModelRows.push({
+      const { modelName, storage } = splitModelAndStorage(item.model);
+      const rowKey = `${s.storeName}|||${item.model}|||${item.color}`;
+      const existing = storeModelMap.get(rowKey) || {
         storeName: s.storeName,
-        model: item.model,
-        color: item.color,
-        stockQty: item.qty,
+        model: modelName,
+        storage,
+        fullModel: item.model,
+        color: item.color || 'Chưa rõ',
+        stockQty: 0,
         inTransitQty: 0,
-      });
+      };
+      existing.stockQty += item.qty || 0;
+      storeModelMap.set(rowKey, existing);
     }
 
     // Dem so shop dang ton tung model
@@ -57,8 +72,33 @@ function aggregateInventory(raw) {
       prev.stores.add(s.storeName);
       prev.colors[item.color] = (prev.colors[item.color] || 0) + item.qty;
       modelTransitMap.set(key, prev);
+
+      const { modelName, storage } = splitModelAndStorage(item.model);
+      const rowKey = `${s.storeName}|||${item.model}|||${item.color}`;
+      const existing = storeModelMap.get(rowKey) || {
+        storeName: s.storeName,
+        model: modelName,
+        storage,
+        fullModel: item.model,
+        color: item.color || 'Chưa rõ',
+        stockQty: 0,
+        inTransitQty: 0,
+      };
+      existing.inTransitQty += item.qty || 0;
+      storeModelMap.set(rowKey, existing);
     }
   }
+
+  const storeModelRows = Array.from(storeModelMap.values())
+    .map((r) => ({ ...r, totalQty: r.stockQty + r.inTransitQty }))
+    .sort(
+      (a, b) =>
+        a.storeName.localeCompare(b.storeName, 'vi') ||
+        b.stockQty - a.stockQty ||
+        a.model.localeCompare(b.model, 'vi') ||
+        a.storage.localeCompare(b.storage, 'vi') ||
+        a.color.localeCompare(b.color, 'vi')
+    );
 
   const topModelsInStock = Array.from(modelStockMap.values())
     .sort((a, b) => b.totalQty - a.totalQty)
@@ -188,6 +228,7 @@ async function pushToGoogleSheet(summary) {
     })),
     modelsInStock: summary.topModelsInStock,
     modelsInTransit: summary.topModelsInTransit,
+    storeModelDetails: summary.storeModelRows,
   };
 
   const res = await fetch(webhookUrl, {
@@ -313,6 +354,7 @@ async function main() {
     stores: summary.stores.map(({ stockModels, inTransitModels, ...rest }) => rest),
     topModelsInStock: summary.topModelsInStock,
     topModelsInTransit: summary.topModelsInTransit,
+    storeModelDetails: summary.storeModelRows,
     fastSellingStores: summary.fastSellingStores.map(({ stockModels, inTransitModels, ...rest }) => rest),
     aiAnalysis,
     sheetSynced: sheetStatus.synced,
