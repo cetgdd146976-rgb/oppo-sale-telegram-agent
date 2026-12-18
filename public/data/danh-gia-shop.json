@@ -1,8 +1,8 @@
 {
   "agent": "Agent Đánh Giá Siêu Thị",
-  "mode": "evening",
-  "updatedAt": "21:16 17/12/2026",
-  "updatedAtIso": "2026-12-17T14:16:01.510Z",
+  "mode": "morning",
+  "updatedAt": "08:02 18/12/2026",
+  "updatedAtIso": "2026-12-18T01:02:56.470Z",
   "startDate": "2026-12-01",
   "endDate": "2026-12-17",
   "periodLabel": "01/12/2026 → 17/12/2026",
@@ -19,39 +19,39 @@
       "oppoRevTr": 578.4,
       "iotQty": 3,
       "iotRevTr": 23.799999999999997,
-      "totalPhoneQty": 136,
-      "totalPhoneRevTr": 1319.4000000000003,
+      "totalPhoneQty": 144,
+      "totalPhoneRevTr": 1386.4,
       "a7ProQty": 11,
       "reno16Qty": 1,
       "oppo1020Qty": 27,
-      "total1020Qty": 51,
+      "total1020Qty": 54,
       "competitorRev": {
-        "Samsung": 281,
-        "Realme": 137.7,
-        "vivo": 46,
-        "Xiaomi": 261.29999999999995,
+        "Realme": 146.5,
+        "vivo": 51,
+        "Xiaomi": 286.5,
+        "Samsung": 308.99999999999994,
         "Tecno": 4,
         "Honor": 11
       },
       "competitorQty": {
-        "Samsung": 29,
-        "Realme": 23,
-        "vivo": 7,
-        "Xiaomi": 21,
+        "Realme": 24,
+        "vivo": 8,
+        "Xiaomi": 24,
+        "Samsung": 32,
         "Tecno": 1,
         "Honor": 1
       },
-      "shareQty": 39.7,
-      "shareRev": 43.8,
+      "shareQty": 37.5,
+      "shareRev": 41.7,
       "topCompetitor": {
         "brand": "Samsung",
-        "rev": 281,
-        "qty": 29
+        "rev": 308.99999999999994,
+        "qty": 32
       },
-      "vivoQty": 7,
-      "vivoRevTr": 46,
-      "diffVivoQty": 47,
-      "diffVivoRev": 532.4,
+      "vivoQty": 8,
+      "vivoRevTr": 51,
+      "diffVivoQty": 46,
+      "diffVivoRev": 527.4,
       "vsVivoStatus": "✅ Cao hơn vivo",
       "grade": "🟢 Tốt"
     },
@@ -62,30 +62,32 @@
       "pgNames": [
         "NGUYỄN THỊ TRƯỜNG AN"
       ],
-      "oppoQty": 18,
-      "oppoRevTr": 193.7,
+      "oppoQty": 19,
+      "oppoRevTr": 200.79999999999998,
       "iotQty": 1,
       "iotRevTr": 9.2,
-      "totalPhoneQty": 41,
-      "totalPhoneRevTr": 417.4000000000001,
+      "totalPhoneQty": 44,
+      "totalPhoneRevTr": 435.30000000000007,
       "a7ProQty": 2,
       "reno16Qty": 4,
       "oppo1020Qty": 11,
       "total1020Qty": 18,
       "competitorRev": {
-        "Xiaomi": 33,
+        "Xiaomi": 40.300000000000004,
+        "Honor": 3.5,
         "Realme": 29.6,
         "vivo": 81.5,
         "Samsung": 79.6
       },
       "competitorQty": {
-        "Xiaomi": 4,
+        "Xiaomi": 5,
+        "Honor": 1,
         "Realme": 5,
         "vivo": 8,
         "Samsung": 6
       },
-      "shareQty": 43.9,
-      "shareRev": 46.4,
+      "shareQty": 43.2,
+      "shareRev": 46.1,
       "topCompetitor": {
         "brand": "vivo",
         "rev": 81.5,
@@ -93,8 +95,8 @@
       },
       "vivoQty": 8,
       "vivoRevTr": 81.5,
-      "diffVivoQty": 10,
-      "diffVivoRev": 112.2,
+      "diffVivoQty": 11,
+      "diffVivoRev": 119.3,
       "vsVivoStatus": "✅ Cao hơn vivo",
       "grade": "🟢 Tốt"
     },
@@ -740,5 +742,5 @@
       "grade": "🔴 Báo động"
     }
   ],
-  "coaching": "• Biểu dương siêu thị TGDĐ 677 Hùng Vương (Hồng Ngự) dẫn đầu toàn tuyến với doanh thu ấn tượng 578.4 triệu (54 máy, chiếm ~40% thị phần) và TGDĐ 1311 An Thạnh duy trì phong độ xuất sắc với 193.7 triệu (46.4% thị phần).\n• Cảnh báo shop TGDĐ 7597 Phú Thành A đang bị vivo vượt mặt (OPTO chỉ bán được 1 máy / 18.6 tr trong khi vivo bán 4 máy / 31.2 tr) và TGDĐ 12064 Tân Phước nằm ở mức báo động đỏ hoàn toàn không có doanh thu, thấp hơn cả vivo (1 máy / 8 tr).\n• Yêu cầu các PG tại nhóm shop \"Cần đẩy\" và \"Báo động\" (như ĐMM An Long, Chợ Lớn Hồng Ngự, An Phong, Phú Thành A, Phú Thuận B, Tân Phước) phải đẩy mạnh tư vấn ngay lập tức dòng A7 Pro và Reno 16 để kích cầu doanh số.\n• Yêu cầu rà soát toàn bộ các shop còn lại để giữ vững thị phần Android trước Samsung và Xiaomi, tuyệt đối không để mất khách hàng vào tay đối thủ cùng phân khúc."
+  "coaching": "• TGDĐ - 677 - Hùng Vương (Hồng Ngự) và TGDĐ - 1311 - An Thạnh là 2 điểm sáng dẫn đầu về doanh số lẫn thị phần Android, với lần lượt 54 máy (578.4 tr) và 19 máy (200.8 tr).\n• Cần lưu ý TGDĐ - 7597 - Phú Thành A đang bị vivo vượt qua (OPPO chỉ bán được 1 máy / 18.6 tr trong khi vivo đạt 4 máy / 31.2 tr); đặc biệt TGDĐ - 12064 - Tân Phước đang ở mức \"Báo động\" (0 máy, 0 doanh thu, thua cả vivo 1 máy / 8 tr).\n• Cần đôn đốc PG tại các shop yếu như TGDĐ - 2315 - An Long, Điện máy Chợ Lớn Hồng Ngự và TGDĐ - 10311 - An Phong đẩy mạnh tư vấn dòng A7 Pro và Reno 16 để cải thiện sản lượng.\n• Yêu cầu rà soát sát sao các shop có doanh số thấp dưới 3 máy (như Phú Thành A, Phú Thuận B, Tân Phước), yêu cầu PG tăng cường bám sát khách hàng và trưng bày bắt mắt để không mất thị phần Android vào tay đối thủ."
 }
