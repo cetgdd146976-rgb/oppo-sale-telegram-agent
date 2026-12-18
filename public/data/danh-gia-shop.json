@@ -1,11 +1,11 @@
 {
   "agent": "Agent Đánh Giá Siêu Thị",
-  "mode": "morning",
-  "updatedAt": "08:02 18/12/2026",
-  "updatedAtIso": "2026-12-18T01:02:56.470Z",
+  "mode": "evening",
+  "updatedAt": "21:16 18/12/2026",
+  "updatedAtIso": "2026-12-18T14:16:36.424Z",
   "startDate": "2026-12-01",
-  "endDate": "2026-12-17",
-  "periodLabel": "01/12/2026 → 17/12/2026",
+  "endDate": "2026-12-18",
+  "periodLabel": "01/12/2026 → 18/12/2026",
   "shops": [
     {
       "shopName": "TGDĐ - 677 - TGD_DTH_HNG - Hùng Vương (Hồng Ngự)",
@@ -15,43 +15,43 @@
         "ĐẶNG THỊ DIỄM TRANG",
         "ĐOÀN VŨ LINH"
       ],
-      "oppoQty": 54,
-      "oppoRevTr": 578.4,
-      "iotQty": 3,
-      "iotRevTr": 23.799999999999997,
-      "totalPhoneQty": 144,
-      "totalPhoneRevTr": 1386.4,
-      "a7ProQty": 11,
-      "reno16Qty": 1,
-      "oppo1020Qty": 27,
-      "total1020Qty": 54,
+      "oppoQty": 74,
+      "oppoRevTr": 820.6000000000001,
+      "iotQty": 6,
+      "iotRevTr": 159.8,
+      "totalPhoneQty": 217,
+      "totalPhoneRevTr": 2167.9000000000005,
+      "a7ProQty": 16,
+      "reno16Qty": 3,
+      "oppo1020Qty": 37,
+      "total1020Qty": 79,
       "competitorRev": {
-        "Realme": 146.5,
-        "vivo": 51,
-        "Xiaomi": 286.5,
-        "Samsung": 308.99999999999994,
+        "Xiaomi": 400.7,
+        "Realme": 248.3,
+        "Samsung": 575.0999999999997,
+        "vivo": 104.5,
         "Tecno": 4,
-        "Honor": 11
+        "Honor": 14.7
       },
       "competitorQty": {
-        "Realme": 24,
-        "vivo": 8,
-        "Xiaomi": 24,
-        "Samsung": 32,
+        "Xiaomi": 33,
+        "Realme": 35,
+        "Samsung": 57,
+        "vivo": 15,
         "Tecno": 1,
-        "Honor": 1
+        "Honor": 2
       },
-      "shareQty": 37.5,
-      "shareRev": 41.7,
+      "shareQty": 34.1,
+      "shareRev": 37.9,
       "topCompetitor": {
         "brand": "Samsung",
-        "rev": 308.99999999999994,
-        "qty": 32
+        "rev": 575.0999999999997,
+        "qty": 57
       },
-      "vivoQty": 8,
-      "vivoRevTr": 51,
-      "diffVivoQty": 46,
-      "diffVivoRev": 527.4,
+      "vivoQty": 15,
+      "vivoRevTr": 104.5,
+      "diffVivoQty": 59,
+      "diffVivoRev": 716.1,
       "vsVivoStatus": "✅ Cao hơn vivo",
       "grade": "🟢 Tốt"
     },
@@ -62,41 +62,41 @@
       "pgNames": [
         "NGUYỄN THỊ TRƯỜNG AN"
       ],
-      "oppoQty": 19,
-      "oppoRevTr": 200.79999999999998,
-      "iotQty": 1,
-      "iotRevTr": 9.2,
-      "totalPhoneQty": 44,
-      "totalPhoneRevTr": 435.30000000000007,
-      "a7ProQty": 2,
+      "oppoQty": 32,
+      "oppoRevTr": 319.40000000000003,
+      "iotQty": 2,
+      "iotRevTr": 12.799999999999999,
+      "totalPhoneQty": 79,
+      "totalPhoneRevTr": 721.9000000000004,
+      "a7ProQty": 4,
       "reno16Qty": 4,
-      "oppo1020Qty": 11,
-      "total1020Qty": 18,
+      "oppo1020Qty": 16,
+      "total1020Qty": 28,
       "competitorRev": {
-        "Xiaomi": 40.300000000000004,
-        "Honor": 3.5,
-        "Realme": 29.6,
-        "vivo": 81.5,
-        "Samsung": 79.6
+        "Xiaomi": 72.30000000000001,
+        "Honor": 7.5,
+        "Realme": 71.60000000000001,
+        "vivo": 112.5,
+        "Samsung": 138.59999999999997
       },
       "competitorQty": {
-        "Xiaomi": 5,
-        "Honor": 1,
-        "Realme": 5,
-        "vivo": 8,
-        "Samsung": 6
+        "Xiaomi": 7,
+        "Honor": 2,
+        "Realme": 11,
+        "vivo": 12,
+        "Samsung": 15
       },
-      "shareQty": 43.2,
-      "shareRev": 46.1,
+      "shareQty": 40.5,
+      "shareRev": 44.2,
       "topCompetitor": {
-        "brand": "vivo",
-        "rev": 81.5,
-        "qty": 8
+        "brand": "Samsung",
+        "rev": 138.59999999999997,
+        "qty": 15
       },
-      "vivoQty": 8,
-      "vivoRevTr": 81.5,
-      "diffVivoQty": 11,
-      "diffVivoRev": 119.3,
+      "vivoQty": 12,
+      "vivoRevTr": 112.5,
+      "diffVivoQty": 20,
+      "diffVivoRev": 206.9,
       "vsVivoStatus": "✅ Cao hơn vivo",
       "grade": "🟢 Tốt"
     },
@@ -108,41 +108,84 @@
         "PHẠM THỊ NHƯ Ý",
         "ĐẶNG NHƯ Ý"
       ],
-      "oppoQty": 21,
-      "oppoRevTr": 186.4,
-      "iotQty": 1,
-      "iotRevTr": 8.4,
-      "totalPhoneQty": 50,
-      "totalPhoneRevTr": 390.5,
-      "a7ProQty": 4,
+      "oppoQty": 30,
+      "oppoRevTr": 258.4,
+      "iotQty": 2,
+      "iotRevTr": 36.4,
+      "totalPhoneQty": 81,
+      "totalPhoneRevTr": 710.1,
+      "a7ProQty": 6,
       "reno16Qty": 2,
-      "oppo1020Qty": 7,
-      "total1020Qty": 11,
+      "oppo1020Qty": 10,
+      "total1020Qty": 19,
       "competitorRev": {
-        "Realme": 31.1,
-        "Samsung": 90.39999999999999,
-        "Honor": 15.8,
-        "Xiaomi": 38.800000000000004,
-        "vivo": 28
+        "Realme": 74.3,
+        "Samsung": 123.49999999999999,
+        "Honor": 19.8,
+        "Xiaomi": 144.6,
+        "vivo": 89.5
       },
       "competitorQty": {
-        "Realme": 5,
-        "Samsung": 12,
-        "Honor": 4,
-        "Xiaomi": 4,
-        "vivo": 4
+        "Realme": 10,
+        "Samsung": 17,
+        "Honor": 5,
+        "Xiaomi": 9,
+        "vivo": 10
       },
-      "shareQty": 42,
-      "shareRev": 47.7,
+      "shareQty": 37,
+      "shareRev": 36.4,
       "topCompetitor": {
-        "brand": "Samsung",
-        "rev": 90.39999999999999,
+        "brand": "Xiaomi",
+        "rev": 144.6,
+        "qty": 9
+      },
+      "vivoQty": 10,
+      "vivoRevTr": 89.5,
+      "diffVivoQty": 20,
+      "diffVivoRev": 168.9,
+      "vsVivoStatus": "✅ Cao hơn vivo",
+      "grade": "🟢 Tốt"
+    },
+    {
+      "shopName": "TGDĐ - 2537 - ĐML_DTH_THO - 74 Nguyễn Huệ",
+      "channelGroup": "ĐMXFF",
+      "pgCount": 1,
+      "pgNames": [
+        "NGUYỄN VĂN VŨ LUÂN"
+      ],
+      "oppoQty": 15,
+      "oppoRevTr": 149.2,
+      "iotQty": 2,
+      "iotRevTr": 19.9,
+      "totalPhoneQty": 37,
+      "totalPhoneRevTr": 313.2,
+      "a7ProQty": 5,
+      "reno16Qty": 1,
+      "oppo1020Qty": 7,
+      "total1020Qty": 9,
+      "competitorRev": {
+        "vivo": 57.5,
+        "Realme": 88.6,
+        "Xiaomi": 11,
+        "Samsung": 6.9
+      },
+      "competitorQty": {
+        "vivo": 8,
+        "Realme": 12,
+        "Xiaomi": 1,
+        "Samsung": 1
+      },
+      "shareQty": 40.5,
+      "shareRev": 47.6,
+      "topCompetitor": {
+        "brand": "Realme",
+        "rev": 88.6,
         "qty": 12
       },
-      "vivoQty": 4,
-      "vivoRevTr": 28,
-      "diffVivoQty": 17,
-      "diffVivoRev": 158.4,
+      "vivoQty": 8,
+      "vivoRevTr": 57.5,
+      "diffVivoQty": 7,
+      "diffVivoRev": 91.7,
       "vsVivoStatus": "✅ Cao hơn vivo",
       "grade": "🟢 Tốt"
     },
@@ -188,133 +231,49 @@
       "grade": "🟢 Tốt"
     },
     {
-      "shopName": "TGDĐ - 2537 - ĐML_DTH_THO - 74 Nguyễn Huệ",
-      "channelGroup": "ĐMXFF",
-      "pgCount": 1,
-      "pgNames": [
-        "NGUYỄN VĂN VŨ LUÂN"
-      ],
-      "oppoQty": 9,
-      "oppoRevTr": 92.80000000000001,
-      "iotQty": 2,
-      "iotRevTr": 19.9,
-      "totalPhoneQty": 22,
-      "totalPhoneRevTr": 187.8,
-      "a7ProQty": 4,
-      "reno16Qty": 0,
-      "oppo1020Qty": 5,
-      "total1020Qty": 6,
-      "competitorRev": {
-        "Realme": 50.5,
-        "vivo": 33.5,
-        "Xiaomi": 11
-      },
-      "competitorQty": {
-        "Realme": 7,
-        "vivo": 5,
-        "Xiaomi": 1
-      },
-      "shareQty": 40.9,
-      "shareRev": 49.4,
-      "topCompetitor": {
-        "brand": "Realme",
-        "rev": 50.5,
-        "qty": 7
-      },
-      "vivoQty": 5,
-      "vivoRevTr": 33.5,
-      "diffVivoQty": 4,
-      "diffVivoRev": 59.3,
-      "vsVivoStatus": "✅ Cao hơn vivo",
-      "grade": "🟢 Tốt"
-    },
-    {
-      "shopName": "TGDĐ - 2315 - ĐMM_DTH_TNO - An Long",
-      "channelGroup": "TGDDFF",
-      "pgCount": 1,
-      "pgNames": [
-        "HỒ THỊ NHƯ QUỲNH"
-      ],
-      "oppoQty": 9,
-      "oppoRevTr": 91.1,
-      "iotQty": 2,
-      "iotRevTr": 23,
-      "totalPhoneQty": 42,
-      "totalPhoneRevTr": 335.59999999999997,
-      "a7ProQty": 1,
-      "reno16Qty": 2,
-      "oppo1020Qty": 3,
-      "total1020Qty": 6,
-      "competitorRev": {
-        "vivo": 50.699999999999996,
-        "Xiaomi": 70.1,
-        "Samsung": 64.30000000000001,
-        "Realme": 59.39999999999999
-      },
-      "competitorQty": {
-        "vivo": 7,
-        "Xiaomi": 8,
-        "Samsung": 10,
-        "Realme": 8
-      },
-      "shareQty": 21.4,
-      "shareRev": 27.1,
-      "topCompetitor": {
-        "brand": "Xiaomi",
-        "rev": 70.1,
-        "qty": 8
-      },
-      "vivoQty": 7,
-      "vivoRevTr": 50.7,
-      "diffVivoQty": 2,
-      "diffVivoRev": 40.4,
-      "vsVivoStatus": "✅ Cao hơn vivo",
-      "grade": "🟡 Cần đẩy"
-    },
-    {
       "shopName": "TGDĐ - 9255 - TGD_DTH_TNO - An Long",
       "channelGroup": "TGDDFocus",
       "pgCount": 1,
       "pgNames": [
         "LA THỊ THÙY TRANG"
       ],
-      "oppoQty": 8,
-      "oppoRevTr": 76.2,
-      "iotQty": 1,
-      "iotRevTr": 3.9,
-      "totalPhoneQty": 24,
-      "totalPhoneRevTr": 171,
-      "a7ProQty": 0,
+      "oppoQty": 12,
+      "oppoRevTr": 116.9,
+      "iotQty": 2,
+      "iotRevTr": 7.8,
+      "totalPhoneQty": 48,
+      "totalPhoneRevTr": 368.1,
+      "a7ProQty": 2,
       "reno16Qty": 2,
-      "oppo1020Qty": 2,
-      "total1020Qty": 3,
+      "oppo1020Qty": 4,
+      "total1020Qty": 10,
       "competitorRev": {
-        "Xiaomi": 32.7,
-        "Samsung": 30.900000000000002,
-        "Honor": 3.9,
+        "Samsung": 76.39999999999999,
+        "Xiaomi": 76.6,
+        "Honor": 14.9,
         "Tecno": 3.7,
-        "vivo": 12,
+        "vivo": 68,
         "Realme": 11.6
       },
       "competitorQty": {
-        "Xiaomi": 5,
-        "Samsung": 5,
-        "Honor": 1,
+        "Samsung": 12,
+        "Xiaomi": 11,
+        "Honor": 2,
         "Tecno": 1,
-        "vivo": 2,
+        "vivo": 8,
         "Realme": 2
       },
-      "shareQty": 33.3,
-      "shareRev": 44.6,
+      "shareQty": 25,
+      "shareRev": 31.8,
       "topCompetitor": {
         "brand": "Xiaomi",
-        "rev": 32.7,
-        "qty": 5
+        "rev": 76.6,
+        "qty": 11
       },
-      "vivoQty": 2,
-      "vivoRevTr": 12,
-      "diffVivoQty": 6,
-      "diffVivoRev": 64.2,
+      "vivoQty": 8,
+      "vivoRevTr": 68,
+      "diffVivoQty": 4,
+      "diffVivoRev": 48.9,
       "vsVivoStatus": "✅ Cao hơn vivo",
       "grade": "🟢 Tốt"
     },
@@ -325,37 +284,146 @@
       "pgNames": [
         "NGUYỄN THỊ NGỌC KHÁNH"
       ],
-      "oppoQty": 8,
+      "oppoQty": 11,
+      "oppoRevTr": 106.6,
+      "iotQty": 0,
+      "iotRevTr": 0,
+      "totalPhoneQty": 20,
+      "totalPhoneRevTr": 156.5,
+      "a7ProQty": 4,
+      "reno16Qty": 0,
+      "oppo1020Qty": 5,
+      "total1020Qty": 5,
+      "competitorRev": {
+        "vivo": 35.5,
+        "Realme": 4.7,
+        "Xiaomi": 9.7
+      },
+      "competitorQty": {
+        "vivo": 6,
+        "Realme": 1,
+        "Xiaomi": 2
+      },
+      "shareQty": 55,
+      "shareRev": 68.1,
+      "topCompetitor": {
+        "brand": "vivo",
+        "rev": 35.5,
+        "qty": 6
+      },
+      "vivoQty": 6,
+      "vivoRevTr": 35.5,
+      "diffVivoQty": 5,
+      "diffVivoRev": 71.1,
+      "vsVivoStatus": "✅ Cao hơn vivo",
+      "grade": "🟢 Tốt"
+    },
+    {
+      "shopName": "TGDĐ - 2315 - ĐMM_DTH_TNO - An Long",
+      "channelGroup": "TGDDFF",
+      "pgCount": 1,
+      "pgNames": [
+        "HỒ THỊ NHƯ QUỲNH"
+      ],
+      "oppoQty": 11,
+      "oppoRevTr": 104.8,
+      "iotQty": 3,
+      "iotRevTr": 41,
+      "totalPhoneQty": 63,
+      "totalPhoneRevTr": 490.69999999999976,
+      "a7ProQty": 1,
+      "reno16Qty": 2,
+      "oppo1020Qty": 3,
+      "total1020Qty": 9,
+      "competitorRev": {
+        "Xiaomi": 126.70000000000002,
+        "Samsung": 98.70000000000002,
+        "vivo": 71.6,
+        "Realme": 88.89999999999998
+      },
+      "competitorQty": {
+        "Xiaomi": 15,
+        "Samsung": 15,
+        "vivo": 10,
+        "Realme": 12
+      },
+      "shareQty": 17.5,
+      "shareRev": 21.4,
+      "topCompetitor": {
+        "brand": "Xiaomi",
+        "rev": 126.70000000000002,
+        "qty": 15
+      },
+      "vivoQty": 10,
+      "vivoRevTr": 71.6,
+      "diffVivoQty": 1,
+      "diffVivoRev": 33.2,
+      "vsVivoStatus": "✅ Cao hơn vivo",
+      "grade": "🟡 Cần đẩy"
+    },
+    {
+      "shopName": "Viettel - DTP20, X, 02 Hùng Vương, Hồng Ngự",
+      "channelGroup": "VTSNormal",
+      "pgCount": 1,
+      "pgNames": [
+        "VÕ HOÀNG PHƯƠNG LINH"
+      ],
+      "oppoQty": 13,
+      "oppoRevTr": 102.8,
+      "iotQty": 1,
+      "iotRevTr": 3.6,
+      "totalPhoneQty": 13,
+      "totalPhoneRevTr": 102.8,
+      "a7ProQty": 0,
+      "reno16Qty": 2,
+      "oppo1020Qty": 2,
+      "total1020Qty": 2,
+      "competitorRev": {},
+      "competitorQty": {},
+      "shareQty": 100,
+      "shareRev": 100,
+      "topCompetitor": null,
+      "vivoQty": 0,
+      "vivoRevTr": 0,
+      "diffVivoQty": 13,
+      "diffVivoRev": 102.8,
+      "vsVivoStatus": "✅ Cao hơn vivo",
+      "grade": "🟢 Tốt"
+    },
+    {
+      "shopName": "Điện máy Chợ Lớn_KA Hồng Ngự",
+      "channelGroup": "ĐMCLNormal",
+      "pgCount": 1,
+      "pgNames": [
+        "TRỊNH THỊ QUỲNH NHƯ"
+      ],
+      "oppoQty": 7,
       "oppoRevTr": 74.1,
       "iotQty": 0,
       "iotRevTr": 0,
-      "totalPhoneQty": 15,
-      "totalPhoneRevTr": 112.69999999999999,
-      "a7ProQty": 3,
-      "reno16Qty": 0,
-      "oppo1020Qty": 3,
-      "total1020Qty": 3,
+      "totalPhoneQty": 8,
+      "totalPhoneRevTr": 78.1,
+      "a7ProQty": 0,
+      "reno16Qty": 3,
+      "oppo1020Qty": 4,
+      "total1020Qty": 4,
       "competitorRev": {
-        "vivo": 29.5,
-        "Realme": 4.7,
-        "Xiaomi": 4.4
+        "Samsung": 4
       },
       "competitorQty": {
-        "vivo": 5,
-        "Realme": 1,
-        "Xiaomi": 1
+        "Samsung": 1
       },
-      "shareQty": 53.3,
-      "shareRev": 65.7,
+      "shareQty": 87.5,
+      "shareRev": 94.9,
       "topCompetitor": {
-        "brand": "vivo",
-        "rev": 29.5,
-        "qty": 5
+        "brand": "Samsung",
+        "rev": 4,
+        "qty": 1
       },
-      "vivoQty": 5,
-      "vivoRevTr": 29.5,
-      "diffVivoQty": 3,
-      "diffVivoRev": 44.6,
+      "vivoQty": 0,
+      "vivoRevTr": 0,
+      "diffVivoQty": 7,
+      "diffVivoRev": 74.1,
       "vsVivoStatus": "✅ Cao hơn vivo",
       "grade": "🟢 Tốt"
     },
@@ -399,35 +467,6 @@
       "vivoRevTr": 54.4,
       "diffVivoQty": -1,
       "diffVivoRev": 15.1,
-      "vsVivoStatus": "✅ Cao hơn vivo",
-      "grade": "🟢 Tốt"
-    },
-    {
-      "shopName": "Viettel - DTP20, X, 02 Hùng Vương, Hồng Ngự",
-      "channelGroup": "VTSNormal",
-      "pgCount": 1,
-      "pgNames": [
-        "VÕ HOÀNG PHƯƠNG LINH"
-      ],
-      "oppoQty": 8,
-      "oppoRevTr": 63,
-      "iotQty": 1,
-      "iotRevTr": 3.6,
-      "totalPhoneQty": 8,
-      "totalPhoneRevTr": 63,
-      "a7ProQty": 0,
-      "reno16Qty": 1,
-      "oppo1020Qty": 1,
-      "total1020Qty": 1,
-      "competitorRev": {},
-      "competitorQty": {},
-      "shareQty": 100,
-      "shareRev": 100,
-      "topCompetitor": null,
-      "vivoQty": 0,
-      "vivoRevTr": 0,
-      "diffVivoQty": 8,
-      "diffVivoRev": 63,
       "vsVivoStatus": "✅ Cao hơn vivo",
       "grade": "🟢 Tốt"
     },
@@ -514,43 +553,6 @@
       "diffVivoRev": 20.7,
       "vsVivoStatus": "✅ Cao hơn vivo",
       "grade": "🟢 Tốt"
-    },
-    {
-      "shopName": "Điện máy Chợ Lớn_KA Hồng Ngự",
-      "channelGroup": "ĐMCLNormal",
-      "pgCount": 1,
-      "pgNames": [
-        "TRỊNH THỊ QUỲNH NHƯ"
-      ],
-      "oppoQty": 2,
-      "oppoRevTr": 32,
-      "iotQty": 0,
-      "iotRevTr": 0,
-      "totalPhoneQty": 3,
-      "totalPhoneRevTr": 36,
-      "a7ProQty": 0,
-      "reno16Qty": 2,
-      "oppo1020Qty": 2,
-      "total1020Qty": 2,
-      "competitorRev": {
-        "Samsung": 4
-      },
-      "competitorQty": {
-        "Samsung": 1
-      },
-      "shareQty": 66.7,
-      "shareRev": 88.9,
-      "topCompetitor": {
-        "brand": "Samsung",
-        "rev": 4,
-        "qty": 1
-      },
-      "vivoQty": 0,
-      "vivoRevTr": 0,
-      "diffVivoQty": 2,
-      "diffVivoRev": 32,
-      "vsVivoStatus": "✅ Cao hơn vivo",
-      "grade": "🟡 Cần đẩy"
     },
     {
       "shopName": "TGDĐ - 10311 - ĐMS_DTH_TBI - An Phong",
@@ -742,5 +744,5 @@
       "grade": "🔴 Báo động"
     }
   ],
-  "coaching": "• TGDĐ - 677 - Hùng Vương (Hồng Ngự) và TGDĐ - 1311 - An Thạnh là 2 điểm sáng dẫn đầu về doanh số lẫn thị phần Android, với lần lượt 54 máy (578.4 tr) và 19 máy (200.8 tr).\n• Cần lưu ý TGDĐ - 7597 - Phú Thành A đang bị vivo vượt qua (OPPO chỉ bán được 1 máy / 18.6 tr trong khi vivo đạt 4 máy / 31.2 tr); đặc biệt TGDĐ - 12064 - Tân Phước đang ở mức \"Báo động\" (0 máy, 0 doanh thu, thua cả vivo 1 máy / 8 tr).\n• Cần đôn đốc PG tại các shop yếu như TGDĐ - 2315 - An Long, Điện máy Chợ Lớn Hồng Ngự và TGDĐ - 10311 - An Phong đẩy mạnh tư vấn dòng A7 Pro và Reno 16 để cải thiện sản lượng.\n• Yêu cầu rà soát sát sao các shop có doanh số thấp dưới 3 máy (như Phú Thành A, Phú Thuận B, Tân Phước), yêu cầu PG tăng cường bám sát khách hàng và trưng bày bắt mắt để không mất thị phần Android vào tay đối thủ."
+  "coaching": ""
 }
