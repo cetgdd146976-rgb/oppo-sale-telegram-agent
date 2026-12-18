@@ -1,17 +1,17 @@
 {
   "agent": "Agent Số Bán",
-  "mode": "evening",
+  "mode": "morning",
   "targetDate": "2026-12-17",
   "targetDateVN": "17/12/2026",
-  "updatedAt": "21:48 17/12/2026",
-  "updatedAtIso": "2026-12-17T14:48:24.891Z",
+  "updatedAt": "08:01 18/12/2026",
+  "updatedAtIso": "2026-12-18T01:01:55.808Z",
   "ketQua": {
     "dateDisplayed": "2026-12-17",
     "kpiCards": [
-      "DT (PHONE + IOT) 67.380.000 đ Tổng S.O: 9 (ĐT: 8 · IOT: 1)",
-      "DT PHONE 63.820.000 đ Số bán S.O: 8 máy",
+      "DT (PHONE + IOT) 74.470.000 đ Tổng S.O: 10 (ĐT: 9 · IOT: 1)",
+      "DT PHONE 70.910.000 đ Số bán S.O: 9 máy",
       "DT IOT (X2/X4) 3.560.000 đ Số bán IOT: 1 sản phẩm",
-      "TIẾN ĐỘ TARGET 6738000000.0% 67.4 tr / 1 đ SHARE OPPO 16.1% 63.8 tr / 397.4 tr"
+      "TIẾN ĐỘ TARGET 7447000000.0% 74.5 tr / 1 đ SHARE OPPO 17.1% 70.9 tr / 415.2 tr"
     ],
     "headers": [
       "Shop / Nhân Sự",
@@ -33,9 +33,9 @@
     "teamTotals": [
       {
         "brand": "OPPO ĐT",
-        "revenueText": "63.8 tr",
-        "soText": "S.O: 8",
-        "soCount": 8,
+        "revenueText": "70.9 tr",
+        "soText": "S.O: 9",
+        "soCount": 9,
         "isOppoLower": true
       },
       {
@@ -47,9 +47,9 @@
       },
       {
         "brand": "ĐT + IOT",
-        "revenueText": "67.4 tr",
-        "soText": "S.O: 9",
-        "soCount": 9,
+        "revenueText": "74.5 tr",
+        "soText": "S.O: 10",
+        "soCount": 10,
         "isOppoLower": false
       },
       {
@@ -68,9 +68,9 @@
       },
       {
         "brand": "Xiaomi",
-        "revenueText": "25.2 tr",
-        "soText": "S.O: 3",
-        "soCount": 3,
+        "revenueText": "32.5 tr",
+        "soText": "S.O: 4",
+        "soCount": 4,
         "isOppoLower": false
       },
       {
@@ -89,9 +89,9 @@
       },
       {
         "brand": "Honor",
-        "revenueText": "0 đ",
-        "soText": "S.O: 0",
-        "soCount": 0,
+        "revenueText": "3.5 tr",
+        "soText": "S.O: 1",
+        "soCount": 1,
         "isOppoLower": false
       },
       {
@@ -117,9 +117,9 @@
       },
       {
         "brand": "TỔNG HÃNG",
-        "revenueText": "397.4 tr",
-        "soText": "S.O: 23",
-        "soCount": 23,
+        "revenueText": "415.2 tr",
+        "soText": "S.O: 26",
+        "soCount": 26,
         "isOppoLower": false
       }
     ],
@@ -130,10 +130,6 @@
   "baoSo": {
     "progressText": "",
     "unreportedPGs": [
-      {
-        "name": "NGUYỄN THỊ TRƯỜNG AN",
-        "shop": "TGDĐ - 1311 - ĐML_DTH_HNG - An Thạnh"
-      },
       {
         "name": "HỒ THỊ NHƯ QUỲNH",
         "shop": "TGDĐ - 2315 - ĐMM_DTH_TNO - An Long"
@@ -151,9 +147,8 @@
       "TGDĐ - 7597 - ĐMS_DTH_TNO - Phú Thành A (0 PG)",
       "TGDĐ - 9297 - ĐMS_DTH_THO - Tân Hộ Cơ (0 PG)"
     ],
-    "reportedShopsCount": 5,
+    "reportedShopsCount": 6,
     "unreportedShopsFromDropdown": [
-      "○ [CHƯA BÁO] [ĐMX · Focus] TGDĐ - 1311 - ĐML_DTH_HNG - An Thạnh — 1 PGs (NGUYỄN THỊ TRƯỜNG AN)",
       "○ [CHƯA BÁO] [TGDD · FF] TGDĐ - 2315 - ĐMM_DTH_TNO - An Long — 1 PGs (HỒ THỊ NHƯ QUỲNH)",
       "○ [CHƯA BÁO] [TGDD · FF] TGDĐ - 10312 - ĐMS_DTH_HNG - LKB — Shop không PGs (Sale trực tiếp báo)",
       "○ [CHƯA BÁO] [TGDD · FF] TGDĐ - 12776 - ĐMS_DTH_HNG - Thường Phước 1 — Shop không PGs (Sale trực tiếp báo)",
@@ -181,5 +176,5 @@
       }
     }
   },
-  "aiAnalysis": ""
+  "aiAnalysis": "• Tổng doanh thu OPPO đạt 74.5 tr với 10 S.O (Phone 9 máy, IOT 1 sản phẩm), chiếm thị phần doanh thu 17.1% trên tổng 415.2 tr toàn thị trường.\n• Apple (221.4 tr / 5 S.O) và Samsung (73.2 tr / 5 S.O) đang dẫn đầu về giá trị; trong đó Samsung có doanh thu sát nút OPPO còn số lượng bán (5 S.O) đang bám sát hệ thống.\n• Xiaomi cũng đáng lưu ý với 4 S.O đạt 32.5 tr, áp lực cạnh tranh phân khúc tầm trung khá rõ.\n• Cần xử lý ngay việc đôn đốc báo số: 1 PG chưa báo là Hồ Thị Như Quỳnh (TGDĐ An Long) và 10 shop không PG chưa cập nhật dữ liệu.\n• Ưu tiên kiểm tra và thúc đẩy doanh số tại các điểm bán trọng điểm, đặc biệt bám sát các shop chưa hoàn tất báo cáo trong sáng nay."
 }
