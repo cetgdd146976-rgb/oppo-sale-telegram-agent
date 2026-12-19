@@ -1,14 +1,14 @@
 {
   "agent": "Agent Tồn Kho",
-  "updatedAt": "08:20 17/12/2026",
-  "updatedAtIso": "2026-12-17T01:20:10.561Z",
-  "fromDate": "2026-12-10",
-  "toDate": "2026-12-17",
+  "updatedAt": "09:24 19/12/2026",
+  "updatedAtIso": "2026-12-19T02:24:16.304Z",
+  "fromDate": "2026-12-12",
+  "toDate": "2026-12-19",
   "totals": {
     "storeCount": 20,
-    "totalStock": 509,
-    "totalInTransit": 121,
-    "totalAvgActivated7d": 13
+    "totalStock": 626,
+    "totalInTransit": 48,
+    "totalAvgActivated7d": 12
   },
   "stores": [
     {
@@ -17,54 +17,54 @@
       "storeName": "TGDĐ - 677 - TGD_DTH_HNG - Hùng Vương (Hồng Ngự)",
       "province": "Đồng Tháp",
       "area": "DONG THAP",
-      "inTransit": 15,
-      "currentStock": 105,
+      "inTransit": 21,
+      "currentStock": 111,
       "avgActivated7d": 5,
-      "estimatedDays": 21
+      "estimatedDays": 22
     },
     {
       "rowIndex": 1,
-      "storeId": "13631",
-      "storeName": "TGDĐ - 1073 - TGD_DTH_THO - 50 Nguyễn Huệ",
-      "province": "Đồng Tháp",
-      "area": "DONG THAP",
-      "inTransit": 15,
-      "currentStock": 63,
-      "avgActivated7d": 2,
-      "estimatedDays": 32
-    },
-    {
-      "rowIndex": 2,
-      "storeId": "21690",
-      "storeName": "TGDĐ - 2537 - ĐML_DTH_THO - 74 Nguyễn Huệ",
-      "province": "Đồng Tháp",
-      "area": "DONG THAP",
-      "inTransit": 8,
-      "currentStock": 49,
-      "avgActivated7d": 1,
-      "estimatedDays": 49
-    },
-    {
-      "rowIndex": 3,
-      "storeId": "28586",
-      "storeName": "TGDĐ - 7303 - ĐMS_DTH_HNG - Thường Thới Tiền",
-      "province": "Đồng Tháp",
-      "area": "DONG THAP",
-      "inTransit": 5,
-      "currentStock": 45,
-      "avgActivated7d": 1,
-      "estimatedDays": 45
-    },
-    {
-      "rowIndex": 4,
       "storeId": "15985",
       "storeName": "TGDĐ - 1311 - ĐML_DTH_HNG - An Thạnh",
       "province": "Đồng Tháp",
       "area": "DONG THAP",
-      "inTransit": 26,
-      "currentStock": 42,
+      "inTransit": 0,
+      "currentStock": 66,
       "avgActivated7d": 1,
-      "estimatedDays": 42
+      "estimatedDays": 66
+    },
+    {
+      "rowIndex": 2,
+      "storeId": "13631",
+      "storeName": "TGDĐ - 1073 - TGD_DTH_THO - 50 Nguyễn Huệ",
+      "province": "Đồng Tháp",
+      "area": "DONG THAP",
+      "inTransit": 11,
+      "currentStock": 66,
+      "avgActivated7d": 2,
+      "estimatedDays": 33
+    },
+    {
+      "rowIndex": 3,
+      "storeId": "21690",
+      "storeName": "TGDĐ - 2537 - ĐML_DTH_THO - 74 Nguyễn Huệ",
+      "province": "Đồng Tháp",
+      "area": "DONG THAP",
+      "inTransit": 0,
+      "currentStock": 58,
+      "avgActivated7d": 1,
+      "estimatedDays": 58
+    },
+    {
+      "rowIndex": 4,
+      "storeId": "28586",
+      "storeName": "TGDĐ - 7303 - ĐMS_DTH_HNG - Thường Thới Tiền",
+      "province": "Đồng Tháp",
+      "area": "DONG THAP",
+      "inTransit": 3,
+      "currentStock": 49,
+      "avgActivated7d": 1,
+      "estimatedDays": 49
     },
     {
       "rowIndex": 5,
@@ -72,8 +72,8 @@
       "storeName": "TGDĐ - 2315 - ĐMM_DTH_TNO - An Long",
       "province": "Đồng Tháp",
       "area": "DONG THAP",
-      "inTransit": 5,
-      "currentStock": 35,
+      "inTransit": 0,
+      "currentStock": 46,
       "avgActivated7d": 0,
       "estimatedDays": null
     },
@@ -83,35 +83,57 @@
       "storeName": "TGDĐ - 9255 - TGD_DTH_TNO - An Long",
       "province": "Đồng Tháp",
       "area": "DONG THAP",
-      "inTransit": 11,
-      "currentStock": 32,
+      "inTransit": 0,
+      "currentStock": 43,
       "avgActivated7d": 1,
-      "estimatedDays": 32
+      "estimatedDays": 43
     },
     {
       "rowIndex": 7,
+      "storeId": "28602",
+      "storeName": "TGDĐ - 7273 - ĐMS_DTH_THO - Tân Phước (Chợ Giồng Găng)",
+      "province": "Đồng Tháp",
+      "area": "DONG THAP",
+      "inTransit": 0,
+      "currentStock": 28,
+      "avgActivated7d": 1,
+      "estimatedDays": 28
+    },
+    {
+      "rowIndex": 8,
       "storeId": "30167",
       "storeName": "TGDĐ - 10312 - ĐMS_DTH_HNG - LKB",
       "province": "Đồng Tháp",
       "area": "DONG THAP",
-      "inTransit": 3,
-      "currentStock": 23,
-      "avgActivated7d": 0,
-      "estimatedDays": null
-    },
-    {
-      "rowIndex": 8,
-      "storeId": "30981",
-      "storeName": "TGDĐ - 12776 - ĐMS_DTH_HNG - Thường Phước 1",
-      "province": "Đồng Tháp",
-      "area": "DONG THAP",
-      "inTransit": 3,
-      "currentStock": 17,
+      "inTransit": 0,
+      "currentStock": 26,
       "avgActivated7d": 0,
       "estimatedDays": null
     },
     {
       "rowIndex": 9,
+      "storeId": "29817",
+      "storeName": "TGDĐ - 9297 - ĐMS_DTH_THO - Tân Hộ Cơ",
+      "province": "Đồng Tháp",
+      "area": "DONG THAP",
+      "inTransit": 6,
+      "currentStock": 22,
+      "avgActivated7d": 0,
+      "estimatedDays": null
+    },
+    {
+      "rowIndex": 10,
+      "storeId": "30981",
+      "storeName": "TGDĐ - 12776 - ĐMS_DTH_HNG - Thường Phước 1",
+      "province": "Đồng Tháp",
+      "area": "DONG THAP",
+      "inTransit": 5,
+      "currentStock": 18,
+      "avgActivated7d": 0,
+      "estimatedDays": null
+    },
+    {
+      "rowIndex": 11,
       "storeId": "30857",
       "storeName": "TGDĐ - 12064 - ĐMS_DTH_THO - Tân Phước",
       "province": "Đồng Tháp",
@@ -122,9 +144,20 @@
       "estimatedDays": null
     },
     {
-      "rowIndex": 10,
-      "storeId": "10384",
-      "storeName": "Viettel - DTP20, X, 02 Hùng Vương, Hồng Ngự",
+      "rowIndex": 12,
+      "storeId": "31085",
+      "storeName": "TGDĐ - 12779 - ĐMS_DTH_THO - Thông Bình",
+      "province": "Đồng Tháp",
+      "area": "DONG THAP",
+      "inTransit": 0,
+      "currentStock": 14,
+      "avgActivated7d": 0,
+      "estimatedDays": null
+    },
+    {
+      "rowIndex": 13,
+      "storeId": "31250",
+      "storeName": "TGDĐ - 12844 - ĐMS_DTH_HNG - Phú Thuận B",
       "province": "Đồng Tháp",
       "area": "DONG THAP",
       "inTransit": 0,
@@ -133,40 +166,18 @@
       "estimatedDays": null
     },
     {
-      "rowIndex": 11,
-      "storeId": "29817",
-      "storeName": "TGDĐ - 9297 - ĐMS_DTH_THO - Tân Hộ Cơ",
+      "rowIndex": 14,
+      "storeId": "10384",
+      "storeName": "Viettel - DTP20, X, 02 Hùng Vương, Hồng Ngự",
       "province": "Đồng Tháp",
       "area": "DONG THAP",
-      "inTransit": 10,
+      "inTransit": 0,
       "currentStock": 12,
       "avgActivated7d": 0,
       "estimatedDays": null
     },
     {
-      "rowIndex": 12,
-      "storeId": "30263",
-      "storeName": "TGDĐ - 10311 - ĐMS_DTH_TBI - An Phong",
-      "province": "Đồng Tháp",
-      "area": "DONG THAP",
-      "inTransit": 0,
-      "currentStock": 11,
-      "avgActivated7d": 0,
-      "estimatedDays": null
-    },
-    {
-      "rowIndex": 13,
-      "storeId": "28602",
-      "storeName": "TGDĐ - 7273 - ĐMS_DTH_THO - Tân Phước (Chợ Giồng Găng)",
-      "province": "Đồng Tháp",
-      "area": "DONG THAP",
-      "inTransit": 11,
-      "currentStock": 11,
-      "avgActivated7d": 1,
-      "estimatedDays": 11
-    },
-    {
-      "rowIndex": 14,
+      "rowIndex": 0,
       "storeId": "10041",
       "storeName": "FPT-DTP 72 Hùng Vương",
       "province": "Đồng Tháp",
@@ -177,29 +188,29 @@
       "estimatedDays": null
     },
     {
-      "rowIndex": 0,
-      "storeId": "31250",
-      "storeName": "TGDĐ - 12844 - ĐMS_DTH_HNG - Phú Thuận B",
-      "province": "Đồng Tháp",
-      "area": "DONG THAP",
-      "inTransit": 4,
-      "currentStock": 7,
-      "avgActivated7d": 0,
-      "estimatedDays": null
-    },
-    {
       "rowIndex": 1,
-      "storeId": "30380",
-      "storeName": "Điện máy Chợ Lớn_KA Hồng Ngự",
+      "storeId": "30263",
+      "storeName": "TGDĐ - 10311 - ĐMS_DTH_TBI - An Phong",
       "province": "Đồng Tháp",
       "area": "DONG THAP",
       "inTransit": 0,
-      "currentStock": 7,
+      "currentStock": 10,
       "avgActivated7d": 0,
       "estimatedDays": null
     },
     {
       "rowIndex": 2,
+      "storeId": "28502",
+      "storeName": "TGDĐ - 7257 - ĐMS_DTH_TNO - Phú Hiệp",
+      "province": "Đồng Tháp",
+      "area": "DONG THAP",
+      "inTransit": 2,
+      "currentStock": 7,
+      "avgActivated7d": 0,
+      "estimatedDays": null
+    },
+    {
+      "rowIndex": 3,
       "storeId": "28719",
       "storeName": "TGDĐ - 7597 - ĐMS_DTH_TNO - Phú Thành A",
       "province": "Đồng Tháp",
@@ -210,1266 +221,20 @@
       "estimatedDays": null
     },
     {
-      "rowIndex": 3,
-      "storeId": "28502",
-      "storeName": "TGDĐ - 7257 - ĐMS_DTH_TNO - Phú Hiệp",
+      "rowIndex": 4,
+      "storeId": "30380",
+      "storeName": "Điện máy Chợ Lớn_KA Hồng Ngự",
       "province": "Đồng Tháp",
       "area": "DONG THAP",
-      "inTransit": 3,
-      "currentStock": 4,
+      "inTransit": 0,
+      "currentStock": 6,
       "avgActivated7d": 0,
       "estimatedDays": null
-    },
-    {
-      "rowIndex": 4,
-      "storeId": "31085",
-      "storeName": "TGDĐ - 12779 - ĐMS_DTH_THO - Thông Bình",
-      "province": "Đồng Tháp",
-      "area": "DONG THAP",
-      "inTransit": 2,
-      "currentStock": 2,
-      "avgActivated7d": 1,
-      "estimatedDays": 2
     }
   ],
-  "topModelsInStock": [
-    {
-      "model": "A6c 4GB+64GB",
-      "totalQty": 71,
-      "storeCount": 12,
-      "colorBreakdown": "Tím: 25, Nâu: 46"
-    },
-    {
-      "model": "A7 Pro 5G 8GB+128GB",
-      "totalQty": 69,
-      "storeCount": 12,
-      "colorBreakdown": "Xanh: 31, Titan: 38"
-    },
-    {
-      "model": "A6 6GB+128GB",
-      "totalQty": 31,
-      "storeCount": 7,
-      "colorBreakdown": "Xanh đậm: 8, Gold: 14, Hồng: 9"
-    },
-    {
-      "model": "A6x 4GB+128GB",
-      "totalQty": 31,
-      "storeCount": 10,
-      "colorBreakdown": "Tím: 23, Titan tím: 8"
-    },
-    {
-      "model": "A6c 4GB+128GB",
-      "totalQty": 21,
-      "storeCount": 4,
-      "colorBreakdown": "Nâu: 12, Tím: 9"
-    },
-    {
-      "model": "A7 Pro 5G 6GB+256GB",
-      "totalQty": 20,
-      "storeCount": 10,
-      "colorBreakdown": "Titan: 12, Xanh: 8"
-    },
-    {
-      "model": "Reno16 F 5G 8GB+256GB",
-      "totalQty": 8,
-      "storeCount": 3,
-      "colorBreakdown": "Trắng: 8"
-    },
-    {
-      "model": "A7 Pro 5G 8GB+256GB",
-      "totalQty": 7,
-      "storeCount": 3,
-      "colorBreakdown": "Xanh: 2, Titan: 5"
-    },
-    {
-      "model": "A6x 6GB+256GB",
-      "totalQty": 5,
-      "storeCount": 3,
-      "colorBreakdown": "Titan tím: 5"
-    },
-    {
-      "model": "A6t 4GB+128GB",
-      "totalQty": 4,
-      "storeCount": 1,
-      "colorBreakdown": "Xanh: 1, Tím: 3"
-    },
-    {
-      "model": "Find X10 12GB+512GB",
-      "totalQty": 1,
-      "storeCount": 1,
-      "colorBreakdown": "Xám titan: 1"
-    },
-    {
-      "model": "Find X10 12GB+256GB",
-      "totalQty": 1,
-      "storeCount": 1,
-      "colorBreakdown": "Xám titan: 1"
-    },
-    {
-      "model": "A6t 6GB+256GB",
-      "totalQty": 1,
-      "storeCount": 1,
-      "colorBreakdown": "Xanh: 1"
-    }
-  ],
-  "topModelsInTransit": [
-    {
-      "model": "A7 Pro 5G 8GB+128GB",
-      "totalQty": 20,
-      "storeCount": 4,
-      "storesList": "TGDĐ - 2537 - ĐML_DTH_THO - 74 Nguyễn Huệ | TGDĐ - 7303 - ĐMS_DTH_HNG - Thường Thới Tiền | TGDĐ - 9297 - ĐMS_DTH_THO - Tân Hộ Cơ | TGDĐ - 12779 - ĐMS_DTH_THO - Thông Bình",
-      "colorBreakdown": "Titan: 17, Xanh: 3"
-    },
-    {
-      "model": "A6c 4GB+64GB",
-      "totalQty": 5,
-      "storeCount": 1,
-      "storesList": "TGDĐ - 9297 - ĐMS_DTH_THO - Tân Hộ Cơ",
-      "colorBreakdown": "Tím: 1, Nâu: 4"
-    }
-  ],
-  "storeModelDetails": [
-    {
-      "storeName": "FPT-DTP 72 Hùng Vương",
-      "model": "A6t",
-      "storage": "4GB+128GB",
-      "fullModel": "A6t 4GB+128GB",
-      "color": "Tím",
-      "stockQty": 3,
-      "inTransitQty": 0,
-      "totalQty": 3
-    },
-    {
-      "storeName": "FPT-DTP 72 Hùng Vương",
-      "model": "A6c",
-      "storage": "4GB+128GB",
-      "fullModel": "A6c 4GB+128GB",
-      "color": "Tím",
-      "stockQty": 2,
-      "inTransitQty": 0,
-      "totalQty": 2
-    },
-    {
-      "storeName": "FPT-DTP 72 Hùng Vương",
-      "model": "A6c",
-      "storage": "4GB+128GB",
-      "fullModel": "A6c 4GB+128GB",
-      "color": "Nâu",
-      "stockQty": 1,
-      "inTransitQty": 0,
-      "totalQty": 1
-    },
-    {
-      "storeName": "FPT-DTP 72 Hùng Vương",
-      "model": "A6c",
-      "storage": "4GB+64GB",
-      "fullModel": "A6c 4GB+64GB",
-      "color": "Tím",
-      "stockQty": 1,
-      "inTransitQty": 0,
-      "totalQty": 1
-    },
-    {
-      "storeName": "FPT-DTP 72 Hùng Vương",
-      "model": "A6t",
-      "storage": "4GB+128GB",
-      "fullModel": "A6t 4GB+128GB",
-      "color": "Xanh",
-      "stockQty": 1,
-      "inTransitQty": 0,
-      "totalQty": 1
-    },
-    {
-      "storeName": "FPT-DTP 72 Hùng Vương",
-      "model": "A7 Pro 5G",
-      "storage": "6GB+256GB",
-      "fullModel": "A7 Pro 5G 6GB+256GB",
-      "color": "Titan",
-      "stockQty": 1,
-      "inTransitQty": 0,
-      "totalQty": 1
-    },
-    {
-      "storeName": "FPT-DTP 72 Hùng Vương",
-      "model": "Reno16 F 5G",
-      "storage": "8GB+256GB",
-      "fullModel": "Reno16 F 5G 8GB+256GB",
-      "color": "Trắng",
-      "stockQty": 1,
-      "inTransitQty": 0,
-      "totalQty": 1
-    },
-    {
-      "storeName": "TGDĐ - 10311 - ĐMS_DTH_TBI - An Phong",
-      "model": "A7 Pro 5G",
-      "storage": "8GB+128GB",
-      "fullModel": "A7 Pro 5G 8GB+128GB",
-      "color": "Titan",
-      "stockQty": 3,
-      "inTransitQty": 0,
-      "totalQty": 3
-    },
-    {
-      "storeName": "TGDĐ - 10311 - ĐMS_DTH_TBI - An Phong",
-      "model": "A6c",
-      "storage": "4GB+64GB",
-      "fullModel": "A6c 4GB+64GB",
-      "color": "Tím",
-      "stockQty": 2,
-      "inTransitQty": 0,
-      "totalQty": 2
-    },
-    {
-      "storeName": "TGDĐ - 10311 - ĐMS_DTH_TBI - An Phong",
-      "model": "A7 Pro 5G",
-      "storage": "8GB+128GB",
-      "fullModel": "A7 Pro 5G 8GB+128GB",
-      "color": "Xanh",
-      "stockQty": 2,
-      "inTransitQty": 0,
-      "totalQty": 2
-    },
-    {
-      "storeName": "TGDĐ - 10311 - ĐMS_DTH_TBI - An Phong",
-      "model": "A6c",
-      "storage": "4GB+64GB",
-      "fullModel": "A6c 4GB+64GB",
-      "color": "Nâu",
-      "stockQty": 1,
-      "inTransitQty": 0,
-      "totalQty": 1
-    },
-    {
-      "storeName": "TGDĐ - 10311 - ĐMS_DTH_TBI - An Phong",
-      "model": "A6x",
-      "storage": "4GB+128GB",
-      "fullModel": "A6x 4GB+128GB",
-      "color": "Tím",
-      "stockQty": 1,
-      "inTransitQty": 0,
-      "totalQty": 1
-    },
-    {
-      "storeName": "TGDĐ - 10311 - ĐMS_DTH_TBI - An Phong",
-      "model": "A7 Pro 5G",
-      "storage": "6GB+256GB",
-      "fullModel": "A7 Pro 5G 6GB+256GB",
-      "color": "Titan",
-      "stockQty": 1,
-      "inTransitQty": 0,
-      "totalQty": 1
-    },
-    {
-      "storeName": "TGDĐ - 10311 - ĐMS_DTH_TBI - An Phong",
-      "model": "A7 Pro 5G",
-      "storage": "6GB+256GB",
-      "fullModel": "A7 Pro 5G 6GB+256GB",
-      "color": "Xanh",
-      "stockQty": 1,
-      "inTransitQty": 0,
-      "totalQty": 1
-    },
-    {
-      "storeName": "TGDĐ - 10312 - ĐMS_DTH_HNG - LKB",
-      "model": "A6c",
-      "storage": "4GB+64GB",
-      "fullModel": "A6c 4GB+64GB",
-      "color": "Nâu",
-      "stockQty": 7,
-      "inTransitQty": 0,
-      "totalQty": 7
-    },
-    {
-      "storeName": "TGDĐ - 10312 - ĐMS_DTH_HNG - LKB",
-      "model": "A7 Pro 5G",
-      "storage": "8GB+128GB",
-      "fullModel": "A7 Pro 5G 8GB+128GB",
-      "color": "Xanh",
-      "stockQty": 4,
-      "inTransitQty": 0,
-      "totalQty": 4
-    },
-    {
-      "storeName": "TGDĐ - 10312 - ĐMS_DTH_HNG - LKB",
-      "model": "A6",
-      "storage": "6GB+128GB",
-      "fullModel": "A6 6GB+128GB",
-      "color": "Gold",
-      "stockQty": 3,
-      "inTransitQty": 0,
-      "totalQty": 3
-    },
-    {
-      "storeName": "TGDĐ - 10312 - ĐMS_DTH_HNG - LKB",
-      "model": "A6",
-      "storage": "6GB+128GB",
-      "fullModel": "A6 6GB+128GB",
-      "color": "Hồng",
-      "stockQty": 2,
-      "inTransitQty": 0,
-      "totalQty": 2
-    },
-    {
-      "storeName": "TGDĐ - 10312 - ĐMS_DTH_HNG - LKB",
-      "model": "A6x",
-      "storage": "4GB+128GB",
-      "fullModel": "A6x 4GB+128GB",
-      "color": "Tím",
-      "stockQty": 2,
-      "inTransitQty": 0,
-      "totalQty": 2
-    },
-    {
-      "storeName": "TGDĐ - 10312 - ĐMS_DTH_HNG - LKB",
-      "model": "A6",
-      "storage": "6GB+128GB",
-      "fullModel": "A6 6GB+128GB",
-      "color": "Xanh đậm",
-      "stockQty": 1,
-      "inTransitQty": 0,
-      "totalQty": 1
-    },
-    {
-      "storeName": "TGDĐ - 10312 - ĐMS_DTH_HNG - LKB",
-      "model": "A6c",
-      "storage": "4GB+64GB",
-      "fullModel": "A6c 4GB+64GB",
-      "color": "Tím",
-      "stockQty": 1,
-      "inTransitQty": 0,
-      "totalQty": 1
-    },
-    {
-      "storeName": "TGDĐ - 10312 - ĐMS_DTH_HNG - LKB",
-      "model": "A7 Pro 5G",
-      "storage": "6GB+256GB",
-      "fullModel": "A7 Pro 5G 6GB+256GB",
-      "color": "Titan",
-      "stockQty": 1,
-      "inTransitQty": 0,
-      "totalQty": 1
-    },
-    {
-      "storeName": "TGDĐ - 10312 - ĐMS_DTH_HNG - LKB",
-      "model": "A7 Pro 5G",
-      "storage": "6GB+256GB",
-      "fullModel": "A7 Pro 5G 6GB+256GB",
-      "color": "Xanh",
-      "stockQty": 1,
-      "inTransitQty": 0,
-      "totalQty": 1
-    },
-    {
-      "storeName": "TGDĐ - 10312 - ĐMS_DTH_HNG - LKB",
-      "model": "A7 Pro 5G",
-      "storage": "8GB+128GB",
-      "fullModel": "A7 Pro 5G 8GB+128GB",
-      "color": "Titan",
-      "stockQty": 1,
-      "inTransitQty": 0,
-      "totalQty": 1
-    },
-    {
-      "storeName": "TGDĐ - 12064 - ĐMS_DTH_THO - Tân Phước",
-      "model": "A7 Pro 5G",
-      "storage": "8GB+128GB",
-      "fullModel": "A7 Pro 5G 8GB+128GB",
-      "color": "Xanh",
-      "stockQty": 4,
-      "inTransitQty": 0,
-      "totalQty": 4
-    },
-    {
-      "storeName": "TGDĐ - 12064 - ĐMS_DTH_THO - Tân Phước",
-      "model": "A7 Pro 5G",
-      "storage": "8GB+128GB",
-      "fullModel": "A7 Pro 5G 8GB+128GB",
-      "color": "Titan",
-      "stockQty": 3,
-      "inTransitQty": 0,
-      "totalQty": 3
-    },
-    {
-      "storeName": "TGDĐ - 12064 - ĐMS_DTH_THO - Tân Phước",
-      "model": "A6c",
-      "storage": "4GB+64GB",
-      "fullModel": "A6c 4GB+64GB",
-      "color": "Nâu",
-      "stockQty": 2,
-      "inTransitQty": 0,
-      "totalQty": 2
-    },
-    {
-      "storeName": "TGDĐ - 12064 - ĐMS_DTH_THO - Tân Phước",
-      "model": "A6c",
-      "storage": "4GB+64GB",
-      "fullModel": "A6c 4GB+64GB",
-      "color": "Tím",
-      "stockQty": 2,
-      "inTransitQty": 0,
-      "totalQty": 2
-    },
-    {
-      "storeName": "TGDĐ - 12064 - ĐMS_DTH_THO - Tân Phước",
-      "model": "A6x",
-      "storage": "4GB+128GB",
-      "fullModel": "A6x 4GB+128GB",
-      "color": "Tím",
-      "stockQty": 2,
-      "inTransitQty": 0,
-      "totalQty": 2
-    },
-    {
-      "storeName": "TGDĐ - 12064 - ĐMS_DTH_THO - Tân Phước",
-      "model": "A7 Pro 5G",
-      "storage": "6GB+256GB",
-      "fullModel": "A7 Pro 5G 6GB+256GB",
-      "color": "Titan",
-      "stockQty": 1,
-      "inTransitQty": 0,
-      "totalQty": 1
-    },
-    {
-      "storeName": "TGDĐ - 12064 - ĐMS_DTH_THO - Tân Phước",
-      "model": "A7 Pro 5G",
-      "storage": "6GB+256GB",
-      "fullModel": "A7 Pro 5G 6GB+256GB",
-      "color": "Xanh",
-      "stockQty": 1,
-      "inTransitQty": 0,
-      "totalQty": 1
-    },
-    {
-      "storeName": "TGDĐ - 12776 - ĐMS_DTH_HNG - Thường Phước 1",
-      "model": "A6c",
-      "storage": "4GB+64GB",
-      "fullModel": "A6c 4GB+64GB",
-      "color": "Tím",
-      "stockQty": 4,
-      "inTransitQty": 0,
-      "totalQty": 4
-    },
-    {
-      "storeName": "TGDĐ - 12776 - ĐMS_DTH_HNG - Thường Phước 1",
-      "model": "A6",
-      "storage": "6GB+128GB",
-      "fullModel": "A6 6GB+128GB",
-      "color": "Hồng",
-      "stockQty": 3,
-      "inTransitQty": 0,
-      "totalQty": 3
-    },
-    {
-      "storeName": "TGDĐ - 12776 - ĐMS_DTH_HNG - Thường Phước 1",
-      "model": "A7 Pro 5G",
-      "storage": "8GB+128GB",
-      "fullModel": "A7 Pro 5G 8GB+128GB",
-      "color": "Xanh",
-      "stockQty": 3,
-      "inTransitQty": 0,
-      "totalQty": 3
-    },
-    {
-      "storeName": "TGDĐ - 12776 - ĐMS_DTH_HNG - Thường Phước 1",
-      "model": "A7 Pro 5G",
-      "storage": "8GB+128GB",
-      "fullModel": "A7 Pro 5G 8GB+128GB",
-      "color": "Titan",
-      "stockQty": 2,
-      "inTransitQty": 0,
-      "totalQty": 2
-    },
-    {
-      "storeName": "TGDĐ - 12776 - ĐMS_DTH_HNG - Thường Phước 1",
-      "model": "Reno16 F 5G",
-      "storage": "8GB+256GB",
-      "fullModel": "Reno16 F 5G 8GB+256GB",
-      "color": "Trắng",
-      "stockQty": 2,
-      "inTransitQty": 0,
-      "totalQty": 2
-    },
-    {
-      "storeName": "TGDĐ - 12776 - ĐMS_DTH_HNG - Thường Phước 1",
-      "model": "A6x",
-      "storage": "4GB+128GB",
-      "fullModel": "A6x 4GB+128GB",
-      "color": "Tím",
-      "stockQty": 1,
-      "inTransitQty": 0,
-      "totalQty": 1
-    },
-    {
-      "storeName": "TGDĐ - 12776 - ĐMS_DTH_HNG - Thường Phước 1",
-      "model": "A7 Pro 5G",
-      "storage": "6GB+256GB",
-      "fullModel": "A7 Pro 5G 6GB+256GB",
-      "color": "Titan",
-      "stockQty": 1,
-      "inTransitQty": 0,
-      "totalQty": 1
-    },
-    {
-      "storeName": "TGDĐ - 12776 - ĐMS_DTH_HNG - Thường Phước 1",
-      "model": "A7 Pro 5G",
-      "storage": "6GB+256GB",
-      "fullModel": "A7 Pro 5G 6GB+256GB",
-      "color": "Xanh",
-      "stockQty": 1,
-      "inTransitQty": 0,
-      "totalQty": 1
-    },
-    {
-      "storeName": "TGDĐ - 12779 - ĐMS_DTH_THO - Thông Bình",
-      "model": "A6x",
-      "storage": "6GB+256GB",
-      "fullModel": "A6x 6GB+256GB",
-      "color": "Titan tím",
-      "stockQty": 1,
-      "inTransitQty": 0,
-      "totalQty": 1
-    },
-    {
-      "storeName": "TGDĐ - 12779 - ĐMS_DTH_THO - Thông Bình",
-      "model": "A7 Pro 5G",
-      "storage": "8GB+128GB",
-      "fullModel": "A7 Pro 5G 8GB+128GB",
-      "color": "Titan",
-      "stockQty": 1,
-      "inTransitQty": 1,
-      "totalQty": 2
-    },
-    {
-      "storeName": "TGDĐ - 12779 - ĐMS_DTH_THO - Thông Bình",
-      "model": "A7 Pro 5G",
-      "storage": "8GB+128GB",
-      "fullModel": "A7 Pro 5G 8GB+128GB",
-      "color": "Xanh",
-      "stockQty": 0,
-      "inTransitQty": 1,
-      "totalQty": 1
-    },
-    {
-      "storeName": "TGDĐ - 1311 - ĐML_DTH_HNG - An Thạnh",
-      "model": "A6c",
-      "storage": "4GB+64GB",
-      "fullModel": "A6c 4GB+64GB",
-      "color": "Nâu",
-      "stockQty": 7,
-      "inTransitQty": 0,
-      "totalQty": 7
-    },
-    {
-      "storeName": "TGDĐ - 1311 - ĐML_DTH_HNG - An Thạnh",
-      "model": "A6c",
-      "storage": "4GB+128GB",
-      "fullModel": "A6c 4GB+128GB",
-      "color": "Tím",
-      "stockQty": 6,
-      "inTransitQty": 0,
-      "totalQty": 6
-    },
-    {
-      "storeName": "TGDĐ - 1311 - ĐML_DTH_HNG - An Thạnh",
-      "model": "A7 Pro 5G",
-      "storage": "8GB+128GB",
-      "fullModel": "A7 Pro 5G 8GB+128GB",
-      "color": "Titan",
-      "stockQty": 6,
-      "inTransitQty": 0,
-      "totalQty": 6
-    },
-    {
-      "storeName": "TGDĐ - 1311 - ĐML_DTH_HNG - An Thạnh",
-      "model": "Reno16 F 5G",
-      "storage": "8GB+256GB",
-      "fullModel": "Reno16 F 5G 8GB+256GB",
-      "color": "Trắng",
-      "stockQty": 5,
-      "inTransitQty": 0,
-      "totalQty": 5
-    },
-    {
-      "storeName": "TGDĐ - 1311 - ĐML_DTH_HNG - An Thạnh",
-      "model": "A6x",
-      "storage": "4GB+128GB",
-      "fullModel": "A6x 4GB+128GB",
-      "color": "Tím",
-      "stockQty": 4,
-      "inTransitQty": 0,
-      "totalQty": 4
-    },
-    {
-      "storeName": "TGDĐ - 1311 - ĐML_DTH_HNG - An Thạnh",
-      "model": "A6c",
-      "storage": "4GB+128GB",
-      "fullModel": "A6c 4GB+128GB",
-      "color": "Nâu",
-      "stockQty": 3,
-      "inTransitQty": 0,
-      "totalQty": 3
-    },
-    {
-      "storeName": "TGDĐ - 1311 - ĐML_DTH_HNG - An Thạnh",
-      "model": "A6",
-      "storage": "6GB+128GB",
-      "fullModel": "A6 6GB+128GB",
-      "color": "Gold",
-      "stockQty": 2,
-      "inTransitQty": 0,
-      "totalQty": 2
-    },
-    {
-      "storeName": "TGDĐ - 1311 - ĐML_DTH_HNG - An Thạnh",
-      "model": "A6c",
-      "storage": "4GB+64GB",
-      "fullModel": "A6c 4GB+64GB",
-      "color": "Tím",
-      "stockQty": 2,
-      "inTransitQty": 0,
-      "totalQty": 2
-    },
-    {
-      "storeName": "TGDĐ - 1311 - ĐML_DTH_HNG - An Thạnh",
-      "model": "A6x",
-      "storage": "4GB+128GB",
-      "fullModel": "A6x 4GB+128GB",
-      "color": "Titan tím",
-      "stockQty": 2,
-      "inTransitQty": 0,
-      "totalQty": 2
-    },
-    {
-      "storeName": "TGDĐ - 1311 - ĐML_DTH_HNG - An Thạnh",
-      "model": "A7 Pro 5G",
-      "storage": "8GB+128GB",
-      "fullModel": "A7 Pro 5G 8GB+128GB",
-      "color": "Xanh",
-      "stockQty": 2,
-      "inTransitQty": 0,
-      "totalQty": 2
-    },
-    {
-      "storeName": "TGDĐ - 1311 - ĐML_DTH_HNG - An Thạnh",
-      "model": "A7 Pro 5G",
-      "storage": "8GB+256GB",
-      "fullModel": "A7 Pro 5G 8GB+256GB",
-      "color": "Xanh",
-      "stockQty": 1,
-      "inTransitQty": 0,
-      "totalQty": 1
-    },
-    {
-      "storeName": "TGDĐ - 1311 - ĐML_DTH_HNG - An Thạnh",
-      "model": "Find X10",
-      "storage": "12GB+256GB",
-      "fullModel": "Find X10 12GB+256GB",
-      "color": "Xám titan",
-      "stockQty": 1,
-      "inTransitQty": 0,
-      "totalQty": 1
-    },
-    {
-      "storeName": "TGDĐ - 1311 - ĐML_DTH_HNG - An Thạnh",
-      "model": "Find X10",
-      "storage": "12GB+512GB",
-      "fullModel": "Find X10 12GB+512GB",
-      "color": "Xám titan",
-      "stockQty": 1,
-      "inTransitQty": 0,
-      "totalQty": 1
-    },
-    {
-      "storeName": "TGDĐ - 2315 - ĐMM_DTH_TNO - An Long",
-      "model": "A6c",
-      "storage": "4GB+64GB",
-      "fullModel": "A6c 4GB+64GB",
-      "color": "Nâu",
-      "stockQty": 11,
-      "inTransitQty": 0,
-      "totalQty": 11
-    },
-    {
-      "storeName": "TGDĐ - 2315 - ĐMM_DTH_TNO - An Long",
-      "model": "A6x",
-      "storage": "4GB+128GB",
-      "fullModel": "A6x 4GB+128GB",
-      "color": "Tím",
-      "stockQty": 6,
-      "inTransitQty": 0,
-      "totalQty": 6
-    },
-    {
-      "storeName": "TGDĐ - 2315 - ĐMM_DTH_TNO - An Long",
-      "model": "A7 Pro 5G",
-      "storage": "8GB+128GB",
-      "fullModel": "A7 Pro 5G 8GB+128GB",
-      "color": "Xanh",
-      "stockQty": 4,
-      "inTransitQty": 0,
-      "totalQty": 4
-    },
-    {
-      "storeName": "TGDĐ - 2315 - ĐMM_DTH_TNO - An Long",
-      "model": "A7 Pro 5G",
-      "storage": "8GB+256GB",
-      "fullModel": "A7 Pro 5G 8GB+256GB",
-      "color": "Titan",
-      "stockQty": 4,
-      "inTransitQty": 0,
-      "totalQty": 4
-    },
-    {
-      "storeName": "TGDĐ - 2315 - ĐMM_DTH_TNO - An Long",
-      "model": "A6x",
-      "storage": "6GB+256GB",
-      "fullModel": "A6x 6GB+256GB",
-      "color": "Titan tím",
-      "stockQty": 3,
-      "inTransitQty": 0,
-      "totalQty": 3
-    },
-    {
-      "storeName": "TGDĐ - 2315 - ĐMM_DTH_TNO - An Long",
-      "model": "A7 Pro 5G",
-      "storage": "8GB+128GB",
-      "fullModel": "A7 Pro 5G 8GB+128GB",
-      "color": "Titan",
-      "stockQty": 3,
-      "inTransitQty": 0,
-      "totalQty": 3
-    },
-    {
-      "storeName": "TGDĐ - 2315 - ĐMM_DTH_TNO - An Long",
-      "model": "A6",
-      "storage": "6GB+128GB",
-      "fullModel": "A6 6GB+128GB",
-      "color": "Xanh đậm",
-      "stockQty": 2,
-      "inTransitQty": 0,
-      "totalQty": 2
-    },
-    {
-      "storeName": "TGDĐ - 2315 - ĐMM_DTH_TNO - An Long",
-      "model": "A6",
-      "storage": "6GB+128GB",
-      "fullModel": "A6 6GB+128GB",
-      "color": "Gold",
-      "stockQty": 1,
-      "inTransitQty": 0,
-      "totalQty": 1
-    },
-    {
-      "storeName": "TGDĐ - 2315 - ĐMM_DTH_TNO - An Long",
-      "model": "A6c",
-      "storage": "4GB+64GB",
-      "fullModel": "A6c 4GB+64GB",
-      "color": "Tím",
-      "stockQty": 1,
-      "inTransitQty": 0,
-      "totalQty": 1
-    },
-    {
-      "storeName": "TGDĐ - 2537 - ĐML_DTH_THO - 74 Nguyễn Huệ",
-      "model": "A6c",
-      "storage": "4GB+64GB",
-      "fullModel": "A6c 4GB+64GB",
-      "color": "Nâu",
-      "stockQty": 9,
-      "inTransitQty": 0,
-      "totalQty": 9
-    },
-    {
-      "storeName": "TGDĐ - 2537 - ĐML_DTH_THO - 74 Nguyễn Huệ",
-      "model": "A7 Pro 5G",
-      "storage": "8GB+128GB",
-      "fullModel": "A7 Pro 5G 8GB+128GB",
-      "color": "Titan",
-      "stockQty": 9,
-      "inTransitQty": 6,
-      "totalQty": 15
-    },
-    {
-      "storeName": "TGDĐ - 2537 - ĐML_DTH_THO - 74 Nguyễn Huệ",
-      "model": "A6",
-      "storage": "6GB+128GB",
-      "fullModel": "A6 6GB+128GB",
-      "color": "Xanh đậm",
-      "stockQty": 5,
-      "inTransitQty": 0,
-      "totalQty": 5
-    },
-    {
-      "storeName": "TGDĐ - 2537 - ĐML_DTH_THO - 74 Nguyễn Huệ",
-      "model": "A6c",
-      "storage": "4GB+128GB",
-      "fullModel": "A6c 4GB+128GB",
-      "color": "Nâu",
-      "stockQty": 5,
-      "inTransitQty": 0,
-      "totalQty": 5
-    },
-    {
-      "storeName": "TGDĐ - 2537 - ĐML_DTH_THO - 74 Nguyễn Huệ",
-      "model": "A7 Pro 5G",
-      "storage": "8GB+128GB",
-      "fullModel": "A7 Pro 5G 8GB+128GB",
-      "color": "Xanh",
-      "stockQty": 5,
-      "inTransitQty": 2,
-      "totalQty": 7
-    },
-    {
-      "storeName": "TGDĐ - 2537 - ĐML_DTH_THO - 74 Nguyễn Huệ",
-      "model": "A6",
-      "storage": "6GB+128GB",
-      "fullModel": "A6 6GB+128GB",
-      "color": "Gold",
-      "stockQty": 3,
-      "inTransitQty": 0,
-      "totalQty": 3
-    },
-    {
-      "storeName": "TGDĐ - 2537 - ĐML_DTH_THO - 74 Nguyễn Huệ",
-      "model": "A6c",
-      "storage": "4GB+64GB",
-      "fullModel": "A6c 4GB+64GB",
-      "color": "Tím",
-      "stockQty": 3,
-      "inTransitQty": 0,
-      "totalQty": 3
-    },
-    {
-      "storeName": "TGDĐ - 2537 - ĐML_DTH_THO - 74 Nguyễn Huệ",
-      "model": "A6x",
-      "storage": "4GB+128GB",
-      "fullModel": "A6x 4GB+128GB",
-      "color": "Titan tím",
-      "stockQty": 3,
-      "inTransitQty": 0,
-      "totalQty": 3
-    },
-    {
-      "storeName": "TGDĐ - 2537 - ĐML_DTH_THO - 74 Nguyễn Huệ",
-      "model": "A6",
-      "storage": "6GB+128GB",
-      "fullModel": "A6 6GB+128GB",
-      "color": "Hồng",
-      "stockQty": 2,
-      "inTransitQty": 0,
-      "totalQty": 2
-    },
-    {
-      "storeName": "TGDĐ - 2537 - ĐML_DTH_THO - 74 Nguyễn Huệ",
-      "model": "A6x",
-      "storage": "4GB+128GB",
-      "fullModel": "A6x 4GB+128GB",
-      "color": "Tím",
-      "stockQty": 2,
-      "inTransitQty": 0,
-      "totalQty": 2
-    },
-    {
-      "storeName": "TGDĐ - 2537 - ĐML_DTH_THO - 74 Nguyễn Huệ",
-      "model": "A7 Pro 5G",
-      "storage": "6GB+256GB",
-      "fullModel": "A7 Pro 5G 6GB+256GB",
-      "color": "Titan",
-      "stockQty": 1,
-      "inTransitQty": 0,
-      "totalQty": 1
-    },
-    {
-      "storeName": "TGDĐ - 2537 - ĐML_DTH_THO - 74 Nguyễn Huệ",
-      "model": "A7 Pro 5G",
-      "storage": "8GB+256GB",
-      "fullModel": "A7 Pro 5G 8GB+256GB",
-      "color": "Titan",
-      "stockQty": 1,
-      "inTransitQty": 0,
-      "totalQty": 1
-    },
-    {
-      "storeName": "TGDĐ - 2537 - ĐML_DTH_THO - 74 Nguyễn Huệ",
-      "model": "A7 Pro 5G",
-      "storage": "8GB+256GB",
-      "fullModel": "A7 Pro 5G 8GB+256GB",
-      "color": "Xanh",
-      "stockQty": 1,
-      "inTransitQty": 0,
-      "totalQty": 1
-    },
-    {
-      "storeName": "TGDĐ - 7257 - ĐMS_DTH_TNO - Phú Hiệp",
-      "model": "A6c",
-      "storage": "4GB+64GB",
-      "fullModel": "A6c 4GB+64GB",
-      "color": "Tím",
-      "stockQty": 1,
-      "inTransitQty": 0,
-      "totalQty": 1
-    },
-    {
-      "storeName": "TGDĐ - 7257 - ĐMS_DTH_TNO - Phú Hiệp",
-      "model": "A6x",
-      "storage": "4GB+128GB",
-      "fullModel": "A6x 4GB+128GB",
-      "color": "Tím",
-      "stockQty": 1,
-      "inTransitQty": 0,
-      "totalQty": 1
-    },
-    {
-      "storeName": "TGDĐ - 7257 - ĐMS_DTH_TNO - Phú Hiệp",
-      "model": "A7 Pro 5G",
-      "storage": "8GB+128GB",
-      "fullModel": "A7 Pro 5G 8GB+128GB",
-      "color": "Titan",
-      "stockQty": 1,
-      "inTransitQty": 0,
-      "totalQty": 1
-    },
-    {
-      "storeName": "TGDĐ - 7257 - ĐMS_DTH_TNO - Phú Hiệp",
-      "model": "A7 Pro 5G",
-      "storage": "8GB+128GB",
-      "fullModel": "A7 Pro 5G 8GB+128GB",
-      "color": "Xanh",
-      "stockQty": 1,
-      "inTransitQty": 0,
-      "totalQty": 1
-    },
-    {
-      "storeName": "TGDĐ - 7273 - ĐMS_DTH_THO - Tân Phước (Chợ Giồng Găng)",
-      "model": "A6",
-      "storage": "6GB+128GB",
-      "fullModel": "A6 6GB+128GB",
-      "color": "Gold",
-      "stockQty": 2,
-      "inTransitQty": 0,
-      "totalQty": 2
-    },
-    {
-      "storeName": "TGDĐ - 7273 - ĐMS_DTH_THO - Tân Phước (Chợ Giồng Găng)",
-      "model": "A6x",
-      "storage": "4GB+128GB",
-      "fullModel": "A6x 4GB+128GB",
-      "color": "Titan tím",
-      "stockQty": 2,
-      "inTransitQty": 0,
-      "totalQty": 2
-    },
-    {
-      "storeName": "TGDĐ - 7273 - ĐMS_DTH_THO - Tân Phước (Chợ Giồng Găng)",
-      "model": "A7 Pro 5G",
-      "storage": "8GB+128GB",
-      "fullModel": "A7 Pro 5G 8GB+128GB",
-      "color": "Titan",
-      "stockQty": 2,
-      "inTransitQty": 0,
-      "totalQty": 2
-    },
-    {
-      "storeName": "TGDĐ - 7273 - ĐMS_DTH_THO - Tân Phước (Chợ Giồng Găng)",
-      "model": "A7 Pro 5G",
-      "storage": "8GB+128GB",
-      "fullModel": "A7 Pro 5G 8GB+128GB",
-      "color": "Xanh",
-      "stockQty": 2,
-      "inTransitQty": 0,
-      "totalQty": 2
-    },
-    {
-      "storeName": "TGDĐ - 7273 - ĐMS_DTH_THO - Tân Phước (Chợ Giồng Găng)",
-      "model": "A6c",
-      "storage": "4GB+64GB",
-      "fullModel": "A6c 4GB+64GB",
-      "color": "Tím",
-      "stockQty": 1,
-      "inTransitQty": 0,
-      "totalQty": 1
-    },
-    {
-      "storeName": "TGDĐ - 7273 - ĐMS_DTH_THO - Tân Phước (Chợ Giồng Găng)",
-      "model": "A6x",
-      "storage": "4GB+128GB",
-      "fullModel": "A6x 4GB+128GB",
-      "color": "Tím",
-      "stockQty": 1,
-      "inTransitQty": 0,
-      "totalQty": 1
-    },
-    {
-      "storeName": "TGDĐ - 7273 - ĐMS_DTH_THO - Tân Phước (Chợ Giồng Găng)",
-      "model": "A7 Pro 5G",
-      "storage": "6GB+256GB",
-      "fullModel": "A7 Pro 5G 6GB+256GB",
-      "color": "Titan",
-      "stockQty": 1,
-      "inTransitQty": 0,
-      "totalQty": 1
-    },
-    {
-      "storeName": "TGDĐ - 7303 - ĐMS_DTH_HNG - Thường Thới Tiền",
-      "model": "A7 Pro 5G",
-      "storage": "8GB+128GB",
-      "fullModel": "A7 Pro 5G 8GB+128GB",
-      "color": "Titan",
-      "stockQty": 0,
-      "inTransitQty": 5,
-      "totalQty": 5
-    },
-    {
-      "storeName": "TGDĐ - 7597 - ĐMS_DTH_TNO - Phú Thành A",
-      "model": "A7 Pro 5G",
-      "storage": "8GB+128GB",
-      "fullModel": "A7 Pro 5G 8GB+128GB",
-      "color": "Titan",
-      "stockQty": 3,
-      "inTransitQty": 0,
-      "totalQty": 3
-    },
-    {
-      "storeName": "TGDĐ - 7597 - ĐMS_DTH_TNO - Phú Thành A",
-      "model": "A7 Pro 5G",
-      "storage": "6GB+256GB",
-      "fullModel": "A7 Pro 5G 6GB+256GB",
-      "color": "Titan",
-      "stockQty": 1,
-      "inTransitQty": 0,
-      "totalQty": 1
-    },
-    {
-      "storeName": "TGDĐ - 7597 - ĐMS_DTH_TNO - Phú Thành A",
-      "model": "A7 Pro 5G",
-      "storage": "6GB+256GB",
-      "fullModel": "A7 Pro 5G 6GB+256GB",
-      "color": "Xanh",
-      "stockQty": 1,
-      "inTransitQty": 0,
-      "totalQty": 1
-    },
-    {
-      "storeName": "TGDĐ - 7597 - ĐMS_DTH_TNO - Phú Thành A",
-      "model": "A7 Pro 5G",
-      "storage": "8GB+128GB",
-      "fullModel": "A7 Pro 5G 8GB+128GB",
-      "color": "Xanh",
-      "stockQty": 1,
-      "inTransitQty": 0,
-      "totalQty": 1
-    },
-    {
-      "storeName": "TGDĐ - 9255 - TGD_DTH_TNO - An Long",
-      "model": "A6c",
-      "storage": "4GB+64GB",
-      "fullModel": "A6c 4GB+64GB",
-      "color": "Nâu",
-      "stockQty": 7,
-      "inTransitQty": 0,
-      "totalQty": 7
-    },
-    {
-      "storeName": "TGDĐ - 9255 - TGD_DTH_TNO - An Long",
-      "model": "A6c",
-      "storage": "4GB+64GB",
-      "fullModel": "A6c 4GB+64GB",
-      "color": "Tím",
-      "stockQty": 6,
-      "inTransitQty": 0,
-      "totalQty": 6
-    },
-    {
-      "storeName": "TGDĐ - 9255 - TGD_DTH_TNO - An Long",
-      "model": "A7 Pro 5G",
-      "storage": "8GB+128GB",
-      "fullModel": "A7 Pro 5G 8GB+128GB",
-      "color": "Titan",
-      "stockQty": 4,
-      "inTransitQty": 0,
-      "totalQty": 4
-    },
-    {
-      "storeName": "TGDĐ - 9255 - TGD_DTH_TNO - An Long",
-      "model": "A6",
-      "storage": "6GB+128GB",
-      "fullModel": "A6 6GB+128GB",
-      "color": "Gold",
-      "stockQty": 3,
-      "inTransitQty": 0,
-      "totalQty": 3
-    },
-    {
-      "storeName": "TGDĐ - 9255 - TGD_DTH_TNO - An Long",
-      "model": "A6x",
-      "storage": "4GB+128GB",
-      "fullModel": "A6x 4GB+128GB",
-      "color": "Tím",
-      "stockQty": 3,
-      "inTransitQty": 0,
-      "totalQty": 3
-    },
-    {
-      "storeName": "TGDĐ - 9255 - TGD_DTH_TNO - An Long",
-      "model": "A7 Pro 5G",
-      "storage": "8GB+128GB",
-      "fullModel": "A7 Pro 5G 8GB+128GB",
-      "color": "Xanh",
-      "stockQty": 3,
-      "inTransitQty": 0,
-      "totalQty": 3
-    },
-    {
-      "storeName": "TGDĐ - 9255 - TGD_DTH_TNO - An Long",
-      "model": "A6",
-      "storage": "6GB+128GB",
-      "fullModel": "A6 6GB+128GB",
-      "color": "Hồng",
-      "stockQty": 2,
-      "inTransitQty": 0,
-      "totalQty": 2
-    },
-    {
-      "storeName": "TGDĐ - 9255 - TGD_DTH_TNO - An Long",
-      "model": "A6x",
-      "storage": "4GB+128GB",
-      "fullModel": "A6x 4GB+128GB",
-      "color": "Titan tím",
-      "stockQty": 1,
-      "inTransitQty": 0,
-      "totalQty": 1
-    },
-    {
-      "storeName": "TGDĐ - 9255 - TGD_DTH_TNO - An Long",
-      "model": "A6x",
-      "storage": "6GB+256GB",
-      "fullModel": "A6x 6GB+256GB",
-      "color": "Titan tím",
-      "stockQty": 1,
-      "inTransitQty": 0,
-      "totalQty": 1
-    },
-    {
-      "storeName": "TGDĐ - 9255 - TGD_DTH_TNO - An Long",
-      "model": "A7 Pro 5G",
-      "storage": "6GB+256GB",
-      "fullModel": "A7 Pro 5G 6GB+256GB",
-      "color": "Titan",
-      "stockQty": 1,
-      "inTransitQty": 0,
-      "totalQty": 1
-    },
-    {
-      "storeName": "TGDĐ - 9255 - TGD_DTH_TNO - An Long",
-      "model": "A7 Pro 5G",
-      "storage": "6GB+256GB",
-      "fullModel": "A7 Pro 5G 6GB+256GB",
-      "color": "Xanh",
-      "stockQty": 1,
-      "inTransitQty": 0,
-      "totalQty": 1
-    },
-    {
-      "storeName": "TGDĐ - 9297 - ĐMS_DTH_THO - Tân Hộ Cơ",
-      "model": "A6c",
-      "storage": "4GB+64GB",
-      "fullModel": "A6c 4GB+64GB",
-      "color": "Nâu",
-      "stockQty": 0,
-      "inTransitQty": 4,
-      "totalQty": 4
-    },
-    {
-      "storeName": "TGDĐ - 9297 - ĐMS_DTH_THO - Tân Hộ Cơ",
-      "model": "A6c",
-      "storage": "4GB+64GB",
-      "fullModel": "A6c 4GB+64GB",
-      "color": "Tím",
-      "stockQty": 0,
-      "inTransitQty": 1,
-      "totalQty": 1
-    },
-    {
-      "storeName": "TGDĐ - 9297 - ĐMS_DTH_THO - Tân Hộ Cơ",
-      "model": "A7 Pro 5G",
-      "storage": "8GB+128GB",
-      "fullModel": "A7 Pro 5G 8GB+128GB",
-      "color": "Titan",
-      "stockQty": 0,
-      "inTransitQty": 5,
-      "totalQty": 5
-    },
-    {
-      "storeName": "Viettel - DTP20, X, 02 Hùng Vương, Hồng Ngự",
-      "model": "A6c",
-      "storage": "4GB+128GB",
-      "fullModel": "A6c 4GB+128GB",
-      "color": "Nâu",
-      "stockQty": 3,
-      "inTransitQty": 0,
-      "totalQty": 3
-    },
-    {
-      "storeName": "Viettel - DTP20, X, 02 Hùng Vương, Hồng Ngự",
-      "model": "A7 Pro 5G",
-      "storage": "6GB+256GB",
-      "fullModel": "A7 Pro 5G 6GB+256GB",
-      "color": "Titan",
-      "stockQty": 3,
-      "inTransitQty": 0,
-      "totalQty": 3
-    },
-    {
-      "storeName": "Viettel - DTP20, X, 02 Hùng Vương, Hồng Ngự",
-      "model": "A6c",
-      "storage": "4GB+64GB",
-      "fullModel": "A6c 4GB+64GB",
-      "color": "Nâu",
-      "stockQty": 2,
-      "inTransitQty": 0,
-      "totalQty": 2
-    },
-    {
-      "storeName": "Viettel - DTP20, X, 02 Hùng Vương, Hồng Ngự",
-      "model": "A7 Pro 5G",
-      "storage": "6GB+256GB",
-      "fullModel": "A7 Pro 5G 6GB+256GB",
-      "color": "Xanh",
-      "stockQty": 2,
-      "inTransitQty": 0,
-      "totalQty": 2
-    },
-    {
-      "storeName": "Viettel - DTP20, X, 02 Hùng Vương, Hồng Ngự",
-      "model": "A6c",
-      "storage": "4GB+128GB",
-      "fullModel": "A6c 4GB+128GB",
-      "color": "Tím",
-      "stockQty": 1,
-      "inTransitQty": 0,
-      "totalQty": 1
-    },
-    {
-      "storeName": "Viettel - DTP20, X, 02 Hùng Vương, Hồng Ngự",
-      "model": "A6c",
-      "storage": "4GB+64GB",
-      "fullModel": "A6c 4GB+64GB",
-      "color": "Tím",
-      "stockQty": 1,
-      "inTransitQty": 0,
-      "totalQty": 1
-    },
-    {
-      "storeName": "Viettel - DTP20, X, 02 Hùng Vương, Hồng Ngự",
-      "model": "A6t",
-      "storage": "6GB+256GB",
-      "fullModel": "A6t 6GB+256GB",
-      "color": "Xanh",
-      "stockQty": 1,
-      "inTransitQty": 0,
-      "totalQty": 1
-    }
-  ],
+  "topModelsInStock": [],
+  "topModelsInTransit": [],
+  "storeModelDetails": [],
   "fastSellingStores": [
     {
       "rowIndex": 0,
@@ -1477,43 +242,32 @@
       "storeName": "TGDĐ - 677 - TGD_DTH_HNG - Hùng Vương (Hồng Ngự)",
       "province": "Đồng Tháp",
       "area": "DONG THAP",
-      "inTransit": 15,
-      "currentStock": 105,
+      "inTransit": 21,
+      "currentStock": 111,
       "avgActivated7d": 5,
-      "estimatedDays": 21
+      "estimatedDays": 22
     },
     {
-      "rowIndex": 1,
+      "rowIndex": 2,
       "storeId": "13631",
       "storeName": "TGDĐ - 1073 - TGD_DTH_THO - 50 Nguyễn Huệ",
       "province": "Đồng Tháp",
       "area": "DONG THAP",
-      "inTransit": 15,
-      "currentStock": 63,
+      "inTransit": 11,
+      "currentStock": 66,
       "avgActivated7d": 2,
-      "estimatedDays": 32
+      "estimatedDays": 33
     },
     {
-      "rowIndex": 4,
-      "storeId": "31085",
-      "storeName": "TGDĐ - 12779 - ĐMS_DTH_THO - Thông Bình",
-      "province": "Đồng Tháp",
-      "area": "DONG THAP",
-      "inTransit": 2,
-      "currentStock": 2,
-      "avgActivated7d": 1,
-      "estimatedDays": 2
-    },
-    {
-      "rowIndex": 13,
+      "rowIndex": 7,
       "storeId": "28602",
       "storeName": "TGDĐ - 7273 - ĐMS_DTH_THO - Tân Phước (Chợ Giồng Găng)",
       "province": "Đồng Tháp",
       "area": "DONG THAP",
-      "inTransit": 11,
-      "currentStock": 11,
+      "inTransit": 0,
+      "currentStock": 28,
       "avgActivated7d": 1,
-      "estimatedDays": 11
+      "estimatedDays": 28
     },
     {
       "rowIndex": 6,
@@ -1521,46 +275,46 @@
       "storeName": "TGDĐ - 9255 - TGD_DTH_TNO - An Long",
       "province": "Đồng Tháp",
       "area": "DONG THAP",
-      "inTransit": 11,
-      "currentStock": 32,
+      "inTransit": 0,
+      "currentStock": 43,
       "avgActivated7d": 1,
-      "estimatedDays": 32
+      "estimatedDays": 43
     },
     {
       "rowIndex": 4,
-      "storeId": "15985",
-      "storeName": "TGDĐ - 1311 - ĐML_DTH_HNG - An Thạnh",
-      "province": "Đồng Tháp",
-      "area": "DONG THAP",
-      "inTransit": 26,
-      "currentStock": 42,
-      "avgActivated7d": 1,
-      "estimatedDays": 42
-    },
-    {
-      "rowIndex": 3,
       "storeId": "28586",
       "storeName": "TGDĐ - 7303 - ĐMS_DTH_HNG - Thường Thới Tiền",
       "province": "Đồng Tháp",
       "area": "DONG THAP",
-      "inTransit": 5,
-      "currentStock": 45,
+      "inTransit": 3,
+      "currentStock": 49,
       "avgActivated7d": 1,
-      "estimatedDays": 45
+      "estimatedDays": 49
     },
     {
-      "rowIndex": 2,
+      "rowIndex": 3,
       "storeId": "21690",
       "storeName": "TGDĐ - 2537 - ĐML_DTH_THO - 74 Nguyễn Huệ",
       "province": "Đồng Tháp",
       "area": "DONG THAP",
-      "inTransit": 8,
-      "currentStock": 49,
+      "inTransit": 0,
+      "currentStock": 58,
       "avgActivated7d": 1,
-      "estimatedDays": 49
+      "estimatedDays": 58
+    },
+    {
+      "rowIndex": 1,
+      "storeId": "15985",
+      "storeName": "TGDĐ - 1311 - ĐML_DTH_HNG - An Thạnh",
+      "province": "Đồng Tháp",
+      "area": "DONG THAP",
+      "inTransit": 0,
+      "currentStock": 66,
+      "avgActivated7d": 1,
+      "estimatedDays": 66
     }
   ],
-  "aiAnalysis": "• Tổng tồn kho toàn khu vực Đồng Tháp là 509 máy (tại 20 siêu thị) và 121 máy đang trên đường, với tốc độ bán ra trung bình 7 ngày qua là 13 máy/ngày.\n• Siêu thị Hùng Vương (Hồng Ngự) tồn cao nhất (105 máy, bán 5 máy/ngày, DOI 21), trong khi các điểm như ĐMS Thông Bình và ĐMS Tân Phước đang có tồn rất thấp (2 - 11 máy) nhưng vẫn có phát sinh bán ra.\n• Các dòng máy có lượng tồn kho lớn nhất là A6c 4GB+64GB (71 máy) và A7 Pro 5G 8GB+128GB (69 máy); đồng thời A7 Pro 5G 8GB+128GB cũng là model đang có hàng đang về nhiều nhất với 20 máy.\n• Đề xuất sale kiểm tra gấp hàng trên đường của model A7 Pro 5G 8GB+128GB để hỗ trợ trưng bày, đồng thời lập kế hoạch đẩy tồn dòng A6c tại các điểm tồn cao như Hùng Vương.",
+  "aiAnalysis": "• Tổng quan ngày 19/12/2026: Toàn tỉnh Đồng Tháp (20 siêu thị) đang có 626 máy tồn kho, 48 máy đang trên đường giao và mức kích hoạt trung bình 7 ngày qua là 12 máy/ngày.\n• Điểm nóng bán chạy & tồn nhiều: Siêu thị Hùng Vương (Hồng Ngự) dẫn đầu với 111 máy tồn, 21 máy đang đến và tốc độ bán tốt nhất (5 máy/ngày, DOI 22); kế tiếp là 50 Nguyễn Huệ (66 máy tồn, bán 2 máy/ngày).\n• Cảnh báo hàng chậm / tồn cao: Một số điểm bán như An Thạnh (66 máy tồn, bán 1 máy/ngày, DOI 66), 74 Nguyễn Huệ (58 máy tồn, DOI 58) và An Long (46 máy, chưa phát sinh bán trong 7 ngày) cần lưu ý thúc đẩy xả hàng.\n• Dữ liệu ERP hiện tại chưa ghi nhận chi tiết danh mục model cụ thể trong kho và đang trên đường.\n• Gợi ý hành động sáng nay: Sale tập trung hỗ trợ đẩy hàng tại siêu thị Hùng Vương (Hồng Ngự) và 50 Nguyễn Huệ để tận dụng sức mua, đồng thời làm việc với An Thạnh và An Long để lên chương trình kích cầu, giải phóng lượng tồn kho đang chậm.",
   "sheetSynced": true,
   "sheetUrl": "https://docs.google.com/spreadsheets/d/15uI4WSki80SyUzbcO3ozGJBYL98lEh-NAe3_RkK6uVM/edit"
 }
