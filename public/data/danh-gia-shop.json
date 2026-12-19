@@ -1,8 +1,8 @@
 {
   "agent": "Agent Đánh Giá Siêu Thị",
-  "mode": "evening",
-  "updatedAt": "21:16 18/12/2026",
-  "updatedAtIso": "2026-12-18T14:16:36.424Z",
+  "mode": "morning",
+  "updatedAt": "08:02 19/12/2026",
+  "updatedAtIso": "2026-12-19T01:02:49.345Z",
   "startDate": "2026-12-01",
   "endDate": "2026-12-18",
   "periodLabel": "01/12/2026 → 18/12/2026",
@@ -744,5 +744,5 @@
       "grade": "🔴 Báo động"
     }
   ],
-  "coaching": ""
+  "coaching": "• TGDĐ 677 Hùng Vương (Hồng Ngự) và TGDĐ 1311 An Thạnh là hai điểm sáng dẫn đầu hệ thống với doanh thu áp đảo (lần lượt 820.6 tr và 319.4 tr), giữ vững thị phần doanh thu trên 37-44% và vượt xa các đối thủ Android.\n• TGDĐ 7597 Phú Thành A và TGDĐ 12064 Tân Phước là những shop cần lưu ý đặc biệt khi có PG nhưng doanh số thấp hơn vivo (ví dụ Phú Thành A chỉ đạt 1 máy / 18.6 tr trong khi vivo đạt 4 máy / 31.2 tr; Tân Phước hoàn toàn trắng tay 0 máy trong khi vivo bán được 1 máy).\n• Cần yêu cầu PG tại các shop nhóm \"Cần đẩy\" và \"Báo động\" (như ĐMM An Long, An Phong, Phú Thành A, Phú Thuận B, Tân Phước) lập tức rà soát kỹ năng trưng bày và tư vấn dòng máy chủ lực.\n• Nhấn mạnh PG đẩy mạnh tư vấn trực tiếp hai model trọng điểm là A7 Pro và Reno 16 để kích cầu doanh số, đặc biệt tại các cửa hàng có lượng bán dòng này còn hạn chế hoặc bằng 0 trong giai đoạn vừa qua."
 }
