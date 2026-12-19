@@ -1,10 +1,10 @@
 {
   "agent": "Agent Số Bán",
-  "mode": "evening",
+  "mode": "morning",
   "targetDate": "2026-12-18",
   "targetDateVN": "18/12/2026",
-  "updatedAt": "21:23 18/12/2026",
-  "updatedAtIso": "2026-12-18T14:23:47.170Z",
+  "updatedAt": "08:01 19/12/2026",
+  "updatedAtIso": "2026-12-19T01:01:26.667Z",
   "ketQua": {
     "dateDisplayed": "2026-12-18",
     "kpiCards": [
@@ -180,5 +180,5 @@
       }
     }
   },
-  "aiAnalysis": "• OPPO Đồng Tháp ghi nhận doanh thu Điện thoại đạt 222,6 tr (21 máy) và IOT đạt 113,9 tr (2 sản phẩm), tổng doanh thu toàn hệ thống đạt 336,6 tr với 23 S.O.\n• OPPO tiếp tục giữ vững vị thế dẫn đầu thị phần với Share OPPO đạt 56,1% (222,6 tr / 396,7 tr tổng các hãng), đứng trên các đối thủ như Apple (79,9 tr) và Samsung (51,9 tr).\n• Cần tiếp tục đẩy mạnh trưng bày và tư vấn dòng sản phẩm IOT (X2/X4) để duy trì đà tăng trưởng tốt và khai thác tối đa lượng khách ra vào cửa hàng trong ngày mai."
+  "aiAnalysis": "• Tổng doanh thu OPPO đạt 222,6 tr (Phone 222,6 tr · IoT 113,9 tr) với tổng S.O 23, dẫn đầu thị phần hãng với 56.1% trên tổng doanh thu toàn thị trường (396,7 tr).\n• Về doanh số điện thoại, OPPO áp đảo hoàn toàn các đối thủ lớn như Apple (79,9 tr - S.O: 2), Samsung (51,9 tr - S.O: 8), Xiaomi (28,6 tr - S.O: 5), vivo (9 tr) và Realme (4,7 tr).\n• Apple là đối thủ bám sát về giá trị doanh thu nhờ dòng máy giá trị cao (79,9 tr chỉ với 2 máy), trong khi Samsung dẫn đầu về số lượng S.O bên ngoài OPPO với 8 máy bán ra (51,9 tr).\n• Hành động ưu tiên 1: Liên hệ gấp PG Trịnh Thị Quỳnh Như tại Điện máy Chợ Lớn_KA Hồng Ngự để hoàn tất 100% báo cáo PG (hiện 10/11 PG đã gửi).\n• Hành động ưu tiên 2: Nhắc nhở và đôn đốc số liệu từ 10 shop không có PG (gồm các điểm bán TGDĐ và FPT như LKB, Thường Phước 1, 72 Hùng Vương, An Phong, Tân Phước, Thông Bình, Phú Thuận B, v.v.)."
 }
