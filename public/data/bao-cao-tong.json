@@ -3,11 +3,11 @@
   "sourceOfTruth": "Kho lưu trữ nối tiếp (chờ nâng cấp Apps Script trên Data tháng 12)",
   "usedSheetAsSource": false,
   "appendedToday": 0,
-  "updatedAt": "08:01 18/12/2026",
-  "updatedAtIso": "2026-12-18T01:01:12.179Z",
+  "updatedAt": "08:01 19/12/2026",
+  "updatedAtIso": "2026-12-19T01:01:13.066Z",
   "startDate": "2026-12-01",
-  "endDate": "2026-12-17",
-  "periodLabel": "01/12/2026 → 17/12/2026",
+  "endDate": "2026-12-18",
+  "periodLabel": "01/12/2026 → 18/12/2026",
   "savedDates": [
     "2026-12-01",
     "2026-12-02",
@@ -25,96 +25,97 @@
     "2026-12-14",
     "2026-12-15",
     "2026-12-16",
-    "2026-12-17"
+    "2026-12-17",
+    "2026-12-18"
   ],
-  "totalRows": 446,
+  "totalRows": 669,
   "mtd": {
-    "totalPhoneQty": 468,
-    "totalPhoneRevTr": 5293.2,
-    "totalPhoneRevText": "5.29 tỷ",
-    "totalIotQty": 11,
-    "totalIotRevTr": 91.8,
-    "totalIotRevText": "91.8 tr",
+    "totalPhoneQty": 695,
+    "totalPhoneRevTr": 7769.1,
+    "totalPhoneRevText": "7.77 tỷ",
+    "totalIotQty": 18,
+    "totalIotRevTr": 281.3,
+    "totalIotRevText": "281.3 tr",
     "oppoPhone": {
       "brand": "OPPO",
-      "qty": 167,
-      "qtyShare": "35.7%",
-      "revTr": 1738.6,
-      "revText": "1.74 tỷ",
-      "revShare": "32.8%"
+      "qty": 234,
+      "qtyShare": "33.7%",
+      "revTr": 2396.6,
+      "revText": "2.40 tỷ",
+      "revShare": "30.8%"
     },
-    "oppoTotalWithIotQty": 178,
-    "oppoTotalWithIotRevTr": 1830.4,
-    "oppoTotalWithIotRevText": "1.83 tỷ",
+    "oppoTotalWithIotQty": 252,
+    "oppoTotalWithIotRevTr": 2677.9,
+    "oppoTotalWithIotRevText": "2.68 tỷ",
     "brands": [
       {
         "brand": "OPPO",
-        "qty": 167,
-        "qtyShare": "35.7%",
-        "revTr": 1738.6,
-        "revText": "1.74 tỷ",
-        "revShare": "32.8%"
+        "qty": 234,
+        "qtyShare": "33.7%",
+        "revTr": 2396.6,
+        "revText": "2.40 tỷ",
+        "revShare": "30.8%"
       },
       {
         "brand": "Apple",
-        "qty": 38,
-        "qtyShare": "8.1%",
-        "revTr": 1501.5,
-        "revText": "1.50 tỷ",
-        "revShare": "28.4%"
+        "qty": 51,
+        "qtyShare": "7.3%",
+        "revTr": 1986.4,
+        "revText": "1.99 tỷ",
+        "revShare": "25.6%"
       },
       {
         "brand": "Samsung",
-        "qty": 77,
-        "qtyShare": "16.5%",
-        "revTr": 664.7,
-        "revText": "664.7 tr",
-        "revShare": "12.6%"
+        "qty": 129,
+        "qtyShare": "18.6%",
+        "revTr": 1109.7,
+        "revText": "1.11 tỷ",
+        "revShare": "14.3%"
       },
       {
         "brand": "Xiaomi",
-        "qty": 64,
-        "qtyShare": "13.7%",
-        "revTr": 562.8,
-        "revText": "562.8 tr",
-        "revShare": "10.6%"
+        "qty": 94,
+        "qtyShare": "13.5%",
+        "revTr": 920.6,
+        "revText": "920.6 tr",
+        "revShare": "11.8%"
       },
       {
         "brand": "vivo",
-        "qty": 55,
-        "qtyShare": "11.8%",
-        "revTr": 421.5,
-        "revText": "421.5 tr",
-        "revShare": "8.0%"
+        "qty": 85,
+        "qtyShare": "12.2%",
+        "revTr": 674.4,
+        "revText": "674.4 tr",
+        "revShare": "8.7%"
       },
       {
         "brand": "Realme",
-        "qty": 55,
-        "qtyShare": "11.8%",
-        "revTr": 351.2,
-        "revText": "351.2 tr",
-        "revShare": "6.6%"
+        "qty": 86,
+        "qtyShare": "12.4%",
+        "revTr": 605.8,
+        "revText": "605.8 tr",
+        "revShare": "7.8%"
       },
       {
         "brand": "Honor",
-        "qty": 7,
-        "qtyShare": "1.5%",
-        "revTr": 34.2,
-        "revText": "34.2 tr",
-        "revShare": "0.6%"
+        "qty": 11,
+        "qtyShare": "1.6%",
+        "revTr": 56.9,
+        "revText": "56.9 tr",
+        "revShare": "0.7%"
       },
       {
         "brand": "Tecno",
         "qty": 3,
-        "qtyShare": "0.6%",
+        "qtyShare": "0.4%",
         "revTr": 11,
         "revText": "11 tr",
-        "revShare": "0.2%"
+        "revShare": "0.1%"
       },
       {
         "brand": "Khác",
         "qty": 2,
-        "qtyShare": "0.4%",
+        "qtyShare": "0.3%",
         "revTr": 7.7,
         "revText": "7.7 tr",
         "revShare": "0.1%"
@@ -122,125 +123,132 @@
     ]
   },
   "seg1020": {
-    "totalQty": 122,
-    "totalRevTr": 1627.6,
-    "totalRevText": "1.63 tỷ",
+    "totalQty": 183,
+    "totalRevTr": 2415.5,
+    "totalRevText": "2.42 tỷ",
     "oppo": {
       "brand": "OPPO",
-      "qty": 77,
-      "qtyShare": "63.1%",
-      "revTr": 1049.5,
-      "revText": "1.05 tỷ",
-      "revShare": "64.5%"
+      "qty": 104,
+      "qtyShare": "56.8%",
+      "revTr": 1407.6,
+      "revText": "1.41 tỷ",
+      "revShare": "58.3%"
     },
     "oppoBreakdown": {
       "a7Pro": {
-        "qty": 33,
-        "revTr": 443.1,
-        "revText": "443.1 tr"
+        "qty": 46,
+        "revTr": 617.2,
+        "revText": "617.2 tr"
       },
       "reno16": {
-        "qty": 22,
-        "revTr": 343.4,
-        "revText": "343.4 tr"
+        "qty": 26,
+        "revTr": 406.4,
+        "revText": "406.4 tr"
       },
       "otherOppo": {
-        "qty": 22,
-        "revTr": 263,
-        "revText": "263 tr"
+        "qty": 32,
+        "revTr": 384,
+        "revText": "384 tr"
       }
     },
     "brands": [
       {
         "brand": "OPPO",
-        "qty": 77,
-        "qtyShare": "63.1%",
-        "revTr": 1049.5,
-        "revText": "1.05 tỷ",
-        "revShare": "64.5%"
+        "qty": 104,
+        "qtyShare": "56.8%",
+        "revTr": 1407.6,
+        "revText": "1.41 tỷ",
+        "revShare": "58.3%"
       },
       {
         "brand": "Xiaomi",
-        "qty": 19,
-        "qtyShare": "15.6%",
-        "revTr": 240.5,
-        "revText": "240.5 tr",
-        "revShare": "14.8%"
+        "qty": 29,
+        "qtyShare": "15.8%",
+        "revTr": 368.9,
+        "revText": "368.9 tr",
+        "revShare": "15.3%"
       },
       {
         "brand": "Samsung",
-        "qty": 18,
-        "qtyShare": "14.8%",
-        "revTr": 233.4,
-        "revText": "233.4 tr",
-        "revShare": "14.3%"
+        "qty": 26,
+        "qtyShare": "14.2%",
+        "revTr": 323.3,
+        "revText": "323.3 tr",
+        "revShare": "13.4%"
       },
       {
         "brand": "vivo",
-        "qty": 6,
-        "qtyShare": "4.9%",
-        "revTr": 79.2,
-        "revText": "79.2 tr",
-        "revShare": "4.9%"
-      },
-      {
-        "brand": "Honor",
-        "qty": 1,
-        "qtyShare": "0.8%",
-        "revTr": 11,
-        "revText": "11 tr",
-        "revShare": "0.7%"
+        "qty": 14,
+        "qtyShare": "7.7%",
+        "revTr": 189.2,
+        "revText": "189.2 tr",
+        "revShare": "7.8%"
       },
       {
         "brand": "Realme",
-        "qty": 1,
-        "qtyShare": "0.8%",
-        "revTr": 14,
-        "revText": "14 tr",
+        "qty": 8,
+        "qtyShare": "4.4%",
+        "revTr": 104.5,
+        "revText": "104.5 tr",
+        "revShare": "4.3%"
+      },
+      {
+        "brand": "Honor",
+        "qty": 2,
+        "qtyShare": "1.1%",
+        "revTr": 22,
+        "revText": "22 tr",
         "revShare": "0.9%"
       }
     ]
   },
   "heroModels": {
     "reno16": {
-      "qty": 22,
-      "revTr": 343.4,
-      "revText": "343.4 tr",
+      "qty": 27,
+      "revTr": 432.4,
+      "revText": "432.4 tr",
       "variants": {
         "Reno 16F 5G": 2,
-        "Reno 16F 5G 8-256": 1,
+        "Reno 16F 5G 8-256": 2,
         "reno16F (8-256": 1,
         "Reno16F 8-256": 4,
+        "Reno 16F": 1,
+        "reno 16F": 1,
         "OPPO Reno16 5G 8+256": 2,
         "OPPO Reno16 F 5G 8+256GB": 3,
         "OPPO Reno16 F 5G 8+128GB": 3,
         "Reno 16f": 2,
         "reno 16F 8-128": 2,
         "Reno16 5G (8-256)": 1,
-        "Reno16F 128": 1
+        "Reno16F 128": 1,
+        "Reno16pro": 1,
+        "Reno16f 8-256": 1
       }
     },
     "a7Pro": {
-      "qty": 33,
-      "revTr": 443.1,
-      "revText": "443.1 tr",
+      "qty": 46,
+      "revTr": 617.2,
+      "revText": "617.2 tr",
       "variants": {
         "A7 Pro": 5,
-        "a7 pro5g": 4,
-        "A7 pro 8-128": 2,
+        "a7 pro5g": 5,
+        "A7 pro 8-128": 3,
+        "A7 pro": 4,
+        "A7 Pro 5G (8-128)": 1,
+        "A7 Pro 8-128": 4,
+        "A7 pro 5G 8-128": 1,
+        "A7pro 8-128": 6,
         "OPPO A7 Pro 5G 8+128": 7,
+        "A7 Pro (8-128)": 1,
         "OPPO A7 Pro 5G 6+256": 1,
         "a7pro": 1,
-        "A7pro 8-128": 3,
         "A7PRO 8-128": 2,
-        "A7 Pro 8-128": 2,
         "A7pro8-128": 3,
-        "A7 pro": 1,
         "A7pro 128": 2
       }
     }
   },
-  "aiAnalysis": "• Lũy kế tháng 12 (01-17/12): OPPO đạt 167 máy (thị phần số lượng 35.7%, dẫn đầu thị trường) và doanh thu 1.74 tỷ (thị phần 32.8%, đứng thứ hai sau Apple với 1.50 tỷ).\n• Phân khúc 10–20 triệu: OPPO áp đảo hoàn toàn với 77 máy, chiếm 63.1% thị phần số lượng và 1.05 tỷ doanh thu (chiếm 64.5%), vượt xa các đối thủ như Xiaomi (19 máy) và Samsung (18 máy).\n• Model chủ lực: A7 Pro dẫn đầu với 33 máy (doanh thu 443.1 tr), tiếp theo là dòng Reno 16 với 22 máy (doanh thu 343.4 tr).\n• Hành động trọng tâm: Tập trung đẩy mạnh trưng bày và tư vấn sâu các phiên bản bán chạy của A7 Pro và Reno 16 để củng cố tuyệt đối thị phần phân khúc 10–20 triệu.",
+  "aiAnalysis": "• Lũy kế tháng hiện tại (01–18/12): OPPO đạt 234 điện thoại (thị phần 33.7%, dẫn đầu số lượng) và 2.40 tỷ doanh thu (thị phần 30.8%, đứng thứ 2 sau Apple với 1.99 tỷ). Tổng ĐT + IoT đạt 252 máy, doanh thu 2.68 tỷ.\n• Phân khúc 10–20 triệu: OPPO dẫn đầu tuyệt đối với 104 máy (chiếm 56.8% thị phần) và 1.41 tỷ doanh thu (chiếm 58.3% thị phần), vượt trội so với Xiaomi (29 máy, 15.8%) và Samsung (26 máy, 14.2%).\n• Kết quả 2 model chủ lực: OPPO A7 Pro đạt 46 máy, doanh thu 617.2 triệu; dòng Reno16 đạt 27 máy, doanh thu 432.4 triệu.\n• Gợi ý hành động trọng tâm: Tiếp tục tập trung nguồn lực đẩy mạnh các phiên bản bán chạy của A7 Pro (như A7 Pro 8-128) và Reno16 để củng cố vững chắc thị phần dẫn đầu ở phân khúc 10–20 triệu.",
   "sheetSynced": true,
   "sheetUrl": "https://docs.google.com/spreadsheets/d/10XKDigsaA6tQavaau-aQeFiHv4trN0gKxPfhr5aH8a4/edit"
 }
