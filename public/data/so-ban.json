@@ -3,15 +3,15 @@
   "mode": "evening",
   "targetDate": "2026-12-20",
   "targetDateVN": "20/12/2026",
-  "updatedAt": "20:23 20/12/2026",
-  "updatedAtIso": "2026-12-20T13:23:48.909Z",
+  "updatedAt": "20:55 20/12/2026",
+  "updatedAtIso": "2026-12-20T13:55:53.524Z",
   "ketQua": {
     "dateDisplayed": "2026-12-20",
     "kpiCards": [
-      "DT (PHONE + IOT) 237.800.000 đ Tổng S.O: 24 (ĐT: 23 · IOT: 1)",
-      "DT PHONE 223.820.000 đ Số bán S.O: 23 máy",
+      "DT (PHONE + IOT) 247.980.000 đ Tổng S.O: 26 (ĐT: 25 · IOT: 1)",
+      "DT PHONE 234.000.000 đ Số bán S.O: 25 máy",
       "DT IOT (X2/X4) 13.980.000 đ Số bán IOT: 1 sản phẩm",
-      "TIẾN ĐỘ TARGET 23780000000.0% 237.8 tr / 1 đ SHARE OPPO 40.4% 223.8 tr / 554.3 tr"
+      "TIẾN ĐỘ TARGET 24798000000.0% 248 tr / 1 đ SHARE OPPO 41.5% 234 tr / 564.4 tr"
     ],
     "headers": [
       "Shop / Nhân Sự",
@@ -33,9 +33,9 @@
     "teamTotals": [
       {
         "brand": "OPPO ĐT",
-        "revenueText": "223.8 tr",
-        "soText": "S.O: 23",
-        "soCount": 23,
+        "revenueText": "234 tr",
+        "soText": "S.O: 25",
+        "soCount": 25,
         "isOppoLower": false
       },
       {
@@ -47,9 +47,9 @@
       },
       {
         "brand": "ĐT + IOT",
-        "revenueText": "237.8 tr",
-        "soText": "S.O: 24",
-        "soCount": 24,
+        "revenueText": "248 tr",
+        "soText": "S.O: 26",
+        "soCount": 26,
         "isOppoLower": false
       },
       {
@@ -117,9 +117,9 @@
       },
       {
         "brand": "TỔNG HÃNG",
-        "revenueText": "554.3 tr",
-        "soText": "S.O: 50",
-        "soCount": 50,
+        "revenueText": "564.4 tr",
+        "soText": "S.O: 52",
+        "soCount": 52,
         "isOppoLower": false
       }
     ],
@@ -128,12 +128,8 @@
     "weakShops": []
   },
   "baoSo": {
-    "progressText": "Tiến độ: 8/11 PGs đã gửi báo cáo. Còn 3 PGs chưa báo số— Cần Sale nhắc nhở gấp!",
+    "progressText": "Tiến độ: 9/11 PGs đã gửi báo cáo. Còn 2 PGs chưa báo số— Cần Sale nhắc nhở gấp!",
     "unreportedPGs": [
-      {
-        "name": "VÕ HOÀNG PHƯƠNG LINH",
-        "shop": "Viettel - DTP20, X, 02 Hùng Vương, Hồng Ngự"
-      },
       {
         "name": "TRỊNH THỊ QUỲNH NHƯ",
         "shop": "Điện máy Chợ Lớn_KA Hồng Ngự"
@@ -155,9 +151,8 @@
       "TGDĐ - 7597 - ĐMS_DTH_TNO - Phú Thành A (0 PG)",
       "TGDĐ - 9297 - ĐMS_DTH_THO - Tân Hộ Cơ (0 PG)"
     ],
-    "reportedShopsCount": 6,
+    "reportedShopsCount": 7,
     "unreportedShopsFromDropdown": [
-      "○ [CHƯA BÁO] [VTS · Normal] Viettel - DTP20, X, 02 Hùng Vương, Hồng Ngự — 1 PGs (VÕ HOÀNG PHƯƠNG LINH)",
       "○ [CHƯA BÁO] [ĐMCL · Normal] Điện máy Chợ Lớn_KA Hồng Ngự — 1 PGs (TRỊNH THỊ QUỲNH NHƯ)",
       "○ [CHƯA BÁO] [TGDD · FF] TGDĐ - 2315 - ĐMM_DTH_TNO - An Long — 1 PGs (HỒ THỊ NHƯ QUỲNH)",
       "○ [CHƯA BÁO] [TGDD · FF] TGDĐ - 10312 - ĐMS_DTH_HNG - LKB — Shop không PGs (Sale trực tiếp báo)",
@@ -189,5 +184,5 @@
       }
     }
   },
-  "aiAnalysis": "• OPPO hôm nay đạt doanh thu điện thoại 223.8 tr với 23 máy bán ra (S.O: 23), cùng mảng IoT đạt 14 tr (S.O: 1), nâng tổng doanh thu toàn hệ thống lên 237.8 tr (S.O: 24).\n• Share doanh thu OPPO đạt 40.4% (223.8 tr / 554.3 tr tổng thị trường các hãng); Apple là hãng dẫn đầu về doanh thu với 160 tr (S.O: 4), trong khi tổng số bán toàn thị trường đạt 50 máy.\n• Cần tiếp tục bám sát đối thủ lớn trong phân khúc cao cấp và đẩy mạnh tư vấn dòng máy IoT (X2/X4) để gia tăng thêm sản lượng bán ra cho ngày mai."
+  "aiAnalysis": "• OPPO ngày 20/12 đạt doanh thu điện thoại 234 triệu đồng với 25 máy bán ra (S.O: 25), cộng thêm 1 sản phẩm IOT trị giá gần 14 triệu đồng.\n• Tổng doanh thu toàn thị trường đạt 564,4 triệu đồng với 52 S.O, trong đó OPPO chiếm thị phần doanh thu lớn nhất với 41,5% (234 tr / 564.4 tr), theo sau là Apple với 160 triệu đồng.\n• Cần lưu ý đẩy mạnh thêm mảng IOT và duy trì phong độ bán hàng của điện thoại OPPO trong ngày mai để tiếp tục giữ vững ngôi đầu thị phần."
 }
