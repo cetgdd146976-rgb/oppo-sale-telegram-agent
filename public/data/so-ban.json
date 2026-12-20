@@ -3,15 +3,15 @@
   "mode": "evening",
   "targetDate": "2026-12-20",
   "targetDateVN": "20/12/2026",
-  "updatedAt": "20:03 20/12/2026",
-  "updatedAtIso": "2026-12-20T13:03:37.853Z",
+  "updatedAt": "20:23 20/12/2026",
+  "updatedAtIso": "2026-12-20T13:23:48.909Z",
   "ketQua": {
     "dateDisplayed": "2026-12-20",
     "kpiCards": [
-      "DT (PHONE + IOT) 189.340.000 đ Tổng S.O: 20 (ĐT: 19 · IOT: 1)",
-      "DT PHONE 175.360.000 đ Số bán S.O: 19 máy",
+      "DT (PHONE + IOT) 237.800.000 đ Tổng S.O: 24 (ĐT: 23 · IOT: 1)",
+      "DT PHONE 223.820.000 đ Số bán S.O: 23 máy",
       "DT IOT (X2/X4) 13.980.000 đ Số bán IOT: 1 sản phẩm",
-      "TIẾN ĐỘ TARGET 18934000000.0% 189.3 tr / 1 đ SHARE OPPO 52.0% 175.4 tr / 337.1 tr"
+      "TIẾN ĐỘ TARGET 23780000000.0% 237.8 tr / 1 đ SHARE OPPO 40.4% 223.8 tr / 554.3 tr"
     ],
     "headers": [
       "Shop / Nhân Sự",
@@ -33,9 +33,9 @@
     "teamTotals": [
       {
         "brand": "OPPO ĐT",
-        "revenueText": "175.4 tr",
-        "soText": "S.O: 19",
-        "soCount": 19,
+        "revenueText": "223.8 tr",
+        "soText": "S.O: 23",
+        "soCount": 23,
         "isOppoLower": false
       },
       {
@@ -47,30 +47,30 @@
       },
       {
         "brand": "ĐT + IOT",
-        "revenueText": "189.3 tr",
-        "soText": "S.O: 20",
-        "soCount": 20,
+        "revenueText": "237.8 tr",
+        "soText": "S.O: 24",
+        "soCount": 24,
         "isOppoLower": false
       },
       {
         "brand": "Samsung",
-        "revenueText": "33.5 tr",
-        "soText": "S.O: 5",
-        "soCount": 5,
+        "revenueText": "53.3 tr",
+        "soText": "S.O: 9",
+        "soCount": 9,
         "isOppoLower": false
       },
       {
         "brand": "Apple",
-        "revenueText": "48 tr",
-        "soText": "S.O: 1",
-        "soCount": 1,
+        "revenueText": "160 tr",
+        "soText": "S.O: 4",
+        "soCount": 4,
         "isOppoLower": false
       },
       {
         "brand": "Xiaomi",
-        "revenueText": "36.1 tr",
-        "soText": "S.O: 4",
-        "soCount": 4,
+        "revenueText": "60.5 tr",
+        "soText": "S.O: 6",
+        "soCount": 6,
         "isOppoLower": false
       },
       {
@@ -89,9 +89,9 @@
       },
       {
         "brand": "Honor",
-        "revenueText": "4.4 tr",
-        "soText": "S.O: 1",
-        "soCount": 1,
+        "revenueText": "16.9 tr",
+        "soText": "S.O: 2",
+        "soCount": 2,
         "isOppoLower": false
       },
       {
@@ -117,9 +117,9 @@
       },
       {
         "brand": "TỔNG HÃNG",
-        "revenueText": "337.1 tr",
-        "soText": "S.O: 36",
-        "soCount": 36,
+        "revenueText": "554.3 tr",
+        "soText": "S.O: 50",
+        "soCount": 50,
         "isOppoLower": false
       }
     ],
@@ -173,9 +173,10 @@
     ],
     "heroModels": {
       "a7Pro": {
-        "qty": 4,
-        "revTr": 54,
+        "qty": 5,
+        "revTr": 69.5,
         "details": [
+          "A7pro 8-259 (1) - TGDĐ - 677 - TGD_DTH_HNG - Hùng Vương (Hồng Ngự)",
           "a7 pro5g (1) - TGDĐ - 2537 - ĐML_DTH_THO - 74 Nguyễn Huệ",
           "A7 Pro 128 (1) - TGDĐ - 677 - TGD_DTH_HNG - Hùng Vương (Hồng Ngự)",
           "a7 pro5g (2) - TGDĐ - 2537 - ĐML_DTH_THO - 74 Nguyễn Huệ"
@@ -188,5 +189,5 @@
       }
     }
   },
-  "aiAnalysis": "• Doanh thu OPPO (Phone + IoT) ngày 20/12/2026 đạt 189.340.000 đ với tổng S.O 20 máy (trong đó Phone 175.360.000 đ với 19 máy và IoT 13.980.000 đ với 1 sản phẩm).\n• OPPO dẫn đầu thị phần doanh thu toàn hệ thống với mức Share OPPO đạt 52.0% (175.4 tr / 337.1 tr tổng hãng).\n• Các đối thủ trong ngày có Apple đạt 48 tr (S.O: 1), Xiaomi 36.1 tr (S.O: 4) và Samsung 33.5 tr (S.O: 5).\n• Ngày mai cần tiếp tục đẩy mạnh trưng bày và tư vấn bán kèm các sản phẩm IoT (X2/X4) để gia tăng giá trị giỏ hàng khi số lượng bán IoT hôm nay mới chỉ đạt 1 sản phẩm."
+  "aiAnalysis": "• OPPO hôm nay đạt doanh thu điện thoại 223.8 tr với 23 máy bán ra (S.O: 23), cùng mảng IoT đạt 14 tr (S.O: 1), nâng tổng doanh thu toàn hệ thống lên 237.8 tr (S.O: 24).\n• Share doanh thu OPPO đạt 40.4% (223.8 tr / 554.3 tr tổng thị trường các hãng); Apple là hãng dẫn đầu về doanh thu với 160 tr (S.O: 4), trong khi tổng số bán toàn thị trường đạt 50 máy.\n• Cần tiếp tục bám sát đối thủ lớn trong phân khúc cao cấp và đẩy mạnh tư vấn dòng máy IoT (X2/X4) để gia tăng thêm sản lượng bán ra cho ngày mai."
 }
