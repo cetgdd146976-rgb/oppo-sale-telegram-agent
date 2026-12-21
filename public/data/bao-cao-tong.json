@@ -3,8 +3,8 @@
   "sourceOfTruth": "Kho lưu trữ nối tiếp (chờ nâng cấp Apps Script trên Data tháng 12)",
   "usedSheetAsSource": false,
   "appendedToday": 0,
-  "updatedAt": "07:28 21/12/2026",
-  "updatedAtIso": "2026-12-21T00:28:05.285Z",
+  "updatedAt": "08:01 21/12/2026",
+  "updatedAtIso": "2026-12-21T01:01:44.133Z",
   "startDate": "2026-12-01",
   "endDate": "2026-12-20",
   "periodLabel": "01/12/2026 → 20/12/2026",
@@ -254,7 +254,7 @@
       }
     }
   },
-  "aiAnalysis": "• Lũy kế tháng hiện tại: OPPO dẫn đầu thị trường điện thoại với 279 máy (chiếm 35.5% thị phần lượng) và đạt doanh thu 2.80 tỷ đồng (chiếm 31.8% thị phần doanh thu, tổng cộng 299 máy kèm IoT đạt 3.12 tỷ).\n• Phân khúc 10–20 triệu: OPPO áp đảo hoàn toàn với 121 máy, chiếm 58.2% thị phần lượng và 1.63 tỷ đồng doanh thu (59.3% thị phần doanh thu), dẫn đầu khoảng cách rất xa so với các đối thủ như Xiaomi (15.4%) và Samsung (13.5%).\n• Kết quả 2 model chủ lực: OPPO A7 Pro đạt 55 máy với doanh thu 728.7 triệu đồng, trong khi dòng Reno 16 (bao gồm cả các biến thể Reno 16 và 16F) đạt 28 máy với doanh thu 448.1 triệu đồng.\n• Gợi ý hành động trọng tâm: Tập trung dồn lực đẩy mạnh doanh số các biến thể của A7 Pro và Reno 16 để củng cố vững chắc ngôi vương tại phân khúc chủ lực 10–20 triệu đồng.",
+  "aiAnalysis": "• Lũy kế tháng 12 (01-20/12): OPPO đạt 279 điện thoại (thị phần 35.5%, dẫn đầu thị trường) với doanh thu 2.80 tỷ (thị phần 31.8%, xếp thứ 2 sau Apple); tổng gồm IoT đạt 299 máy và 3.12 tỷ.\n• Phân khúc 10–20 triệu: OPPO dẫn đầu tuyệt đối với 121 máy (thị phần 58.2%) và doanh thu 1.63 tỷ (thị phần 59.3%), áp đảo các đối thủ chính như Xiaomi (15.4%) và Samsung (13.5%).\n• Doanh số các model chủ lực hiện tại: OPPO A7 Pro đạt 55 máy (728.7 tr) và Reno 16 đạt 28 máy (448.1 tr).\n• Hành động trọng tâm: Tập trung đẩy mạnh trưng bày, tư vấn và các chương trình kích cầu trực tiếp vào 2 dòng sản phẩm chủ lực A7 Pro và Reno 16 để giữ vững ngôi vương tại phân khúc trọng điểm 10–20 triệu.",
   "sheetSynced": true,
   "sheetUrl": "https://docs.google.com/spreadsheets/d/10XKDigsaA6tQavaau-aQeFiHv4trN0gKxPfhr5aH8a4/edit"
 }
