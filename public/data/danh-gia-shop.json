@@ -1,11 +1,11 @@
 {
   "agent": "Agent Đánh Giá Siêu Thị",
-  "mode": "evening",
-  "updatedAt": "07:28 21/12/2026",
-  "updatedAtIso": "2026-12-21T00:28:31.422Z",
+  "mode": "morning",
+  "updatedAt": "08:02 21/12/2026",
+  "updatedAtIso": "2026-12-21T01:02:51.799Z",
   "startDate": "2026-12-01",
-  "endDate": "2026-12-21",
-  "periodLabel": "01/12/2026 → 21/12/2026",
+  "endDate": "2026-12-20",
+  "periodLabel": "01/12/2026 → 20/12/2026",
   "shops": [
     {
       "shopName": "TGDĐ - 677 - TGD_DTH_HNG - Hùng Vương (Hồng Ngự)",
@@ -744,5 +744,5 @@
       "grade": "🔴 Báo động"
     }
   ],
-  "coaching": "• TGDĐ 677 Hùng Vương (Hồng Ngự) và TGDĐ 1311 An Thạnh đang là điểm sáng dẫn đầu khối PG với doanh thu OPPO xuất sắc lần lượt đạt 1.010,3 triệu (95 máy) và 350,5 triệu (35 máy), áp đảo hoàn toàn các đối thủ Android.\n• Shop có PG đang thấp hơn vivo là TGDĐ 7597 Phú Thành A (OPPO chỉ bán được 1 máy / 18,6 tr trong khi vivo bán 4 máy / 31,2 tr) và TGDĐ 12064 Tân Phước đang ở mức báo động đỏ (0 máy, để vivo vượt mặt hoàn toàn).\n• Cần yêu cầu PG tại các shop yếu, doanh số thấp (như Phú Thành A, Tân Phước, Phú Thuận B, Thông Bình) đẩy mạnh tư vấn trực tiếp 2 model chủ lực là A7 Pro và Reno 16 để kích cầu ngay lập tức.\n• Nhắc nhở các shop có lượng bán A7 Pro và Reno 16 còn hạn chế (như ĐMS An Phong, Phú Thành A, Tân Phước) tận dụng tối đa trưng bày và chương trình để gia tăng thị phần so với Samsung và Xiaomi."
+  "coaching": "• Điểm sáng xuất sắc thuộc về TGDĐ 677 Hùng Vương (Hồng Ngự) với doanh số dẫn đầu 1,010.3 triệu (95 máy, 2 PG) và TGDĐ 1311 An Thạnh duy trì hiệu suất tốt với 350.5 triệu (35 máy, 1 PG).\n• Cảnh báo các shop có PG đang yếu hoặc thua vivo: TGDĐ 7597 Phú Thành A doanh thu OPPO mới đạt 18.6 triệu (1 máy), thấp hơn vivo (4 máy / 31.2 triệu); đặc biệt TGDĐ 12064 Tân Phước đang ở mức \"Báo động đỏ\" với 0 máy và thua cả vivo (1 máy / 8 triệu).\n• Cần đôn đốc các PG tại nhóm shop yếu (như An Long 2315, An Phong 10311, Phú Thành A 7597, Phú Thuận B 12844 và Tân Phước 12064) đẩy mạnh tư vấn ngay hai dòng chủ lực A7 Pro và Reno 16 để vực dậy doanh số."
 }
