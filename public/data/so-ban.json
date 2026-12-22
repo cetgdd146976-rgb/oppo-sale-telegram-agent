@@ -3,15 +3,15 @@
   "mode": "morning",
   "targetDate": "2026-12-21",
   "targetDateVN": "21/12/2026",
-  "updatedAt": "08:01 22/12/2026",
-  "updatedAtIso": "2026-12-22T01:01:17.848Z",
+  "updatedAt": "09:59 22/12/2026",
+  "updatedAtIso": "2026-12-22T02:59:04.386Z",
   "ketQua": {
     "dateDisplayed": "2026-12-21",
     "kpiCards": [
       "DT (PHONE + IOT) 174.610.000 đ Tổng S.O: 18 (ĐT: 18 · IOT: 0)",
       "DT PHONE 174.610.000 đ Số bán S.O: 18 máy",
       "DT IOT (X2/X4) 0 đ Số bán IOT: 0 sản phẩm",
-      "TIẾN ĐỘ TARGET 17461000000.0% 174.6 tr / 1 đ SHARE OPPO 61.8% 174.6 tr / 282.6 tr"
+      "TIẾN ĐỘ TARGET 17461000000.0% 174.6 tr / 1 đ SHARE OPPO 60.7% 174.6 tr / 287.6 tr"
     ],
     "headers": [
       "Shop / Nhân Sự",
@@ -75,9 +75,9 @@
       },
       {
         "brand": "vivo",
-        "revenueText": "31 tr",
-        "soText": "S.O: 3",
-        "soCount": 3,
+        "revenueText": "36 tr",
+        "soText": "S.O: 4",
+        "soCount": 4,
         "isOppoLower": false
       },
       {
@@ -117,9 +117,9 @@
       },
       {
         "brand": "TỔNG HÃNG",
-        "revenueText": "282.6 tr",
-        "soText": "S.O: 29",
-        "soCount": 29,
+        "revenueText": "287.6 tr",
+        "soText": "S.O: 30",
+        "soCount": 30,
         "isOppoLower": false
       }
     ],
@@ -129,27 +129,10 @@
   },
   "baoSo": {
     "progressText": "",
-    "unreportedPGs": [
-      {
-        "name": "HỒ THỊ NHƯ QUỲNH",
-        "shop": "TGDĐ - 2315 - ĐMM_DTH_TNO - An Long"
-      }
-    ],
-    "unreportedZeroPgShops": [
-      "TGDĐ - 10312 - ĐMS_DTH_HNG - LKB (0 PG)",
-      "TGDĐ - 12776 - ĐMS_DTH_HNG - Thường Phước 1 (0 PG)",
-      "FPT-DTP 72 Hùng Vương (0 PG)",
-      "TGDĐ - 10311 - ĐMS_DTH_TBI - An Phong (0 PG)",
-      "TGDĐ - 12064 - ĐMS_DTH_THO - Tân Phước (0 PG)",
-      "TGDĐ - 12779 - ĐMS_DTH_THO - Thông Bình (0 PG)",
-      "TGDĐ - 12844 - ĐMS_DTH_HNG - Phú Thuận B (0 PG)",
-      "TGDĐ - 7273 - ĐMS_DTH_THO - Tân Phước (Chợ Giồng Găng) (0 PG)",
-      "TGDĐ - 7597 - ĐMS_DTH_TNO - Phú Thành A (0 PG)",
-      "TGDĐ - 9297 - ĐMS_DTH_THO - Tân Hộ Cơ (0 PG)"
-    ],
-    "reportedShopsCount": 5,
+    "unreportedPGs": [],
+    "unreportedZeroPgShops": [],
+    "reportedShopsCount": 6,
     "unreportedShopsFromDropdown": [
-      "○ [CHƯA BÁO] [TGDD · FF] TGDĐ - 2315 - ĐMM_DTH_TNO - An Long — 1 PGs (HỒ THỊ NHƯ QUỲNH)",
       "○ [CHƯA BÁO] [TGDD · FF] TGDĐ - 10312 - ĐMS_DTH_HNG - LKB — Shop không PGs (Sale trực tiếp báo)",
       "○ [CHƯA BÁO] [TGDD · FF] TGDĐ - 12776 - ĐMS_DTH_HNG - Thường Phước 1 — Shop không PGs (Sale trực tiếp báo)",
       "○ [CHƯA BÁO] [FPT · Normal] FPT-DTP 72 Hùng Vương — Shop không PGs (Sale trực tiếp báo)",
@@ -182,5 +165,5 @@
       }
     }
   },
-  "aiAnalysis": "• Vị thế OPPO: Dẫn đầu thị trường với doanh thu 174.6 tr (chiếm share 61.8%) và bán được 18 máy (S.O: 18), vượt trội toàn bộ các hãng còn lại.\n• Về doanh thu đối thủ: Apple đứng thứ hai với 35 tr (S.O: 1), sát nút là Samsung với 34.3 tr (S.O: 6) và vivo với 31 tr (S.O: 3).\n• Về số lượng máy bán (S.O): Samsung là đối thủ bám sát nhất với 6 máy, tiếp theo là vivo với 3 máy, trong khi Apple và Xiaomi đều bán được 1 máy.\n• Các dòng máy chủ lực đóng góp tốt gồm A7 Pro (bán 5 máy, đạt 68.9 tr) và Reno16 (bán 1 máy, đạt 19 tr).\n• Hành động ưu tiên 1: Nhắc nhở PG Hồ Thị Như Quỳnh tại shop TGDĐ - 2315 - ĐMM_DTH_TNO - An Long và 10 shop không có PG nhanh chóng báo số ngay.\n• Hành động ưu tiên 2: Tiếp tục duy trì phong độ dòng A7 Pro và đẩy mạnh tư vấn tại các địa bàn trọng điểm để giữ vững ngôi vương trước sức ép từ Samsung và Apple."
+  "aiAnalysis": "• Vị thế OPPO: Dẫn đầu thị trường với doanh thu 174.6 tr (chiếm 60.7% share) và bán được 18 máy (S.O: 18), vượt trội hoàn toàn so với các đối thủ.\n• Về đối thủ: Vivo đứng thứ hai về doanh thu với 36 tr (S.O: 4), theo sau là Apple (35 tr, S.O: 1) và Samsung (34.3 tr, S.O: 6).\n• IoT đang chững lại hoàn toàn: Doanh thu và số bán IoT đều đạt 0 đ / 0 sản phẩm, cần khắc phục ngay lập tức.\n• Sáng nay ưu tiên hành động: Thúc đẩy các shop không PG còn lại nhanh chóng báo số (hiện còn 10 shop chưa báo từ dropdown).\n• Tập trung đẩy mạnh các dòng máy chủ lực đang bán chạy như A7 Pro (5 máy, 68.9 tr) và Reno16 để giữ vững khoảng cách với các hãng khác."
 }
