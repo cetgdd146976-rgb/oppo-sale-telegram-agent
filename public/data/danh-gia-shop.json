@@ -1,8 +1,8 @@
 {
   "agent": "Agent Đánh Giá Siêu Thị",
-  "mode": "evening",
-  "updatedAt": "21:16 22/12/2026",
-  "updatedAtIso": "2026-12-22T14:16:07.718Z",
+  "mode": "morning",
+  "updatedAt": "08:02 23/12/2026",
+  "updatedAtIso": "2026-12-23T01:02:55.864Z",
   "startDate": "2026-12-01",
   "endDate": "2026-12-22",
   "periodLabel": "01/12/2026 → 22/12/2026",
@@ -243,12 +243,12 @@
       "pgNames": [
         "NGUYỄN THỊ NGỌC KHÁNH"
       ],
-      "oppoQty": 14,
-      "oppoRevTr": 131.3,
-      "iotQty": 0,
-      "iotRevTr": 0,
-      "totalPhoneQty": 23,
-      "totalPhoneRevTr": 181.20000000000002,
+      "oppoQty": 16,
+      "oppoRevTr": 142.70000000000002,
+      "iotQty": 1,
+      "iotRevTr": 3.9,
+      "totalPhoneQty": 25,
+      "totalPhoneRevTr": 192.60000000000002,
       "a7ProQty": 4,
       "reno16Qty": 0,
       "oppo1020Qty": 6,
@@ -263,8 +263,8 @@
         "Realme": 1,
         "Xiaomi": 2
       },
-      "shareQty": 60.9,
-      "shareRev": 72.5,
+      "shareQty": 64,
+      "shareRev": 74.1,
       "topCompetitor": {
         "brand": "vivo",
         "rev": 35.5,
@@ -272,8 +272,8 @@
       },
       "vivoQty": 6,
       "vivoRevTr": 35.5,
-      "diffVivoQty": 8,
-      "diffVivoRev": 95.8,
+      "diffVivoQty": 10,
+      "diffVivoRev": 107.2,
       "vsVivoStatus": "✅ Cao hơn vivo",
       "grade": "🟢 Tốt"
     },
@@ -744,5 +744,5 @@
       "grade": "🔴 Báo động"
     }
   ],
-  "coaching": "• Biểu dương shop TGDĐ 677 Hùng Vương (Hồng Ngự) (106 máy, 1.11 tỷ) và TGDĐ 1311 An Thạnh (42 máy, 436.7 tr) duy trì phong độ xuất sắc, dẫn đầu doanh số và vượt trội hoàn toàn đối thủ Android.\n• Điểm mặt các shop có PG đang yếu thế trước vivo hoặc cần báo động gồm: TGDĐ 7597 Phú Thành A (thấp hơn vivo: OPPO bán 1 máy/18.6 tr trong khi vivo bán 4 máy/31.2 tr) và TGDĐ 12064 Tân Phước (Báo động đỏ: 0 máy, thua vivo 1 máy/8 tr).\n• Nhắc nhở nghiêm ngặt các PG tại nhóm shop Cần đẩy và Báo động phải đẩy mạnh tư vấn ngay hai dòng trọng tâm A7 Pro và Reno 16 để vực dậy doanh số trong giai đoạn tới."
+  "coaching": "• Dẫn đầu hệ thống là TGDĐ 677 Hùng Vương (Hồng Ngự) với 106 máy, doanh thu 1.114,3 triệu (2 PG) và TGDĐ 1311 An Thạnh với 436,7 triệu doanh thu (chiếm 47.7% thị phần), thể hiện phong độ bán hàng cực kỳ xuất sắc.\n• Các shop có PG cần chấn chỉnh ngay vì đang yếu thế hơn vivo hoặc không có doanh thu: TGDĐ 7597 Phú Thành A chỉ bán được 1 máy / 18,6 triệu (thấp hơn vivo bán 4 máy / 31,2 triệu) và TGDĐ 12064 Tân Phước rớt hoàn toàn về 0 máy, thua cả vivo (1 máy / 8 triệu).\n• Cần đôn đốc PG tại các shop doanh thu thấp đẩy mạnh tư vấn ngay bộ đôi A7 Pro và Reno 16 – những model đang có lượng bán rất khiêm tốn hoặc chưa xuất hiện số liệu tại các điểm bán yếu như An Phong, Phú Thành A hay Tân Phước."
 }
