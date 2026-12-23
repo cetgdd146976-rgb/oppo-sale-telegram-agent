@@ -1,11 +1,135 @@
 {
   "agent": "Agent Đánh Giá Siêu Thị",
   "mode": "morning",
-  "updatedAt": "08:02 23/12/2026",
-  "updatedAtIso": "2026-12-23T01:02:55.864Z",
+  "updatedAt": "18:03 23/12/2026",
+  "updatedAtIso": "2026-12-23T11:03:17.341Z",
   "startDate": "2026-12-01",
   "endDate": "2026-12-22",
   "periodLabel": "01/12/2026 → 22/12/2026",
+  "matrixBrands": [
+    "OPPO",
+    "Samsung",
+    "Apple",
+    "Xiaomi",
+    "vivo",
+    "Realme",
+    "Honor",
+    "Tecno",
+    "Infinix",
+    "Khác"
+  ],
+  "matrixTotals": {
+    "brands": {
+      "OPPO": {
+        "qty": 322,
+        "rev": 3233.4
+      },
+      "Samsung": {
+        "qty": 153,
+        "rev": 1283.6
+      },
+      "Apple": {
+        "qty": 62,
+        "rev": 2421.4
+      },
+      "Xiaomi": {
+        "qty": 111,
+        "rev": 1085.2
+      },
+      "vivo": {
+        "qty": 93,
+        "rev": 754.4
+      },
+      "Realme": {
+        "qty": 98,
+        "rev": 674.9
+      },
+      "Honor": {
+        "qty": 16,
+        "rev": 93.9
+      },
+      "Tecno": {
+        "qty": 3,
+        "rev": 11
+      },
+      "Infinix": {
+        "qty": 0,
+        "rev": 0
+      },
+      "Khác": {
+        "qty": 2,
+        "rev": 7.7
+      },
+      "IOT": {
+        "qty": 24,
+        "rev": 345.6
+      }
+    },
+    "totalAllQty": 860,
+    "totalAllRev": 9565.5,
+    "totalAndroidQty": 798,
+    "totalAndroidRev": 7144.1,
+    "oppoShareQtyAll": 37.4,
+    "oppoShareRevAll": 33.8,
+    "oppoShareQtyAndroid": 40.4,
+    "oppoShareRevAndroid": 45.3
+  },
+  "seg1020Totals": {
+    "brands": {
+      "OPPO": {
+        "qty": 140,
+        "rev": 1895.9
+      },
+      "Samsung": {
+        "qty": 29,
+        "rev": 364.5
+      },
+      "Apple": {
+        "qty": 0,
+        "rev": 0
+      },
+      "Xiaomi": {
+        "qty": 33,
+        "rev": 421.4
+      },
+      "vivo": {
+        "qty": 19,
+        "rev": 254.2
+      },
+      "Realme": {
+        "qty": 8,
+        "rev": 104.5
+      },
+      "Honor": {
+        "qty": 4,
+        "rev": 45.5
+      },
+      "Tecno": {
+        "qty": 0,
+        "rev": 0
+      },
+      "Infinix": {
+        "qty": 0,
+        "rev": 0
+      },
+      "Khác": {
+        "qty": 0,
+        "rev": 0
+      },
+      "IOT": {
+        "qty": 0,
+        "rev": 0
+      }
+    },
+    "totalAllQty": 233,
+    "totalAllRev": 3086,
+    "totalAndroidQty": 233,
+    "totalAndroidRev": 3086,
+    "oppoShareQtyAll": 60.1,
+    "oppoShareRevAll": 61.4,
+    "oppoShareQtyAndroid": 60.1,
+    "oppoShareRevAndroid": 61.4
+  },
   "shops": [
     {
       "shopName": "TGDĐ - 677 - TGD_DTH_HNG - Hùng Vương (Hồng Ngự)",
@@ -15,21 +139,21 @@
         "ĐẶNG THỊ DIỄM TRANG",
         "ĐOÀN VŨ LINH"
       ],
-      "oppoQty": 106,
-      "oppoRevTr": 1114.3000000000002,
+      "oppoQty": 109,
+      "oppoRevTr": 1137.1000000000001,
       "iotQty": 9,
       "iotRevTr": 212.4,
-      "totalPhoneQty": 283,
-      "totalPhoneRevTr": 2769.799999999998,
+      "totalPhoneQty": 287,
+      "totalPhoneRevTr": 2798.2999999999984,
       "a7ProQty": 23,
       "reno16Qty": 3,
-      "oppo1020Qty": 50,
-      "total1020Qty": 101,
+      "oppo1020Qty": 51,
+      "total1020Qty": 102,
       "competitorRev": {
         "Realme": 290.0000000000001,
         "vivo": 179.5,
         "Xiaomi": 481.30000000000007,
-        "Samsung": 669.1,
+        "Samsung": 674.8,
         "Honor": 31.599999999999998,
         "Tecno": 4
       },
@@ -37,21 +161,113 @@
         "Realme": 42,
         "vivo": 22,
         "Xiaomi": 41,
-        "Samsung": 67,
+        "Samsung": 68,
         "Honor": 4,
         "Tecno": 1
       },
-      "shareQty": 37.5,
-      "shareRev": 40.2,
+      "brands": {
+        "OPPO": {
+          "qty": 109,
+          "rev": 1137.1
+        },
+        "Samsung": {
+          "qty": 68,
+          "rev": 674.8
+        },
+        "Apple": {
+          "qty": 41,
+          "rev": 1655.9
+        },
+        "Xiaomi": {
+          "qty": 41,
+          "rev": 481.3
+        },
+        "vivo": {
+          "qty": 22,
+          "rev": 179.5
+        },
+        "Realme": {
+          "qty": 42,
+          "rev": 290
+        },
+        "Honor": {
+          "qty": 4,
+          "rev": 31.6
+        },
+        "Tecno": {
+          "qty": 1,
+          "rev": 4
+        },
+        "Infinix": {
+          "qty": 0,
+          "rev": 0
+        },
+        "Khác": {
+          "qty": 0,
+          "rev": 0
+        },
+        "IOT": {
+          "qty": 9,
+          "rev": 212.4
+        }
+      },
+      "seg1020Brands": {
+        "OPPO": {
+          "qty": 51,
+          "rev": 663.5
+        },
+        "Samsung": {
+          "qty": 19,
+          "rev": 238
+        },
+        "Apple": {
+          "qty": 0,
+          "rev": 0
+        },
+        "Xiaomi": {
+          "qty": 17,
+          "rev": 211.7
+        },
+        "vivo": {
+          "qty": 7,
+          "rev": 88.5
+        },
+        "Realme": {
+          "qty": 6,
+          "rev": 80
+        },
+        "Honor": {
+          "qty": 2,
+          "rev": 23.5
+        },
+        "Tecno": {
+          "qty": 0,
+          "rev": 0
+        },
+        "Infinix": {
+          "qty": 0,
+          "rev": 0
+        },
+        "Khác": {
+          "qty": 0,
+          "rev": 0
+        },
+        "IOT": {
+          "qty": 0,
+          "rev": 0
+        }
+      },
+      "shareQty": 38,
+      "shareRev": 40.6,
       "topCompetitor": {
         "brand": "Samsung",
-        "rev": 669.1,
-        "qty": 67
+        "rev": 674.8,
+        "qty": 68
       },
       "vivoQty": 22,
       "vivoRevTr": 179.5,
-      "diffVivoQty": 84,
-      "diffVivoRev": 934.8,
+      "diffVivoQty": 87,
+      "diffVivoRev": 957.6,
       "vsVivoStatus": "✅ Cao hơn vivo",
       "grade": "🟢 Tốt"
     },
@@ -62,41 +278,133 @@
       "pgNames": [
         "NGUYỄN THỊ TRƯỜNG AN"
       ],
-      "oppoQty": 42,
-      "oppoRevTr": 436.7000000000001,
+      "oppoQty": 47,
+      "oppoRevTr": 492.5000000000001,
       "iotQty": 2,
       "iotRevTr": 12.799999999999999,
-      "totalPhoneQty": 96,
-      "totalPhoneRevTr": 915.6000000000006,
-      "a7ProQty": 7,
-      "reno16Qty": 6,
-      "oppo1020Qty": 22,
-      "total1020Qty": 35,
+      "totalPhoneQty": 102,
+      "totalPhoneRevTr": 974.9000000000007,
+      "a7ProQty": 9,
+      "reno16Qty": 7,
+      "oppo1020Qty": 25,
+      "total1020Qty": 38,
       "competitorRev": {
-        "Samsung": 194.19999999999993,
+        "Samsung": 197.69999999999993,
         "Realme": 79.9,
         "Xiaomi": 84.80000000000001,
         "Honor": 7.5,
         "vivo": 112.5
       },
       "competitorQty": {
-        "Samsung": 20,
+        "Samsung": 21,
         "Realme": 12,
         "Xiaomi": 8,
         "Honor": 2,
         "vivo": 12
       },
-      "shareQty": 43.8,
-      "shareRev": 47.7,
+      "brands": {
+        "OPPO": {
+          "qty": 47,
+          "rev": 492.5
+        },
+        "Samsung": {
+          "qty": 21,
+          "rev": 197.7
+        },
+        "Apple": {
+          "qty": 0,
+          "rev": 0
+        },
+        "Xiaomi": {
+          "qty": 8,
+          "rev": 84.8
+        },
+        "vivo": {
+          "qty": 12,
+          "rev": 112.5
+        },
+        "Realme": {
+          "qty": 12,
+          "rev": 79.9
+        },
+        "Honor": {
+          "qty": 2,
+          "rev": 7.5
+        },
+        "Tecno": {
+          "qty": 0,
+          "rev": 0
+        },
+        "Infinix": {
+          "qty": 0,
+          "rev": 0
+        },
+        "Khác": {
+          "qty": 0,
+          "rev": 0
+        },
+        "IOT": {
+          "qty": 2,
+          "rev": 12.8
+        }
+      },
+      "seg1020Brands": {
+        "OPPO": {
+          "qty": 25,
+          "rev": 341.5
+        },
+        "Samsung": {
+          "qty": 4,
+          "rev": 47.4
+        },
+        "Apple": {
+          "qty": 0,
+          "rev": 0
+        },
+        "Xiaomi": {
+          "qty": 5,
+          "rev": 66.1
+        },
+        "vivo": {
+          "qty": 4,
+          "rev": 56
+        },
+        "Realme": {
+          "qty": 0,
+          "rev": 0
+        },
+        "Honor": {
+          "qty": 0,
+          "rev": 0
+        },
+        "Tecno": {
+          "qty": 0,
+          "rev": 0
+        },
+        "Infinix": {
+          "qty": 0,
+          "rev": 0
+        },
+        "Khác": {
+          "qty": 0,
+          "rev": 0
+        },
+        "IOT": {
+          "qty": 0,
+          "rev": 0
+        }
+      },
+      "shareQty": 46.1,
+      "shareRev": 50.5,
       "topCompetitor": {
         "brand": "Samsung",
-        "rev": 194.19999999999993,
-        "qty": 20
+        "rev": 197.69999999999993,
+        "qty": 21
       },
       "vivoQty": 12,
       "vivoRevTr": 112.5,
-      "diffVivoQty": 30,
-      "diffVivoRev": 324.2,
+      "diffVivoQty": 35,
+      "diffVivoRev": 380,
       "vsVivoStatus": "✅ Cao hơn vivo",
       "grade": "🟢 Tốt"
     },
@@ -131,6 +439,98 @@
         "Xiaomi": 13,
         "Samsung": 21,
         "vivo": 10
+      },
+      "brands": {
+        "OPPO": {
+          "qty": 46,
+          "rev": 398.6
+        },
+        "Samsung": {
+          "qty": 21,
+          "rev": 140
+        },
+        "Apple": {
+          "qty": 12,
+          "rev": 462
+        },
+        "Xiaomi": {
+          "qty": 13,
+          "rev": 171.9
+        },
+        "vivo": {
+          "qty": 10,
+          "rev": 89.5
+        },
+        "Realme": {
+          "qty": 12,
+          "rev": 82.7
+        },
+        "Honor": {
+          "qty": 8,
+          "rev": 39.9
+        },
+        "Tecno": {
+          "qty": 0,
+          "rev": 0
+        },
+        "Infinix": {
+          "qty": 0,
+          "rev": 0
+        },
+        "Khác": {
+          "qty": 0,
+          "rev": 0
+        },
+        "IOT": {
+          "qty": 2,
+          "rev": 36.4
+        }
+      },
+      "seg1020Brands": {
+        "OPPO": {
+          "qty": 14,
+          "rev": 182.8
+        },
+        "Samsung": {
+          "qty": 2,
+          "rev": 30
+        },
+        "Apple": {
+          "qty": 0,
+          "rev": 0
+        },
+        "Xiaomi": {
+          "qty": 4,
+          "rev": 55.7
+        },
+        "vivo": {
+          "qty": 3,
+          "rev": 41.5
+        },
+        "Realme": {
+          "qty": 1,
+          "rev": 13
+        },
+        "Honor": {
+          "qty": 1,
+          "rev": 11
+        },
+        "Tecno": {
+          "qty": 0,
+          "rev": 0
+        },
+        "Infinix": {
+          "qty": 0,
+          "rev": 0
+        },
+        "Khác": {
+          "qty": 0,
+          "rev": 0
+        },
+        "IOT": {
+          "qty": 0,
+          "rev": 0
+        }
       },
       "shareQty": 41.8,
       "shareRev": 43.2,
@@ -175,6 +575,98 @@
         "Xiaomi": 1,
         "Samsung": 1
       },
+      "brands": {
+        "OPPO": {
+          "qty": 20,
+          "rev": 211.2
+        },
+        "Samsung": {
+          "qty": 1,
+          "rev": 6.9
+        },
+        "Apple": {
+          "qty": 0,
+          "rev": 0
+        },
+        "Xiaomi": {
+          "qty": 1,
+          "rev": 11
+        },
+        "vivo": {
+          "qty": 8,
+          "rev": 57.5
+        },
+        "Realme": {
+          "qty": 13,
+          "rev": 93.3
+        },
+        "Honor": {
+          "qty": 0,
+          "rev": 0
+        },
+        "Tecno": {
+          "qty": 0,
+          "rev": 0
+        },
+        "Infinix": {
+          "qty": 0,
+          "rev": 0
+        },
+        "Khác": {
+          "qty": 0,
+          "rev": 0
+        },
+        "IOT": {
+          "qty": 2,
+          "rev": 19.9
+        }
+      },
+      "seg1020Brands": {
+        "OPPO": {
+          "qty": 11,
+          "rev": 146.5
+        },
+        "Samsung": {
+          "qty": 0,
+          "rev": 0
+        },
+        "Apple": {
+          "qty": 0,
+          "rev": 0
+        },
+        "Xiaomi": {
+          "qty": 1,
+          "rev": 11
+        },
+        "vivo": {
+          "qty": 0,
+          "rev": 0
+        },
+        "Realme": {
+          "qty": 1,
+          "rev": 11.5
+        },
+        "Honor": {
+          "qty": 0,
+          "rev": 0
+        },
+        "Tecno": {
+          "qty": 0,
+          "rev": 0
+        },
+        "Infinix": {
+          "qty": 0,
+          "rev": 0
+        },
+        "Khác": {
+          "qty": 0,
+          "rev": 0
+        },
+        "IOT": {
+          "qty": 0,
+          "rev": 0
+        }
+      },
       "shareQty": 46.5,
       "shareRev": 55.6,
       "topCompetitor": {
@@ -196,43 +688,135 @@
       "pgNames": [
         "LA THỊ THÙY TRANG"
       ],
-      "oppoQty": 16,
-      "oppoRevTr": 160.79999999999998,
-      "iotQty": 2,
-      "iotRevTr": 7.8,
-      "totalPhoneQty": 58,
-      "totalPhoneRevTr": 471.80000000000007,
+      "oppoQty": 17,
+      "oppoRevTr": 168.79999999999998,
+      "iotQty": 3,
+      "iotRevTr": 11.7,
+      "totalPhoneQty": 61,
+      "totalPhoneRevTr": 498.30000000000007,
       "a7ProQty": 3,
       "reno16Qty": 3,
       "oppo1020Qty": 6,
-      "total1020Qty": 13,
+      "total1020Qty": 14,
       "competitorRev": {
-        "Xiaomi": 104.39999999999999,
+        "Realme": 17.6,
+        "Xiaomi": 116.89999999999999,
         "Samsung": 108.39999999999999,
         "Honor": 14.9,
         "Tecno": 3.7,
-        "vivo": 68,
-        "Realme": 11.6
+        "vivo": 68
       },
       "competitorQty": {
-        "Xiaomi": 13,
+        "Realme": 3,
+        "Xiaomi": 14,
         "Samsung": 16,
         "Honor": 2,
         "Tecno": 1,
-        "vivo": 8,
-        "Realme": 2
+        "vivo": 8
       },
-      "shareQty": 27.6,
-      "shareRev": 34.1,
+      "brands": {
+        "OPPO": {
+          "qty": 17,
+          "rev": 168.8
+        },
+        "Samsung": {
+          "qty": 16,
+          "rev": 108.4
+        },
+        "Apple": {
+          "qty": 4,
+          "rev": 146
+        },
+        "Xiaomi": {
+          "qty": 14,
+          "rev": 116.9
+        },
+        "vivo": {
+          "qty": 8,
+          "rev": 68
+        },
+        "Realme": {
+          "qty": 3,
+          "rev": 17.6
+        },
+        "Honor": {
+          "qty": 2,
+          "rev": 14.9
+        },
+        "Tecno": {
+          "qty": 1,
+          "rev": 3.7
+        },
+        "Infinix": {
+          "qty": 0,
+          "rev": 0
+        },
+        "Khác": {
+          "qty": 0,
+          "rev": 0
+        },
+        "IOT": {
+          "qty": 3,
+          "rev": 11.7
+        }
+      },
+      "seg1020Brands": {
+        "OPPO": {
+          "qty": 6,
+          "rev": 94.5
+        },
+        "Samsung": {
+          "qty": 2,
+          "rev": 26.7
+        },
+        "Apple": {
+          "qty": 0,
+          "rev": 0
+        },
+        "Xiaomi": {
+          "qty": 3,
+          "rev": 36
+        },
+        "vivo": {
+          "qty": 2,
+          "rev": 32
+        },
+        "Realme": {
+          "qty": 0,
+          "rev": 0
+        },
+        "Honor": {
+          "qty": 1,
+          "rev": 11
+        },
+        "Tecno": {
+          "qty": 0,
+          "rev": 0
+        },
+        "Infinix": {
+          "qty": 0,
+          "rev": 0
+        },
+        "Khác": {
+          "qty": 0,
+          "rev": 0
+        },
+        "IOT": {
+          "qty": 0,
+          "rev": 0
+        }
+      },
+      "shareQty": 27.9,
+      "shareRev": 33.9,
       "topCompetitor": {
-        "brand": "Samsung",
-        "rev": 108.39999999999999,
-        "qty": 16
+        "brand": "Xiaomi",
+        "rev": 116.89999999999999,
+        "qty": 14
       },
       "vivoQty": 8,
       "vivoRevTr": 68,
-      "diffVivoQty": 8,
-      "diffVivoRev": 92.8,
+      "diffVivoQty": 9,
+      "diffVivoRev": 100.8,
       "vsVivoStatus": "✅ Cao hơn vivo",
       "grade": "🟢 Tốt"
     },
@@ -262,6 +846,98 @@
         "vivo": 6,
         "Realme": 1,
         "Xiaomi": 2
+      },
+      "brands": {
+        "OPPO": {
+          "qty": 16,
+          "rev": 142.7
+        },
+        "Samsung": {
+          "qty": 0,
+          "rev": 0
+        },
+        "Apple": {
+          "qty": 0,
+          "rev": 0
+        },
+        "Xiaomi": {
+          "qty": 2,
+          "rev": 9.7
+        },
+        "vivo": {
+          "qty": 6,
+          "rev": 35.5
+        },
+        "Realme": {
+          "qty": 1,
+          "rev": 4.7
+        },
+        "Honor": {
+          "qty": 0,
+          "rev": 0
+        },
+        "Tecno": {
+          "qty": 0,
+          "rev": 0
+        },
+        "Infinix": {
+          "qty": 0,
+          "rev": 0
+        },
+        "Khác": {
+          "qty": 0,
+          "rev": 0
+        },
+        "IOT": {
+          "qty": 1,
+          "rev": 3.9
+        }
+      },
+      "seg1020Brands": {
+        "OPPO": {
+          "qty": 6,
+          "rev": 74
+        },
+        "Samsung": {
+          "qty": 0,
+          "rev": 0
+        },
+        "Apple": {
+          "qty": 0,
+          "rev": 0
+        },
+        "Xiaomi": {
+          "qty": 0,
+          "rev": 0
+        },
+        "vivo": {
+          "qty": 0,
+          "rev": 0
+        },
+        "Realme": {
+          "qty": 0,
+          "rev": 0
+        },
+        "Honor": {
+          "qty": 0,
+          "rev": 0
+        },
+        "Tecno": {
+          "qty": 0,
+          "rev": 0
+        },
+        "Infinix": {
+          "qty": 0,
+          "rev": 0
+        },
+        "Khác": {
+          "qty": 0,
+          "rev": 0
+        },
+        "IOT": {
+          "qty": 0,
+          "rev": 0
+        }
       },
       "shareQty": 64,
       "shareRev": 74.1,
@@ -296,6 +972,98 @@
       "total1020Qty": 2,
       "competitorRev": {},
       "competitorQty": {},
+      "brands": {
+        "OPPO": {
+          "qty": 16,
+          "rev": 122.1
+        },
+        "Samsung": {
+          "qty": 0,
+          "rev": 0
+        },
+        "Apple": {
+          "qty": 0,
+          "rev": 0
+        },
+        "Xiaomi": {
+          "qty": 0,
+          "rev": 0
+        },
+        "vivo": {
+          "qty": 0,
+          "rev": 0
+        },
+        "Realme": {
+          "qty": 0,
+          "rev": 0
+        },
+        "Honor": {
+          "qty": 0,
+          "rev": 0
+        },
+        "Tecno": {
+          "qty": 0,
+          "rev": 0
+        },
+        "Infinix": {
+          "qty": 0,
+          "rev": 0
+        },
+        "Khác": {
+          "qty": 0,
+          "rev": 0
+        },
+        "IOT": {
+          "qty": 1,
+          "rev": 3.6
+        }
+      },
+      "seg1020Brands": {
+        "OPPO": {
+          "qty": 2,
+          "rev": 32
+        },
+        "Samsung": {
+          "qty": 0,
+          "rev": 0
+        },
+        "Apple": {
+          "qty": 0,
+          "rev": 0
+        },
+        "Xiaomi": {
+          "qty": 0,
+          "rev": 0
+        },
+        "vivo": {
+          "qty": 0,
+          "rev": 0
+        },
+        "Realme": {
+          "qty": 0,
+          "rev": 0
+        },
+        "Honor": {
+          "qty": 0,
+          "rev": 0
+        },
+        "Tecno": {
+          "qty": 0,
+          "rev": 0
+        },
+        "Infinix": {
+          "qty": 0,
+          "rev": 0
+        },
+        "Khác": {
+          "qty": 0,
+          "rev": 0
+        },
+        "IOT": {
+          "qty": 0,
+          "rev": 0
+        }
+      },
       "shareQty": 100,
       "shareRev": 100,
       "topCompetitor": null,
@@ -333,6 +1101,98 @@
         "Xiaomi": 2,
         "Realme": 1
       },
+      "brands": {
+        "OPPO": {
+          "qty": 9,
+          "rev": 118.6
+        },
+        "Samsung": {
+          "qty": 0,
+          "rev": 0
+        },
+        "Apple": {
+          "qty": 2,
+          "rev": 59
+        },
+        "Xiaomi": {
+          "qty": 2,
+          "rev": 8.5
+        },
+        "vivo": {
+          "qty": 2,
+          "rev": 17.7
+        },
+        "Realme": {
+          "qty": 1,
+          "rev": 6
+        },
+        "Honor": {
+          "qty": 0,
+          "rev": 0
+        },
+        "Tecno": {
+          "qty": 0,
+          "rev": 0
+        },
+        "Infinix": {
+          "qty": 0,
+          "rev": 0
+        },
+        "Khác": {
+          "qty": 0,
+          "rev": 0
+        },
+        "IOT": {
+          "qty": 0,
+          "rev": 0
+        }
+      },
+      "seg1020Brands": {
+        "OPPO": {
+          "qty": 5,
+          "rev": 66.4
+        },
+        "Samsung": {
+          "qty": 0,
+          "rev": 0
+        },
+        "Apple": {
+          "qty": 0,
+          "rev": 0
+        },
+        "Xiaomi": {
+          "qty": 0,
+          "rev": 0
+        },
+        "vivo": {
+          "qty": 0,
+          "rev": 0
+        },
+        "Realme": {
+          "qty": 0,
+          "rev": 0
+        },
+        "Honor": {
+          "qty": 0,
+          "rev": 0
+        },
+        "Tecno": {
+          "qty": 0,
+          "rev": 0
+        },
+        "Infinix": {
+          "qty": 0,
+          "rev": 0
+        },
+        "Khác": {
+          "qty": 0,
+          "rev": 0
+        },
+        "IOT": {
+          "qty": 0,
+          "rev": 0
+        }
+      },
       "shareQty": 64.3,
       "shareRev": 78.6,
       "topCompetitor": {
@@ -356,37 +1216,129 @@
       ],
       "oppoQty": 13,
       "oppoRevTr": 118.5,
-      "iotQty": 3,
-      "iotRevTr": 41,
-      "totalPhoneQty": 66,
-      "totalPhoneRevTr": 508.29999999999984,
+      "iotQty": 4,
+      "iotRevTr": 44.9,
+      "totalPhoneQty": 67,
+      "totalPhoneRevTr": 513.2999999999998,
       "a7ProQty": 1,
       "reno16Qty": 2,
       "oppo1020Qty": 3,
       "total1020Qty": 9,
       "competitorRev": {
+        "vivo": 76.6,
         "Xiaomi": 130.60000000000002,
         "Samsung": 98.70000000000002,
-        "vivo": 71.6,
         "Realme": 88.89999999999998
       },
       "competitorQty": {
+        "vivo": 11,
         "Xiaomi": 16,
         "Samsung": 15,
-        "vivo": 10,
         "Realme": 12
       },
-      "shareQty": 19.7,
-      "shareRev": 23.3,
+      "brands": {
+        "OPPO": {
+          "qty": 13,
+          "rev": 118.5
+        },
+        "Samsung": {
+          "qty": 15,
+          "rev": 98.7
+        },
+        "Apple": {
+          "qty": 0,
+          "rev": 0
+        },
+        "Xiaomi": {
+          "qty": 16,
+          "rev": 130.6
+        },
+        "vivo": {
+          "qty": 11,
+          "rev": 76.6
+        },
+        "Realme": {
+          "qty": 12,
+          "rev": 88.9
+        },
+        "Honor": {
+          "qty": 0,
+          "rev": 0
+        },
+        "Tecno": {
+          "qty": 0,
+          "rev": 0
+        },
+        "Infinix": {
+          "qty": 0,
+          "rev": 0
+        },
+        "Khác": {
+          "qty": 0,
+          "rev": 0
+        },
+        "IOT": {
+          "qty": 4,
+          "rev": 44.9
+        }
+      },
+      "seg1020Brands": {
+        "OPPO": {
+          "qty": 3,
+          "rev": 45.3
+        },
+        "Samsung": {
+          "qty": 2,
+          "rev": 22.4
+        },
+        "Apple": {
+          "qty": 0,
+          "rev": 0
+        },
+        "Xiaomi": {
+          "qty": 3,
+          "rev": 40.9
+        },
+        "vivo": {
+          "qty": 1,
+          "rev": 10.9
+        },
+        "Realme": {
+          "qty": 0,
+          "rev": 0
+        },
+        "Honor": {
+          "qty": 0,
+          "rev": 0
+        },
+        "Tecno": {
+          "qty": 0,
+          "rev": 0
+        },
+        "Infinix": {
+          "qty": 0,
+          "rev": 0
+        },
+        "Khác": {
+          "qty": 0,
+          "rev": 0
+        },
+        "IOT": {
+          "qty": 0,
+          "rev": 0
+        }
+      },
+      "shareQty": 19.4,
+      "shareRev": 23.1,
       "topCompetitor": {
         "brand": "Xiaomi",
         "rev": 130.60000000000002,
         "qty": 16
       },
-      "vivoQty": 10,
-      "vivoRevTr": 71.6,
-      "diffVivoQty": 3,
-      "diffVivoRev": 46.9,
+      "vivoQty": 11,
+      "vivoRevTr": 76.6,
+      "diffVivoQty": 2,
+      "diffVivoRev": 41.9,
       "vsVivoStatus": "✅ Cao hơn vivo",
       "grade": "🟡 Cần đẩy"
     },
@@ -412,6 +1364,98 @@
       },
       "competitorQty": {
         "Samsung": 1
+      },
+      "brands": {
+        "OPPO": {
+          "qty": 9,
+          "rev": 98.1
+        },
+        "Samsung": {
+          "qty": 1,
+          "rev": 4
+        },
+        "Apple": {
+          "qty": 0,
+          "rev": 0
+        },
+        "Xiaomi": {
+          "qty": 0,
+          "rev": 0
+        },
+        "vivo": {
+          "qty": 0,
+          "rev": 0
+        },
+        "Realme": {
+          "qty": 0,
+          "rev": 0
+        },
+        "Honor": {
+          "qty": 0,
+          "rev": 0
+        },
+        "Tecno": {
+          "qty": 0,
+          "rev": 0
+        },
+        "Infinix": {
+          "qty": 0,
+          "rev": 0
+        },
+        "Khác": {
+          "qty": 0,
+          "rev": 0
+        },
+        "IOT": {
+          "qty": 0,
+          "rev": 0
+        }
+      },
+      "seg1020Brands": {
+        "OPPO": {
+          "qty": 6,
+          "rev": 84
+        },
+        "Samsung": {
+          "qty": 0,
+          "rev": 0
+        },
+        "Apple": {
+          "qty": 0,
+          "rev": 0
+        },
+        "Xiaomi": {
+          "qty": 0,
+          "rev": 0
+        },
+        "vivo": {
+          "qty": 0,
+          "rev": 0
+        },
+        "Realme": {
+          "qty": 0,
+          "rev": 0
+        },
+        "Honor": {
+          "qty": 0,
+          "rev": 0
+        },
+        "Tecno": {
+          "qty": 0,
+          "rev": 0
+        },
+        "Infinix": {
+          "qty": 0,
+          "rev": 0
+        },
+        "Khác": {
+          "qty": 0,
+          "rev": 0
+        },
+        "IOT": {
+          "qty": 0,
+          "rev": 0
+        }
       },
       "shareQty": 90,
       "shareRev": 96.1,
@@ -456,6 +1500,98 @@
         "Xiaomi": 3,
         "Khác": 1
       },
+      "brands": {
+        "OPPO": {
+          "qty": 5,
+          "rev": 69.5
+        },
+        "Samsung": {
+          "qty": 2,
+          "rev": 9.9
+        },
+        "Apple": {
+          "qty": 0,
+          "rev": 0
+        },
+        "Xiaomi": {
+          "qty": 3,
+          "rev": 17.6
+        },
+        "vivo": {
+          "qty": 6,
+          "rev": 54.4
+        },
+        "Realme": {
+          "qty": 0,
+          "rev": 0
+        },
+        "Honor": {
+          "qty": 0,
+          "rev": 0
+        },
+        "Tecno": {
+          "qty": 0,
+          "rev": 0
+        },
+        "Infinix": {
+          "qty": 0,
+          "rev": 0
+        },
+        "Khác": {
+          "qty": 1,
+          "rev": 4.4
+        },
+        "IOT": {
+          "qty": 0,
+          "rev": 0
+        }
+      },
+      "seg1020Brands": {
+        "OPPO": {
+          "qty": 4,
+          "rev": 63.9
+        },
+        "Samsung": {
+          "qty": 0,
+          "rev": 0
+        },
+        "Apple": {
+          "qty": 0,
+          "rev": 0
+        },
+        "Xiaomi": {
+          "qty": 0,
+          "rev": 0
+        },
+        "vivo": {
+          "qty": 1,
+          "rev": 13
+        },
+        "Realme": {
+          "qty": 0,
+          "rev": 0
+        },
+        "Honor": {
+          "qty": 0,
+          "rev": 0
+        },
+        "Tecno": {
+          "qty": 0,
+          "rev": 0
+        },
+        "Infinix": {
+          "qty": 0,
+          "rev": 0
+        },
+        "Khác": {
+          "qty": 0,
+          "rev": 0
+        },
+        "IOT": {
+          "qty": 0,
+          "rev": 0
+        }
+      },
       "shareQty": 29.4,
       "shareRev": 44.6,
       "topCompetitor": {
@@ -496,6 +1632,98 @@
         "Xiaomi": 5,
         "Realme": 1,
         "vivo": 1
+      },
+      "brands": {
+        "OPPO": {
+          "qty": 4,
+          "rev": 48.3
+        },
+        "Samsung": {
+          "qty": 0,
+          "rev": 0
+        },
+        "Apple": {
+          "qty": 2,
+          "rev": 63.5
+        },
+        "Xiaomi": {
+          "qty": 5,
+          "rev": 21.3
+        },
+        "vivo": {
+          "qty": 1,
+          "rev": 9
+        },
+        "Realme": {
+          "qty": 1,
+          "rev": 7.6
+        },
+        "Honor": {
+          "qty": 0,
+          "rev": 0
+        },
+        "Tecno": {
+          "qty": 0,
+          "rev": 0
+        },
+        "Infinix": {
+          "qty": 0,
+          "rev": 0
+        },
+        "Khác": {
+          "qty": 0,
+          "rev": 0
+        },
+        "IOT": {
+          "qty": 0,
+          "rev": 0
+        }
+      },
+      "seg1020Brands": {
+        "OPPO": {
+          "qty": 3,
+          "rev": 42.7
+        },
+        "Samsung": {
+          "qty": 0,
+          "rev": 0
+        },
+        "Apple": {
+          "qty": 0,
+          "rev": 0
+        },
+        "Xiaomi": {
+          "qty": 0,
+          "rev": 0
+        },
+        "vivo": {
+          "qty": 0,
+          "rev": 0
+        },
+        "Realme": {
+          "qty": 0,
+          "rev": 0
+        },
+        "Honor": {
+          "qty": 0,
+          "rev": 0
+        },
+        "Tecno": {
+          "qty": 0,
+          "rev": 0
+        },
+        "Infinix": {
+          "qty": 0,
+          "rev": 0
+        },
+        "Khác": {
+          "qty": 0,
+          "rev": 0
+        },
+        "IOT": {
+          "qty": 0,
+          "rev": 0
+        }
       },
       "shareQty": 36.4,
       "shareRev": 56,
@@ -540,6 +1768,98 @@
         "Khác": 1,
         "vivo": 2
       },
+      "brands": {
+        "OPPO": {
+          "qty": 3,
+          "rev": 35.7
+        },
+        "Samsung": {
+          "qty": 2,
+          "rev": 12.1
+        },
+        "Apple": {
+          "qty": 0,
+          "rev": 0
+        },
+        "Xiaomi": {
+          "qty": 2,
+          "rev": 7.6
+        },
+        "vivo": {
+          "qty": 2,
+          "rev": 15
+        },
+        "Realme": {
+          "qty": 0,
+          "rev": 0
+        },
+        "Honor": {
+          "qty": 0,
+          "rev": 0
+        },
+        "Tecno": {
+          "qty": 0,
+          "rev": 0
+        },
+        "Infinix": {
+          "qty": 0,
+          "rev": 0
+        },
+        "Khác": {
+          "qty": 1,
+          "rev": 3.3
+        },
+        "IOT": {
+          "qty": 0,
+          "rev": 0
+        }
+      },
+      "seg1020Brands": {
+        "OPPO": {
+          "qty": 2,
+          "rev": 26.7
+        },
+        "Samsung": {
+          "qty": 0,
+          "rev": 0
+        },
+        "Apple": {
+          "qty": 0,
+          "rev": 0
+        },
+        "Xiaomi": {
+          "qty": 0,
+          "rev": 0
+        },
+        "vivo": {
+          "qty": 0,
+          "rev": 0
+        },
+        "Realme": {
+          "qty": 0,
+          "rev": 0
+        },
+        "Honor": {
+          "qty": 0,
+          "rev": 0
+        },
+        "Tecno": {
+          "qty": 0,
+          "rev": 0
+        },
+        "Infinix": {
+          "qty": 0,
+          "rev": 0
+        },
+        "Khác": {
+          "qty": 0,
+          "rev": 0
+        },
+        "IOT": {
+          "qty": 0,
+          "rev": 0
+        }
+      },
       "shareQty": 30,
       "shareRev": 48.4,
       "topCompetitor": {
@@ -573,6 +1893,98 @@
       "total1020Qty": 1,
       "competitorRev": {},
       "competitorQty": {},
+      "brands": {
+        "OPPO": {
+          "qty": 2,
+          "rev": 22.1
+        },
+        "Samsung": {
+          "qty": 0,
+          "rev": 0
+        },
+        "Apple": {
+          "qty": 1,
+          "rev": 35
+        },
+        "Xiaomi": {
+          "qty": 0,
+          "rev": 0
+        },
+        "vivo": {
+          "qty": 0,
+          "rev": 0
+        },
+        "Realme": {
+          "qty": 0,
+          "rev": 0
+        },
+        "Honor": {
+          "qty": 0,
+          "rev": 0
+        },
+        "Tecno": {
+          "qty": 0,
+          "rev": 0
+        },
+        "Infinix": {
+          "qty": 0,
+          "rev": 0
+        },
+        "Khác": {
+          "qty": 0,
+          "rev": 0
+        },
+        "IOT": {
+          "qty": 0,
+          "rev": 0
+        }
+      },
+      "seg1020Brands": {
+        "OPPO": {
+          "qty": 1,
+          "rev": 13.5
+        },
+        "Samsung": {
+          "qty": 0,
+          "rev": 0
+        },
+        "Apple": {
+          "qty": 0,
+          "rev": 0
+        },
+        "Xiaomi": {
+          "qty": 0,
+          "rev": 0
+        },
+        "vivo": {
+          "qty": 0,
+          "rev": 0
+        },
+        "Realme": {
+          "qty": 0,
+          "rev": 0
+        },
+        "Honor": {
+          "qty": 0,
+          "rev": 0
+        },
+        "Tecno": {
+          "qty": 0,
+          "rev": 0
+        },
+        "Infinix": {
+          "qty": 0,
+          "rev": 0
+        },
+        "Khác": {
+          "qty": 0,
+          "rev": 0
+        },
+        "IOT": {
+          "qty": 0,
+          "rev": 0
+        }
+      },
       "shareQty": 100,
       "shareRev": 100,
       "topCompetitor": null,
@@ -609,6 +2021,98 @@
         "vivo": 4,
         "Xiaomi": 2,
         "Samsung": 3
+      },
+      "brands": {
+        "OPPO": {
+          "qty": 1,
+          "rev": 18.6
+        },
+        "Samsung": {
+          "qty": 3,
+          "rev": 13.7
+        },
+        "Apple": {
+          "qty": 0,
+          "rev": 0
+        },
+        "Xiaomi": {
+          "qty": 2,
+          "rev": 12
+        },
+        "vivo": {
+          "qty": 4,
+          "rev": 31.2
+        },
+        "Realme": {
+          "qty": 0,
+          "rev": 0
+        },
+        "Honor": {
+          "qty": 0,
+          "rev": 0
+        },
+        "Tecno": {
+          "qty": 0,
+          "rev": 0
+        },
+        "Infinix": {
+          "qty": 0,
+          "rev": 0
+        },
+        "Khác": {
+          "qty": 0,
+          "rev": 0
+        },
+        "IOT": {
+          "qty": 0,
+          "rev": 0
+        }
+      },
+      "seg1020Brands": {
+        "OPPO": {
+          "qty": 1,
+          "rev": 18.6
+        },
+        "Samsung": {
+          "qty": 0,
+          "rev": 0
+        },
+        "Apple": {
+          "qty": 0,
+          "rev": 0
+        },
+        "Xiaomi": {
+          "qty": 0,
+          "rev": 0
+        },
+        "vivo": {
+          "qty": 1,
+          "rev": 12.3
+        },
+        "Realme": {
+          "qty": 0,
+          "rev": 0
+        },
+        "Honor": {
+          "qty": 0,
+          "rev": 0
+        },
+        "Tecno": {
+          "qty": 0,
+          "rev": 0
+        },
+        "Infinix": {
+          "qty": 0,
+          "rev": 0
+        },
+        "Khác": {
+          "qty": 0,
+          "rev": 0
+        },
+        "IOT": {
+          "qty": 0,
+          "rev": 0
+        }
       },
       "shareQty": 10,
       "shareRev": 24.6,
@@ -649,6 +2153,98 @@
         "Samsung": 2,
         "Xiaomi": 1
       },
+      "brands": {
+        "OPPO": {
+          "qty": 3,
+          "rev": 16.8
+        },
+        "Samsung": {
+          "qty": 2,
+          "rev": 11.2
+        },
+        "Apple": {
+          "qty": 0,
+          "rev": 0
+        },
+        "Xiaomi": {
+          "qty": 1,
+          "rev": 4.3
+        },
+        "vivo": {
+          "qty": 0,
+          "rev": 0
+        },
+        "Realme": {
+          "qty": 0,
+          "rev": 0
+        },
+        "Honor": {
+          "qty": 0,
+          "rev": 0
+        },
+        "Tecno": {
+          "qty": 0,
+          "rev": 0
+        },
+        "Infinix": {
+          "qty": 0,
+          "rev": 0
+        },
+        "Khác": {
+          "qty": 0,
+          "rev": 0
+        },
+        "IOT": {
+          "qty": 0,
+          "rev": 0
+        }
+      },
+      "seg1020Brands": {
+        "OPPO": {
+          "qty": 0,
+          "rev": 0
+        },
+        "Samsung": {
+          "qty": 0,
+          "rev": 0
+        },
+        "Apple": {
+          "qty": 0,
+          "rev": 0
+        },
+        "Xiaomi": {
+          "qty": 0,
+          "rev": 0
+        },
+        "vivo": {
+          "qty": 0,
+          "rev": 0
+        },
+        "Realme": {
+          "qty": 0,
+          "rev": 0
+        },
+        "Honor": {
+          "qty": 0,
+          "rev": 0
+        },
+        "Tecno": {
+          "qty": 0,
+          "rev": 0
+        },
+        "Infinix": {
+          "qty": 0,
+          "rev": 0
+        },
+        "Khác": {
+          "qty": 0,
+          "rev": 0
+        },
+        "IOT": {
+          "qty": 0,
+          "rev": 0
+        }
+      },
       "shareQty": 50,
       "shareRev": 52,
       "topCompetitor": {
@@ -687,6 +2283,98 @@
       "competitorQty": {
         "Tecno": 1,
         "Xiaomi": 1
+      },
+      "brands": {
+        "OPPO": {
+          "qty": 2,
+          "rev": 14.2
+        },
+        "Samsung": {
+          "qty": 0,
+          "rev": 0
+        },
+        "Apple": {
+          "qty": 0,
+          "rev": 0
+        },
+        "Xiaomi": {
+          "qty": 1,
+          "rev": 7.7
+        },
+        "vivo": {
+          "qty": 0,
+          "rev": 0
+        },
+        "Realme": {
+          "qty": 0,
+          "rev": 0
+        },
+        "Honor": {
+          "qty": 0,
+          "rev": 0
+        },
+        "Tecno": {
+          "qty": 1,
+          "rev": 3.3
+        },
+        "Infinix": {
+          "qty": 0,
+          "rev": 0
+        },
+        "Khác": {
+          "qty": 0,
+          "rev": 0
+        },
+        "IOT": {
+          "qty": 0,
+          "rev": 0
+        }
+      },
+      "seg1020Brands": {
+        "OPPO": {
+          "qty": 0,
+          "rev": 0
+        },
+        "Samsung": {
+          "qty": 0,
+          "rev": 0
+        },
+        "Apple": {
+          "qty": 0,
+          "rev": 0
+        },
+        "Xiaomi": {
+          "qty": 0,
+          "rev": 0
+        },
+        "vivo": {
+          "qty": 0,
+          "rev": 0
+        },
+        "Realme": {
+          "qty": 0,
+          "rev": 0
+        },
+        "Honor": {
+          "qty": 0,
+          "rev": 0
+        },
+        "Tecno": {
+          "qty": 0,
+          "rev": 0
+        },
+        "Infinix": {
+          "qty": 0,
+          "rev": 0
+        },
+        "Khác": {
+          "qty": 0,
+          "rev": 0
+        },
+        "IOT": {
+          "qty": 0,
+          "rev": 0
+        }
       },
       "shareQty": 50,
       "shareRev": 56.3,
@@ -729,6 +2417,98 @@
         "Samsung": 1,
         "vivo": 1
       },
+      "brands": {
+        "OPPO": {
+          "qty": 0,
+          "rev": 0
+        },
+        "Samsung": {
+          "qty": 1,
+          "rev": 6.2
+        },
+        "Apple": {
+          "qty": 0,
+          "rev": 0
+        },
+        "Xiaomi": {
+          "qty": 0,
+          "rev": 0
+        },
+        "vivo": {
+          "qty": 1,
+          "rev": 8
+        },
+        "Realme": {
+          "qty": 1,
+          "rev": 4.2
+        },
+        "Honor": {
+          "qty": 0,
+          "rev": 0
+        },
+        "Tecno": {
+          "qty": 0,
+          "rev": 0
+        },
+        "Infinix": {
+          "qty": 0,
+          "rev": 0
+        },
+        "Khác": {
+          "qty": 0,
+          "rev": 0
+        },
+        "IOT": {
+          "qty": 0,
+          "rev": 0
+        }
+      },
+      "seg1020Brands": {
+        "OPPO": {
+          "qty": 0,
+          "rev": 0
+        },
+        "Samsung": {
+          "qty": 0,
+          "rev": 0
+        },
+        "Apple": {
+          "qty": 0,
+          "rev": 0
+        },
+        "Xiaomi": {
+          "qty": 0,
+          "rev": 0
+        },
+        "vivo": {
+          "qty": 0,
+          "rev": 0
+        },
+        "Realme": {
+          "qty": 0,
+          "rev": 0
+        },
+        "Honor": {
+          "qty": 0,
+          "rev": 0
+        },
+        "Tecno": {
+          "qty": 0,
+          "rev": 0
+        },
+        "Infinix": {
+          "qty": 0,
+          "rev": 0
+        },
+        "Khác": {
+          "qty": 0,
+          "rev": 0
+        },
+        "IOT": {
+          "qty": 0,
+          "rev": 0
+        }
+      },
       "shareQty": 0,
       "shareRev": 0,
       "topCompetitor": {
@@ -744,5 +2524,5 @@
       "grade": "🔴 Báo động"
     }
   ],
-  "coaching": "• Dẫn đầu hệ thống là TGDĐ 677 Hùng Vương (Hồng Ngự) với 106 máy, doanh thu 1.114,3 triệu (2 PG) và TGDĐ 1311 An Thạnh với 436,7 triệu doanh thu (chiếm 47.7% thị phần), thể hiện phong độ bán hàng cực kỳ xuất sắc.\n• Các shop có PG cần chấn chỉnh ngay vì đang yếu thế hơn vivo hoặc không có doanh thu: TGDĐ 7597 Phú Thành A chỉ bán được 1 máy / 18,6 triệu (thấp hơn vivo bán 4 máy / 31,2 triệu) và TGDĐ 12064 Tân Phước rớt hoàn toàn về 0 máy, thua cả vivo (1 máy / 8 triệu).\n• Cần đôn đốc PG tại các shop doanh thu thấp đẩy mạnh tư vấn ngay bộ đôi A7 Pro và Reno 16 – những model đang có lượng bán rất khiêm tốn hoặc chưa xuất hiện số liệu tại các điểm bán yếu như An Phong, Phú Thành A hay Tân Phước."
+  "coaching": "• Shop Hùng Vương Hồng Ngự (109 máy, 1.137,1 tr) và An Thạnh (47 máy, 492,5 tr) đang dẫn đầu hệ thống, giữ vững phong độ tốt với thị phần doanh thu cao.\n• Các shop có PG đang thấp hơn vivo hoặc báo động đỏ cần lưu ý: TGDĐ Phú Thành A (OPPO chỉ 1 máy / 18,6 tr, thấp hơn vivo 4 máy / 31,2 tr) và TGDĐ Tân Phước 12064 (0 máy, thấp hơn vivo 1 máy / 8 tr).\n• Cần đôn đốc PG tại các shop yếu đẩy mạnh tư vấn dòng A7 Pro và Reno 16 để cải thiện doanh số và tăng sức cạnh tranh với các đối thủ Android."
 }
