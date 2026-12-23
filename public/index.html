@@ -419,6 +419,89 @@
         background: #071912; color: #fff; font-size: 13px; margin-bottom: 12px;
       }
       .modal-actions { display: flex; justify-content: flex-end; gap: 8px; }
+      /* Ma tran Shop x Hang cho Agent 3 */
+      .matrix-wrap {
+        overflow-x: auto;
+        border: 1px solid var(--border);
+        border-radius: 12px;
+        background: rgba(6, 20, 14, 0.72);
+      }
+      .matrix-table {
+        width: 100%;
+        min-width: 980px;
+        border-collapse: collapse;
+        font-size: 11.5px;
+      }
+      .matrix-table th, .matrix-table td {
+        padding: 7px 6px;
+        text-align: center;
+        border-bottom: 1px solid rgba(251, 191, 36, 0.1);
+        border-right: 1px solid rgba(251, 191, 36, 0.06);
+        vertical-align: middle;
+        white-space: nowrap;
+      }
+      .matrix-table th.col-shop, .matrix-table td.col-shop {
+        position: sticky;
+        left: 0;
+        z-index: 2;
+        text-align: left;
+        min-width: 185px;
+        max-width: 230px;
+        white-space: normal;
+        background: #0b241a;
+        border-right: 1px solid rgba(251, 191, 36, 0.25);
+      }
+      .matrix-table thead th {
+        background: #081c14;
+        color: #fde68a;
+        font-size: 10.5px;
+        letter-spacing: 0.2px;
+      }
+      .matrix-table thead th.col-oppo { background: rgba(22, 163, 74, 0.28); color: #bbf7d0; }
+      .matrix-table thead th.col-sum { background: rgba(251, 191, 36, 0.22); color: #fef08a; }
+      .matrix-table td.col-oppo { background: rgba(22, 163, 74, 0.08); }
+      .matrix-table td.col-sum { background: rgba(251, 191, 36, 0.08); font-weight: 800; color: #fef08a; }
+      .matrix-table tr.row-total td {
+        background: rgba(220, 38, 38, 0.16);
+        border-top: 2px solid rgba(251, 191, 36, 0.45);
+        font-weight: 800;
+      }
+      .matrix-table tr.row-total td.col-shop { background: #2b1313; }
+      .mx-rev { font-weight: 700; font-size: 11.5px; line-height: 1.2; }
+      .mx-so { font-size: 10px; color: #b7c9be; margin-top: 2px; }
+      .mx-lose {
+        background: rgba(220, 38, 38, 0.22) !important;
+        color: #fca5a5 !important;
+        box-shadow: inset 0 0 0 1px rgba(248, 113, 113, 0.45);
+      }
+      .mx-lose .mx-so { color: #fecaca; }
+      .mx-oppo-lose { color: #f87171 !important; font-weight: 800; }
+      .mx-oppo-lose .mx-so { color: #fca5a5 !important; }
+      .mx-share-bar {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(185px, 1fr));
+        gap: 10px;
+        margin-top: 12px;
+        padding: 12px;
+        border-radius: 12px;
+        background: rgba(8, 28, 20, 0.85);
+        border: 1px solid rgba(251, 191, 36, 0.3);
+      }
+      .mx-share-item { font-size: 12px; }
+      .mx-share-item b { display: block; font-size: 18px; margin-top: 3px; color: #4ade80; }
+      .mx-share-item.lose b { color: #f87171; }
+      .mx-legend {
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+        padding: 3px 9px;
+        border-radius: 999px;
+        font-size: 11px;
+        font-weight: 700;
+        background: rgba(220, 38, 38, 0.25);
+        color: #fca5a5;
+        border: 1px solid rgba(248, 113, 113, 0.45);
+      }
     </style>
   </head>
   <body>
@@ -534,6 +617,8 @@
         data: { 'truong-nhom': null, 'so-ban': null, 'bao-cao-tong': null, 'danh-gia-shop': null, 'ton-kho': null, 'tiktok': null, 'truyen-thong-training': null, 'lich-doi-ngu': null },
         status: { 'truong-nhom': 'idle', 'so-ban': 'idle', 'bao-cao-tong': 'idle', 'danh-gia-shop': 'idle', 'ton-kho': 'idle', 'tiktok': 'idle', 'truyen-thong-training': 'idle', 'lich-doi-ngu': 'idle' },
         shopFilter: 'all',
+        shopViewMode: 'raw',
+        shopSearch: '',
         tiktokFilter: 'all',
         otSubTab: 'media',
         otMediaFilter: 'all',
@@ -1067,12 +1152,207 @@
       }
 
       // =======================
-      // RENDER TAB 3: DANH GIA SHOP PG
+      // RENDER TAB 3: DANH GIA SHOP PG (MA TRAN GIONG ANH MAU + 10-20TR + TO DO)
       // =======================
+      const MX_COMP_BRANDS = ['Samsung', 'Apple', 'Xiaomi', 'vivo', 'Realme', 'Honor', 'Tecno', 'Infinix', 'Khác'];
+      const MX_ALL_BRANDS = ['OPPO', ...MX_COMP_BRANDS];
+
       window.setShopFilter = (f) => {
         STATE.shopFilter = f;
         renderDanhGiaShop();
       };
+      window.setShopViewMode = (m) => {
+        STATE.shopViewMode = m;
+        renderDanhGiaShop();
+      };
+      window.setShopSearch = (q) => {
+        STATE.shopSearch = q;
+        renderDanhGiaShop();
+      };
+
+      function fmtTr(v) {
+        const n = Number(v || 0);
+        if (n === 0) return '0 đ';
+        if (n >= 1000) return `${(n / 1000).toFixed(2)} tỷ`;
+        return `${Number(n.toFixed(1))} tr`;
+      }
+
+      function buildShopBrandFallback(s) {
+        const b = {};
+        for (const k of MX_ALL_BRANDS) b[k] = { qty: 0, rev: 0 };
+        b.IOT = { qty: s.iotQty || 0, rev: Number((s.iotRevTr || 0).toFixed(1)) };
+        b.OPPO = { qty: s.oppoQty || 0, rev: Number((s.oppoRevTr || 0).toFixed(1)) };
+        for (const [k, q] of Object.entries(s.competitorQty || {})) {
+          const key = MX_ALL_BRANDS.includes(k) ? k : 'Khác';
+          b[key].qty += q || 0;
+        }
+        for (const [k, rv] of Object.entries(s.competitorRev || {})) {
+          const key = MX_ALL_BRANDS.includes(k) ? k : 'Khác';
+          b[key].rev = Number((b[key].rev + (rv || 0)).toFixed(1));
+        }
+        return b;
+      }
+
+      function formatMatrixCell(rev, qty, totalRev, totalQty, mode) {
+        const pctRev = totalRev > 0 ? ((rev / totalRev) * 100).toFixed(1) : '0.0';
+        const pctQty = totalQty > 0 ? ((qty / totalQty) * 100).toFixed(1) : '0.0';
+        if (mode === 'pct') {
+          return `<div class="mx-rev">${pctRev}%</div><div class="mx-so">SL: ${pctQty}%</div>`;
+        }
+        if (mode === 'pctRev') {
+          return `<div class="mx-rev">${pctRev}%</div>`;
+        }
+        if (mode === 'pctSo') {
+          return `<div class="mx-rev">${pctQty}%</div>`;
+        }
+        return `<div class="mx-rev">${fmtTr(rev)}</div><div class="mx-so">S.O: ${qty}</div>`;
+      }
+
+      function buildMatrixCardHtml({ title, subtitle, shops, mode, isSeg1020 }) {
+        const getBucket = (s) => {
+          if (isSeg1020) {
+            if (s.seg1020Brands) return s.seg1020Brands;
+            const empty = {};
+            for (const k of MX_ALL_BRANDS) empty[k] = { qty: 0, rev: 0 };
+            empty.IOT = { qty: 0, rev: 0 };
+            empty.OPPO = { qty: s.oppo1020Qty || 0, rev: 0 };
+            return empty;
+          }
+          return s.brands || buildShopBrandFallback(s);
+        };
+
+        const totals = {};
+        for (const k of [...MX_ALL_BRANDS, 'IOT']) totals[k] = { qty: 0, rev: 0 };
+
+        const bodyRows = shops
+          .map((s) => {
+            const b = getBucket(s);
+            let rowPhoneRev = 0;
+            let rowPhoneQty = 0;
+            for (const k of MX_ALL_BRANDS) {
+              const v = b[k] || { qty: 0, rev: 0 };
+              rowPhoneRev += Number(v.rev || 0);
+              rowPhoneQty += Number(v.qty || 0);
+              totals[k].qty += Number(v.qty || 0);
+              totals[k].rev += Number(v.rev || 0);
+            }
+            const iot = b.IOT || { qty: 0, rev: 0 };
+            totals.IOT.qty += Number(iot.qty || 0);
+            totals.IOT.rev += Number(iot.rev || 0);
+
+            const oppo = b.OPPO || { qty: 0, rev: 0 };
+            const comboRev = oppo.rev + (isSeg1020 ? 0 : iot.rev);
+            const comboQty = oppo.qty + (isSeg1020 ? 0 : iot.qty);
+
+            const anyLoseRev = MX_COMP_BRANDS.some((k) => (b[k]?.rev || 0) > oppo.rev);
+            const anyLoseQty = MX_COMP_BRANDS.some((k) => (b[k]?.qty || 0) > oppo.qty);
+            const oppoLose = mode === 'pctSo' ? anyLoseQty : (anyLoseRev || anyLoseQty);
+
+            const compCells = MX_COMP_BRANDS.map((k) => {
+              const v = b[k] || { qty: 0, rev: 0 };
+              const compBeatsOppo = (v.rev > oppo.rev) || (mode === 'pctSo' && v.qty > oppo.qty) || (v.qty > oppo.qty && v.rev >= oppo.rev && (v.qty > 0));
+              const cls = compBeatsOppo ? 'mx-lose' : '';
+              return `<td class="${cls}">${formatMatrixCell(v.rev, v.qty, rowPhoneRev, rowPhoneQty, mode)}</td>`;
+            }).join('');
+
+            const pgLabel = (s.pgNames || []).length ? s.pgNames.join(', ') : `${s.pgCount || 0} PG`;
+            return `<tr>
+              <td class="col-shop">
+                <div style="font-weight:700;color:#fefce8;font-size:11.5px">${esc(s.shopName)}</div>
+                <div style="font-size:10px;color:#9eb5a8">${esc(s.pgCount || 0)} PG · ${esc(pgLabel)}</div>
+              </td>
+              <td class="col-oppo ${oppoLose ? 'mx-oppo-lose' : ''}">${formatMatrixCell(oppo.rev, oppo.qty, rowPhoneRev, rowPhoneQty, mode)}</td>
+              ${isSeg1020 ? '' : `<td>${formatMatrixCell(iot.rev, iot.qty, rowPhoneRev + iot.rev, rowPhoneQty + iot.qty, mode)}</td>`}
+              ${isSeg1020 ? '' : `<td class="col-oppo">${formatMatrixCell(comboRev, comboQty, rowPhoneRev + iot.rev, rowPhoneQty + iot.qty, mode)}</td>`}
+              ${compCells}
+              <td class="col-sum">${formatMatrixCell(rowPhoneRev, rowPhoneQty, rowPhoneRev, rowPhoneQty, mode)}</td>
+            </tr>`;
+          })
+          .join('');
+
+        let grandAllRev = 0, grandAllQty = 0, grandAndroidRev = 0, grandAndroidQty = 0;
+        for (const k of MX_ALL_BRANDS) {
+          grandAllRev += totals[k].rev;
+          grandAllQty += totals[k].qty;
+          if (k !== 'Apple') {
+            grandAndroidRev += totals[k].rev;
+            grandAndroidQty += totals[k].qty;
+          }
+        }
+        const oppoT = totals.OPPO;
+        const iotT = totals.IOT;
+        const shareRevAll = grandAllRev > 0 ? ((oppoT.rev / grandAllRev) * 100).toFixed(1) : '0.0';
+        const shareQtyAll = grandAllQty > 0 ? ((oppoT.qty / grandAllQty) * 100).toFixed(1) : '0.0';
+        const shareRevAndroid = grandAndroidRev > 0 ? ((oppoT.rev / grandAndroidRev) * 100).toFixed(1) : '0.0';
+        const shareQtyAndroid = grandAndroidQty > 0 ? ((oppoT.qty / grandAndroidQty) * 100).toFixed(1) : '0.0';
+
+        const totalOppoLose = MX_COMP_BRANDS.some((k) => totals[k].rev > oppoT.rev || totals[k].qty > oppoT.qty);
+        const totalCompCells = MX_COMP_BRANDS.map((k) => {
+          const v = totals[k];
+          const beat = v.rev > oppoT.rev || v.qty > oppoT.qty;
+          return `<td class="${beat ? 'mx-lose' : ''}">${formatMatrixCell(v.rev, v.qty, grandAllRev, grandAllQty, mode)}</td>`;
+        }).join('');
+
+        const totalRowHtml = `<tr class="row-total">
+          <td class="col-shop">TỔNG TEAM (${shops.length} shop PG)</td>
+          <td class="col-oppo ${totalOppoLose ? 'mx-oppo-lose' : ''}">${formatMatrixCell(oppoT.rev, oppoT.qty, grandAllRev, grandAllQty, mode)}</td>
+          ${isSeg1020 ? '' : `<td>${formatMatrixCell(iotT.rev, iotT.qty, grandAllRev + iotT.rev, grandAllQty + iotT.qty, mode)}</td>`}
+          ${isSeg1020 ? '' : `<td class="col-oppo">${formatMatrixCell(oppoT.rev + iotT.rev, oppoT.qty + iotT.qty, grandAllRev + iotT.rev, grandAllQty + iotT.qty, mode)}</td>`}
+          ${totalCompCells}
+          <td class="col-sum">${formatMatrixCell(grandAllRev, grandAllQty, grandAllRev, grandAllQty, mode)}</td>
+        </tr>`;
+
+        const compLead = MX_COMP_BRANDS.map((k) => ({ brand: k, ...totals[k] })).sort((a, b) => b.rev - a.rev)[0];
+        const compLeadNote = compLead && compLead.rev > 0
+          ? `${compLead.brand}: ${fmtTr(compLead.rev)} (${compLead.qty} máy)`
+          : 'Chưa phát sinh';
+
+        return `
+          <div class="card">
+            <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:10px">
+              <div>
+                <h3 style="margin:0">${title}</h3>
+                <div style="font-size:11.5px;color:var(--muted);margin-top:3px">${subtitle}</div>
+              </div>
+              <span class="mx-legend">🔴 Ô Đỏ / Chữ Đỏ = OPPO thấp hơn hãng khác</span>
+            </div>
+            <div class="matrix-wrap">
+              <table class="matrix-table">
+                <thead>
+                  <tr>
+                    <th class="col-shop">Shop / Nhân sự (PG)</th>
+                    <th class="col-oppo">OPPO ĐT</th>
+                    ${isSeg1020 ? '' : '<th>IOT</th><th class="col-oppo">ĐT + IOT</th>'}
+                    ${MX_COMP_BRANDS.map((k) => `<th>${esc(k)}</th>`).join('')}
+                    <th class="col-sum">TỔNG HÃNG</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  ${bodyRows || `<tr><td colspan="${isSeg1020 ? 12 : 14}" style="text-align:center;padding:18px;color:var(--muted)">Không có shop nào khớp bộ lọc</td></tr>`}
+                  ${shops.length ? totalRowHtml : ''}
+                </tbody>
+              </table>
+            </div>
+            <div class="mx-share-bar">
+              <div class="mx-share-item">
+                <span>1. Thị phần OPPO (Toàn hãng)</span>
+                <b>${shareRevAll}% DT · ${shareQtyAll}% S.O</b>
+                <div style="font-size:11px;color:var(--muted)">${fmtTr(oppoT.rev)} / ${fmtTr(grandAllRev)} (${oppoT.qty}/${grandAllQty} máy)</div>
+              </div>
+              <div class="mx-share-item">
+                <span>Thị phần OPPO (Chỉ Android)</span>
+                <b>${shareRevAndroid}% DT · ${shareQtyAndroid}% S.O</b>
+                <div style="font-size:11px;color:var(--muted)">Không tính Apple (${fmtTr(grandAndroidRev)} · ${grandAndroidQty} máy)</div>
+              </div>
+              <div class="mx-share-item ${compLead && compLead.rev > oppoT.rev ? 'lose' : ''}">
+                <span>Đối thủ lớn nhất ${isSeg1020 ? '(10–20tr)' : ''}</span>
+                <b>${esc(compLeadNote)}</b>
+                <div style="font-size:11px;color:var(--muted)">${compLead && compLead.rev > oppoT.rev ? '⚠️ Đang cao hơn OPPO — cần tập trung đẩy' : '✅ OPPO đang dẫn trước'}</div>
+              </div>
+            </div>
+          </div>
+        `;
+      }
 
       function renderDanhGiaShop() {
         const el = document.getElementById('panel-danh-gia-shop');
@@ -1086,10 +1366,16 @@
         const red = shops.filter((s) => s.grade.includes('Báo động')).length;
         const beatVivo = shops.filter((s) => (s.vsVivoStatus || '').includes('Cao hơn')).length;
         const loseVivo = shops.filter((s) => (s.vsVivoStatus || '').includes('Thấp hơn')).length;
+        const hasSeg1020Matrix = shops.some((s) => s.seg1020Brands);
 
+        const q = (STATE.shopSearch || '').trim().toLowerCase();
         const filtered = shops.filter((s) => {
-          if (STATE.shopFilter === 'red') return s.grade.includes('Báo động');
-          if (STATE.shopFilter === 'lose-vivo') return (s.vsVivoStatus || '').includes('Thấp hơn');
+          if (STATE.shopFilter === 'red' && !s.grade.includes('Báo động')) return false;
+          if (STATE.shopFilter === 'lose-vivo' && !(s.vsVivoStatus || '').includes('Thấp hơn')) return false;
+          if (q) {
+            const hay = `${s.shopName} ${(s.pgNames || []).join(' ')}`.toLowerCase();
+            if (!hay.includes(q)) return false;
+          }
           return true;
         });
 
@@ -1111,21 +1397,22 @@
               ? `${s.topCompetitor.brand} (${s.topCompetitor.qty}m · ${Number(s.topCompetitor.rev).toFixed(1)}tr)`
               : '—';
             return `<tr>
-              <td><b>${esc(s.shopName)}</b><br/><span style="font-size:11px;color:#94a3b8">${s.pgCount} PG</span></td>
+              <td><b>${esc(s.shopName)}</b><br/><span style="font-size:11px;color:#b7c9be">${s.pgCount} PG</span></td>
               <td><span class="badge ${gClass}">${esc(s.grade)}</span></td>
-              <td><b>${s.oppoQty} máy</b> (${s.shareQty}%)<br/><span style="font-size:11px;color:#94a3b8">${Number(s.oppoRevTr).toFixed(1)} tr · Share DT: <b>${s.shareRev}%</b></span></td>
-              <td><span class="badge ${vClass}">${esc(s.vsVivoStatus || '—')}</span><br/><span style="font-size:11px;color:#cbd5e1">vivo: ${s.vivoQty || 0}m (${s.vivoRevTr || 0}tr) · Chênh: ${signQty}m, ${signRev}tr</span></td>
+              <td class="${s.grade.includes('Báo động') ? 'mx-oppo-lose' : ''}"><b>${s.oppoQty} máy</b> (${s.shareQty}%)<br/><span style="font-size:11px;color:#b7c9be">${Number(s.oppoRevTr).toFixed(1)} tr · Share DT: <b>${s.shareRev}%</b></span></td>
+              <td><span class="badge ${vClass}">${esc(s.vsVivoStatus || '—')}</span><br/><span style="font-size:11px;color:#e2ece6">vivo: ${s.vivoQty || 0}m (${s.vivoRevTr || 0}tr) · Chênh: ${signQty}m, ${signRev}tr</span></td>
               <td>A7 Pro: <b>${s.a7ProQty}</b><br/>Reno 16: <b>${s.reno16Qty}</b></td>
               <td>${esc(comp)}</td>
             </tr>`;
           })
           .join('');
 
+        const mode = STATE.shopViewMode || 'raw';
         el.innerHTML = `
           <div class="sec-header">
             <div>
-              <h2>🏪 3. Đánh Giá Từng Shop Có PG — Chỉ So Với Android &amp; vivo (${esc(d.periodLabel)})</h2>
-              <div class="meta">Cập nhật: ${esc(d.updatedAt)} · Tổng ${shops.length} shop có PG (đã loại bỏ Apple)</div>
+              <h2>🏪 3. Đánh Giá Shop Có PG — Ma Trận Hãng &amp; Phân Khúc 10–20tr (${esc(d.periodLabel)})</h2>
+              <div class="meta">Cập nhật: ${esc(d.updatedAt)} · Tổng ${shops.length} shop có PG · Tô đỏ mọi chỉ số OPPO thấp hơn hãng khác</div>
             </div>
             <button class="btn btn-sm btn-run-all" onclick="triggerSingle('danh-gia-shop')">🔄 Cập nhật mục này</button>
           </div>
@@ -1137,15 +1424,47 @@
             <div class="kpi-card red"><div class="kpi-label">OPPO Thấp Hơn vivo</div><div class="kpi-value">${loseVivo} shop</div><div class="kpi-sub">Cần bám sát PG xử lý ngay</div></div>
           </div>
 
+          ${!hasSeg1020Matrix ? `<div class="card" style="border-color:rgba(251,191,36,0.45);padding:10px 14px;font-size:12.5px">ℹ️ Bấm <b>🔄 Cập nhật mục này</b> để Agent 3 quét đầy đủ chi tiết từng hãng của <b>Bảng 2 (Phân khúc 10–20 triệu)</b>!</div>` : ''}
+
+          <div class="card" style="padding:12px 14px">
+            <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap">
+              <div class="filter-pills" style="margin:0">
+                <button class="pill ${mode === 'raw' ? 'active' : ''}" onclick="setShopViewMode('raw')">Số liệu (DT &amp; S.O)</button>
+                <button class="pill ${mode === 'pct' ? 'active' : ''}" onclick="setShopViewMode('pct')">Tỉ lệ % (%DT &amp; %S.O)</button>
+                <button class="pill ${mode === 'pctRev' ? 'active' : ''}" onclick="setShopViewMode('pctRev')">Chỉ % DT</button>
+                <button class="pill ${mode === 'pctSo' ? 'active' : ''}" onclick="setShopViewMode('pctSo')">Chỉ % S.O</button>
+              </div>
+              <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap">
+                <input type="search" value="${esc(STATE.shopSearch || '')}" oninput="setShopSearch(this.value)" placeholder="🔍 Tìm tên Shop hoặc PG..." style="padding:6px 11px;border-radius:999px;border:1px solid var(--border);background:rgba(7,25,18,.9);color:#fff;font-size:12px;min-width:190px" />
+                <div class="filter-pills" style="margin:0">
+                  <button class="pill ${STATE.shopFilter === 'all' ? 'active' : ''}" onclick="setShopFilter('all')">Tất cả (${shops.length})</button>
+                  <button class="pill ${STATE.shopFilter === 'red' ? 'active' : ''}" onclick="setShopFilter('red')">🔴 Báo động (${red})</button>
+                  <button class="pill ${STATE.shopFilter === 'lose-vivo' ? 'active' : ''}" onclick="setShopFilter('lose-vivo')">🔻 Thấp hơn vivo (${loseVivo})</button>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          ${buildMatrixCardHtml({
+            title: `📊 1. Bảng Số Liệu S.O &amp; Doanh Thu Theo Shop (${esc(d.periodLabel)})`,
+            subtitle: 'So sánh đầy đủ OPPO ĐT, IOT, Samsung, Apple, Xiaomi, vivo, Realme, Honor, Tecno, Infinix, Khác & TỔNG HÃNG',
+            shops: filtered,
+            mode,
+            isSeg1020: false,
+          })}
+
+          ${buildMatrixCardHtml({
+            title: `💎 2. Bảng Phân Khúc 10 – 20 Triệu Theo Shop (${esc(d.periodLabel)})`,
+            subtitle: 'Chỉ tính các máy có đơn giá từ 10 đến 20 triệu đồng · Tự động tô đỏ khi OPPO thấp hơn hãng khác',
+            shops: filtered,
+            mode,
+            isSeg1020: true,
+          })}
+
           ${d.coaching ? `<div class="ai-box"><h4>🤖 Đánh giá &amp; Hành động ưu tiên từ AI</h4>${esc(d.coaching)}</div>` : ''}
 
           <div class="card">
-            <h3>📋 Bảng Chấm Điểm Chi Tiết Từng Shop Có PG</h3>
-            <div class="filter-pills">
-              <button class="pill ${STATE.shopFilter === 'all' ? 'active' : ''}" onclick="setShopFilter('all')">Tất cả (${shops.length})</button>
-              <button class="pill ${STATE.shopFilter === 'red' ? 'active' : ''}" onclick="setShopFilter('red')">🔴 Báo động (${red})</button>
-              <button class="pill ${STATE.shopFilter === 'lose-vivo' ? 'active' : ''}" onclick="setShopFilter('lose-vivo')">🔻 Thấp hơn vivo (${loseVivo})</button>
-            </div>
+            <h3>📋 Bảng Chấm Điểm Chi Tiết &amp; So Sánh Trực Diện OPPO vs vivo</h3>
             <table>
               <thead>
                 <tr><th>Siêu thị (PG)</th><th>Xếp loại</th><th>OPPO (Share Android)</th><th>So với vivo</th><th>A7 Pro / Reno 16</th><th>Đối thủ Android #1</th></tr>

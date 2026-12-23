@@ -266,6 +266,23 @@ async function fetchPgShopsAndMonthlyHistory(endDate) {
   }
 }
 
+const MATRIX_BRANDS = ['OPPO', 'Samsung', 'Apple', 'Xiaomi', 'vivo', 'Realme', 'Honor', 'Tecno', 'Infinix', 'Khác'];
+
+function emptyBrandBucket() {
+  const out = {};
+  for (const b of MATRIX_BRANDS) out[b] = { qty: 0, rev: 0 };
+  out.IOT = { qty: 0, rev: 0 };
+  return out;
+}
+
+function finalizeBrandBucket(bucket) {
+  const out = {};
+  for (const [k, v] of Object.entries(bucket)) {
+    out[k] = { qty: v.qty, rev: Number(v.rev.toFixed(1)) };
+  }
+  return out;
+}
+
 function evaluatePgShops({ startDate, endDate, pgShopDirectory, filteredRows }) {
   const shopMap = new Map();
 
@@ -287,6 +304,8 @@ function evaluatePgShops({ startDate, endDate, pgShopDirectory, filteredRows }) 
       total1020Qty: 0,
       competitorRev: {},
       competitorQty: {},
+      brands: emptyBrandBucket(),
+      seg1020Brands: emptyBrandBucket(),
     });
   }
 
@@ -306,19 +325,32 @@ function evaluatePgShops({ startDate, endDate, pgShopDirectory, filteredRows }) 
     }
     if (!target) continue; // Bo qua shop 0 PG
 
+    const bKey = MATRIX_BRANDS.includes(r.brand) ? r.brand : 'Khác';
+
     if (r.isIot || r.brand === 'IOT') {
       target.iotQty += r.qty;
       target.iotRevTr += r.revTr;
+      target.brands.IOT.qty += r.qty;
+      target.brands.IOT.rev += r.revTr;
       continue;
     }
 
-    // Chi so sanh OPPO voi khoi Android (bo qua Apple)
+    // Luu full bang matrix TAT CA cac hang (gom ca Apple) cho bang giong anh mau
+    target.brands[bKey].qty += r.qty;
+    target.brands[bKey].rev += r.revTr;
+
+    const is1020 = r.unitPriceTr >= 10 && r.unitPriceTr <= 20;
+    if (is1020) {
+      target.seg1020Brands[bKey].qty += r.qty;
+      target.seg1020Brands[bKey].rev += r.revTr;
+    }
+
+    // Chi so sanh OPPO voi khoi Android (bo qua Apple) cho cham diem shop cu
     if (r.brand === 'Apple') continue;
 
     target.totalPhoneQty += r.qty;
     target.totalPhoneRevTr += r.revTr;
 
-    const is1020 = r.unitPriceTr >= 10 && r.unitPriceTr <= 20;
     if (is1020) target.total1020Qty += r.qty;
 
     if (r.brand === 'OPPO') {
@@ -333,7 +365,17 @@ function evaluatePgShops({ startDate, endDate, pgShopDirectory, filteredRows }) 
     }
   }
 
+  const allTotalsBucket = emptyBrandBucket();
+  const seg1020TotalsBucket = emptyBrandBucket();
+
   const evaluated = Array.from(shopMap.values()).map((s) => {
+    for (const k of Object.keys(allTotalsBucket)) {
+      allTotalsBucket[k].qty += s.brands[k].qty;
+      allTotalsBucket[k].rev += s.brands[k].rev;
+      seg1020TotalsBucket[k].qty += s.seg1020Brands[k].qty;
+      seg1020TotalsBucket[k].rev += s.seg1020Brands[k].rev;
+    }
+
     const shareQty = s.totalPhoneQty > 0 ? (s.oppoQty / s.totalPhoneQty) * 100 : 0;
     const shareRev = s.totalPhoneRevTr > 0 ? (s.oppoRevTr / s.totalPhoneRevTr) * 100 : 0;
 
@@ -367,6 +409,8 @@ function evaluatePgShops({ startDate, endDate, pgShopDirectory, filteredRows }) 
 
     return {
       ...s,
+      brands: finalizeBrandBucket(s.brands),
+      seg1020Brands: finalizeBrandBucket(s.seg1020Brands),
       shareQty: Number(shareQty.toFixed(1)),
       shareRev: Number(shareRev.toFixed(1)),
       topCompetitor,
@@ -379,10 +423,43 @@ function evaluatePgShops({ startDate, endDate, pgShopDirectory, filteredRows }) 
     };
   });
 
-  // Sap xep: Shop bao dong len truoc de Sale chu y, hoac theo doanh thu OPPO giam dan
+  // Sap xep theo doanh thu OPPO giam dan
   evaluated.sort((a, b) => b.oppoRevTr - a.oppoRevTr);
 
-  return { startDate, endDate, shops: evaluated };
+  const summarizeBucket = (bucket) => {
+    const finalized = finalizeBrandBucket(bucket);
+    let totalAllQty = 0, totalAllRev = 0, totalAndroidQty = 0, totalAndroidRev = 0;
+    for (const b of MATRIX_BRANDS) {
+      totalAllQty += finalized[b].qty;
+      totalAllRev += finalized[b].rev;
+      if (b !== 'Apple') {
+        totalAndroidQty += finalized[b].qty;
+        totalAndroidRev += finalized[b].rev;
+      }
+    }
+    const oq = finalized.OPPO.qty;
+    const orv = finalized.OPPO.rev;
+    return {
+      brands: finalized,
+      totalAllQty,
+      totalAllRev: Number(totalAllRev.toFixed(1)),
+      totalAndroidQty,
+      totalAndroidRev: Number(totalAndroidRev.toFixed(1)),
+      oppoShareQtyAll: totalAllQty > 0 ? Number(((oq / totalAllQty) * 100).toFixed(1)) : 0,
+      oppoShareRevAll: totalAllRev > 0 ? Number(((orv / totalAllRev) * 100).toFixed(1)) : 0,
+      oppoShareQtyAndroid: totalAndroidQty > 0 ? Number(((oq / totalAndroidQty) * 100).toFixed(1)) : 0,
+      oppoShareRevAndroid: totalAndroidRev > 0 ? Number(((orv / totalAndroidRev) * 100).toFixed(1)) : 0,
+    };
+  };
+
+  return {
+    startDate,
+    endDate,
+    shops: evaluated,
+    matrixBrands: MATRIX_BRANDS,
+    matrixTotals: summarizeBucket(allTotalsBucket),
+    seg1020Totals: summarizeBucket(seg1020TotalsBucket),
+  };
 }
 
 async function generateShopCoaching(result) {
@@ -494,6 +571,9 @@ async function main() {
     startDate: result.startDate,
     endDate: result.endDate,
     periodLabel: `${formatDateVN(result.startDate)} → ${formatDateVN(result.endDate)}`,
+    matrixBrands: result.matrixBrands,
+    matrixTotals: result.matrixTotals,
+    seg1020Totals: result.seg1020Totals,
     shops: result.shops,
     coaching,
   });
