@@ -3,15 +3,15 @@
   "mode": "evening",
   "targetDate": "2026-12-23",
   "targetDateVN": "23/12/2026",
-  "updatedAt": "20:56 23/12/2026",
-  "updatedAtIso": "2026-12-23T13:56:20.531Z",
+  "updatedAt": "21:19 23/12/2026",
+  "updatedAtIso": "2026-12-23T14:19:19.970Z",
   "ketQua": {
     "dateDisplayed": "2026-12-23",
     "kpiCards": [
-      "DT (PHONE + IOT) 90.550.000 đ Tổng S.O: 9 (ĐT: 7 · IOT: 2)",
-      "DT PHONE 83.430.000 đ Số bán S.O: 7 máy",
+      "DT (PHONE + IOT) 122.030.000 đ Tổng S.O: 11 (ĐT: 9 · IOT: 2)",
+      "DT PHONE 114.910.000 đ Số bán S.O: 9 máy",
       "DT IOT (X2/X4) 7.120.000 đ Số bán IOT: 2 sản phẩm",
-      "TIẾN ĐỘ TARGET 9055000000.0% 90.5 tr / 1 đ SHARE OPPO 71.0% 83.4 tr / 117.5 tr"
+      "TIẾN ĐỘ TARGET 12203000000.0% 122 tr / 1 đ SHARE OPPO 74.3% 114.9 tr / 154.7 tr"
     ],
     "headers": [
       "Shop / Nhân Sự",
@@ -33,9 +33,9 @@
     "teamTotals": [
       {
         "brand": "OPPO ĐT",
-        "revenueText": "83.4 tr",
-        "soText": "S.O: 7",
-        "soCount": 7,
+        "revenueText": "114.9 tr",
+        "soText": "S.O: 9",
+        "soCount": 9,
         "isOppoLower": false
       },
       {
@@ -47,16 +47,16 @@
       },
       {
         "brand": "ĐT + IOT",
-        "revenueText": "90.5 tr",
-        "soText": "S.O: 9",
-        "soCount": 9,
+        "revenueText": "122 tr",
+        "soText": "S.O: 11",
+        "soCount": 11,
         "isOppoLower": false
       },
       {
         "brand": "Samsung",
-        "revenueText": "21.9 tr",
-        "soText": "S.O: 3",
-        "soCount": 3,
+        "revenueText": "27.6 tr",
+        "soText": "S.O: 4",
+        "soCount": 4,
         "isOppoLower": false
       },
       {
@@ -117,9 +117,9 @@
       },
       {
         "brand": "TỔNG HÃNG",
-        "revenueText": "117.5 tr",
-        "soText": "S.O: 12",
-        "soCount": 12,
+        "revenueText": "154.7 tr",
+        "soText": "S.O: 15",
+        "soCount": 15,
         "isOppoLower": false
       }
     ],
@@ -173,9 +173,10 @@
     ],
     "heroModels": {
       "a7Pro": {
-        "qty": 1,
-        "revTr": 13.5,
+        "qty": 2,
+        "revTr": 29,
         "details": [
+          "A7pro 8-256 (1) - TGDĐ - 677 - TGD_DTH_HNG - Hùng Vương (Hồng Ngự)",
           "A7pro 128 (1) - TGDĐ - 677 - TGD_DTH_HNG - Hùng Vương (Hồng Ngự)"
         ]
       },
@@ -189,5 +190,5 @@
       }
     }
   },
-  "aiAnalysis": "• Doanh thu tổng ngày 23/12/2026 đạt 90.550.000 đ với tổng 9 S.O (7 điện thoại và 2 IOT), trong đó riêng doanh thu Điện thoại OPPO đạt 83.430.000 đ (7 máy).\n• OPPO giữ thị phần doanh thu (Share OPPO) rất cao ở mức 71.0% (83.4 tr / 117.5 tr tổng thị trường), dẫn đầu hoàn toàn so với các đối thủ như Samsung (21.9 tr) và Xiaomi (12.2 tr).\n• Cần tiếp tục duy trì đà bán tốt ở mảng Điện thoại và đẩy mạnh thêm các sản phẩm IOT (hiện mới có 2 sản phẩm) vào ngày mai để tối ưu hóa doanh số toàn diện."
+  "aiAnalysis": "• Doanh thu tổng của OPPO Đồng Tháp đạt 122.030.000 đ với tổng S.O là 11 (trong đó Điện thoại đạt 114.910.000 đ với 9 máy và IOT đạt 7.120.000 đ với 2 sản phẩm).\n• OPPO giữ thị phần (Share) áp đảo trong ngày với mức 74.3% trên tổng doanh thu toàn thị trường (154.7 tr), hãng đối thủ có doanh thu gần nhất là Samsung với 27.6 tr (S.O: 4).\n• Tiếp tục duy trì phong độ trưng bày và tư vấn đẩy mạnh dòng sản phẩm IOT đi kèm điện thoại để tối ưu thêm số lượng bán trong ngày mai."
 }
