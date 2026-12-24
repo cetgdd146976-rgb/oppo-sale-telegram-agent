@@ -2,8 +2,8 @@
   "agent": "Agent TikTok",
   "sourceFile": "Agent truyền thông/danh sách link tiktok/link tiktok.xlsx",
   "configured": true,
-  "updatedAt": "20:05 24/12/2026",
-  "updatedAtIso": "2026-12-24T13:05:42.805Z",
+  "updatedAt": "21:06 24/12/2026",
+  "updatedAtIso": "2026-12-24T14:06:49.379Z",
   "todayIso": "2026-12-24",
   "todayVN": "24/12/2026",
   "yearMonth": "2026-12",
@@ -149,7 +149,7 @@
     "totalMissingVideos": 13,
     "totalMonthMissingVideos": 76
   },
-  "aiAnalysis": "• Tiến độ Tuần 4 (21/12 - 27/12/2026): Tổng đội ngũ đã đăng tổng cộng 55 clip #oppodongthap, với 3/12 nhân viên đã hoàn thành Target tuần (≥ 5 clip).\n• Ghi nhận các nhân sự nổi bật trong tuần này và tháng 12: Đoàn Vũ Linh (11 clip tuần), Nguyễn Văn Vũ Luân (9 clip tuần, đạt Target tháng 23 clip) và La Thị ThuỲ Trang (5 clip tuần, đạt Target tháng 24 clip).\n• Các nhân sự chưa hoàn thành Target tuần (còn thiếu từ 1-3 clip) cần đẩy nhanh tiến độ gồm: Nguyễn Việt Thái, Đặng Thị Diễm Trang, Nguyễn Thị Ngọc Khánh, Hồ Thị Như Quỳnh, Võ Hoàng Phương Linh, Nguyễn Thị Trường An, Phạm Thị Như Ý và Đặng Như Ý.\n• Tất cả nhân sự có số clip tuần hiện tại dưới 5 clip cần khẩn trương lên kịch bản và đăng tải bổ sung ngay trước khi kết thúc tuần đánh giá.",
+  "aiAnalysis": "• Tiến độ Tuần 4 (21/12 - 27/12/2026): Toàn đội đã đăng tổng cộng 55 video #oppodongthap, với 3/12 nhân sự đã hoàn thành hoặc vượt target tuần (từ 5 clip trở lên).\n• Các nhân sự nổi bật nhất tuần và tháng: Đoàn Vũ Linh dẫn đầu tuần này với 11 video (hôm nay +7), La Thị Thuỳ Trang (24 video) và Nguyễn Văn Vũ Luân (23 video) đã chính thức đạt target tháng (≥20 clip).\n• Các nhân sự hiện chưa đạt target tuần (còn thiếu từ 1 đến 3 clip) cần đẩy nhanh tiến độ gồm: Nguyễn Việt Thái, Đặng Thị Diễm Trang, Nguyễn Thị Ngọc Khánh, Hồ Thị Như Quỳnh, Võ Hoàng Phương Linh, Nguyễn Thị Trường An, Phạm Thị Như Ý và Đặng Như Ý.\n• Tất cả các thành viên chưa hoàn thành mục tiêu cần tập trung quay dựng và đăng đủ số lượng video #oppodongthap còn thiếu trước khi kết thúc tuần vào ngày 27/12/2026.",
   "results": [
     {
       "rowNumber": 1,
