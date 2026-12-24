@@ -2,8 +2,8 @@
   "agent": "Agent TikTok",
   "sourceFile": "Agent truyền thông/danh sách link tiktok/link tiktok.xlsx",
   "configured": true,
-  "updatedAt": "05:51 25/12/2026",
-  "updatedAtIso": "2026-12-24T22:51:21.297Z",
+  "updatedAt": "06:30 25/12/2026",
+  "updatedAtIso": "2026-12-24T23:30:44.506Z",
   "todayIso": "2026-12-25",
   "todayVN": "25/12/2026",
   "yearMonth": "2026-12",
@@ -149,7 +149,7 @@
     "totalMissingVideos": 13,
     "totalMonthMissingVideos": 76
   },
-  "aiAnalysis": "• Tiến độ Tuần 4 (21/12/2026 → 27/12/2026): Tổng đội ngũ đã đăng được 55 clip #oppodongthap, với 3/12 nhân viên hoàn thành target tuần (Trịnh Thị Quỳnh Như, Đoàn Vũ Linh, La Thị Thuỳ Trang).\n• Hoạt động tích cực nhất tuần này: Đoàn Vũ Linh dẫn đầu tuần với 11 clip; tính chung cả tháng, La Thị Thuỳ Trang dẫn đầu với 24 clip và Nguyễn Văn Vũ Luân đạt 23 clip.\n• Nhân viên cần nhắc nhở tăng tốc: Toàn bộ 12 nhân viên đều đã có clip trong tuần (không có ai 0 clip), tuy nhiên các bạn như Nguyễn Thị Ngọc Khánh (2 clip/5) và một số nhân viên mới đạt 3 clip cần đẩy nhanh tiến độ những ngày cuối tuần để hoàn thành chỉ tiêu.\n• Cần lưu ý các cá nhân chưa đạt target tháng (như Đặng Thị Diễm Trang 9/20, Trịnh Thị Quỳnh Như 9/20, Phạm Thị Như Ý 7/20) cần tranh thủ tăng số lượng video #oppodongthap trong thời gian còn lại của tháng 12.",
+  "aiAnalysis": "• Tổng quan Tuần 4 (21/12 - 27/12/2026): Team đã đăng tổng cộng 56 video #oppodongthap, với 4 nhân viên hoàn thành mục tiêu tuần (Đoàn Vũ Linh, Nguyễn Văn Vũ Luân, La Thị Thuỳ Trang, Trịnh Thị Quỳnh Như).\n• Đạt và vượt Target tháng (≥ 20 clip): La Thị Thuỳ Trang dẫn đầu với 24 video và Nguyễn Văn Vũ Luân theo sát với 23 video tính đến thời điểm hiện tại.\n• Tăng tốc cuối tuần: Đoàn Vũ Linh (11 clip) và Nguyễn Văn Vũ Luân (9 clip) là hai nhân viên có số lượng video đăng tải cao nhất trong tuần này.\n• Cần nhắc nhở: Các nhân viên như Nguyễn Thị Ngọc Khánh (2 clip/tuần), Nguyễn Việt Thái, Phạm Thị Như Ý, Đặng Như Ý (đều 3 clip/tuần) cần nhanh chóng bổ sung clip để hoàn thành chỉ tiêu tuần còn thiếu.",
   "results": [
     {
       "rowNumber": 1,
