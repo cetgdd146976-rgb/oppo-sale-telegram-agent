@@ -2039,9 +2039,8 @@
           d.updatedAt = new Intl.DateTimeFormat('vi-VN', {
             timeZone: 'Asia/Ho_Chi_Minh', hour: '2-digit', minute: '2-digit', day: '2-digit', month: '2-digit', year: 'numeric',
           }).format(new Date()) + ' (Live)';
-          STATE.otSubTab = 'media';
           STATE.otSwitchedLive = true;
-          STATE.otStatusMsg = `✅ Đã chuyển sang "${d.media.campaignName}" (${mapped.length} NV) — cập nhật tức thì!`;
+          STATE.otStatusMsg = `✅ Đã chuyển sang Truyền thông "${d.media.campaignName}" (${mapped.length} NV) — cập nhật tức thì!`;
         } catch (err) {
           STATE.otStatusMsg = `⚠️ Không tải trực tiếp được (${err.message}). Bấm "🚀 Quét đầy đủ" để chạy qua Agent!`;
         } finally {
@@ -2079,10 +2078,12 @@
       };
 
       window.onOtTrainCampChange = () => {
-        const val = document.getElementById('otTrainCampSel')?.value || '';
+        const sel = document.getElementById('otTrainCampSel');
+        const val = sel?.value || '';
+        const name = sel?.options?.[sel.selectedIndex]?.text || `#${val}`;
         STATE.otSelTrainId = val;
         STATE.otSubTab = 'training';
-        STATE.otStatusMsg = '⏳ Đang gửi yêu cầu quét chiến dịch Training mới... (mất ~35 giây vì cần đăng nhập OTraining)';
+        STATE.otStatusMsg = `⏳ Đang gửi yêu cầu quét chiến dịch Training "${name}"... (mất ~35 giây vì cần đăng nhập OTraining)`;
         window.runOTrainingSelected();
         renderTruyenThongTraining();
       };
