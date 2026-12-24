@@ -1,15 +1,15 @@
 {
   "agent": "Trưởng Nhóm Agent",
-  "updatedAt": "14:23 17/12/2026",
-  "updatedAtIso": "2026-12-17T07:23:50.891Z",
+  "updatedAt": "09:17 24/12/2026",
+  "updatedAtIso": "2026-12-24T02:17:23.386Z",
   "groups": {
     "sale": {
       "key": "sale",
       "title": "Trưởng nhóm SALE",
       "icon": "💼",
-      "updatedAt": "14:23 17/12/2026",
-      "updatedAtIso": "2026-12-17T07:23:47.871Z",
-      "ranMembers": false,
+      "updatedAt": "09:17 24/12/2026",
+      "updatedAtIso": "2026-12-24T02:17:23.385Z",
+      "ranMembers": true,
       "memberKeys": [
         "so-ban",
         "bao-cao-tong",
@@ -21,11 +21,11 @@
           "key": "so-ban",
           "no": 1,
           "label": "Agent Số Bán",
-          "updatedAt": "08:18 17/12/2026",
-          "ageHours": 6.1,
+          "updatedAt": "09:14 24/12/2026",
+          "ageHours": 0,
           "lastRun": {
             "conclusion": "success",
-            "url": "https://github.com/cetgdd146976-rgb/oppo-sale-telegram-agent/actions/runs/49949338456"
+            "url": "https://github.com/cetgdd146976-rgb/oppo-sale-telegram-agent/actions/runs/51489617421"
           },
           "ok": true,
           "issues": []
@@ -34,11 +34,11 @@
           "key": "bao-cao-tong",
           "no": 2,
           "label": "Agent Báo Cáo Tổng",
-          "updatedAt": "08:18 17/12/2026",
-          "ageHours": 6.1,
+          "updatedAt": "09:15 24/12/2026",
+          "ageHours": 0,
           "lastRun": {
             "conclusion": "success",
-            "url": "https://github.com/cetgdd146976-rgb/oppo-sale-telegram-agent/actions/runs/49949340253"
+            "url": "https://github.com/cetgdd146976-rgb/oppo-sale-telegram-agent/actions/runs/51489623292"
           },
           "ok": true,
           "issues": []
@@ -47,11 +47,11 @@
           "key": "danh-gia-shop",
           "no": 3,
           "label": "Agent Đánh Giá Shop",
-          "updatedAt": "08:18 17/12/2026",
-          "ageHours": 6.1,
+          "updatedAt": "09:15 24/12/2026",
+          "ageHours": 0,
           "lastRun": {
             "conclusion": "success",
-            "url": "https://github.com/cetgdd146976-rgb/oppo-sale-telegram-agent/actions/runs/49949338390"
+            "url": "https://github.com/cetgdd146976-rgb/oppo-sale-telegram-agent/actions/runs/51489629063"
           },
           "ok": true,
           "issues": []
@@ -60,11 +60,11 @@
           "key": "ton-kho",
           "no": 4,
           "label": "Agent Tồn Kho",
-          "updatedAt": "08:20 17/12/2026",
-          "ageHours": 6.1,
+          "updatedAt": "09:17 24/12/2026",
+          "ageHours": 0,
           "lastRun": {
             "conclusion": "success",
-            "url": "https://github.com/cetgdd146976-rgb/oppo-sale-telegram-agent/actions/runs/49949338374"
+            "url": "https://github.com/cetgdd146976-rgb/oppo-sale-telegram-agent/actions/runs/51489634999"
           },
           "ok": true,
           "issues": []
@@ -74,27 +74,27 @@
       "totalMembers": 4,
       "highlights": {
         "dayOppo": {
-          "date": "16/12/2026",
-          "rev": "176.8 tr",
-          "so": "S.O: 19"
+          "date": "23/12/2026",
+          "rev": "114.9 tr",
+          "so": "S.O: 9"
         },
         "mtd": {
-          "qty": 158,
-          "share": "35.7%",
-          "rev": "1.67 tỷ",
-          "seg1020Share": "64.4%"
+          "qty": 331,
+          "share": "37.8%",
+          "rev": "3.35 tỷ",
+          "seg1020Share": "61.2%"
         },
         "shop": {
           "total": 18,
           "lowerThanVivo": 2
         },
         "kho": {
-          "stock": 509,
-          "inTransit": 121
+          "stock": 620,
+          "inTransit": 57
         }
       },
-      "reportText": "💼 BÁO CÁO TRƯỞNG NHÓM SALE — 14:23 17/12/2026\n🤖 Agent trong nhóm: 4/4 hoạt động tốt\n\n1️⃣ SỐ BÁN NGÀY 16/12/2026:\n• OPPO: 176.8 tr | S.O: 19 (Tổng hãng: 368.2 tr | S.O: 34)\n• A7 Pro: 3 máy · Reno 16: 0 máy\n• Chưa báo số (1): TRỊNH THỊ QUỲNH NHƯ\n\n2️⃣ LŨY KẾ THÁNG (01/12/2026 → 16/12/2026):\n• OPPO: 158 máy (35.7%) · 1.67 tỷ (34.2%)\n• Phân khúc 10–20tr: OPPO 76/118 máy (64.4%)\n• Reno 16: 21 máy · A7 Pro: 33 máy\n\n3️⃣ SHOP CÓ PG (18 shop · 01/12/2026 → 17/12/2026):\n• Cao hơn vivo: 16 shop · Thấp hơn vivo: 2 shop\n• Cần đẩy: Phú Thành A (-3), Tân Phước (-1)\n\n4️⃣ TỒN KHO ERP (20 siêu thị):\n• Tồn: 509 máy · Đang về: 121 máy\n• Về nhiều nhất: A7 Pro 5G 8GB+128GB (20 máy)\n• Bán nhanh: Hùng Vương (Hồng Ngự) (5/ngày, còn ~21 ngày), 50 Nguyễn Huệ (2/ngày, còn ~32 ngày), Thông Bình (1/ngày, còn ~2 ngày)",
-      "aiComment": "• Tình hình chung: Doanh số ngày 16/12 đạt 176.8 triệu (19 máy), lũy kế tháng đạt 1.67 tỷ (35.7% tiến độ); tuy nhiên Reno 16 hôm qua chưa phát sinh số bán và còn 1 Agent chưa báo cáo.\n• Rủi ro lớn nhất: Siêu thị Thông Bình tốc độ bán nhanh nhưng tồn kho thấp (chỉ còn khoảng 2 ngày), đồng thời 2 shop Phú Thành A và Tân Phước đang có sản lượng thấp hơn đối thủ Vivo.\n• Việc cần làm ngay: Nhắc nhở Trịnh Thị Quỳnh Như gửi báo cáo gấp và yêu cầu các Agent rà soát, cân đối lại hàng tồn kho tại Thông Bình để tránh đứt gãy nguồn hàng."
+      "reportText": "💼 BÁO CÁO TRƯỞNG NHÓM SALE — 09:17 24/12/2026\n🤖 Agent trong nhóm: 4/4 hoạt động tốt\n\n1️⃣ SỐ BÁN NGÀY 23/12/2026:\n• OPPO: 114.9 tr | S.O: 9 (Tổng hãng: 165.7 tr | S.O: 15)\n• A7 Pro: 2 máy · Reno 16: 2 máy\n• Chưa báo số (3): NGUYỄN THỊ TRƯỜNG AN, TRỊNH THỊ QUỲNH NHƯ, HỒ THỊ NHƯ QUỲNH\n\n2️⃣ LŨY KẾ THÁNG (01/12/2026 → 23/12/2026):\n• OPPO: 331 máy (37.8%) · 3.35 tỷ (34.3%)\n• Phân khúc 10–20tr: OPPO 148/242 máy (61.2%)\n• Reno 16: 35 máy · A7 Pro: 68 máy\n\n3️⃣ SHOP CÓ PG (18 shop · 01/12/2026 → 23/12/2026):\n• Cao hơn vivo: 16 shop · Thấp hơn vivo: 2 shop\n• Cần đẩy: Phú Thành A (-3), Tân Phước (-1)\n\n4️⃣ TỒN KHO ERP (20 siêu thị):\n• Tồn: 620 máy · Đang về: 57 máy\n• Về nhiều nhất: A6c 4GB+64GB (33 máy)\n• Bán nhanh: Hùng Vương (Hồng Ngự) (5/ngày, còn ~24 ngày), 50 Nguyễn Huệ (2/ngày, còn ~34 ngày), Tân Hộ Cơ (1/ngày, còn ~24 ngày)",
+      "aiComment": "• Tình hình chung: Doanh số ngày 23/12 đạt 114.9 triệu (S.O 9), lũy kế tháng đạt 3.35 tỷ (34.3%), phân khúc 10-20 triệu tiếp tục dẫn đầu với 61.2%.\n• Điểm cần chú ý: Còn 3 Agent chưa báo số (Nguyễn Thị Trường An, Trịnh Thị Quỳnh Như, Hồ Thị Như Quỳnh) và 2 shop Phú Thành A, Tân Phước đang tụt so với Vivo.\n• Việc cần giao ngay: Nhắc nhở 3 Agent chưa báo số hoàn thành gấp báo cáo trong sáng nay; đồng thời tập trung hỗ trợ đẩy mạnh doanh số tại Phú Thành A và Tân Phước."
     },
     "trainer": {
       "key": "trainer",
