@@ -2,8 +2,8 @@
   "agent": "Agent TikTok",
   "sourceFile": "Agent truyền thông/danh sách link tiktok/link tiktok.xlsx",
   "configured": true,
-  "updatedAt": "09:34 24/12/2026",
-  "updatedAtIso": "2026-12-24T02:35:02.047Z",
+  "updatedAt": "10:31 24/12/2026",
+  "updatedAtIso": "2026-12-24T03:31:21.418Z",
   "todayIso": "2026-12-24",
   "todayVN": "24/12/2026",
   "yearMonth": "2026-12",
@@ -13,22 +13,22 @@
   "toDate": "2026-12-27",
   "weekLabel": "Tuần 4 (21/12/2026 → 27/12/2026)",
   "defaultTarget": 5,
-  "defaultHashtag": "#oppodongthap",
+  "defaultHashtag": "#oppodongthap, #VNOPPOA7PRO, #OPPOWatch5",
   "popularHashtags": [
     {
       "tag": "#oppodongthap",
       "key": "#oppodongthap",
-      "count": 159
+      "count": 161
     },
     {
       "tag": "#xuhuong",
       "key": "#xuhuong",
-      "count": 48
+      "count": 50
     },
     {
       "tag": "#OPPO",
       "key": "#oppo",
-      "count": 37
+      "count": 38
     },
     {
       "tag": "#HuấnLuyệnViênAI",
@@ -41,14 +41,14 @@
       "count": 31
     },
     {
+      "tag": "#VOR17",
+      "key": "#vor17",
+      "count": 30
+    },
+    {
       "tag": "#VNOPPOA7PRO",
       "key": "#vnoppoa7pro",
       "count": 29
-    },
-    {
-      "tag": "#VOR17",
-      "key": "#vor17",
-      "count": 28
     },
     {
       "tag": "#VNOPPOFINDX10SERIES",
@@ -142,14 +142,14 @@
     "achievedCount": 1,
     "achievedMonthCount": 2,
     "zeroPostCount": 0,
-    "totalTodayVideos": 5,
-    "totalWeeklyVideos": 36,
-    "totalMonthVideos": 149,
-    "totalAllVideos": 159,
-    "totalMissingVideos": 27,
-    "totalMonthMissingVideos": 96
+    "totalTodayVideos": 7,
+    "totalWeeklyVideos": 38,
+    "totalMonthVideos": 151,
+    "totalAllVideos": 161,
+    "totalMissingVideos": 25,
+    "totalMonthMissingVideos": 94
   },
-  "aiAnalysis": "• Tiến độ Tuần 4 (21/12/2026 → 27/12/2026): Tổng cộng 12 nhân viên đã đăng video #oppodongthap, với Nguyễn Văn Vũ Luân và La Thị Thuỳ Trang là 2 thành viên đã hoàn thành xuất sắc target tuần và target cả tháng (đạt từ 20 clip/tháng trở lên).\n• Các bạn hoạt động tích cực nhất tuần này: Nguyễn Văn Vũ Luân dẫn đầu với 8 clip, tiếp theo là Hồ Thị Như Quỳnh, Đoàn Vũ Linh và La Thị Thuỳ Trang (cùng 4 clip); tính chung cả tháng La Thị Thuỳ Trang dẫn đầu với 23 clip và Nguyễn Văn Vũ Luân theo sát với 22 clip.\n• Các nhân viên còn lại đều đã có video trong tuần nhưng số lượng chưa đủ target (thiếu từ 1 đến 4 clip), cần tiếp tục đôn đốc đăng bài bù vào các ngày còn lại để hoàn thành chỉ tiêu tháng 12.",
+  "aiAnalysis": "• Tiến độ Tuần 4 (21/12/2026 → 27/12/2026): Tổng cộng toàn đội đã đăng được 38 clip #oppodongthap, hiện có 2 nhân viên đã hoàn thành target tuần (Nguyễn Văn Vũ Luân và La Thị Thuỳ Trang đã hoàn thành target cả tháng).\n• Nhân viên tích cực nhất tuần này là Nguyễn Văn Vũ Luân (8 clip) và La Thị Thuỳ Trang, Hồ Thị Như Quỳnh, Nguyễn Thị Trường An, Đoàn Vũ Linh, Đặng Như Ý (4 clip). Tính trong cả tháng, La Thị Thuỳ Trang (23 clip) và Nguyễn Văn Vũ Luân (22 clip) là hai người dẫn đầu đã vượt target tháng (20 clip).\n• Các nhân viên đang thiếu nhiều clip trong tuần (cần đạt target 5 clip/tuần) gồm Nguyễn Việt Thái (thiếu 4), Nguyễn Thị Ngọc Khánh (thiếu 4), Trịnh Thị Quỳnh Như (thiếu 3), Phạm Thị Như Ý (thiếu 3) và Võ Hoàng Phương Linh (thiếu 3).\n• Các nhân viên còn lại cần nhanh chóng tăng tốc đăng bài để hoàn thành chỉ tiêu tuần trước khi kết thúc kỳ đánh giá, tránh để dồn việc vào phút chót.",
   "results": [
     {
       "rowNumber": 1,
@@ -1593,12 +1593,12 @@
       "username": "cogaiban_oppo",
       "nickname": "OPPObyMe",
       "target": 5,
-      "todayCount": 0,
-      "weeklyCount": 3,
+      "todayCount": 1,
+      "weeklyCount": 4,
       "prevWeekCount": 4,
       "monthTarget": 20,
-      "monthCount": 16,
-      "monthMissing": 4,
+      "monthCount": 17,
+      "monthMissing": 3,
       "monthVideos": [
         {
           "id": "7715816898616659218",
@@ -1695,6 +1695,12 @@
           "date": "2026-12-23",
           "dateVN": "23/12",
           "url": "https://www.tiktok.com/@cogaiban_oppo/video/7722487339058040071"
+        },
+        {
+          "id": "7722696945256467718",
+          "date": "2026-12-24",
+          "dateVN": "24/12",
+          "url": "https://www.tiktok.com/@cogaiban_oppo/video/7722696945256467718"
         }
       ],
       "monthVideoLinks": [
@@ -1714,7 +1720,7 @@
         "https://www.tiktok.com/@cogaiban_oppo/video/7721735417761910034",
         "https://www.tiktok.com/@cogaiban_oppo/video/7722317757295152392",
         "https://www.tiktok.com/@cogaiban_oppo/video/7722487339058040071",
-        "",
+        "https://www.tiktok.com/@cogaiban_oppo/video/7722696945256467718",
         "",
         "",
         ""
@@ -1929,15 +1935,29 @@
             "#VOR17"
           ],
           "url": "https://www.tiktok.com/@cogaiban_oppo/video/7722487339058040071"
+        },
+        {
+          "id": "7722696945256467718",
+          "date": "2026-12-24",
+          "dateVN": "24/12",
+          "caption": "Ảnh mắt cá, quá cute 😻 Bạn chụp thử chưa? – dmx Hồng Ngự #VOR17 #OPPODongThap #OPPO #dmxHongNgu #xuhuong",
+          "hashtags": [
+            "#VOR17",
+            "#OPPODongThap",
+            "#OPPO",
+            "#dmxHongNgu",
+            "#xuhuong"
+          ],
+          "url": "https://www.tiktok.com/@cogaiban_oppo/video/7722696945256467718"
         }
       ],
-      "missingCount": 2,
-      "postedDatesText": "Tháng 12: 05/12, 06/12, 07/12, 09/12 (2), 10/12, 11/12, 13/12 (2), 14/12, 15/12, 17/12, 18/12, 21/12, 23/12 (2)",
-      "weeklyDatesOnly": "21/12, 23/12 (2)",
-      "monthDatesText": "05/12, 06/12, 07/12, 09/12 (2), 10/12, 11/12, 13/12 (2), 14/12, 15/12, 17/12, 18/12, 21/12, 23/12 (2)",
-      "totalMatchedRecent": 16,
-      "totalScanned": 16,
-      "statusText": "🟠 Tháng: 16/20"
+      "missingCount": 1,
+      "postedDatesText": "Tháng 12: 05/12, 06/12, 07/12, 09/12 (2), 10/12, 11/12, 13/12 (2), 14/12, 15/12, 17/12, 18/12, 21/12, 23/12 (2), 24/12",
+      "weeklyDatesOnly": "21/12, 23/12 (2), 24/12",
+      "monthDatesText": "05/12, 06/12, 07/12, 09/12 (2), 10/12, 11/12, 13/12 (2), 14/12, 15/12, 17/12, 18/12, 21/12, 23/12 (2), 24/12",
+      "totalMatchedRecent": 17,
+      "totalScanned": 17,
+      "statusText": "🟢 Hôm nay +1"
     },
     {
       "rowNumber": 7,
@@ -2847,12 +2867,12 @@
       "username": ".nhuy50nguyenhue",
       "nickname": "Em Ý Oppo ☘️ Tân Hồng☘️",
       "target": 5,
-      "todayCount": 0,
-      "weeklyCount": 2,
+      "todayCount": 1,
+      "weeklyCount": 3,
       "prevWeekCount": 7,
       "monthTarget": 20,
-      "monthCount": 13,
-      "monthMissing": 7,
+      "monthCount": 14,
+      "monthMissing": 6,
       "monthVideos": [
         {
           "id": "7716036057153752340",
@@ -2931,6 +2951,12 @@
           "date": "2026-12-23",
           "dateVN": "23/12",
           "url": "https://www.tiktok.com/@.nhuy50nguyenhue/video/7722499407345634580"
+        },
+        {
+          "id": "7722706496437439745",
+          "date": "2026-12-24",
+          "dateVN": "24/12",
+          "url": "https://www.tiktok.com/@.nhuy50nguyenhue/video/7722706496437439745"
         }
       ],
       "monthVideoLinks": [
@@ -2947,7 +2973,7 @@
         "https://www.tiktok.com/@.nhuy50nguyenhue/video/7720917422269582612",
         "https://www.tiktok.com/@.nhuy50nguyenhue/video/7722025843286953268",
         "https://www.tiktok.com/@.nhuy50nguyenhue/video/7722499407345634580",
-        "",
+        "https://www.tiktok.com/@.nhuy50nguyenhue/video/7722706496437439745",
         "",
         "",
         "",
@@ -3097,15 +3123,28 @@
             "#xuhuong"
           ],
           "url": "https://www.tiktok.com/@.nhuy50nguyenhue/video/7722499407345634580"
+        },
+        {
+          "id": "7722706496437439745",
+          "date": "2026-12-24",
+          "dateVN": "24/12",
+          "caption": "#oppodongthap #oppodongthap #xuhuong #vor17#tgdd50nguyenhue",
+          "hashtags": [
+            "#oppodongthap",
+            "#xuhuong",
+            "#vor17",
+            "#tgdd50nguyenhue"
+          ],
+          "url": "https://www.tiktok.com/@.nhuy50nguyenhue/video/7722706496437439745"
         }
       ],
-      "missingCount": 3,
-      "postedDatesText": "Tháng 12: 06/12, 09/12, 10/12, 12/12, 14/12, 15/12, 17/12, 18/12 (3), 19/12, 22/12, 23/12",
-      "weeklyDatesOnly": "22/12, 23/12",
-      "monthDatesText": "06/12, 09/12, 10/12, 12/12, 14/12, 15/12, 17/12, 18/12 (3), 19/12, 22/12, 23/12",
-      "totalMatchedRecent": 13,
-      "totalScanned": 13,
-      "statusText": "🟠 Tháng: 13/20"
+      "missingCount": 2,
+      "postedDatesText": "Tháng 12: 06/12, 09/12, 10/12, 12/12, 14/12, 15/12, 17/12, 18/12 (3), 19/12, 22/12, 23/12, 24/12",
+      "weeklyDatesOnly": "22/12, 23/12, 24/12",
+      "monthDatesText": "06/12, 09/12, 10/12, 12/12, 14/12, 15/12, 17/12, 18/12 (3), 19/12, 22/12, 23/12, 24/12",
+      "totalMatchedRecent": 14,
+      "totalScanned": 14,
+      "statusText": "🟢 Hôm nay +1"
     },
     {
       "rowNumber": 11,
