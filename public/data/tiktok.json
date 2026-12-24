@@ -2,8 +2,8 @@
   "agent": "Agent TikTok",
   "sourceFile": "Agent truyền thông/danh sách link tiktok/link tiktok.xlsx",
   "configured": true,
-  "updatedAt": "18:10 24/12/2026",
-  "updatedAtIso": "2026-12-24T11:11:03.444Z",
+  "updatedAt": "18:17 24/12/2026",
+  "updatedAtIso": "2026-12-24T11:17:14.477Z",
   "todayIso": "2026-12-24",
   "todayVN": "24/12/2026",
   "yearMonth": "2026-12",
@@ -149,7 +149,7 @@
     "totalMissingVideos": 16,
     "totalMonthMissingVideos": 80
   },
-  "aiAnalysis": "• Tiến độ Tuần 4 (21/12 - 27/12/2026): Tổng số video #oppodongthap đã đăng là 56 clip; đã có 2 nhân viên hoàn thành target tuần (Đoàn Vũ Linh 11 clip, Nguyễn Văn Vũ Luân 9 clip) và 2 nhân viên đã đạt target tháng từ sớm (Nguyễn Văn Vũ Luân 23 clip, La Thị Thuỳ Trang 24 clip).\n• Các nhân viên hoạt động tích cực nhất tuần này: Đoàn Vũ Linh dẫn đầu với 11 clip, tiếp theo là Nguyễn Văn Vũ Luân (9 clip), La Thị Thuỳ Trang (5 clip), Hồ Thị Như Quỳnh, Võ Hoàng Phương Linh, Nguyễn Thị Trường An và Trịnh Thị Quỳnh Như (đều đạt 4 clip).\n• Nhóm nhân viên cần lưu ý tăng tốc trong những ngày còn lại của tuần vì chưa đạt target tuần (target 5 clip/tuần): Nguyễn Việt Thái (thiếu 3 clip), Đăng Thị Diễm Trang (thiếu 2 clip), Nguyễn Thị Ngọc Khánh (thiếu 3 clip), Phạm Thị Như Ý (thiếu 2 clip) và Đặng Như Ý (thiếu 2 clip).\n• Các nhân viên còn lại cần kiểm tra lại trạng thái kênh (tránh để chế độ riêng tư) và nhanh chóng hoàn thành các video #oppodongthap theo đúng chỉ tiêu của chiến dịch trước khi kết thúc tuần đánh giá.",
+  "aiAnalysis": "",
   "results": [
     {
       "rowNumber": 1,
