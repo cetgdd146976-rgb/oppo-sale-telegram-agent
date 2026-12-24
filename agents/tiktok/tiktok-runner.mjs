@@ -540,7 +540,7 @@ async function main() {
     toDate: week.toDate,
     weekLabel: week.weekLabel,
     defaultTarget: week.defaultTarget,
-    defaultHashtag: '#oppodongthap',
+    defaultHashtag: '#oppodongthap, #VNOPPOA7PRO, #OPPOWatch5',
     popularHashtags,
     sheetUrl,
     totals: {

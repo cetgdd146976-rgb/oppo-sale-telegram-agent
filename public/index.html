@@ -620,7 +620,7 @@
         shopViewMode: 'raw',
         shopSearch: '',
         tiktokFilter: 'all',
-        tiktokHashtagQuery: '#oppodongthap',
+        tiktokHashtagQuery: '#oppodongthap, #VNOPPOA7PRO, #OPPOWatch5',
         tiktokHashtagMode: 'OR',
         otSubTab: 'media',
         otMediaFilter: 'all',
@@ -1636,7 +1636,7 @@
         const todayIso = d.todayIso || new Intl.DateTimeFormat('en-CA', { timeZone: 'Asia/Ho_Chi_Minh' }).format(new Date());
         const todayVN = d.todayVN || `${todayIso.slice(8, 10)}/${todayIso.slice(5, 7)}/${todayIso.slice(0, 4)}`;
         const monthNumStr = yearMonth.slice(5) || '';
-        const activeTags = parseHashtagQuery(STATE.tiktokHashtagQuery ?? '#oppodongthap');
+        const activeTags = parseHashtagQuery(STATE.tiktokHashtagQuery ?? '#oppodongthap, #VNOPPOA7PRO, #OPPOWatch5');
         const tagMode = STATE.tiktokHashtagMode || 'OR';
         const activeTagLabel = activeTags.length ? activeTags.map((x) => x.raw).join(tagMode === 'AND' ? ' + ' : ' | ') : 'Tất cả video';
         const hasAllVideos = list.some((r) => Array.isArray(r.allVideos));
@@ -1820,7 +1820,7 @@
           <div class="card" style="border-color:rgba(251,191,36,0.45)">
             <h3 style="margin-bottom:10px">🏷️ Tìm Kiếm &amp; Đếm Clip Theo Nhiều Hashtag</h3>
             <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-bottom:10px">
-              <input id="ttTagInput" type="search" value="${esc(STATE.tiktokHashtagQuery ?? '#oppodongthap')}" placeholder="Nhập nhiều hashtag cách nhau dấu phẩy, VD: #oppodongthap, #reno17, #a7pro" style="flex:1;min-width:240px;padding:8px 12px;border-radius:10px;border:1px solid var(--border);background:rgba(7,25,18,.9);color:#fff;font-size:13px" onkeydown="if(event.key==='Enter')setTikTokHashtagQuery(this.value)" />
+              <input id="ttTagInput" type="search" value="${esc(STATE.tiktokHashtagQuery ?? '#oppodongthap, #VNOPPOA7PRO, #OPPOWatch5')}" placeholder="Nhập nhiều hashtag cách nhau dấu phẩy, VD: #oppodongthap, #VNOPPOA7PRO, #OPPOWatch5" style="flex:1;min-width:240px;padding:8px 12px;border-radius:10px;border:1px solid var(--border);background:rgba(7,25,18,.9);color:#fff;font-size:13px" onkeydown="if(event.key==='Enter')setTikTokHashtagQuery(this.value)" />
               <button class="btn btn-sm btn-run-all" onclick="setTikTokHashtagQuery(document.getElementById('ttTagInput').value)">🔍 Lọc hashtag</button>
               <button class="btn btn-sm" onclick="setTikTokHashtagQuery('')">Xem tất cả</button>
               <div class="filter-pills" style="margin:0">
