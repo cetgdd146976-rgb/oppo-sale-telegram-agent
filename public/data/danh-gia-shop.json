@@ -1,8 +1,8 @@
 {
   "agent": "Agent Đánh Giá Siêu Thị",
-  "mode": "evening",
-  "updatedAt": "21:16 23/12/2026",
-  "updatedAtIso": "2026-12-23T14:16:11.838Z",
+  "mode": "morning",
+  "updatedAt": "08:02 24/12/2026",
+  "updatedAtIso": "2026-12-24T01:02:54.211Z",
   "startDate": "2026-12-01",
   "endDate": "2026-12-23",
   "periodLabel": "01/12/2026 → 23/12/2026",
@@ -2524,5 +2524,5 @@
       "grade": "🔴 Báo động"
     }
   ],
-  "coaching": "• Điểm sáng tuyệt vời từ shop TGDĐ 677 Hùng Vương (Hồng Ngự) với 113 máy (~1.198 tr) và TGDĐ 1311 An Thạnh với 47 máy (~492.5 tr), giữ vững thị phần doanh thu áp đảo trên 40-50%.\n• Shop TGDĐ 7597 Phú Thành A đang tụt lại khi thấp hơn vivo (OPPO bán 1 máy / 18.6 tr trong khi vivo bán 4 máy / 31.2 tr); đặc biệt TGDĐ 12064 Tân Phước rơi vào báo động đỏ hoàn toàn (0 máy, thua cả vivo 1 máy).\n• Cần chấn chỉnh ngay các shop năng suất thấp như TGDĐ 10311 An Phong (2 máy), TGDĐ 12844 Phú Thuận B (2 máy) và TGDĐ 7597 Phú Thành A (1 máy) do doanh số quá èo uột.\n• Lệnh ngay cho PG tại các shop yếu đẩy mạnh tư vấn dòng A7 Pro (hiện số lượng còn lác đác hoặc 0 máy như ở An Phong, Phú Thành A, Tân Phước) kết hợp kích cầu Reno 16 để vực dậy sản lượng Android cạnh tranh trực tiếp với vivo và Xiaomi."
+  "coaching": "• TGDĐ - 677 - Hùng Vương (Hồng Ngự) và TGDĐ - 1311 - An Thạnh đang là điểm sáng dẫn đầu khối PG với doanh thu và thị phần áp đảo (Hùng Vương đạt gần 1.2 tỷ đồng, An Thạnh chiếm 50.5% doanh thu).\n• Cần lưu ý ngay TGDĐ - 7597 - Phú Thành A (thấp hơn vivo: OPPO bán 1 máy / 18.6 tr so với vivo 4 máy / 31.2 tr) và TGDĐ - 12064 - Tân Phước đang rơi vào báo động đỏ (0 máy, để thua cả vivo 1 máy / 8 tr).\n• Yêu cầu các PG tại các shop yếu như TGDĐ - 2315 - An Long, TGDĐ - 10311 - An Phong và TGDĐ - 12844 - Phú Thuận B đẩy mạnh tư vấn ngay bộ đôi A7 Pro và Reno 16 để kéo doanh số và cải thiện thị phần Android.\n• Riêng siêu thị TGDĐ - 12064 - Tân Phước cần anh Thái trực tiếp xuống kiểm tra thái độ và năng lực trực quầy của PG do 01/12 đến 23/12 chưa bán được máy OPPO nào."
 }
