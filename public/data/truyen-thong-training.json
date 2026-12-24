@@ -1,7 +1,7 @@
 {
   "agent": "Quản lý Truyền thông & Training",
-  "updatedAt": "10:13 24/12/2026",
-  "updatedAtIso": "2026-12-24T03:13:55.507Z",
+  "updatedAt": "10:16 24/12/2026",
+  "updatedAtIso": "2026-12-24T03:16:30.214Z",
   "sourceUrls": {
     "kqtt": "https://www.otraining.io.vn/quanly_kqtt.html",
     "campaign": "https://www.otraining.io.vn/quanly.html?view=campaign"
@@ -885,7 +885,7 @@
         {
           "label": "MIEN NAM",
           "total_pg": 607,
-          "checkshop_pass_qty": 324,
+          "checkshop_pass_qty": 325,
           "ai_consult_qty": 1,
           "pass_online_qty": 0,
           "media_by_program": {}
@@ -950,7 +950,7 @@
           "f2f_test_qty": 0,
           "f2f_checkin_qty": 0,
           "f2f_ai_consult_qty": 61,
-          "f2f_survey_qty": 340,
+          "f2f_survey_qty": 344,
           "f2f_avg_survey_score": 5
         },
         {
@@ -962,12 +962,12 @@
           "workshop_survey_count": 115,
           "workshop_avg_survey_score": 5,
           "f2f_shop_total": 585,
-          "f2f_shop_done": 269,
+          "f2f_shop_done": 270,
           "f2f_students_plan": 1249,
-          "f2f_students": 581,
+          "f2f_students": 584,
           "f2f_test_qty": 0,
           "f2f_checkin_qty": 0,
-          "f2f_ai_consult_qty": 393,
+          "f2f_ai_consult_qty": 394,
           "f2f_survey_qty": 410,
           "f2f_avg_survey_score": 4.99
         },
@@ -982,10 +982,10 @@
           "f2f_shop_total": 987,
           "f2f_shop_done": 183,
           "f2f_students_plan": 2246,
-          "f2f_students": 401,
+          "f2f_students": 404,
           "f2f_test_qty": 0,
           "f2f_checkin_qty": 0,
-          "f2f_ai_consult_qty": 305,
+          "f2f_ai_consult_qty": 306,
           "f2f_survey_qty": 474,
           "f2f_avg_survey_score": 5
         },
@@ -1004,7 +1004,7 @@
           "f2f_test_qty": 0,
           "f2f_checkin_qty": 0,
           "f2f_ai_consult_qty": 307,
-          "f2f_survey_qty": 263,
+          "f2f_survey_qty": 264,
           "f2f_avg_survey_score": 5
         },
         {
@@ -1016,9 +1016,9 @@
           "workshop_survey_count": 42,
           "workshop_avg_survey_score": 5,
           "f2f_shop_total": 756,
-          "f2f_shop_done": 352,
+          "f2f_shop_done": 353,
           "f2f_students_plan": 1929,
-          "f2f_students": 930,
+          "f2f_students": 931,
           "f2f_test_qty": 0,
           "f2f_checkin_qty": 0,
           "f2f_ai_consult_qty": 609,
@@ -1305,5 +1305,5 @@
     ],
     "partnerOnline": []
   },
-  "aiAnalysis": "• Truyền thông Find X10 Master (Team Nguyễn Việt Thái): 11/11 nhân viên hoàn thành, không có nhân viên chưa làm, còn thiếu 0 bài và có 1 link lỗi cần khắc phục.\n• Training T12 Reno 17 Series: 7/11 nhân viên hoàn thành tất cả nội dung, số lượng cửa hàng hoàn thành (Check Shop Done) là 7, và số nhân viên luyện AI đạt yêu cầu là 9.\n• Gợi ý hành động ưu tiên: Nhắc nhở nhân viên kiểm tra và sửa ngay 1 link bài viết bị lỗi truyền thông, đồng thời đôn đốc 4 nhân viên chưa hoàn thành chương trình training Reno 17 Series hoàn thành sớm trong ngày."
+  "aiAnalysis": "• Truyền thông Find X10 Master (Team Nguyễn Việt Thái): 11/11 nhân viên đã hoàn thành, còn 1 link bài viết bị lỗi cần sửa gấp.\n• Training T12 Reno 17 Series: 7/11 nhân viên hoàn thành đầy đủ, 7/7 shop đạt trạng thái Check Shop Done, và 9 nhân viên đã luyện AI đạt yêu cầu.\n• Gợi ý hành động hôm nay: Nhắc nhở nhân viên có link bài viết lỗi kiểm tra và cập nhật lại ngay, đồng thời đôn đốc 4 nhân viên chưa hoàn thành chương trình training T12 hoàn tất tiến độ."
 }
