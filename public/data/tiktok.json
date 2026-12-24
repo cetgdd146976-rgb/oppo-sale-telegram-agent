@@ -2,8 +2,8 @@
   "agent": "Agent TikTok",
   "sourceFile": "Agent truyền thông/danh sách link tiktok/link tiktok.xlsx",
   "configured": true,
-  "updatedAt": "17:20 24/12/2026",
-  "updatedAtIso": "2026-12-24T10:20:41.675Z",
+  "updatedAt": "18:10 24/12/2026",
+  "updatedAtIso": "2026-12-24T11:11:03.444Z",
   "todayIso": "2026-12-24",
   "todayVN": "24/12/2026",
   "yearMonth": "2026-12",
@@ -18,22 +18,22 @@
     {
       "tag": "#oppodongthap",
       "key": "#oppodongthap",
-      "count": 173
+      "count": 177
     },
     {
       "tag": "#xuhuong",
       "key": "#xuhuong",
-      "count": 61
+      "count": 64
     },
     {
       "tag": "#OPPO",
       "key": "#oppo",
-      "count": 49
+      "count": 51
     },
     {
       "tag": "#VOR17",
       "key": "#vor17",
-      "count": 41
+      "count": 44
     },
     {
       "tag": "#HuấnLuyệnViênAI",
@@ -41,9 +41,9 @@
       "count": 34
     },
     {
-      "tag": "#OPPOWatch5",
+      "tag": "#oppowatch5",
       "key": "#oppowatch5",
-      "count": 31
+      "count": 32
     },
     {
       "tag": "#VNOPPOA7PRO",
@@ -142,14 +142,14 @@
     "achievedCount": 3,
     "achievedMonthCount": 2,
     "zeroPostCount": 0,
-    "totalTodayVideos": 19,
-    "totalWeeklyVideos": 50,
-    "totalMonthVideos": 163,
-    "totalAllVideos": 173,
-    "totalMissingVideos": 19,
-    "totalMonthMissingVideos": 83
+    "totalTodayVideos": 23,
+    "totalWeeklyVideos": 54,
+    "totalMonthVideos": 167,
+    "totalAllVideos": 177,
+    "totalMissingVideos": 16,
+    "totalMonthMissingVideos": 80
   },
-  "aiAnalysis": "• Tổng kết Tuần 4 (21/12 - 27/12/2026): Toàn đội đã đăng tổng cộng 53 video #oppodongthap, với 3/12 nhân viên đã hoàn thành Target tuần (Đoàn Vũ Linh, Nguyễn Văn Vũ Luân, La Thị Thuỳ Trang).\n• Các nhân viên hoạt động nổi bật nhất tuần và tháng: Đoàn Vũ Linh dẫn đầu tuần này với 11 video; La Thị Thuỳ Trang (24 video) và Nguyễn Văn Vũ Luân (22 video) đã chính thức vượt Target cả tháng (20 clip).\n• Các nhân viên cần đẩy nhanh tiến độ hoàn thành Target tuần (còn thiếu từ 2-4 clip): Nguyễn Việt Thái (thiếu 4), Trịnh Thị Quỳnh Như (thiếu 3), Nguyễn Thị Ngọc Khánh (thiếu 3), Đặng Thị Diễm Trang (thiếu 2), Phạm Thị Như Ý (thiếu 2) và Đặng Như Ý (thiếu 2).\n• Đội ngũ cần tập trung rà soát lại lượng video đã đăng, đảm bảo không để kênh ở chế độ riêng tư và khẩn trương hoàn thành chỉ tiêu trước khi kết thúc tuần đánh giá.",
+  "aiAnalysis": "• Tiến độ Tuần 4 (21/12 - 27/12/2026): Tổng số video #oppodongthap đã đăng là 56 clip; đã có 2 nhân viên hoàn thành target tuần (Đoàn Vũ Linh 11 clip, Nguyễn Văn Vũ Luân 9 clip) và 2 nhân viên đã đạt target tháng từ sớm (Nguyễn Văn Vũ Luân 23 clip, La Thị Thuỳ Trang 24 clip).\n• Các nhân viên hoạt động tích cực nhất tuần này: Đoàn Vũ Linh dẫn đầu với 11 clip, tiếp theo là Nguyễn Văn Vũ Luân (9 clip), La Thị Thuỳ Trang (5 clip), Hồ Thị Như Quỳnh, Võ Hoàng Phương Linh, Nguyễn Thị Trường An và Trịnh Thị Quỳnh Như (đều đạt 4 clip).\n• Nhóm nhân viên cần lưu ý tăng tốc trong những ngày còn lại của tuần vì chưa đạt target tuần (target 5 clip/tuần): Nguyễn Việt Thái (thiếu 3 clip), Đăng Thị Diễm Trang (thiếu 2 clip), Nguyễn Thị Ngọc Khánh (thiếu 3 clip), Phạm Thị Như Ý (thiếu 2 clip) và Đặng Như Ý (thiếu 2 clip).\n• Các nhân viên còn lại cần kiểm tra lại trạng thái kênh (tránh để chế độ riêng tư) và nhanh chóng hoàn thành các video #oppodongthap theo đúng chỉ tiêu của chiến dịch trước khi kết thúc tuần đánh giá.",
   "results": [
     {
       "rowNumber": 1,
@@ -160,12 +160,12 @@
       "username": "saleoppodongthap7015",
       "nickname": "Thái Làm Sale.",
       "target": 5,
-      "todayCount": 0,
-      "weeklyCount": 1,
+      "todayCount": 1,
+      "weeklyCount": 2,
       "prevWeekCount": 3,
       "monthTarget": 20,
-      "monthCount": 9,
-      "monthMissing": 11,
+      "monthCount": 10,
+      "monthMissing": 10,
       "monthVideos": [
         {
           "id": "7715058939565624583",
@@ -220,6 +220,12 @@
           "date": "2026-12-23",
           "dateVN": "23/12",
           "url": "https://www.tiktok.com/@saleoppodongthap7015/video/7722355091101027585"
+        },
+        {
+          "id": "7722825835559832853",
+          "date": "2026-12-24",
+          "dateVN": "24/12",
+          "url": "https://www.tiktok.com/@saleoppodongthap7015/video/7722825835559832853"
         }
       ],
       "monthVideoLinks": [
@@ -232,7 +238,7 @@
         "https://www.tiktok.com/@saleoppodongthap7015/video/7719339668277431570",
         "https://www.tiktok.com/@saleoppodongthap7015/video/7721342216051887361",
         "https://www.tiktok.com/@saleoppodongthap7015/video/7722355091101027585",
-        "",
+        "https://www.tiktok.com/@saleoppodongthap7015/video/7722825835559832853",
         "",
         "",
         "",
@@ -369,15 +375,29 @@
             "#xuhuong"
           ],
           "url": "https://www.tiktok.com/@saleoppodongthap7015/video/7722355091101027585"
+        },
+        {
+          "id": "7722825835559832853",
+          "date": "2026-12-24",
+          "dateVN": "24/12",
+          "caption": "#xuhuong #OPPODongThap #VOR17 #oppowatch5 #thanhphohongngu Watch 5 kháng nước 5ATM",
+          "hashtags": [
+            "#xuhuong",
+            "#OPPODongThap",
+            "#VOR17",
+            "#oppowatch5",
+            "#thanhphohongngu"
+          ],
+          "url": "https://www.tiktok.com/@saleoppodongthap7015/video/7722825835559832853"
         }
       ],
-      "missingCount": 4,
-      "postedDatesText": "Tháng 12: 03/12, 06/12, 09/12, 10/12, 12/12, 14/12, 15/12, 20/12, 23/12",
-      "weeklyDatesOnly": "23/12",
-      "monthDatesText": "03/12, 06/12, 09/12, 10/12, 12/12, 14/12, 15/12, 20/12, 23/12",
-      "totalMatchedRecent": 9,
-      "totalScanned": 9,
-      "statusText": "🟠 Tháng: 9/20"
+      "missingCount": 3,
+      "postedDatesText": "Tháng 12: 03/12, 06/12, 09/12, 10/12, 12/12, 14/12, 15/12, 20/12, 23/12, 24/12",
+      "weeklyDatesOnly": "23/12, 24/12",
+      "monthDatesText": "03/12, 06/12, 09/12, 10/12, 12/12, 14/12, 15/12, 20/12, 23/12, 24/12",
+      "totalMatchedRecent": 10,
+      "totalScanned": 10,
+      "statusText": "🟢 Hôm nay +1"
     },
     {
       "rowNumber": 2,
@@ -2028,12 +2048,12 @@
       "username": "quynhnhuoppo7",
       "nickname": "Quỳnh Như 🫶🏻",
       "target": 5,
-      "todayCount": 0,
-      "weeklyCount": 2,
+      "todayCount": 2,
+      "weeklyCount": 4,
       "prevWeekCount": 3,
       "monthTarget": 20,
-      "monthCount": 5,
-      "monthMissing": 15,
+      "monthCount": 7,
+      "monthMissing": 13,
       "monthVideos": [
         {
           "id": "7719522640511405332",
@@ -2064,6 +2084,18 @@
           "date": "2026-12-23",
           "dateVN": "23/12",
           "url": "https://www.tiktok.com/@quynhnhuoppo7/video/7722383445233503508"
+        },
+        {
+          "id": "7722816026760727829",
+          "date": "2026-12-24",
+          "dateVN": "24/12",
+          "url": "https://www.tiktok.com/@quynhnhuoppo7/video/7722816026760727829"
+        },
+        {
+          "id": "7722821632900779285",
+          "date": "2026-12-24",
+          "dateVN": "24/12",
+          "url": "https://www.tiktok.com/@quynhnhuoppo7/video/7722821632900779285"
         }
       ],
       "monthVideoLinks": [
@@ -2072,8 +2104,8 @@
         "https://www.tiktok.com/@quynhnhuoppo7/video/7721320534797028629",
         "https://www.tiktok.com/@quynhnhuoppo7/video/7722070109577170196",
         "https://www.tiktok.com/@quynhnhuoppo7/video/7722383445233503508",
-        "",
-        "",
+        "https://www.tiktok.com/@quynhnhuoppo7/video/7722816026760727829",
+        "https://www.tiktok.com/@quynhnhuoppo7/video/7722821632900779285",
         "",
         "",
         "",
@@ -2162,15 +2194,40 @@
             "#oppovietnam"
           ],
           "url": "https://www.tiktok.com/@quynhnhuoppo7/video/7722778163939413254"
+        },
+        {
+          "id": "7722816026760727829",
+          "date": "2026-12-24",
+          "dateVN": "24/12",
+          "caption": "Ghé ngay Điện Máy Chợ Lớn Hồng Ngự để trải nghiệm ngay nha cả nhà ❤️ #oppodongthap  #dienmaycholonhongngu",
+          "hashtags": [
+            "#oppodongthap",
+            "#dienmaycholonhongngu"
+          ],
+          "url": "https://www.tiktok.com/@quynhnhuoppo7/video/7722816026760727829"
+        },
+        {
+          "id": "7722821632900779285",
+          "date": "2026-12-24",
+          "dateVN": "24/12",
+          "caption": "Tối nay đi chơi Noel, ảnh có lung linh không? 🎄 – ĐMCL Hồng Ngự #VOR17 #OPPODongThap #OPPO #DMCLHongNgu #xuhuong",
+          "hashtags": [
+            "#VOR17",
+            "#OPPODongThap",
+            "#OPPO",
+            "#DMCLHongNgu",
+            "#xuhuong"
+          ],
+          "url": "https://www.tiktok.com/@quynhnhuoppo7/video/7722821632900779285"
         }
       ],
-      "missingCount": 3,
-      "postedDatesText": "Tháng 12: 15/12, 17/12, 20/12, 22/12, 23/12",
-      "weeklyDatesOnly": "22/12, 23/12",
-      "monthDatesText": "15/12, 17/12, 20/12, 22/12, 23/12",
-      "totalMatchedRecent": 5,
-      "totalScanned": 6,
-      "statusText": "🟠 Tháng: 5/20"
+      "missingCount": 1,
+      "postedDatesText": "Tháng 12: 15/12, 17/12, 20/12, 22/12, 23/12, 24/12 (2)",
+      "weeklyDatesOnly": "22/12, 23/12, 24/12 (2)",
+      "monthDatesText": "15/12, 17/12, 20/12, 22/12, 23/12, 24/12 (2)",
+      "totalMatchedRecent": 7,
+      "totalScanned": 8,
+      "statusText": "🟢 Hôm nay +2"
     },
     {
       "rowNumber": 8,
@@ -2468,11 +2525,11 @@
       "username": "luan_74nguyenhue",
       "nickname": "OPPO -Điện Máy Xanh SARAI",
       "target": 5,
-      "todayCount": 1,
-      "weeklyCount": 8,
+      "todayCount": 2,
+      "weeklyCount": 9,
       "prevWeekCount": 8,
       "monthTarget": 20,
-      "monthCount": 22,
+      "monthCount": 23,
       "monthMissing": 0,
       "monthVideos": [
         {
@@ -2939,14 +2996,28 @@
             "#xuhuong"
           ],
           "url": "https://www.tiktok.com/@luan_74nguyenhue/video/7722671348320963860"
+        },
+        {
+          "id": "7722821548242963718",
+          "date": "2026-12-24",
+          "dateVN": "24/12",
+          "caption": "#VOR17 #OPPODongThap #OPPO #DMXsarai74nguyenhue #xuhuong ",
+          "hashtags": [
+            "#VOR17",
+            "#OPPODongThap",
+            "#OPPO",
+            "#DMXsarai74nguyenhue",
+            "#xuhuong"
+          ],
+          "url": "https://www.tiktok.com/@luan_74nguyenhue/video/7722821548242963718"
         }
       ],
       "missingCount": 0,
-      "postedDatesText": "Tháng 12: 12/12 (4), 13/12 (2), 14/12 (3), 15/12 (2), 17/12, 19/12, 20/12, 22/12 (5), 23/12 (2), 24/12",
-      "weeklyDatesOnly": "22/12 (5), 23/12 (2), 24/12",
-      "monthDatesText": "12/12 (4), 13/12 (2), 14/12 (3), 15/12 (2), 17/12, 19/12, 20/12, 22/12 (5), 23/12 (2), 24/12",
-      "totalMatchedRecent": 22,
-      "totalScanned": 26,
+      "postedDatesText": "Tháng 12: 12/12 (4), 13/12 (2), 14/12 (3), 15/12 (2), 17/12, 19/12, 20/12, 22/12 (5), 23/12 (2), 24/12 (2)",
+      "weeklyDatesOnly": "22/12 (5), 23/12 (2), 24/12 (2)",
+      "monthDatesText": "12/12 (4), 13/12 (2), 14/12 (3), 15/12 (2), 17/12, 19/12, 20/12, 22/12 (5), 23/12 (2), 24/12 (2)",
+      "totalMatchedRecent": 23,
+      "totalScanned": 27,
       "statusText": "🟢 Đạt Target Tháng (20)"
     },
     {
