@@ -1,7 +1,7 @@
 {
   "agent": "Quản lý Truyền thông & Training",
-  "updatedAt": "10:02 24/12/2026",
-  "updatedAtIso": "2026-12-24T03:02:50.592Z",
+  "updatedAt": "10:03 24/12/2026",
+  "updatedAtIso": "2026-12-24T03:03:21.421Z",
   "sourceUrls": {
     "kqtt": "https://www.otraining.io.vn/quanly_kqtt.html",
     "campaign": "https://www.otraining.io.vn/quanly.html?view=campaign"
@@ -1351,5 +1351,5 @@
     ],
     "partnerOnline": []
   },
-  "aiAnalysis": "• Truyền thông Find X10 Master (Team Nguyễn Việt Thái): 11/11 nhân viên hoàn thành, 0 chưa làm, 0 bài thiếu, có 1 link lỗi cần xử lý ngay.\n• Training T12 OPPO Watch5: 11/11 nhân viên hoàn thành xuất sắc, Check Shop Done đạt 11/11, Luyện AI đạt 11/11.\n• Gợi ý hành động ưu tiên: Nhắc nhân sự có link lỗi kiểm tra và cập nhật lại bài viết truyền thông ngay hôm nay để đảm bảo hợp lệ 100%."
+  "aiAnalysis": "• Truyền thông Find X10 Master (Team Nguyễn Việt Thái): 11/11 nhân viên hoàn thành, không có nhân viên chưa làm, còn thiếu 0 bài và có 1 link lỗi cần xử lý ngay.\n• Training T12 OPPO Watch5: 11/11 nhân viên hoàn thành 100%, Check Shop Done đạt 11/11 và Luyện AI đạt 11/11.\n• Gợi ý hành động ưu tiên: Nhắc nhân sự có link bài truyền thông bị lỗi kiểm tra và chỉnh sửa lại ngay trong hôm nay để đảm bảo hợp lệ 100%."
 }
