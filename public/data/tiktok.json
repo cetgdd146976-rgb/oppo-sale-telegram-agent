@@ -2,8 +2,8 @@
   "agent": "Agent TikTok",
   "sourceFile": "Agent truyền thông/danh sách link tiktok/link tiktok.xlsx",
   "configured": true,
-  "updatedAt": "00:54 25/12/2026",
-  "updatedAtIso": "2026-12-24T17:54:24.768Z",
+  "updatedAt": "01:31 25/12/2026",
+  "updatedAtIso": "2026-12-24T18:31:19.362Z",
   "todayIso": "2026-12-25",
   "todayVN": "25/12/2026",
   "yearMonth": "2026-12",
@@ -149,7 +149,7 @@
     "totalMissingVideos": 13,
     "totalMonthMissingVideos": 76
   },
-  "aiAnalysis": "• Tổng kết Tuần 4 (21/12 - 27/12/2026): Toàn đội ngũ đã đăng tổng cộng 62 clip #oppodongthap, với 3/12 nhân sự hoàn thành mục tiêu tuần (từ 5 clip trở lên).\n• Các nhân sự nổi bật nhất tuần và tháng: Đoàn Vũ Linh dẫn đầu tuần này với 11 clip; trong khi La Thị Thuỳ Trân (24 clip) và Nguyễn Văn Vũ Luân (23 clip) đã xuất sắc vượt target tổng của tháng (20 clip).\n• Các nhân sự cần đẩy mạnh tiến độ và hoàn thành bài đăng còn thiếu trong những ngày còn lại của tuần gồm: Nguyễn Thị Ngọc Khánh (2 clip), Nguyễn Việt Thái, Đặng Như Ý, Phạm Thị Như Ý (cùng 3 clip), cùng các bạn Đặng Thị Diễm Trang, Hồ Thị Như Quỳnh, Võ Hoàng Phương Linh, Nguyễn Thị Trường An (cùng 4 clip).\n• Nhìn chung tiến độ toàn team đang tăng tốc tốt vào dịp cuối tuần, các thành viên chưa đủ chỉ tiêu cần tranh thủ quay dựng và đăng tải bù số lượng để đảm bảo hoàn thành KPI tuần 4.",
+  "aiAnalysis": "• Tiến độ Tuần 4 (21/12/2026 → 27/12/2026): Tổng số 12 thành viên đã đăng tổng cộng 56 video #oppodongthap, với 3 bạn đã hoàn thành chỉ tiêu tuần gồm Trịnh Thị Quỳnh Như (6 clip), Đoàn Vũ Linh (11 clip) và La Thị Thuỳ Trang (5 clip).\n• Ghi nhận các nhân sự bứt phá mạnh trong tuần này là Đoàn Vũ Linh (11 clip) và Nguyễn Văn Vũ Luân (9 clip); trong khi đó La Thị Thuỳ Trang (24 clip) và Nguyễn Văn Vũ Luân (23 clip) là hai gương mặt dẫn đầu đã hoàn thành xuất sắc target cả tháng (≥20 clip).\n• Các nhân sự có số lượng video tuần này thấp (dưới 3 clip) như Nguyễn Thị Ngọc Khánh (2 clip) cần được nhắc nhở đẩy nhanh tiến độ sản xuất và đăng tải nội dung.\n• Toàn đội ngũ cần tiếp tục duy trì nhịp độ đăng bài đều đặn trong những ngày còn lại của tuần để hoàn thành chỉ tiêu tháng 12 #oppodongthap đề ra.",
   "results": [
     {
       "rowNumber": 1,
@@ -158,7 +158,7 @@
       "shop": "",
       "tiktokUrl": "https://www.tiktok.com/@saleoppodongthap7015?is_from_webapp=1&sender_device=pc",
       "username": "saleoppodongthap7015",
-      "nickname": "",
+      "nickname": "Thái Làm Sale.",
       "target": 5,
       "todayCount": 0,
       "weeklyCount": 3,
