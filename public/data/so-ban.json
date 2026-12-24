@@ -1,10 +1,10 @@
 {
   "agent": "Agent Số Bán",
-  "mode": "evening",
+  "mode": "morning",
   "targetDate": "2026-12-23",
   "targetDateVN": "23/12/2026",
-  "updatedAt": "21:19 23/12/2026",
-  "updatedAtIso": "2026-12-23T14:19:19.970Z",
+  "updatedAt": "08:01 24/12/2026",
+  "updatedAtIso": "2026-12-24T01:01:12.189Z",
   "ketQua": {
     "dateDisplayed": "2026-12-23",
     "kpiCards": [
@@ -190,5 +190,5 @@
       }
     }
   },
-  "aiAnalysis": "• Doanh thu tổng của OPPO Đồng Tháp đạt 122.030.000 đ với tổng S.O là 11 (trong đó Điện thoại đạt 114.910.000 đ với 9 máy và IOT đạt 7.120.000 đ với 2 sản phẩm).\n• OPPO giữ thị phần (Share) áp đảo trong ngày với mức 74.3% trên tổng doanh thu toàn thị trường (154.7 tr), hãng đối thủ có doanh thu gần nhất là Samsung với 27.6 tr (S.O: 4).\n• Tiếp tục duy trì phong độ trưng bày và tư vấn đẩy mạnh dòng sản phẩm IOT đi kèm điện thoại để tối ưu thêm số lượng bán trong ngày mai."
+  "aiAnalysis": ""
 }
