@@ -2,8 +2,8 @@
   "agent": "Agent TikTok",
   "sourceFile": "Agent truyền thông/danh sách link tiktok/link tiktok.xlsx",
   "configured": true,
-  "updatedAt": "21:06 24/12/2026",
-  "updatedAtIso": "2026-12-24T14:06:49.379Z",
+  "updatedAt": "21:58 24/12/2026",
+  "updatedAtIso": "2026-12-24T14:58:11.547Z",
   "todayIso": "2026-12-24",
   "todayVN": "24/12/2026",
   "yearMonth": "2026-12",
@@ -149,7 +149,7 @@
     "totalMissingVideos": 13,
     "totalMonthMissingVideos": 76
   },
-  "aiAnalysis": "• Tiến độ Tuần 4 (21/12 - 27/12/2026): Toàn đội đã đăng tổng cộng 55 video #oppodongthap, với 3/12 nhân sự đã hoàn thành hoặc vượt target tuần (từ 5 clip trở lên).\n• Các nhân sự nổi bật nhất tuần và tháng: Đoàn Vũ Linh dẫn đầu tuần này với 11 video (hôm nay +7), La Thị Thuỳ Trang (24 video) và Nguyễn Văn Vũ Luân (23 video) đã chính thức đạt target tháng (≥20 clip).\n• Các nhân sự hiện chưa đạt target tuần (còn thiếu từ 1 đến 3 clip) cần đẩy nhanh tiến độ gồm: Nguyễn Việt Thái, Đặng Thị Diễm Trang, Nguyễn Thị Ngọc Khánh, Hồ Thị Như Quỳnh, Võ Hoàng Phương Linh, Nguyễn Thị Trường An, Phạm Thị Như Ý và Đặng Như Ý.\n• Tất cả các thành viên chưa hoàn thành mục tiêu cần tập trung quay dựng và đăng đủ số lượng video #oppodongthap còn thiếu trước khi kết thúc tuần vào ngày 27/12/2026.",
+  "aiAnalysis": "• Tổng quan Tuần 4 (21/12 - 27/12/2026): Toàn đội ngũ đã đăng tổng cộng 55 video #oppodongthap, với 4 nhân viên đã hoàn thành hoặc vượt target tuần (5 clip) gồm: Trịnh Thị Quỳnh Như (6), Nguyễn Văn Vũ Luân (9), Đoàn Vũ Linh (11) và La Thị Thuỳ Trang (5).\n• Ghi nhận các nhân viên năng suất cao trong tháng và tuần này: La Thị Thuỳ Trang dẫn đầu với 24 video, tiếp theo là Nguyễn Văn Vũ Luân (23 video) và Nguyễn Thị Trường An (17 video); trong đó La Thị Thuỳ Trang và Nguyễn Văn Vũ Luân đã chính thức đạt Target Tháng (20 video).\n• Cần nhắc nhở các nhân viên có tiến độ tuần này chưa đạt target (thiếu từ 1 đến 3 clip) khẩn trương đẩy mạnh sản xuất và đăng bài trong những ngày tới gồm: Nguyễn Việt Thái (thiếu 2), Đặng Thị Diễm Trang (thiếu 1), Nguyễn Thị Ngọc Khánh (thiếu 3), Hồ Thị Như Quỳnh (thiếu 1), Võ Hoàng Phương Linh (thiếu 1), Nguyễn Thị Trường An (thiếu 1), Phạm Thị Như Ý (thiếu 2) và Đặng Như Ý (thiếu 2).\n• Tất cả 12 nhân viên trong danh sách đều đã có hoạt động đăng clip #oppodongthap trong tháng 12, không có trường hợp nào bỏ trống hoàn toàn, cần tiếp tục duy trì nhịp độ đều đặn để kết thúc tháng đạt kết quả tốt nhất.",
   "results": [
     {
       "rowNumber": 1,
