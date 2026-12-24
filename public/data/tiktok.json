@@ -2,8 +2,8 @@
   "agent": "Agent TikTok",
   "sourceFile": "Agent truyền thông/danh sách link tiktok/link tiktok.xlsx",
   "configured": true,
-  "updatedAt": "03:50 25/12/2026",
-  "updatedAtIso": "2026-12-24T20:50:23.019Z",
+  "updatedAt": "04:27 25/12/2026",
+  "updatedAtIso": "2026-12-24T21:27:29.741Z",
   "todayIso": "2026-12-25",
   "todayVN": "25/12/2026",
   "yearMonth": "2026-12",
@@ -149,7 +149,7 @@
     "totalMissingVideos": 13,
     "totalMonthMissingVideos": 76
   },
-  "aiAnalysis": "",
+  "aiAnalysis": "• Tiến độ Tuần 4 (21/12/2026 → 27/12/2026): Tổng cộng có 3 nhân viên hoàn thành mục tiêu tuần (Đoàn Vũ Luân, Nguyễn Văn Vũ Luân, Trịnh Thị Quỳnh Như và La Thị Thuỳ Trang).\n• Hoạt động tích cực nhất tuần này là Đoàn Vũ Luân (11 clip), Nguyễn Văn Vũ Luân (9 clip) và Trịnh Thị Quỳnh Như (6 clip).\n• Tính đến hiện tại trong tháng 12, đã có 2 nhân viên vượt target tháng (20 clip) gồm La Thị Thuỳ Trang (24 clip) và Nguyễn Văn Vũ Luân (23 clip).\n• Các nhân viên chưa hoàn thành định mức tuần cần nhanh chóng đẩy nhanh tiến độ đăng clip #oppodongthap để đảm bảo hoàn thành chỉ tiêu tháng.",
   "results": [
     {
       "rowNumber": 1,
