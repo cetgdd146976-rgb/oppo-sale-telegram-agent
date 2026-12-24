@@ -2224,7 +2224,13 @@
         if (mMissStaff.length > 0) {
           mediaGroupLines.push('', `⚠️ CÁC BẠN CÒN THIẾU (${mMissStaff.length} NV):`);
           mMissStaff.slice(0, 25).forEach((e, i) => {
-            mediaGroupLines.push(`${i + 1}. ${e.fullName}: đã duyệt ${e.totalApproved}/${e.totalTarget} (thiếu ${e.totalMissing})`);
+            const missProgs = (e.programs || [])
+              .filter((p) => p.missing > 0)
+              .map((p) => `${p.programName} (${p.approved}/${p.target})`)
+              .join(', ');
+            mediaGroupLines.push(
+              `${i + 1}. ${e.fullName}: ${e.totalApproved}/${e.totalTarget}${missProgs ? ` — Thiếu: ${missProgs}` : ` (thiếu ${e.totalMissing})`}`
+            );
           });
           if (mMissStaff.length > 25) mediaGroupLines.push(`... và ${mMissStaff.length - 25} bạn khác.`);
         }
