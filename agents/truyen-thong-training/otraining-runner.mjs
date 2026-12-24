@@ -59,12 +59,59 @@ function normalizeCampaignList(mediaResp) {
   return { a2o, fm, internal, all: [...a2o, ...fm, ...internal] };
 }
 
+function getCurrentVietnamMonth() {
+  const iso = new Intl.DateTimeFormat('en-CA', { timeZone: 'Asia/Ho_Chi_Minh' }).format(new Date());
+  return Number(iso.split('-')[1]); // 1..12
+}
+
+function pickDefaultMediaByMonth(listForType = [], allList = []) {
+  const pool = listForType.length ? listForType : allList;
+  if (!pool.length) return null;
+  const curMonth = getCurrentVietnamMonth();
+  const monthRegex = new RegExp(`\\b(?:t|th[áa]ng)\\s*0?${curMonth}\\b`, 'i');
+  const nowMs = Date.now();
+
+  // 1. Uu tien chien dich co chuong trinh dang dien ra trong thang/hom nay
+  const activeNow = pool.filter((c) =>
+    (c.programs || []).some((p) => {
+      if (p.is_active === 1 || p.is_active === true) {
+        const s = p.start_date ? Date.parse(p.start_date) : 0;
+        const e = p.end_date ? Date.parse(p.end_date) : Infinity;
+        return (!s || nowMs >= s) && (!e || nowMs <= e);
+      }
+      return false;
+    })
+  );
+  if (activeNow.length) return activeNow[activeNow.length - 1];
+
+  // 2. Uu tien chien dich ghi ro ten thang hien tai (T12, Thang 12...)
+  const byMonthName = pool.filter((c) => monthRegex.test(String(c.name || '')));
+  if (byMonthName.length) return byMonthName[byMonthName.length - 1];
+
+  // 3. Fallback: chien dich moi nhat (ID lon nhat)
+  return [...pool].sort((a, b) => Number(b.id || 0) - Number(a.id || 0))[0];
+}
+
+function pickDefaultTrainingByMonth(trainingCatalog = []) {
+  if (!trainingCatalog.length) return null;
+  const curMonth = getCurrentVietnamMonth();
+  const monthRegex = new RegExp(`(?:^|\\s)t\\s*0?${curMonth}(?:\\.|\\s|$)|th[áa]ng\\s*0?${curMonth}\\b`, 'i');
+  const inMonth = trainingCatalog.filter((c) => monthRegex.test(String(c.name || '')));
+  const pool = inMonth.length ? inMonth : trainingCatalog;
+
+  // Trong thang hien tai: uu tien chien dich co bai Noi bo -> co bai Doi tac -> ID moi nhat
+  return (
+    pool.find((c) => (c.internal_lessons?.length || 0) > 0) ||
+    pool.find((c) => (c.partner_lessons?.length || 0) > 0) ||
+    pool[0]
+  );
+}
+
 async function fetchMediaSection({ campaignType, campaignId, vung, area, mediaCatalog }) {
   const listForType = mediaCatalog[campaignType] || mediaCatalog.a2o || [];
   let selected =
-    listForType.find((c) => String(c.id) === String(campaignId)) ||
-    listForType[listForType.length - 1] ||
-    mediaCatalog.all[mediaCatalog.all.length - 1];
+    (campaignId ? listForType.find((c) => String(c.id) === String(campaignId)) : null) ||
+    pickDefaultMediaByMonth(listForType, mediaCatalog.all);
 
   if (!selected) {
     return { error: 'Không tìm thấy chiến dịch Truyền thông nào.', employees: [], problemLinks: [] };
@@ -214,9 +261,8 @@ async function fetchTrainingSection({ trainingCampaignId, trainingCatalog, auth,
   if (auth.cookie) authHeaders.Cookie = auth.cookie;
 
   let selected =
-    trainingCatalog.find((c) => String(c.id) === String(trainingCampaignId)) ||
-    trainingCatalog.find((c) => (c.internal_lessons?.length || 0) > 0 || (c.partner_lessons?.length || 0) > 0) ||
-    trainingCatalog[0];
+    (trainingCampaignId ? trainingCatalog.find((c) => String(c.id) === String(trainingCampaignId)) : null) ||
+    pickDefaultTrainingByMonth(trainingCatalog);
 
   if (!selected) {
     return { authenticated: true, error: 'Không tìm thấy chiến dịch Training.', internalStaff: [], partnerOnline: [] };
