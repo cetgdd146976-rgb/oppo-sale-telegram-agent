@@ -1,7 +1,7 @@
 {
   "agent": "Quản lý Truyền thông & Training",
-  "updatedAt": "14:06 17/12/2026",
-  "updatedAtIso": "2026-12-17T07:06:37.086Z",
+  "updatedAt": "09:47 24/12/2026",
+  "updatedAtIso": "2026-12-24T02:47:17.267Z",
   "sourceUrls": {
     "kqtt": "https://www.otraining.io.vn/quanly_kqtt.html",
     "campaign": "https://www.otraining.io.vn/quanly.html?view=campaign"
@@ -349,17 +349,17 @@
       }
     ],
     "summary": {
-      "total_submissions": 274,
-      "total_participants": 54,
-      "tracking_success": 268,
-      "tracking_success_hashtag": 268,
+      "total_submissions": 269,
+      "total_participants": 53,
+      "tracking_success": 263,
+      "tracking_success_hashtag": 263,
       "tracking_failed": 5,
       "tracking_duplicate": 1,
       "tracking_pending": 0,
-      "total_views": 99702,
-      "total_likes": 1693,
+      "total_views": 98989,
+      "total_likes": 1684,
       "total_shares": 115,
-      "total_comments": 134,
+      "total_comments": 132,
       "total_favorites": 61
     },
     "totals": {
@@ -884,167 +884,55 @@
       "rows": [
         {
           "label": "MIEN NAM",
-          "total_pg": 614,
-          "checkshop_pass_qty": 75,
-          "ai_consult_qty": 132,
+          "total_pg": 607,
+          "checkshop_pass_qty": 319,
+          "ai_consult_qty": 1,
           "pass_online_qty": 0,
           "media_by_program": {}
         },
         {
           "label": "MIEN TRUNG",
           "total_pg": 543,
-          "checkshop_pass_qty": 7,
-          "ai_consult_qty": 12,
+          "checkshop_pass_qty": 84,
+          "ai_consult_qty": 0,
           "pass_online_qty": 0,
           "media_by_program": {}
         },
         {
           "label": "MB2",
-          "total_pg": 480,
-          "checkshop_pass_qty": 21,
-          "ai_consult_qty": 32,
+          "total_pg": 471,
+          "checkshop_pass_qty": 77,
+          "ai_consult_qty": 0,
           "pass_online_qty": 0,
           "media_by_program": {}
         },
         {
           "label": "MIEN DONG",
-          "total_pg": 419,
-          "checkshop_pass_qty": 40,
-          "ai_consult_qty": 102,
+          "total_pg": 418,
+          "checkshop_pass_qty": 168,
+          "ai_consult_qty": 0,
           "pass_online_qty": 0,
           "media_by_program": {}
         },
         {
           "label": "HCM",
-          "total_pg": 337,
-          "checkshop_pass_qty": 46,
-          "ai_consult_qty": 70,
+          "total_pg": 342,
+          "checkshop_pass_qty": 255,
+          "ai_consult_qty": 0,
           "pass_online_qty": 0,
           "media_by_program": {}
         },
         {
           "label": "MB1",
-          "total_pg": 289,
-          "checkshop_pass_qty": 22,
-          "ai_consult_qty": 46,
+          "total_pg": 292,
+          "checkshop_pass_qty": 147,
+          "ai_consult_qty": 0,
           "pass_online_qty": 0,
           "media_by_program": {}
         }
       ]
     },
-    "partnerTongQuat": {
-      "viewLevel": "mien",
-      "rows": [
-        {
-          "label": "HCM",
-          "workshop_plan_qty": 6,
-          "workshop_done_qty": 0,
-          "workshop_students_plan": 450,
-          "workshop_students": 0,
-          "workshop_survey_count": 0,
-          "workshop_avg_survey_score": null,
-          "f2f_shop_total": 465,
-          "f2f_shop_done": 7,
-          "f2f_students_plan": 1166,
-          "f2f_students": 18,
-          "f2f_test_qty": 0,
-          "f2f_checkin_qty": 0,
-          "f2f_ai_consult_qty": 9,
-          "f2f_survey_qty": 26,
-          "f2f_avg_survey_score": 5
-        },
-        {
-          "label": "MB1",
-          "workshop_plan_qty": 6,
-          "workshop_done_qty": 1,
-          "workshop_students_plan": 240,
-          "workshop_students": 17,
-          "workshop_survey_count": 17,
-          "workshop_avg_survey_score": 5,
-          "f2f_shop_total": 585,
-          "f2f_shop_done": 49,
-          "f2f_students_plan": 1250,
-          "f2f_students": 123,
-          "f2f_test_qty": 0,
-          "f2f_checkin_qty": 0,
-          "f2f_ai_consult_qty": 74,
-          "f2f_survey_qty": 41,
-          "f2f_avg_survey_score": 5
-        },
-        {
-          "label": "MB2",
-          "workshop_plan_qty": 15,
-          "workshop_done_qty": 1,
-          "workshop_students_plan": 780,
-          "workshop_students": 19,
-          "workshop_survey_count": 18,
-          "workshop_avg_survey_score": 5,
-          "f2f_shop_total": 987,
-          "f2f_shop_done": 18,
-          "f2f_students_plan": 2246,
-          "f2f_students": 36,
-          "f2f_test_qty": 0,
-          "f2f_checkin_qty": 0,
-          "f2f_ai_consult_qty": 40,
-          "f2f_survey_qty": 44,
-          "f2f_avg_survey_score": 5
-        },
-        {
-          "label": "MIEN DONG",
-          "workshop_plan_qty": 8,
-          "workshop_done_qty": 0,
-          "workshop_students_plan": 547,
-          "workshop_students": 0,
-          "workshop_survey_count": 0,
-          "workshop_avg_survey_score": null,
-          "f2f_shop_total": 565,
-          "f2f_shop_done": 11,
-          "f2f_students_plan": 1542,
-          "f2f_students": 19,
-          "f2f_test_qty": 0,
-          "f2f_checkin_qty": 0,
-          "f2f_ai_consult_qty": 19,
-          "f2f_survey_qty": 17,
-          "f2f_avg_survey_score": 5
-        },
-        {
-          "label": "MIEN NAM",
-          "workshop_plan_qty": 20,
-          "workshop_done_qty": 0,
-          "workshop_students_plan": 855,
-          "workshop_students": 0,
-          "workshop_survey_count": 0,
-          "workshop_avg_survey_score": null,
-          "f2f_shop_total": 758,
-          "f2f_shop_done": 14,
-          "f2f_students_plan": 1972,
-          "f2f_students": 24,
-          "f2f_test_qty": 0,
-          "f2f_checkin_qty": 0,
-          "f2f_ai_consult_qty": 21,
-          "f2f_survey_qty": 48,
-          "f2f_avg_survey_score": 5
-        },
-        {
-          "label": "MIEN TRUNG",
-          "workshop_plan_qty": 18,
-          "workshop_done_qty": 1,
-          "workshop_students_plan": 874,
-          "workshop_students": 17,
-          "workshop_survey_count": 14,
-          "workshop_avg_survey_score": 4.95,
-          "f2f_shop_total": 906,
-          "f2f_shop_done": 36,
-          "f2f_students_plan": 2441,
-          "f2f_students": 89,
-          "f2f_test_qty": 0,
-          "f2f_checkin_qty": 0,
-          "f2f_ai_consult_qty": 77,
-          "f2f_survey_qty": 75,
-          "f2f_avg_survey_score": 5
-        }
-      ]
-    },
+    "partnerTongQuat": null,
     "internalOnlineSummary": null,
     "partnerOnlineSummary": {
       "participation": {
@@ -1062,17 +950,17 @@
     },
     "totals": {
       "totalStaff": 11,
-      "allDoneCount": 1,
+      "allDoneCount": 7,
       "onlineDoneCount": 0,
-      "aiDoneCount": 1,
-      "checkDoneCount": 1,
+      "aiDoneCount": 9,
+      "checkDoneCount": 7,
       "partnerOnlineCount": 0
     },
     "internalStaff": [
       {
-        "userId": 1047,
+        "userId": 7737,
         "employeeCode": "",
-        "fullName": "Võ Hoàng Phương Linh",
+        "fullName": "HỒ THỊ NHƯ QUỲNH",
         "shop": "",
         "sale": "",
         "offlineDone": false,
@@ -1091,27 +979,6 @@
         "isAllDone": true
       },
       {
-        "userId": 7737,
-        "employeeCode": "",
-        "fullName": "HỒ THỊ NHƯ QUỲNH",
-        "shop": "",
-        "sale": "",
-        "offlineDone": false,
-        "onlineDone": false,
-        "onlineScore": "",
-        "aiPassed": 0,
-        "aiTotal": 3,
-        "checkStatus": "Chưa check",
-        "checkResult": "-",
-        "checker": "",
-        "completedItems": [],
-        "missingItems": [
-          "Luyện TV AI (0/3)",
-          "Check Shop"
-        ],
-        "isAllDone": false
-      },
-      {
         "userId": 469,
         "employeeCode": "",
         "fullName": "LA THỊ THUỲ TRANG",
@@ -1120,17 +987,17 @@
         "offlineDone": false,
         "onlineDone": false,
         "onlineScore": "",
-        "aiPassed": 1,
+        "aiPassed": 4,
         "aiTotal": 3,
-        "checkStatus": "Chưa check",
-        "checkResult": "-",
+        "checkStatus": "Done",
+        "checkResult": "pass",
         "checker": "",
-        "completedItems": [],
-        "missingItems": [
-          "Luyện TV AI (1/3)",
+        "completedItems": [
+          "Luyện TV AI (4/3)",
           "Check Shop"
         ],
-        "isAllDone": false
+        "missingItems": [],
+        "isAllDone": true
       },
       {
         "userId": 1484,
@@ -1141,38 +1008,17 @@
         "offlineDone": false,
         "onlineDone": false,
         "onlineScore": "",
-        "aiPassed": 0,
+        "aiPassed": 5,
         "aiTotal": 3,
-        "checkStatus": "Chưa check",
-        "checkResult": "-",
+        "checkStatus": "Done",
+        "checkResult": "pass",
         "checker": "",
-        "completedItems": [],
-        "missingItems": [
-          "Luyện TV AI (0/3)",
+        "completedItems": [
+          "Luyện TV AI (5/3)",
           "Check Shop"
         ],
-        "isAllDone": false
-      },
-      {
-        "userId": 1140,
-        "employeeCode": "",
-        "fullName": "Nguyễn Thị Trường An",
-        "shop": "",
-        "sale": "",
-        "offlineDone": false,
-        "onlineDone": false,
-        "onlineScore": "",
-        "aiPassed": 0,
-        "aiTotal": 3,
-        "checkStatus": "Chưa check",
-        "checkResult": "-",
-        "checker": "",
-        "completedItems": [],
-        "missingItems": [
-          "Luyện TV AI (0/3)",
-          "Check Shop"
-        ],
-        "isAllDone": false
+        "missingItems": [],
+        "isAllDone": true
       },
       {
         "userId": 7181,
@@ -1183,17 +1029,17 @@
         "offlineDone": false,
         "onlineDone": false,
         "onlineScore": "",
-        "aiPassed": 1,
+        "aiPassed": 5,
         "aiTotal": 3,
-        "checkStatus": "Chưa check",
-        "checkResult": "-",
+        "checkStatus": "Done",
+        "checkResult": "pass",
         "checker": "",
-        "completedItems": [],
-        "missingItems": [
-          "Luyện TV AI (1/3)",
+        "completedItems": [
+          "Luyện TV AI (5/3)",
           "Check Shop"
         ],
-        "isAllDone": false
+        "missingItems": [],
+        "isAllDone": true
       },
       {
         "userId": 6947,
@@ -1204,14 +1050,100 @@
         "offlineDone": false,
         "onlineDone": false,
         "onlineScore": "",
-        "aiPassed": 0,
+        "aiPassed": 4,
+        "aiTotal": 3,
+        "checkStatus": "Done",
+        "checkResult": "pass",
+        "checker": "",
+        "completedItems": [
+          "Luyện TV AI (4/3)",
+          "Check Shop"
+        ],
+        "missingItems": [],
+        "isAllDone": true
+      },
+      {
+        "userId": 1047,
+        "employeeCode": "",
+        "fullName": "Võ Hoàng Phương Linh",
+        "shop": "",
+        "sale": "",
+        "offlineDone": false,
+        "onlineDone": false,
+        "onlineScore": "",
+        "aiPassed": 5,
+        "aiTotal": 3,
+        "checkStatus": "Done",
+        "checkResult": "pass",
+        "checker": "",
+        "completedItems": [
+          "Luyện TV AI (5/3)",
+          "Check Shop"
+        ],
+        "missingItems": [],
+        "isAllDone": true
+      },
+      {
+        "userId": 7706,
+        "employeeCode": "",
+        "fullName": "ĐẶNG NHƯ Ý",
+        "shop": "",
+        "sale": "",
+        "offlineDone": false,
+        "onlineDone": false,
+        "onlineScore": "",
+        "aiPassed": 4,
+        "aiTotal": 3,
+        "checkStatus": "Done",
+        "checkResult": "pass",
+        "checker": "",
+        "completedItems": [
+          "Luyện TV AI (4/3)",
+          "Check Shop"
+        ],
+        "missingItems": [],
+        "isAllDone": true
+      },
+      {
+        "userId": 1140,
+        "employeeCode": "",
+        "fullName": "Nguyễn Thị Trường An",
+        "shop": "",
+        "sale": "",
+        "offlineDone": false,
+        "onlineDone": false,
+        "onlineScore": "",
+        "aiPassed": 4,
         "aiTotal": 3,
         "checkStatus": "Chưa check",
         "checkResult": "-",
         "checker": "",
-        "completedItems": [],
+        "completedItems": [
+          "Luyện TV AI (4/3)"
+        ],
         "missingItems": [
-          "Luyện TV AI (0/3)",
+          "Check Shop"
+        ],
+        "isAllDone": false
+      },
+      {
+        "userId": 595,
+        "employeeCode": "",
+        "fullName": "Đặng Thị Diễm Trang",
+        "shop": "",
+        "sale": "",
+        "offlineDone": false,
+        "onlineDone": false,
+        "onlineScore": "",
+        "aiPassed": 3,
+        "aiTotal": 3,
+        "checkStatus": "Chưa check",
+        "checkResult": "-",
+        "checker": "",
+        "completedItems": [
+          "Luyện TV AI (3/3)"
+        ],
+        "missingItems": [
           "Check Shop"
         ],
         "isAllDone": false
@@ -1238,48 +1170,6 @@
         "isAllDone": false
       },
       {
-        "userId": 7706,
-        "employeeCode": "",
-        "fullName": "ĐẶNG NHƯ Ý",
-        "shop": "",
-        "sale": "",
-        "offlineDone": false,
-        "onlineDone": false,
-        "onlineScore": "",
-        "aiPassed": 1,
-        "aiTotal": 3,
-        "checkStatus": "Chưa check",
-        "checkResult": "-",
-        "checker": "",
-        "completedItems": [],
-        "missingItems": [
-          "Luyện TV AI (1/3)",
-          "Check Shop"
-        ],
-        "isAllDone": false
-      },
-      {
-        "userId": 595,
-        "employeeCode": "",
-        "fullName": "Đặng Thị Diễm Trang",
-        "shop": "",
-        "sale": "",
-        "offlineDone": false,
-        "onlineDone": false,
-        "onlineScore": "",
-        "aiPassed": 0,
-        "aiTotal": 3,
-        "checkStatus": "Chưa check",
-        "checkResult": "-",
-        "checker": "",
-        "completedItems": [],
-        "missingItems": [
-          "Luyện TV AI (0/3)",
-          "Check Shop"
-        ],
-        "isAllDone": false
-      },
-      {
         "userId": 1142,
         "employeeCode": "",
         "fullName": "ĐOÀN VŨ LINH",
@@ -1288,14 +1178,14 @@
         "offlineDone": false,
         "onlineDone": false,
         "onlineScore": "",
-        "aiPassed": 1,
+        "aiPassed": 2,
         "aiTotal": 3,
         "checkStatus": "Chưa check",
         "checkResult": "-",
         "checker": "",
         "completedItems": [],
         "missingItems": [
-          "Luyện TV AI (1/3)",
+          "Luyện TV AI (2/3)",
           "Check Shop"
         ],
         "isAllDone": false
@@ -1303,5 +1193,5 @@
     ],
     "partnerOnline": []
   },
-  "aiAnalysis": "• Truyền thông Find X10 Master (Team Nguyễn Việt Thái): 11/11 nhân viên hoàn thành, còn 1 link lỗi cần kiểm tra và sửa ngay.\n• Training T12 Reno 17 Series: 1/11 nhân viên hoàn thành tất cả nội dung, ghi nhận 1 Shop Done và 1 Luyện AI đạt.\n• Gợi ý hành động ưu tiên: Liên hệ ngay nhân viên có link lỗi truyền thông để chỉnh sửa hoàn tất trong ngày.\n• Đẩy nhanh tiến độ hoàn thành nội dung Training T12 Reno 17 Series cho 10 nhân viên còn lại."
+  "aiAnalysis": "• Truyền thông Find X10 Master (Team Nguyễn Việt Thái - Đồng Tháp): 11/11 nhân viên đã hoàn thành, còn 1 link bài viết bị lỗi cần xử lý ngay.\n• Training T12 Reno 17 Series: 7/11 nhân viên hoàn thành tất cả nội dung, ghi nhận 7 Shop Done và 9 nhân viên đạt phần luyện AI.\n• Gợi ý hành động hôm nay: Nhắc nhở nhân viên có link bài truyền thông lỗi chỉnh sửa lại ngay, đồng thời đôn đốc 4 nhân viên chưa hoàn thành chương trình training T12 hoàn thành tiến độ."
 }
