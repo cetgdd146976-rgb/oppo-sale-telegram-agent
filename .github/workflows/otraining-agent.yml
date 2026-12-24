@@ -76,8 +76,6 @@ jobs:
           TRAINING_SALE: ${{ github.event.inputs.training_sale || '' }}
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
           GEMINI_MODEL: ${{ vars.GEMINI_MODEL || 'gemini-3.5-flash-lite' }}
-          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
-          TELEGRAM_ALLOWED_CHAT_ID: ${{ secrets.TELEGRAM_ALLOWED_CHAT_ID }}
           SKIP_TELEGRAM: ${{ github.event.inputs.skip_telegram || 'true' }}
         run: node agents/truyen-thong-training/otraining-runner.mjs
 

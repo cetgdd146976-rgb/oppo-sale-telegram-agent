@@ -28,8 +28,6 @@ jobs:
 
       - name: Run Agent 7 (Đồng bộ lịch đội ngũ từ oppo-lich-doi-ngu.netlify.app)
         env:
-          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
-          TELEGRAM_ALLOWED_CHAT_ID: ${{ secrets.TELEGRAM_ALLOWED_CHAT_ID }}
           SKIP_TELEGRAM: ${{ github.event.inputs.skip_telegram || 'true' }}
         run: node agents/lich-doi-ngu/schedule-runner.mjs
 
