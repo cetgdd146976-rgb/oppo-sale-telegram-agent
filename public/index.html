@@ -1711,10 +1711,10 @@
               : esc(r.tiktokUrl);
             const vidCount = (r.monthLinksLive || []).length;
             const vidLinksHtml = vidCount
-              ? `<details style="max-width:220px">
-                  <summary style="cursor:pointer;list-style:none;display:inline-flex;align-items:center;gap:5px;padding:4px 10px;border-radius:999px;background:rgba(56,189,248,.16);border:1px solid rgba(56,189,248,.35);color:#7dd3fc;font-size:11.5px;font-weight:700;user-select:none">▶ Xem ${vidCount} link</summary>
-                  <div style="display:flex;flex-wrap:wrap;gap:4px;margin-top:6px">
-                    ${(r.monthLinksLive || []).map((v, i) => `<a href="${esc(v.url)}" target="_blank" title="${esc(v.caption || v.dateVN || '')}" style="display:inline-block;padding:3px 7px;border-radius:6px;background:rgba(56,189,248,.14);color:#38bdf8;font-size:11px;text-decoration:none">#${i + 1}${v.dateVN ? ` (${esc(v.dateVN)})` : ''}</a>`).join('')}
+              ? `<details style="white-space:nowrap">
+                  <summary style="cursor:pointer;list-style:none;display:inline-flex;align-items:center;gap:5px;padding:4px 10px;border-radius:999px;background:rgba(56,189,248,.16);border:1px solid rgba(56,189,248,.35);color:#7dd3fc;font-size:11.5px;font-weight:700;user-select:none">▶ ${vidCount} link</summary>
+                  <div style="display:inline-flex;flex-wrap:nowrap;gap:4px;margin-left:6px;max-width:260px;overflow-x:auto;vertical-align:middle;padding-bottom:2px">
+                    ${(r.monthLinksLive || []).map((v, i) => `<a href="${esc(v.url)}" target="_blank" title="${esc(v.caption || v.dateVN || '')}" style="flex:0 0 auto;display:inline-block;padding:2px 7px;border-radius:6px;background:rgba(56,189,248,.14);color:#38bdf8;font-size:11px;text-decoration:none">#${i + 1}</a>`).join('')}
                   </div>
                 </details>`
               : '<span style="color:#64748b;font-size:12px">—</span>';
