@@ -3,15 +3,15 @@
   "mode": "morning",
   "targetDate": "2026-12-23",
   "targetDateVN": "23/12/2026",
-  "updatedAt": "08:01 24/12/2026",
-  "updatedAtIso": "2026-12-24T01:01:12.189Z",
+  "updatedAt": "09:14 24/12/2026",
+  "updatedAtIso": "2026-12-24T02:14:56.680Z",
   "ketQua": {
     "dateDisplayed": "2026-12-23",
     "kpiCards": [
       "DT (PHONE + IOT) 122.030.000 đ Tổng S.O: 11 (ĐT: 9 · IOT: 2)",
       "DT PHONE 114.910.000 đ Số bán S.O: 9 máy",
       "DT IOT (X2/X4) 7.120.000 đ Số bán IOT: 2 sản phẩm",
-      "TIẾN ĐỘ TARGET 12203000000.0% 122 tr / 1 đ SHARE OPPO 74.3% 114.9 tr / 154.7 tr"
+      "TIẾN ĐỘ TARGET 12203000000.0% 122 tr / 1 đ SHARE OPPO 69.4% 114.9 tr / 165.7 tr"
     ],
     "headers": [
       "Shop / Nhân Sự",
@@ -54,9 +54,9 @@
       },
       {
         "brand": "Samsung",
-        "revenueText": "27.6 tr",
-        "soText": "S.O: 4",
-        "soCount": 4,
+        "revenueText": "19.6 tr",
+        "soText": "S.O: 3",
+        "soCount": 3,
         "isOppoLower": false
       },
       {
@@ -75,9 +75,9 @@
       },
       {
         "brand": "vivo",
-        "revenueText": "0 đ",
-        "soText": "S.O: 0",
-        "soCount": 0,
+        "revenueText": "19 tr",
+        "soText": "S.O: 1",
+        "soCount": 1,
         "isOppoLower": false
       },
       {
@@ -117,7 +117,7 @@
       },
       {
         "brand": "TỔNG HÃNG",
-        "revenueText": "154.7 tr",
+        "revenueText": "165.7 tr",
         "soText": "S.O: 15",
         "soCount": 15,
         "isOppoLower": false
@@ -190,5 +190,5 @@
       }
     }
   },
-  "aiAnalysis": ""
+  "aiAnalysis": "• Vị thế OPPO: Dẫn đầu thị trường với tổng doanh thu 122 tr (chiếm 69.4% share) và bán được 11 máy trên tổng số 165.7 tr / 15 máy toàn thị trường.\n• Số bán chi tiết: OPPO áp đảo với 9 S.O Phone và 2 S.O IOT, bỏ xa các đối thủ còn lại.\n• Đối thủ bám sát: Samsung đứng thứ hai với doanh thu 19.6 tr (3 S.O), tiếp theo là vivo (19 tr, 1 S.O) và Xiaomi (12.2 tr, 2 S.O); Apple, Realme và các hãng khác ghi nhận 0 đ.\n• Hành động ưu tiên 1: Đốc thúc ngay các PG chưa báo số gồm Nguyễn Thị Trường An, Trịnh Thị Quỳnh Như, Hồ Thị Như Quỳnh và 10 shop không PG nhanh chóng cập nhật dữ liệu.\n• Hành động ưu tiên 2: Tập trung đẩy mạnh các dòng máy chủ lực như Reno16 (đã bán 2 máy) và A7 Pro (đã bán 2 máy) tại các điểm bán trọng điểm để tối ưu doanh số."
 }
