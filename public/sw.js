@@ -1,4 +1,4 @@
-const CACHE_NAME = 'oppo-ai-hq-v16';
+const CACHE_NAME = 'oppo-ai-hq-v17';
 const STATIC_ASSETS = ['./', './index.html', './manifest.webmanifest', './icons/icon-192.png', './icons/icon-512.png'];
 
 self.addEventListener('install', (event) => {
