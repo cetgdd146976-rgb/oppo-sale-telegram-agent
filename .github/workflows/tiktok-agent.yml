@@ -1,6 +1,9 @@
 name: Agent TikTok — Hashtag #oppodongthap
 
 on:
+  schedule:
+    # Tu dong quet TikTok moi 15 phut
+    - cron: '*/15 * * * *'
   workflow_dispatch:
     inputs:
       skip_telegram:

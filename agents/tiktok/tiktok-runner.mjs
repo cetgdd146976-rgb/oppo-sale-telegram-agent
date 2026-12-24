@@ -9,6 +9,30 @@ const DEFAULT_TIKTOK_SHEET_URL =
   'https://docs.google.com/spreadsheets/d/1xuLARk1zF_yNM4tUIKV0rgfJh5D1DGH_1Ep-ns3uo3g/edit';
 const MONTHLY_VIDEO_TARGET = 20;
 const TIKTOK_ARCHIVE_DIR = path.resolve(process.cwd(), 'data', 'tiktok');
+const STAFF_LINKS_FILE = path.resolve(process.cwd(), 'agents', 'tiktok', 'staff-links.json');
+
+function loadLocalStaffLinks() {
+  try {
+    if (fs.existsSync(STAFF_LINKS_FILE)) {
+      const list = JSON.parse(fs.readFileSync(STAFF_LINKS_FILE, 'utf8'));
+      if (Array.isArray(list) && list.length > 0) return list;
+    }
+  } catch {}
+  return [];
+}
+
+function extractHashtags(caption = '') {
+  const matches = String(caption || '').match(/#[\p{L}\p{N}_]+/gu) || [];
+  const seen = new Set();
+  const out = [];
+  for (const tag of matches) {
+    const folded = foldVietnamese(tag).replace(/\s+/g, '');
+    if (seen.has(folded)) continue;
+    seen.add(folded);
+    out.push(tag);
+  }
+  return out;
+}
 
 function loadTikTokArchive(yearMonth) {
   try {
@@ -273,38 +297,61 @@ Chỉ dùng dấu gạch đầu dòng "• " và văn bản thuần.`;
 async function main() {
   const webhookUrl = (process.env.GOOGLE_SHEET_TIKTOK_WEBHOOK_URL || '').trim();
   const sheetUrl = process.env.GOOGLE_SHEET_TIKTOK_URL || DEFAULT_TIKTOK_SHEET_URL;
+  const localStaff = loadLocalStaffLinks();
 
-  if (!webhookUrl) {
+  let sheetPayload = { ok: false, config: {}, staff: [] };
+  if (webhookUrl) {
+    console.log('[Agent TikTok] Dang doc cau hinh Target tuan tu Sheet BÁO CÁO TIKTOK...');
+    try {
+      const getRes = await fetch(webhookUrl, { method: 'GET', redirect: 'follow' });
+      const j = await getRes.json();
+      if (getRes.ok && j.ok) sheetPayload = j;
+    } catch (err) {
+      console.warn('[Agent TikTok] Khong doc duoc Sheet, dung danh sach local:', err.message);
+    }
+  }
+
+  // Uu tien file link tiktok moi nhat tu agents/tiktok/staff-links.json (dong bo tu link tiktok.xlsx)
+  const staffList =
+    localStaff.length > 0
+      ? localStaff.map((p, idx) => ({
+          rowNumber: p.stt || idx + 1,
+          sheetName: 'link tiktok.xlsx',
+          stt: p.stt || idx + 1,
+          name: p.name,
+          shop: p.shop || '',
+          tiktokUrl: p.tiktokUrl,
+          username: p.username || '',
+          oldUsername: p.oldUsername || '',
+          weekTargets: {},
+        }))
+      : sheetPayload.staff || [];
+
+  if (staffList.length === 0) {
     saveDashboardJson('tiktok.json', {
       agent: 'Agent TikTok',
       configured: false,
       updatedAt: getVietnamTimestamp(),
       sheetUrl,
-      message: 'Chưa gắn GOOGLE_SHEET_TIKTOK_WEBHOOK_URL cho file BÁO CÁO TIKTOK.',
+      message: 'Chưa có danh sách link TikTok nhân sự.',
       results: [],
     });
     return;
   }
 
-  console.log('[Agent TikTok] Dang doc danh sach nhan vien & Target tuan tu Sheet BÁO CÁO TIKTOK...');
-  const getRes = await fetch(webhookUrl, { method: 'GET', redirect: 'follow' });
-  const sheetPayload = await getRes.json();
-  if (!getRes.ok || !sheetPayload.ok) {
-    throw new Error(`Khong doc duoc Google Sheet BÁO CÁO TIKTOK: ${JSON.stringify(sheetPayload).slice(0, 200)}`);
-  }
-
+  const todayIso = getVietnamDate(0);
   const week = resolveWeekWindow(sheetPayload.config);
-  const staffList = sheetPayload.staff || [];
   const monthTarget = MONTHLY_VIDEO_TARGET;
   const archive = loadTikTokArchive(week.yearMonth);
   console.log(
-    `[Agent TikTok] Quet ${staffList.length} kenh · Thang ${week.yearMonth} (Target ${monthTarget} video/thang) · ${week.weekLabel}`
+    `[Agent TikTok] Quet ${staffList.length} kenh (tu link tiktok.xlsx) · Hom nay ${todayIso} · Thang ${week.yearMonth} (Target ${monthTarget})`
   );
 
+  const hashtagFreq = {};
   const results = [];
   for (let idx = 0; idx < staffList.length; idx++) {
     const person = staffList[idx];
-    if (idx > 0) await sleep(3200); // Gian cach lich su 3.2s giua cac kenh tranh HTTP 429
+    if (idx > 0) await sleep(2800); // Gian cach lich su tranh HTTP 429
     const targetForWeek =
       person.weekTargets?.[week.weekNum] !== null &&
       person.weekTargets?.[week.weekNum] !== undefined &&
@@ -314,10 +361,15 @@ async function main() {
         : week.defaultTarget;
 
     const scraped = await fetchPublicCreatorVideos(person.tiktokUrl);
-    const chanKey = (scraped.username || person.name || '').toLowerCase();
+    const uname = scraped.username || person.username || '';
+    const chanKey = (uname || person.name || '').toLowerCase();
 
-    // Gop video moi quet vao kho luu thang (khong bao gio mat video cu khi vuot 10 clip hoac gap 429 tam thoi)
-    const prevMap = archive.channels[chanKey] || {};
+    // Gop video moi quet vao kho luu thang (khong bao gio mat video cu khi vuot 10 clip hoac gap 429)
+    // Neu nhan su vua doi username (oldUsername) thi gop luon lich su cu trong thang
+    const prevMap = {
+      ...(person.oldUsername ? archive.channels[String(person.oldUsername).toLowerCase()] || {} : {}),
+      ...(archive.channels[chanKey] || {}),
+    };
     const mergedMap = { ...prevMap };
     for (const v of scraped.videos || []) {
       const vid = String(v.videoId || v.id || '');
@@ -326,7 +378,7 @@ async function main() {
         id: vid,
         date: v.date || prevMap[vid]?.date || '',
         caption: v.caption || prevMap[vid]?.caption || '',
-        url: scraped.username ? `https://www.tiktok.com/@${scraped.username}/video/${vid}` : '',
+        url: uname ? `https://www.tiktok.com/@${uname}/video/${vid}` : '',
       };
     }
     archive.channels[chanKey] = mergedMap;
@@ -334,7 +386,25 @@ async function main() {
       String(a.date || '').localeCompare(String(b.date || '')) || String(a.id).localeCompare(String(b.id))
     );
 
-    const matchedVideos = allKnownVideos.filter((v) => hasOppoDongThapHashtag(v.caption));
+    const enrichedAllVideos = allKnownVideos.map((v) => {
+      const tags = extractHashtags(v.caption);
+      for (const tg of tags) {
+        const k = foldVietnamese(tg).replace(/\s+/g, '');
+        if (!hashtagFreq[k]) hashtagFreq[k] = { tag: tg, key: k, count: 0 };
+        hashtagFreq[k].count++;
+      }
+      return {
+        id: v.id,
+        date: v.date,
+        dateVN: v.date ? `${v.date.slice(8, 10)}/${v.date.slice(5, 7)}` : '',
+        caption: v.caption || '',
+        hashtags: tags,
+        url: v.url || (uname ? `https://www.tiktok.com/@${uname}/video/${v.id}` : ''),
+      };
+    });
+
+    const matchedVideos = enrichedAllVideos.filter((v) => hasOppoDongThapHashtag(v.caption));
+    const todayVideos = matchedVideos.filter((v) => v.date === todayIso);
     const weeklyVideos = matchedVideos.filter(
       (v) => v.date && v.date >= week.fromDate && v.date <= week.toDate
     );
@@ -346,6 +416,7 @@ async function main() {
     const weeklyDates = formatDatesGrouped(weeklyVideos);
     const monthDates = formatDatesGrouped(monthVideos);
 
+    const todayCount = todayVideos.length;
     const weeklyCount = weeklyVideos.length;
     const missingCount = Math.max(0, targetForWeek - weeklyCount);
     const monthCount = monthVideos.length;
@@ -353,8 +424,8 @@ async function main() {
     const monthVideoList = monthVideos.slice(0, monthTarget).map((v) => ({
       id: v.id,
       date: v.date,
-      dateVN: v.date ? `${v.date.slice(8, 10)}/${v.date.slice(5, 7)}` : '',
-      url: v.url || (scraped.username ? `https://www.tiktok.com/@${scraped.username}/video/${v.id}` : ''),
+      dateVN: v.dateVN,
+      url: v.url,
     }));
     const monthVideoLinks = Array.from({ length: monthTarget }, (_, i) => monthVideoList[i]?.url || '');
 
@@ -365,11 +436,13 @@ async function main() {
       statusText = `⚠️ ${scraped.error}`;
     } else if (monthCount >= monthTarget) {
       statusText = '🟢 Đạt Target Tháng (20)';
+    } else if (todayCount > 0) {
+      statusText = `🟢 Hôm nay +${todayCount}`;
     } else if (weeklyCount >= targetForWeek) {
       statusText = '🟢 Đạt Tuần';
     } else if (monthCount === 0) {
       statusText = '🔴 Chưa đăng tháng này';
-    } else if (weeklyCount === 0) {
+    } else {
       statusText = `🟠 Tháng: ${monthCount}/${monthTarget}`;
     }
 
@@ -378,7 +451,7 @@ async function main() {
       : 'Chưa có clip #oppodongthap tháng này';
 
     console.log(
-      `[TikTok] ${person.name} (@${scraped.username}): luu=${allKnownVideos.length}, #oppodongthap thang=${monthCount}/${monthTarget}, tuan=${weeklyCount}/${targetForWeek}, tong=${matchedVideos.length}`
+      `[TikTok] ${person.name} (@${uname}): luu=${allKnownVideos.length}, homnay=${todayCount}, #oppodongthap thang=${monthCount}/${monthTarget}, tong=${matchedVideos.length}`
     );
 
     results.push({
@@ -387,9 +460,10 @@ async function main() {
       name: person.name,
       shop: person.shop,
       tiktokUrl: person.tiktokUrl,
-      username: scraped.username,
+      username: uname,
       nickname: scraped.nickname || '',
       target: targetForWeek,
+      todayCount,
       weeklyCount,
       prevWeekCount: prevWeekVideos.length,
       monthTarget,
@@ -397,6 +471,7 @@ async function main() {
       monthMissing,
       monthVideos: monthVideoList,
       monthVideoLinks,
+      allVideos: enrichedAllVideos,
       missingCount,
       postedDatesText: postedSummary,
       weeklyDatesOnly: weeklyDates || 'Chưa đăng',
@@ -409,43 +484,55 @@ async function main() {
 
   saveTikTokArchive(week.yearMonth, archive);
 
+  const popularHashtags = Object.values(hashtagFreq)
+    .sort((a, b) => b.count - a.count)
+    .slice(0, 24);
+
   const updatedAt = getVietnamTimestamp();
   const totalStaff = results.length;
   const achievedCount = results.filter((r) => r.weeklyCount >= r.target && r.target > 0).length;
   const achievedMonthCount = results.filter((r) => r.monthCount >= monthTarget).length;
   const zeroPostCount = results.filter((r) => r.monthCount === 0).length;
+  const totalTodayVideos = results.reduce((s, r) => s + r.todayCount, 0);
   const totalWeeklyVideos = results.reduce((s, r) => s + r.weeklyCount, 0);
   const totalMonthVideos = results.reduce((s, r) => s + r.monthCount, 0);
   const totalAllVideos = results.reduce((s, r) => s + r.totalMatchedRecent, 0);
   const totalMissingVideos = results.reduce((s, r) => s + r.missingCount, 0);
   const totalMonthMissingVideos = results.reduce((s, r) => s + r.monthMissing, 0);
 
-  await fetch(webhookUrl, {
-    method: 'POST',
-    headers: { 'Content-Type': 'application/json' },
-    body: JSON.stringify({
-      updatedAt,
-      yearMonth: week.yearMonth,
-      monthTarget,
-      weekLabel: week.weekLabel,
-      results,
-      totals: {
-        totalStaff,
-        totalMonthVideos,
-        totalAllVideos,
-        totalMonthMissingVideos,
-      },
-    }),
-    redirect: 'follow',
-  }).catch((err) => console.error('[Agent TikTok] Loi ghi Sheet:', err.message));
+  if (webhookUrl) {
+    await fetch(webhookUrl, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({
+        updatedAt,
+        todayIso,
+        yearMonth: week.yearMonth,
+        monthTarget,
+        weekLabel: week.weekLabel,
+        results: results.map(({ allVideos, ...rest }) => rest),
+        totals: {
+          totalStaff,
+          totalTodayVideos,
+          totalMonthVideos,
+          totalAllVideos,
+          totalMonthMissingVideos,
+        },
+      }),
+      redirect: 'follow',
+    }).catch((err) => console.error('[Agent TikTok] Loi ghi Sheet:', err.message));
+  }
 
   const aiAnalysis = await generateTikTokAiSummary({ weekLabel: week.weekLabel, results });
 
   saveDashboardJson('tiktok.json', {
     agent: 'Agent TikTok',
+    sourceFile: 'Agent truyền thông/danh sách link tiktok/link tiktok.xlsx',
     configured: true,
     updatedAt,
     updatedAtIso: new Date().toISOString(),
+    todayIso,
+    todayVN: formatDateVN(todayIso),
     yearMonth: week.yearMonth,
     monthTarget,
     weekNum: week.weekNum,
@@ -453,12 +540,15 @@ async function main() {
     toDate: week.toDate,
     weekLabel: week.weekLabel,
     defaultTarget: week.defaultTarget,
+    defaultHashtag: '#oppodongthap',
+    popularHashtags,
     sheetUrl,
     totals: {
       totalStaff,
       achievedCount,
       achievedMonthCount,
       zeroPostCount,
+      totalTodayVideos,
       totalWeeklyVideos,
       totalMonthVideos,
       totalAllVideos,

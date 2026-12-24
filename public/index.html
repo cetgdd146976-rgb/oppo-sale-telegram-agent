@@ -620,6 +620,8 @@
         shopViewMode: 'raw',
         shopSearch: '',
         tiktokFilter: 'all',
+        tiktokHashtagQuery: '#oppodongthap',
+        tiktokHashtagMode: 'OR',
         otSubTab: 'media',
         otMediaFilter: 'all',
         otTrainFilter: 'all',
@@ -1549,12 +1551,60 @@
       }
 
       // =======================
-      // RENDER TAB 5: TIKTOK NHAN VIEN
+      // RENDER TAB 5: TIKTOK NHAN VIEN (CLIP NGAY, TONG THANG, TIM KIEM NHIEU HASHTAG)
       // =======================
+      const foldVi = (s = '') =>
+        String(s || '')
+          .normalize('NFD')
+          .replace(/[\u0300-\u036f]/g, '')
+          .replace(/đ/g, 'd')
+          .replace(/Đ/g, 'D')
+          .toLowerCase();
+
+      function parseHashtagQuery(raw = '') {
+        return String(raw || '')
+          .split(/[,;\s]+/)
+          .map((x) => x.trim())
+          .filter(Boolean)
+          .map((t) => {
+            const clean = foldVi(t).replace(/^#+/, '').trim();
+            return clean ? { raw: t.startsWith('#') ? t : `#${t}`, key: clean } : null;
+          })
+          .filter(Boolean);
+      }
+
       window.setTikTokFilter = (f) => {
         STATE.tiktokFilter = f;
         renderTikTok();
       };
+      window.setTikTokHashtagQuery = (q) => {
+        STATE.tiktokHashtagQuery = q;
+        renderTikTok();
+      };
+      window.setTikTokHashtagMode = (m) => {
+        STATE.tiktokHashtagMode = m;
+        renderTikTok();
+      };
+      window.toggleTikTokHashtagChip = (tag) => {
+        const cur = parseHashtagQuery(STATE.tiktokHashtagQuery);
+        const key = foldVi(tag).replace(/^#+/, '').trim();
+        const exists = cur.some((x) => x.key === key);
+        const next = exists ? cur.filter((x) => x.key !== key).map((x) => x.raw) : [...cur.map((x) => x.raw), tag];
+        STATE.tiktokHashtagQuery = next.join(', ');
+        renderTikTok();
+      };
+
+      function videoMatchesTags(v, tags, mode) {
+        if (!tags.length) return true;
+        const capFolded = foldVi(v.caption || '');
+        const tagListFolded = (v.hashtags || []).map((h) => foldVi(h).replace(/^#+/, ''));
+        const hitOne = (t) => {
+          const compact = t.key.replace(/[\s._-]+/g, '');
+          const capCompact = capFolded.replace(/[\s._-]+/g, '');
+          return tagListFolded.some((h) => h.includes(compact)) || capFolded.includes(t.key) || capCompact.includes(compact);
+        };
+        return mode === 'AND' ? tags.every(hitOne) : tags.some(hitOne);
+      }
 
       function renderTikTok() {
         const el = document.getElementById('panel-tiktok');
@@ -1565,8 +1615,8 @@
           el.innerHTML = `
             <div class="sec-header">
               <div>
-                <h2>🎵 5. Theo Dõi Kênh TikTok Nhân Viên (#oppodongthap)</h2>
-                <div class="meta">Đọc danh sách kênh &amp; Target từng tuần từ Google Sheet BÁO CÁO TIKTOK</div>
+                <h2>🎵 5. Theo Dõi Kênh TikTok Nhân Viên (Quét mỗi 15 phút)</h2>
+                <div class="meta">Nguồn danh sách: Agent truyền thông/danh sách link tiktok/link tiktok.xlsx</div>
               </div>
               <div style="display:flex;gap:8px;flex-wrap:wrap">
                 <button class="btn btn-sm btn-run-all" onclick="triggerSingle('tiktok')">🔄 Quét TikTok ngay</button>
@@ -1575,82 +1625,139 @@
             </div>
             <div class="card empty-state">
               ${esc(d?.message || 'Chưa có dữ liệu quét TikTok.')}<br/><br/>
-              Điền link TikTok nhân viên &amp; Target tuần vào Sheet <b>BÁO CÁO TIKTOK</b> rồi bấm <b>🔄 Quét TikTok ngay</b>!
+              Bấm <b>🔄 Quét TikTok ngay</b> để quét toàn bộ 12 kênh nhân sự!
             </div>`;
           return;
         }
 
-        const t = d.totals || {};
         const list = d.results || [];
         const mTarget = d.monthTarget || 20;
-        const missingStaffCount = list.filter((r) => (r.monthMissing ?? Math.max(0, mTarget - (r.monthCount || 0))) > 0).length;
-        const doneMonthCount = list.filter((r) => (r.monthCount || 0) >= mTarget).length;
+        const yearMonth = d.yearMonth || '';
+        const todayIso = d.todayIso || new Intl.DateTimeFormat('en-CA', { timeZone: 'Asia/Ho_Chi_Minh' }).format(new Date());
+        const todayVN = d.todayVN || `${todayIso.slice(8, 10)}/${todayIso.slice(5, 7)}/${todayIso.slice(0, 4)}`;
+        const monthNumStr = yearMonth.slice(5) || '';
+        const activeTags = parseHashtagQuery(STATE.tiktokHashtagQuery ?? '#oppodongthap');
+        const tagMode = STATE.tiktokHashtagMode || 'OR';
+        const activeTagLabel = activeTags.length ? activeTags.map((x) => x.raw).join(tagMode === 'AND' ? ' + ' : ' | ') : 'Tất cả video';
+        const hasAllVideos = list.some((r) => Array.isArray(r.allVideos));
 
-        const filtered = list.filter((r) => {
-          const mMiss = r.monthMissing ?? Math.max(0, mTarget - (r.monthCount || 0));
-          if (STATE.tiktokFilter === 'missing') return mMiss > 0;
-          if (STATE.tiktokFilter === 'done') return mMiss === 0;
-          return true;
+        // Tinh lai so lieu tuc thi theo cac hashtag dang tim kiem!
+        const computed = list.map((r) => {
+          if (hasAllVideos && Array.isArray(r.allVideos)) {
+            const matched = r.allVideos.filter((v) => videoMatchesTags(v, activeTags, tagMode));
+            const todayVids = matched.filter((v) => v.date === todayIso);
+            const monthVids = matched.filter((v) => v.date && v.date.startsWith(yearMonth));
+            const mCount = monthVids.length;
+            const dCount = todayVids.length;
+            const mMiss = Math.max(0, mTarget - mCount);
+            let st = `🟠 Tháng: ${mCount}/${mTarget}`;
+            if (mCount >= mTarget) st = '🟢 Đạt Target Tháng';
+            else if (dCount > 0) st = `🟢 Hôm nay +${dCount}`;
+            else if (mCount === 0) st = '🔴 Chưa đăng tháng này';
+            if ((r.statusText || '').includes('riêng tư')) st = '🔒 Kênh riêng tư';
+            return {
+              ...r,
+              dayCount: dCount,
+              monthCountLive: mCount,
+              monthMissingLive: mMiss,
+              totalLive: matched.length,
+              monthLinksLive: monthVids.slice(0, mTarget),
+              statusLive: st,
+            };
+          }
+          return {
+            ...r,
+            dayCount: r.todayCount || 0,
+            monthCountLive: r.monthCount || 0,
+            monthMissingLive: r.monthMissing ?? Math.max(0, mTarget - (r.monthCount || 0)),
+            totalLive: r.totalMatchedRecent || 0,
+            monthLinksLive: r.monthVideos || [],
+            statusLive: r.statusText || '',
+          };
         });
+
+        const totalDay = computed.reduce((s, r) => s + r.dayCount, 0);
+        const totalMonth = computed.reduce((s, r) => s + r.monthCountLive, 0);
+        const totalAll = computed.reduce((s, r) => s + r.totalLive, 0);
+        const totalMissing = computed.reduce((s, r) => s + r.monthMissingLive, 0);
+        const missingStaffCount = computed.filter((r) => r.monthMissingLive > 0).length;
+        const doneMonthCount = computed.filter((r) => r.monthCountLive >= mTarget).length;
+
+        const filtered = computed
+          .filter((r) => {
+            if (STATE.tiktokFilter === 'missing') return r.monthMissingLive > 0;
+            if (STATE.tiktokFilter === 'done') return r.monthMissingLive === 0;
+            if (STATE.tiktokFilter === 'today') return r.dayCount > 0;
+            return true;
+          })
+          .sort((a, b) => b.monthCountLive - a.monthCountLive || b.dayCount - a.dayCount);
 
         const rowsHtml = filtered
           .map((r, idx) => {
-            const mCount = r.monthCount || 0;
-            const mMiss = r.monthMissing ?? Math.max(0, mTarget - mCount);
-            const stCls = r.statusText.includes('Đạt')
+            const stCls = r.statusLive.includes('🟢')
               ? 'badge-green'
-              : r.statusText.includes('Chưa đăng')
+              : r.statusLive.includes('🔴')
               ? 'badge-red'
               : 'badge-amber';
+            const dayHtml = r.dayCount > 0
+              ? `<span class="badge badge-green" style="font-size:12px">+${r.dayCount} clip</span>`
+              : `<span style="color:#94a3b8;font-size:12px">0 clip</span>`;
             const missHtml =
-              mMiss > 0
-                ? `<span class="badge badge-red">Thiếu ${mMiss} / ${mTarget}</span>`
+              r.monthMissingLive > 0
+                ? `<span class="badge badge-red">Thiếu ${r.monthMissingLive}</span>`
                 : `<span class="badge badge-green">Đủ ${mTarget}/${mTarget}</span>`;
             const chanLink = r.username
               ? `<a href="https://www.tiktok.com/@${esc(r.username)}" target="_blank" style="color:#38bdf8;text-decoration:none">@${esc(r.username)}</a>`
               : esc(r.tiktokUrl);
-            const vidLinksHtml = (r.monthVideos || [])
-              .map((v, i) => `<a href="${esc(v.url)}" target="_blank" style="display:inline-block;margin:2px 3px 0 0;padding:2px 7px;border-radius:6px;background:rgba(56,189,248,.14);color:#38bdf8;font-size:11px;text-decoration:none">#${i + 1}</a>`)
+            const vidLinksHtml = (r.monthLinksLive || [])
+              .map((v, i) => `<a href="${esc(v.url)}" target="_blank" title="${esc(v.caption || v.dateVN || '')}" style="display:inline-block;margin:2px 3px 0 0;padding:2px 7px;border-radius:6px;background:rgba(56,189,248,.14);color:#38bdf8;font-size:11px;text-decoration:none">#${i + 1}</a>`)
               .join('');
 
             return `<tr>
               <td>${idx + 1}</td>
-              <td><b>${esc(r.name)}</b>${r.shop ? `<br/><span style="font-size:11px;color:#94a3b8">${esc(r.shop)}</span>` : ''}</td>
+              <td><b>${esc(r.name)}</b></td>
               <td>${chanLink}</td>
-              <td><b style="font-size:14px;color:${mCount >= mTarget ? '#34d399' : '#fbbf24'}">${mCount} / ${mTarget}</b><br/><span style="font-size:11px;color:#94a3b8">Tuần này: ${r.weeklyCount || 0}/${r.target || 5}</span></td>
+              <td style="text-align:center">${dayHtml}</td>
+              <td style="text-align:center"><b style="font-size:14px;color:${r.monthCountLive >= mTarget ? '#4ade80' : '#fde047'}">${r.monthCountLive} / ${mTarget}</b></td>
               <td>${missHtml}</td>
-              <td><b>${r.totalMatchedRecent || 0} video</b></td>
+              <td><b>${r.totalLive} video</b></td>
               <td>${vidLinksHtml || '<span style="color:#64748b;font-size:12px">—</span>'}</td>
-              <td><span class="badge ${stCls}">${esc(r.statusText)}</span></td>
+              <td><span class="badge ${stCls}">${esc(r.statusLive)}</span></td>
             </tr>`;
           })
           .join('');
 
-        const monthNumStr = (d.yearMonth || '').slice(5) || '';
-        const sortedForGroup = [...list].sort((a, b) => (b.monthCount || 0) - (a.monthCount || 0));
-        const activeList = sortedForGroup.filter((r) => (r.monthCount || 0) > 0);
-        const zeroList = sortedForGroup.filter((r) => (r.monthCount || 0) === 0);
+        const popularChips = (d.popularHashtags || []).slice(0, 14);
+        const chipsHtml = popularChips
+          .map((h) => {
+            const isSel = activeTags.some((t) => foldVi(h.tag).replace(/^#+/, '').includes(t.key) || t.key === foldVi(h.tag).replace(/^#+/, ''));
+            return `<button class="pill ${isSel ? 'active' : ''}" onclick="toggleTikTokHashtagChip('${esc(h.tag)}')">${esc(h.tag)} <span style="opacity:.7">(${h.count})</span></button>`;
+          })
+          .join('');
+
+        const sortedForGroup = [...computed].sort((a, b) => b.monthCountLive - a.monthCountLive);
+        const activeList = sortedForGroup.filter((r) => r.monthCountLive > 0);
+        const zeroList = sortedForGroup.filter((r) => r.monthCountLive === 0);
 
         const groupLines = [
-          `📊 THỐNG KÊ TIKTOK THÁNG ${monthNumStr} (#OppoĐồngTháp)`,
-          `⏰ Cập nhật: ${d.updatedAt || ''}`,
-          `🎯 Target: ${mTarget} video/tháng | 👥 Team: ${list.length} NV`,
-          `🎬 Tổng tháng ${monthNumStr}: ${t.totalMonthVideos || 0} video (Tổng toàn kênh: ${t.totalAllVideos ?? t.totalMonthVideos ?? 0} video)`,
+          `📊 THỐNG KÊ TIKTOK THÁNG ${monthNumStr} (${activeTagLabel})`,
+          `⏰ Cập nhật: ${d.updatedAt || ''} (tự động quét mỗi 15 phút)`,
+          `📅 Clip hôm nay (${todayVN}): ${totalDay} clip · 🎬 Tổng tháng ${monthNumStr}: ${totalMonth} video`,
+          `🎯 Target: ${mTarget} video/tháng | 👥 Team: ${computed.length} NV`,
           '',
           '📌 TIẾN ĐỘ TỪNG BẠN:',
           ...activeList.map((r, i) => {
-            const mc = r.monthCount || 0;
-            const mm = r.monthMissing ?? Math.max(0, mTarget - mc);
-            const icon = mc >= mTarget ? '🟢' : mc >= Math.ceil(mTarget / 2) ? '🔵' : '🟡';
-            const tail = mm > 0 ? `thiếu ${mm}` : 'ĐỦ TARGET ✅';
-            return `${i + 1}. ${icon} ${r.name}: ${mc}/${mTarget} video (${tail})`;
+            const icon = r.monthCountLive >= mTarget ? '🟢' : r.monthCountLive >= Math.ceil(mTarget / 2) ? '🔵' : '🟡';
+            const dayNote = r.dayCount > 0 ? ` · Hôm nay +${r.dayCount}` : '';
+            const tail = r.monthMissingLive > 0 ? `thiếu ${r.monthMissingLive}` : 'ĐỦ TARGET ✅';
+            return `${i + 1}. ${icon} ${r.name}: ${r.monthCountLive}/${mTarget}${dayNote} (${tail})`;
           }),
         ];
         if (zeroList.length > 0) {
           groupLines.push('', `🔴 CHƯA ĐĂNG THÁNG ${monthNumStr} (${zeroList.length} bạn):`);
           zeroList.forEach((r) => groupLines.push(`• ${r.name}: 0/${mTarget} (thiếu ${mTarget})`));
         }
-        groupLines.push('', '💪 Cả nhà nhớ gắn hashtag #OppoĐồngTháp đầy đủ nhé!');
+        groupLines.push('', `💪 Cả nhà nhớ gắn hashtag ${activeTagLabel} đầy đủ nhé!`);
         const groupMsgText = groupLines.join('\n');
 
         window.copyTikTokGroupMsg = async () => {
@@ -1678,8 +1785,8 @@
         el.innerHTML = `
           <div class="sec-header">
             <div>
-              <h2>🎵 5. Báo Cáo TikTok Tháng ${esc(monthNumStr)} (Target ${mTarget} video/tháng)</h2>
-              <div class="meta">Cập nhật: ${esc(d.updatedAt)} · Nhận diện mọi hashtag <b>#oppodongthap / #OPPODONGTHAP / #OPPOĐỒNGTHÁP / #Oppođồngtháp</b> (không phân biệt hoa thường/dấu)</div>
+              <h2>🎵 5. Báo Cáo TikTok Tháng ${esc(monthNumStr)} — Quét Tự Động Mỗi 15 Phút</h2>
+              <div class="meta">Cập nhật: ${esc(d.updatedAt)} · Nguồn: <b>link tiktok.xlsx</b> (${computed.length} nhân sự) · Hashtag đang lọc: <b>${esc(activeTagLabel)}</b></div>
             </div>
             <div style="display:flex;gap:8px;flex-wrap:wrap">
               <button class="btn btn-sm btn-run-all" onclick="triggerSingle('tiktok')">🔄 Quét TikTok ngay</button>
@@ -1688,26 +1795,41 @@
           </div>
 
           <div class="kpi-grid">
+            <div class="kpi-card green">
+              <div class="kpi-label">Clip Ngày Hôm Nay (${esc(todayVN)})</div>
+              <div class="kpi-value">${totalDay} clip</div>
+              <div class="kpi-sub">${computed.filter((r) => r.dayCount > 0).length}/${computed.length} nhân sự đã lên bài hôm nay</div>
+            </div>
             <div class="kpi-card violet">
-              <div class="kpi-label">Target Tháng / Nhân Viên</div>
-              <div class="kpi-value">${mTarget} video</div>
-              <div class="kpi-sub">Đang theo dõi <b>${t.totalStaff || list.length} nhân viên</b> (${esc(d.weekLabel || '')})</div>
+              <div class="kpi-label">Tổng Clip Tháng ${esc(monthNumStr)}</div>
+              <div class="kpi-value">${totalMonth} video</div>
+              <div class="kpi-sub">Đạt ${mTarget}/${mTarget}: <b>${doneMonthCount}/${computed.length} NV</b></div>
             </div>
             <div class="kpi-card green">
-              <div class="kpi-label">Đã Đăng Tháng Này</div>
-              <div class="kpi-value">${t.totalMonthVideos || 0} video</div>
-              <div class="kpi-sub">Tuần này: <b>${t.totalWeeklyVideos || 0} video</b> · Đạt 20/20: <b>${doneMonthCount}/${t.totalStaff || list.length} NV</b></div>
-            </div>
-            <div class="kpi-card green">
-              <div class="kpi-label">Tổng Video (#oppodongthap)</div>
-              <div class="kpi-value">${t.totalAllVideos ?? t.totalMonthVideos ?? 0} video</div>
-              <div class="kpi-sub">Tổng toàn bộ video khớp hashtag của team</div>
+              <div class="kpi-label">Tổng Toàn Kênh (Khớp Hashtag)</div>
+              <div class="kpi-value">${totalAll} video</div>
+              <div class="kpi-sub">Theo bộ lọc: <b>${esc(activeTagLabel)}</b></div>
             </div>
             <div class="kpi-card ${missingStaffCount > 0 ? 'red' : 'green'}">
               <div class="kpi-label">Còn Thiếu Tháng Này</div>
-              <div class="kpi-value">Thiếu ${t.totalMonthMissingVideos ?? 0} video</div>
+              <div class="kpi-value">Thiếu ${totalMissing} video</div>
               <div class="kpi-sub">${missingStaffCount} nhân viên chưa đủ ${mTarget} video/tháng</div>
             </div>
+          </div>
+
+          <div class="card" style="border-color:rgba(251,191,36,0.45)">
+            <h3 style="margin-bottom:10px">🏷️ Tìm Kiếm &amp; Đếm Clip Theo Nhiều Hashtag</h3>
+            <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-bottom:10px">
+              <input id="ttTagInput" type="search" value="${esc(STATE.tiktokHashtagQuery ?? '#oppodongthap')}" placeholder="Nhập nhiều hashtag cách nhau dấu phẩy, VD: #oppodongthap, #reno17, #a7pro" style="flex:1;min-width:240px;padding:8px 12px;border-radius:10px;border:1px solid var(--border);background:rgba(7,25,18,.9);color:#fff;font-size:13px" onkeydown="if(event.key==='Enter')setTikTokHashtagQuery(this.value)" />
+              <button class="btn btn-sm btn-run-all" onclick="setTikTokHashtagQuery(document.getElementById('ttTagInput').value)">🔍 Lọc hashtag</button>
+              <button class="btn btn-sm" onclick="setTikTokHashtagQuery('')">Xem tất cả</button>
+              <div class="filter-pills" style="margin:0">
+                <button class="pill ${tagMode === 'OR' ? 'active' : ''}" onclick="setTikTokHashtagMode('OR')" title="Khớp ít nhất 1 trong các hashtag đã nhập">Khớp 1+ (OR)</button>
+                <button class="pill ${tagMode === 'AND' ? 'active' : ''}" onclick="setTikTokHashtagMode('AND')" title="Video phải có đủ TẤT CẢ hashtag đã nhập">Khớp đủ (AND)</button>
+              </div>
+            </div>
+            ${!hasAllVideos ? `<div style="font-size:12px;color:#fde68a;margin-bottom:8px">ℹ️ Bấm <b>🔄 Quét TikTok ngay</b> 1 lần để nạp toàn bộ kho caption &amp; hashtag của 12 kênh mới (gồm link mới của Đặng Thị Diễm Trang &amp; Hồ Thị Như Quỳnh)!</div>` : ''}
+            ${chipsHtml ? `<div class="filter-pills" style="margin:0">${chipsHtml}</div>` : ''}
           </div>
 
           <div class="card" style="border-color:rgba(16,185,129,.4)">
@@ -1715,23 +1837,24 @@
               <h3 style="margin:0">📢 Mẫu Thống Kê Gửi Group (Ngắn gọn · Dễ hiểu · Rõ ràng)</h3>
               <button class="btn btn-sm btn-run-all" id="btnCopyTikTokGroup" onclick="copyTikTokGroupMsg()">📋 Sao chép gửi Group</button>
             </div>
-            <pre id="tiktokGroupMsg" style="margin:0;padding:12px 14px;border-radius:10px;background:rgba(2,6,23,.72);border:1px solid var(--border);color:#e2e8f0;font-family:inherit;font-size:13px;line-height:1.55;white-space:pre-wrap;user-select:all">${esc(groupMsgText)}</pre>
+            <pre id="tiktokGroupMsg" style="margin:0;padding:12px 14px;border-radius:10px;background:rgba(4,16,11,.8);border:1px solid var(--border);color:#e2e8f0;font-family:inherit;font-size:13px;line-height:1.55;white-space:pre-wrap;user-select:all">${esc(groupMsgText)}</pre>
           </div>
 
           ${d.aiAnalysis ? `<div class="ai-box"><h4>🤖 Nhận xét tiến độ TikTok từ AI</h4>${esc(d.aiAnalysis)}</div>` : ''}
 
           <div class="card">
-            <h3>📋 Chi Tiết Video Theo Tháng (Mỗi tháng ${mTarget} video) &amp; Mục Tổng Video</h3>
+            <h3>📋 Chi Tiết Clip Ngày · Tổng Clip Tháng (/${mTarget}) &amp; Link Video</h3>
             <div class="filter-pills">
-              <button class="pill ${STATE.tiktokFilter === 'all' ? 'active' : ''}" onclick="setTikTokFilter('all')">Tất cả (${list.length})</button>
+              <button class="pill ${STATE.tiktokFilter === 'all' ? 'active' : ''}" onclick="setTikTokFilter('all')">Tất cả (${computed.length})</button>
+              <button class="pill ${STATE.tiktokFilter === 'today' ? 'active' : ''}" onclick="setTikTokFilter('today')">🟢 Có đăng hôm nay (${computed.filter((r) => r.dayCount > 0).length})</button>
               <button class="pill ${STATE.tiktokFilter === 'missing' ? 'active' : ''}" onclick="setTikTokFilter('missing')">🔴 Chưa đủ ${mTarget} (${missingStaffCount})</button>
-              <button class="pill ${STATE.tiktokFilter === 'done' ? 'active' : ''}" onclick="setTikTokFilter('done')">🟢 Đủ ${mTarget}/${mTarget} (${doneMonthCount})</button>
+              <button class="pill ${STATE.tiktokFilter === 'done' ? 'active' : ''}" onclick="setTikTokFilter('done')">✅ Đủ ${mTarget}/${mTarget} (${doneMonthCount})</button>
             </div>
             <table>
               <thead>
-                <tr><th>#</th><th>Nhân viên</th><th>Kênh TikTok</th><th>Tháng (/${mTarget})</th><th>Còn thiếu</th><th>Tổng Video</th><th>Link Video (1→${mTarget})</th><th>Trạng thái</th></tr>
+                <tr><th>#</th><th>Nhân viên</th><th>Kênh TikTok</th><th style="text-align:center">Clip Ngày</th><th style="text-align:center">Tổng Tháng (/${mTarget})</th><th>Còn thiếu</th><th>Tổng Kênh</th><th>Link Video (1→${mTarget})</th><th>Trạng thái</th></tr>
               </thead>
-              <tbody>${rowsHtml || '<tr><td colspan="8">Chưa có danh sách nhân viên trong Sheet BÁO CÁO TIKTOK</td></tr>'}</tbody>
+              <tbody>${rowsHtml || '<tr><td colspan="9">Không có nhân viên khớp bộ lọc</td></tr>'}</tbody>
             </table>
           </div>
         `;
