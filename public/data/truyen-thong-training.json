@@ -1,7 +1,7 @@
 {
   "agent": "Quản lý Truyền thông & Training",
-  "updatedAt": "10:27 24/12/2026",
-  "updatedAtIso": "2026-12-24T03:27:15.093Z",
+  "updatedAt": "16:29 24/12/2026",
+  "updatedAtIso": "2026-12-24T09:29:40.243Z",
   "sourceUrls": {
     "kqtt": "https://www.otraining.io.vn/quanly_kqtt.html",
     "campaign": "https://www.otraining.io.vn/quanly.html?view=campaign"
@@ -1028,10 +1028,10 @@
         },
         {
           "label": "MIEN TRUNG",
-          "total_pg": 543,
-          "checkshop_pass_qty": 203,
-          "ai_consult_qty": 200,
-          "pass_online_qty": 386,
+          "total_pg": 545,
+          "checkshop_pass_qty": 202,
+          "ai_consult_qty": 199,
+          "pass_online_qty": 388,
           "media_by_program": {}
         },
         {
@@ -1039,7 +1039,7 @@
           "total_pg": 471,
           "checkshop_pass_qty": 207,
           "ai_consult_qty": 172,
-          "pass_online_qty": 319,
+          "pass_online_qty": 321,
           "media_by_program": {}
         },
         {
@@ -1061,8 +1061,8 @@
         {
           "label": "MB1",
           "total_pg": 292,
-          "checkshop_pass_qty": 202,
-          "ai_consult_qty": 205,
+          "checkshop_pass_qty": 204,
+          "ai_consult_qty": 207,
           "pass_online_qty": 248,
           "media_by_program": {}
         }
@@ -1119,7 +1119,7 @@
           "f2f_shop_done": 0,
           "f2f_students_plan": 0,
           "f2f_students": 0,
-          "f2f_test_qty": 412,
+          "f2f_test_qty": 413,
           "f2f_checkin_qty": 0,
           "f2f_ai_consult_qty": 0,
           "f2f_survey_qty": 0,
@@ -1137,7 +1137,7 @@
           "f2f_shop_done": 0,
           "f2f_students_plan": 0,
           "f2f_students": 0,
-          "f2f_test_qty": 168,
+          "f2f_test_qty": 169,
           "f2f_checkin_qty": 0,
           "f2f_ai_consult_qty": 0,
           "f2f_survey_qty": 0,
@@ -1190,15 +1190,15 @@
       },
       {
         "label": "MIEN TRUNG",
-        "total_pg": 543,
+        "total_pg": 545,
         "done_qty": 394,
-        "perfect_qty": 386
+        "perfect_qty": 388
       },
       {
         "label": "MB2",
         "total_pg": 471,
-        "done_qty": 331,
-        "perfect_qty": 319
+        "done_qty": 332,
+        "perfect_qty": 320
       },
       {
         "label": "MIEN DONG",
@@ -1487,5 +1487,5 @@
     ],
     "partnerOnline": []
   },
-  "aiAnalysis": "• Truyền thông Find X10 Master (Team Nguyễn Việt Thái): 11/11 nhân viên hoàn thành, không có nhân viên chưa làm, còn thiếu 0 bài và có 1 link lỗi cần kiểm tra lại.\n• Training T12 OPPO Watch5: 11/11 nhân viên hoàn thành tuyệt đối, Check Shop Done đạt 11/11 và Luyện AI đạt 11/11.\n• Gợi ý hành động ưu tiên: Nhắc nhở nhân sự có liên quan kiểm tra và sửa ngay 1 link bài viết bị lỗi trong chương trình truyền thông Find X10 Master trong hôm nay."
+  "aiAnalysis": "• Truyền thông (Find X10 Master - Team Nguyễn Việt Thái): 11/11 nhân viên hoàn thành, không có nhân viên chưa làm, đã nộp đủ bài nhưng có 1 link bị lỗi cần kiểm tra lại.\n• Training (T12. OPPO Watch5): 11/11 nhân viên hoàn thành, Check Shop Done đạt 11/11 và Luyện AI đạt 11/11.\n• Gợi ý hành động ưu tiên: Nhắc nhân viên có link bài truyền thông bị lỗi sửa và cập nhật lại ngay trong hôm nay để đảm bảo hợp lệ."
 }
