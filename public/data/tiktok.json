@@ -2,8 +2,8 @@
   "agent": "Agent TikTok",
   "sourceFile": "Agent truyền thông/danh sách link tiktok/link tiktok.xlsx",
   "configured": true,
-  "updatedAt": "10:31 24/12/2026",
-  "updatedAtIso": "2026-12-24T03:31:21.418Z",
+  "updatedAt": "11:33 24/12/2026",
+  "updatedAtIso": "2026-12-24T04:33:49.518Z",
   "todayIso": "2026-12-24",
   "todayVN": "24/12/2026",
   "yearMonth": "2026-12",
@@ -149,7 +149,7 @@
     "totalMissingVideos": 25,
     "totalMonthMissingVideos": 94
   },
-  "aiAnalysis": "• Tiến độ Tuần 4 (21/12/2026 → 27/12/2026): Tổng cộng toàn đội đã đăng được 38 clip #oppodongthap, hiện có 2 nhân viên đã hoàn thành target tuần (Nguyễn Văn Vũ Luân và La Thị Thuỳ Trang đã hoàn thành target cả tháng).\n• Nhân viên tích cực nhất tuần này là Nguyễn Văn Vũ Luân (8 clip) và La Thị Thuỳ Trang, Hồ Thị Như Quỳnh, Nguyễn Thị Trường An, Đoàn Vũ Linh, Đặng Như Ý (4 clip). Tính trong cả tháng, La Thị Thuỳ Trang (23 clip) và Nguyễn Văn Vũ Luân (22 clip) là hai người dẫn đầu đã vượt target tháng (20 clip).\n• Các nhân viên đang thiếu nhiều clip trong tuần (cần đạt target 5 clip/tuần) gồm Nguyễn Việt Thái (thiếu 4), Nguyễn Thị Ngọc Khánh (thiếu 4), Trịnh Thị Quỳnh Như (thiếu 3), Phạm Thị Như Ý (thiếu 3) và Võ Hoàng Phương Linh (thiếu 3).\n• Các nhân viên còn lại cần nhanh chóng tăng tốc đăng bài để hoàn thành chỉ tiêu tuần trước khi kết thúc kỳ đánh giá, tránh để dồn việc vào phút chót.",
+  "aiAnalysis": "• Tiến độ Tuần 4 (21/12/2026 → 27/12/2026): Tổng đội ngũ đã đăng được 38 clip #oppodongthap, hiện có 2/12 nhân viên hoàn thành target tuần (Nguyễn Văn Vũ Luân và La Thị Thuỳ Trang đã đạt target 20 clip/tháng).\n• Các bạn hoạt động tích cực nhất tuần này và trong tháng: Nguyễn Văn Vũ Luân (8 clip/tuần, tổng 22 clip/tháng), La Thị Thuỳ Trang (4 clip/tuần, tổng 23 clip/tháng), Nguyễn Thị Trường An, Hồ Thị Như Quỳnh, Đặng Như Ý và Đoàn Vũ Linh (đều đạt 4 clip trong tuần).\n• Các nhân viên còn thiếu clip nhiều trong tuần này (cần đăng gấp từ 3-4 clip để đạt target tuần): Nguyễn Việt Thái (1 clip), Nguyễn Thị Ngọc Khánh (1 clip), Trịnh Thị Quỳnh Như (2 clip), Phạm Thị Như Ý (2 clip) và Võ Hoàng Phương Linh (2 clip).\n• Nhắc nhở toàn đội tiếp tục đẩy mạnh sản xuất video #oppodongthap trong những ngày cuối của tuần để đảm bảo chỉ tiêu đề ra cho cả cá nhân và tập thể.",
   "results": [
     {
       "rowNumber": 1,
