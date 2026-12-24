@@ -1900,18 +1900,21 @@
       window.applyOtMediaSelection = async () => {
         const d = STATE.data['truyen-thong-training'];
         if (!d) return;
-        const campaignType = (document.getElementById('otMediaTypeSel')?.value || STATE.otSelType || d.media?.campaignType || 'a2o').toLowerCase();
+        const rawType = (document.getElementById('otMediaTypeSel')?.value || STATE.otSelType || d.media?.campaignType || 'noibo').toLowerCase();
+        const campaignType = rawType === 'internal' ? 'noibo' : rawType;
         const listForType = d.catalogs?.media?.[campaignType] || [];
         let campaignId = document.getElementById('otMediaCampSel')?.value || STATE.otSelCampId || String(d.media?.campaignId || '');
         if (!listForType.some((c) => String(c.id) === String(campaignId)) && listForType.length) {
           campaignId = String(listForType[listForType.length - 1].id);
         }
+        const programId = document.getElementById('otMediaProgSel')?.value || STATE.otSelProgId || 'all';
         const vung = document.getElementById('otVungSel')?.value ?? STATE.otSelVung ?? 'MIEN NAM';
         const area = document.getElementById('otAreaSel')?.value ?? STATE.otSelArea ?? 'DONG THAP';
         const teamOnly = STATE.otTeamOnly !== false;
 
         STATE.otSelType = campaignType;
         STATE.otSelCampId = campaignId;
+        STATE.otSelProgId = programId;
         STATE.otSelVung = vung;
         STATE.otSelArea = area;
         STATE.otLoadingMedia = true;
@@ -1920,21 +1923,28 @@
 
         try {
           if (!campaignId) throw new Error('Không có chiến dịch nào trong loại này');
-          // 1. Lay danh muc chuong trinh cua chien dich
+          // 1. Lay danh muc chuong trinh cua chien dich (khop dung API quanly_kqtt.html)
           const catRes = await fetch(`${OT_BASE}/api/media-dashboard/campaigns`);
           const catJson = await catRes.json();
           const allCamps = [
             ...(catJson.a2o_campaigns || []).map((c) => ({ ...c, campaignType: 'a2o' })),
             ...(catJson.fm_campaigns || []).map((c) => ({ ...c, campaignType: 'fm' })),
-            ...(catJson.internal_campaigns || []).map((c) => ({ ...c, campaignType: 'internal' })),
+            ...(catJson.noibo_campaigns || catJson.internal_campaigns || []).map((c) => ({ ...c, campaignType: 'noibo' })),
           ];
           const selected = allCamps.find((c) => String(c.id) === String(campaignId) && c.campaignType === campaignType)
             || allCamps.find((c) => String(c.id) === String(campaignId));
-          const activePrograms = (selected?.programs || []).map((p) => ({
+          const allCampPrograms = (selected?.programs || []).map((p) => ({
             id: p.id, name: p.name, platform: p.platform || '', target: Number(p.target_count || p.target || 1),
           }));
+          const effectiveProgId = programId !== 'all' && allCampPrograms.some((p) => String(p.id) === String(programId))
+            ? String(programId)
+            : 'all';
+          STATE.otSelProgId = effectiveProgId;
+          const activePrograms = effectiveProgId === 'all'
+            ? allCampPrograms
+            : allCampPrograms.filter((p) => String(p.id) === effectiveProgId);
 
-          const qs = new URLSearchParams({ campaignType, campaignId: String(campaignId) });
+          const qs = new URLSearchParams({ campaignType, campaignId: String(campaignId), programId: effectiveProgId });
           if (vung) qs.set('vung', vung);
           if (area) qs.set('area', area);
 
@@ -1945,7 +1955,7 @@
           const probJson = await probRes.json();
           const empJson = await emp1Res.json();
           let allRawEmps = empJson.employees || [];
-          const totalPages = Math.min(Number(empJson.totalPages || 1), 6);
+          const totalPages = Math.min(Number(empJson.totalPages || 1), 25);
           for (let pg = 2; pg <= totalPages; pg++) {
             const r = await fetch(`${OT_BASE}/api/media-dashboard/employees?${qs.toString()}&search=&page=${pg}&limit=200`);
             const j = await r.json();
@@ -1991,8 +2001,8 @@
             employeeCode: l.employee_code || '',
             area: l.area || '',
             programName: l.program_name || '',
-            url: l.url || l.link || '',
-            status: l.status || l.tracking_status || 'Bị trừ',
+            url: l.link_url || l.url || l.link || '',
+            status: l.state || l.status || l.tracking_status || 'Bị trừ',
             reason: l.reason || l.reject_reason || l.error_message || '',
           }));
 
@@ -2010,16 +2020,22 @@
           const doneCount = mapped.filter((e) => e.totalTarget > 0 && e.totalMissing === 0).length;
           const zeroCount = mapped.filter((e) => e.totalApproved === 0 && e.totalSubmitted === 0).length;
 
+          const mapCat = (arr) => (arr || []).map((c) => ({
+            id: c.id,
+            name: c.name,
+            programs: (c.programs || []).map((p) => ({ id: p.id, name: p.name, platform: p.platform || '' })),
+          }));
           d.catalogs.media = {
-            a2o: (catJson.a2o_campaigns || []).map((c) => ({ id: c.id, name: c.name })),
-            fm: (catJson.fm_campaigns || []).map((c) => ({ id: c.id, name: c.name })),
-            internal: (catJson.internal_campaigns || []).map((c) => ({ id: c.id, name: c.name })),
+            a2o: mapCat(catJson.a2o_campaigns),
+            fm: mapCat(catJson.fm_campaigns),
+            noibo: mapCat(catJson.noibo_campaigns || catJson.internal_campaigns),
           };
           d.media = {
             campaignType,
-            campaignTypeLabel: campaignType === 'fm' ? 'Find Master' : campaignType === 'internal' ? 'Nội bộ' : 'A2O',
+            campaignTypeLabel: campaignType === 'fm' ? 'Find Master' : campaignType === 'noibo' ? 'Nội bộ (chung)' : 'A2O',
             campaignId: Number(campaignId),
             campaignName: selected?.name || `#${campaignId}`,
+            programId: effectiveProgId,
             vung: vung || 'Tất cả Vùng',
             area: teamOnly && (!area || area === 'DONG THAP') ? `Team NGUYỄN VIỆT THÁI (${area || 'DONG THAP'})` : (area || 'Tất cả Khu vực'),
             programs: activePrograms,
@@ -2040,7 +2056,8 @@
             timeZone: 'Asia/Ho_Chi_Minh', hour: '2-digit', minute: '2-digit', day: '2-digit', month: '2-digit', year: 'numeric',
           }).format(new Date()) + ' (Live)';
           STATE.otSwitchedLive = true;
-          STATE.otStatusMsg = `✅ Đã chuyển sang Truyền thông "${d.media.campaignName}" (${mapped.length} NV) — cập nhật tức thì!`;
+          const progLabel = effectiveProgId === 'all' ? '' : ` · ${activePrograms[0]?.name || ''}`;
+          STATE.otStatusMsg = `✅ Đã chuyển sang Truyền thông "${d.media.campaignName}"${progLabel} (${mapped.length} NV) — khớp trực tiếp KQTT gốc!`;
         } catch (err) {
           STATE.otStatusMsg = `⚠️ Không tải trực tiếp được (${err.message}). Bấm "🚀 Quét đầy đủ" để chạy qua Agent!`;
         } finally {
@@ -2053,13 +2070,25 @@
         const d = STATE.data['truyen-thong-training'];
         const typeEl = document.getElementById('otMediaTypeSel');
         if (!d || !typeEl) return;
-        const list = d.catalogs?.media?.[typeEl.value] || [];
-        STATE.otSelType = typeEl.value;
+        const val = typeEl.value === 'internal' ? 'noibo' : typeEl.value;
+        const list = d.catalogs?.media?.[val] || [];
+        STATE.otSelType = val;
         STATE.otSelCampId = list.length ? String(list[list.length - 1].id) : '';
+        STATE.otSelProgId = 'all';
         const campEl = document.getElementById('otMediaCampSel');
         if (campEl) {
           campEl.innerHTML = list.map((c) => `<option value="${esc(c.id)}" ${String(c.id) === STATE.otSelCampId ? 'selected' : ''}>${esc(c.name)}</option>`).join('');
         }
+        const progEl = document.getElementById('otMediaProgSel');
+        if (progEl) progEl.value = 'all';
+        window.applyOtMediaSelection();
+      };
+
+      window.onOtMediaCampChange = () => {
+        STATE.otSelCampId = document.getElementById('otMediaCampSel')?.value || '';
+        STATE.otSelProgId = 'all';
+        const progEl = document.getElementById('otMediaProgSel');
+        if (progEl) progEl.value = 'all';
         window.applyOtMediaSelection();
       };
 
@@ -2148,13 +2177,20 @@
         const mediaTypes = [
           { val: 'a2o', label: 'A2O' },
           { val: 'fm', label: 'Find Master' },
-          { val: 'internal', label: 'Nội bộ (chung)' },
+          { val: 'noibo', label: 'Nội bộ (chung)' },
         ];
-        const curType = STATE.otSelType || m.campaignType || 'a2o';
+        const rawCurType = STATE.otSelType || m.campaignType || 'noibo';
+        const curType = rawCurType === 'internal' ? 'noibo' : rawCurType;
+        const mediaCampList = cats.media?.[curType] || cats.media?.noibo || cats.media?.a2o || [];
         const curCampId = STATE.otSelCampId || String(m.campaignId || '');
-        const mediaCampOptions = (cats.media?.[curType] || [])
+        const mediaCampOptions = mediaCampList
           .map((c) => `<option value="${esc(c.id)}" ${String(c.id) === String(curCampId) ? 'selected' : ''}>${esc(c.name)}</option>`)
           .join('');
+        const curCampObj = mediaCampList.find((c) => String(c.id) === String(curCampId));
+        const mediaProgList = curCampObj?.programs || m.programs || [];
+        const curProgId = STATE.otSelProgId || m.programId || 'all';
+        const mediaProgOptions = `<option value="all" ${curProgId === 'all' ? 'selected' : ''}>Tất cả chương trình</option>`
+          + mediaProgList.map((p) => `<option value="${esc(p.id)}" ${String(p.id) === String(curProgId) ? 'selected' : ''}>${esc(p.name)}</option>`).join('');
         const curTrainId = STATE.otSelTrainId || String(tr.campaignId || '');
         const trainCampOptions = (cats.training || [])
           .map((c) => `<option value="${esc(c.id)}" ${String(c.id) === String(curTrainId) ? 'selected' : ''}>${esc(c.name)}${c.hasInternal || c.hasPartner ? '' : ' (chưa có bài)'}</option>`)
@@ -2286,7 +2322,11 @@
               </div>
               <div>
                 <div style="font-size:11px;color:#b7c9be;margin-bottom:4px">Chiến dịch Truyền thông</div>
-                <select id="otMediaCampSel" style="${selectorStyle}" onchange="applyOtMediaSelection()">${mediaCampOptions}</select>
+                <select id="otMediaCampSel" style="${selectorStyle}" onchange="onOtMediaCampChange()">${mediaCampOptions}</select>
+              </div>
+              <div>
+                <div style="font-size:11px;color:#b7c9be;margin-bottom:4px">Chương trình</div>
+                <select id="otMediaProgSel" style="${selectorStyle}" onchange="applyOtMediaSelection()">${mediaProgOptions}</select>
               </div>
               <div>
                 <div style="font-size:11px;color:#b7c9be;margin-bottom:4px">Vùng (Miền)</div>

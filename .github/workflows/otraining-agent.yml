@@ -7,9 +7,9 @@ on:
   workflow_dispatch:
     inputs:
       media_campaign_type:
-        description: 'Loại chiến dịch Truyền thông (a2o, fm, internal)'
+        description: 'Loại chiến dịch Truyền thông (a2o, fm, noibo)'
         required: false
-        default: 'a2o'
+        default: 'noibo'
         type: string
       media_campaign_id:
         description: 'ID chiến dịch Truyền thông (để trống = mới nhất)'
@@ -68,7 +68,7 @@ jobs:
           OTRAINING_PASSWORD: ${{ secrets.OTRAINING_PASSWORD }}
           DASHBOARD_USERNAME: ${{ secrets.DASHBOARD_USERNAME }}
           DASHBOARD_PASSWORD: ${{ secrets.DASHBOARD_PASSWORD }}
-          MEDIA_CAMPAIGN_TYPE: ${{ github.event.inputs.media_campaign_type || 'a2o' }}
+          MEDIA_CAMPAIGN_TYPE: ${{ github.event.inputs.media_campaign_type || 'noibo' }}
           MEDIA_CAMPAIGN_ID: ${{ github.event.inputs.media_campaign_id || '' }}
           MEDIA_VUNG: ${{ github.event.inputs.vung || 'MIEN NAM' }}
           MEDIA_AREA: ${{ github.event.inputs.area || 'DONG THAP' }}

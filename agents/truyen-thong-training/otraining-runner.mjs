@@ -51,12 +51,12 @@ async function loginOTraining(username, password) {
 function normalizeCampaignList(mediaResp) {
   const a2o = (mediaResp?.a2o_campaigns || []).map((c) => ({ ...c, campaignType: 'a2o', typeLabel: 'A2O' }));
   const fm = (mediaResp?.fm_campaigns || []).map((c) => ({ ...c, campaignType: 'fm', typeLabel: 'Find Master' }));
-  const internal = (mediaResp?.internal_campaigns || []).map((c) => ({
+  const noibo = (mediaResp?.noibo_campaigns || mediaResp?.internal_campaigns || []).map((c) => ({
     ...c,
-    campaignType: 'internal',
+    campaignType: 'noibo',
     typeLabel: 'Nội bộ (chung)',
   }));
-  return { a2o, fm, internal, all: [...a2o, ...fm, ...internal] };
+  return { a2o, fm, noibo, all: [...a2o, ...fm, ...noibo] };
 }
 
 function getCurrentVietnamMonth() {
@@ -107,8 +107,8 @@ function pickDefaultTrainingByMonth(trainingCatalog = []) {
   );
 }
 
-async function fetchMediaSection({ campaignType, campaignId, vung, area, mediaCatalog }) {
-  const listForType = mediaCatalog[campaignType] || mediaCatalog.a2o || [];
+async function fetchMediaSection({ campaignType, campaignId, programId = 'all', vung, area, mediaCatalog }) {
+  const listForType = mediaCatalog[campaignType] || mediaCatalog.noibo || mediaCatalog.a2o || [];
   let selected =
     (campaignId ? listForType.find((c) => String(c.id) === String(campaignId)) : null) ||
     pickDefaultMediaByMonth(listForType, mediaCatalog.all);
@@ -120,6 +120,7 @@ async function fetchMediaSection({ campaignType, campaignId, vung, area, mediaCa
   const qs = new URLSearchParams({
     campaignType: selected.campaignType,
     campaignId: String(selected.id),
+    programId: String(programId || 'all'),
   });
   if (vung) qs.set('vung', vung);
   if (area) qs.set('area', area);
@@ -203,12 +204,13 @@ async function fetchMediaSection({ campaignType, campaignId, vung, area, mediaCa
   employees.sort((a, b) => b.totalApproved - a.totalApproved || a.totalMissing - b.totalMissing);
 
   const problemLinks = (probRes.json?.links || probRes.json?.data || probRes.json?.problem_links || []).slice(0, 80).map((l) => ({
+    userId: l.user_id || '',
     fullName: l.full_name || l.employee_name || '',
     employeeCode: l.employee_code || '',
     area: l.area || '',
     programName: l.program_name || '',
-    url: l.url || l.link || '',
-    status: l.status || l.tracking_status || 'Bị trừ',
+    url: l.link_url || l.url || l.link || '',
+    status: l.state || l.status || l.tracking_status || 'Bị trừ',
     reason: l.reason || l.reject_reason || l.error_message || '',
   }));
 
@@ -449,7 +451,8 @@ Chỉ dùng dấu gạch đầu dòng "• " và văn bản thuần.`;
 }
 
 async function main() {
-  const mediaCampaignType = (process.env.MEDIA_CAMPAIGN_TYPE || 'a2o').trim().toLowerCase();
+  const rawMediaType = (process.env.MEDIA_CAMPAIGN_TYPE || 'noibo').trim().toLowerCase();
+  const mediaCampaignType = rawMediaType === 'internal' ? 'noibo' : rawMediaType;
   const mediaCampaignId = (process.env.MEDIA_CAMPAIGN_ID || '').trim();
   const vung = (process.env.MEDIA_VUNG || 'MIEN NAM').trim();
   const area = (process.env.MEDIA_AREA || 'DONG THAP').trim();
@@ -564,9 +567,21 @@ async function main() {
     },
     catalogs: {
       media: {
-        a2o: mediaCatalog.a2o.map((c) => ({ id: c.id, name: c.name })),
-        fm: mediaCatalog.fm.map((c) => ({ id: c.id, name: c.name })),
-        internal: mediaCatalog.internal.map((c) => ({ id: c.id, name: c.name })),
+        a2o: mediaCatalog.a2o.map((c) => ({
+          id: c.id,
+          name: c.name,
+          programs: (c.programs || []).map((p) => ({ id: p.id, name: p.name, platform: p.platform || '' })),
+        })),
+        fm: mediaCatalog.fm.map((c) => ({
+          id: c.id,
+          name: c.name,
+          programs: (c.programs || []).map((p) => ({ id: p.id, name: p.name, platform: p.platform || '' })),
+        })),
+        noibo: mediaCatalog.noibo.map((c) => ({
+          id: c.id,
+          name: c.name,
+          programs: (c.programs || []).map((p) => ({ id: p.id, name: p.name, platform: p.platform || '' })),
+        })),
       },
       training: trainingCatalog.map((c) => ({
         id: c.id,
