@@ -2,8 +2,8 @@
   "agent": "Agent TikTok",
   "sourceFile": "Agent truyền thông/danh sách link tiktok/link tiktok.xlsx",
   "configured": true,
-  "updatedAt": "12:31 24/12/2026",
-  "updatedAtIso": "2026-12-24T05:31:49.146Z",
+  "updatedAt": "13:22 24/12/2026",
+  "updatedAtIso": "2026-12-24T06:22:40.096Z",
   "todayIso": "2026-12-24",
   "todayVN": "24/12/2026",
   "yearMonth": "2026-12",
@@ -149,7 +149,7 @@
     "totalMissingVideos": 24,
     "totalMonthMissingVideos": 94
   },
-  "aiAnalysis": "• Tiến độ Tuần 4 (21/12 - 27/12/2026): Tổng đội ngũ đã đăng 39 clip #oppodongthap, với 2 nhân viên đã hoàn thành target tuần (Nguyễn Văn Vũ Luân và La Thị Thuỳ Trân).\n• Các nhân viên dẫn đầu về số lượng video trong tuần này gồm Nguyễn Văn Vũ Luân (8 clip), La Thị Thuỳ Trân (5 clip), Hồ Thị Như Quỳnh, Nguyễn Thị Trường An và Đoàn Vũ Linh (cùng 4 clip); xét trong tháng, La Thị Thuỳ Trân (24 clip) và Nguyễn Văn Vũ Luân (22 clip) là hai gương mặt xuất sắc nhất đã cán mốc target tháng.\n• Các nhân viên cần đẩy mạnh tiến độ gấp trong những ngày cuối tuần do hiện vẫn còn thiếu từ 3-4 clip so với target tuần gồm Nguyễn Việt Thái, Nguyễn Thị Ngọc Khánh, Võ Hoàng Phương Linh, Trịnh Thị Quỳnh Như và Phạm Thị Như Ý.\n• Đội ngũ cần rà soát lại các clip đã đăng, đảm bảo không để chế độ riêng tư và nhanh chóng hoàn thành chỉ tiêu video #oppodongthap trước khi kết thúc tuần đánh giá.",
+  "aiAnalysis": "• Tiến độ Tuần 4 (21/12 - 27/12/2026): Toàn đội đã đăng tổng cộng 38 clip #oppodongthap, với 2 nhân viên đã hoàn thành target tuần (La Thị Thuỳ Trang và Nguyễn Văn Vũ Luân).\n• Các nhân viên hoạt động tích cực nhất trong tuần và tháng: Nguyễn Văn Vũ Luân (8 clip tuần / 22 clip tháng) và La Thị Thuỳ Trang (5 clip tuần / 24 clip tháng), cả hai đã sớm đạt target tháng (20 clip).\n• Các nhân viên có tiến độ tuần này còn thấp hoặc thiếu nhiều clip so với target (mục tiêu 5 clip/tuần): Nguyễn Việt Thái (1 clip), Nguyễn Thị Ngọc Khánh (1 clip), Võ Hoàng Phương Linh (2 clip), Trịnh Thị Quỳnh Như (2 clip) và Phạm Thị Như Ý (2 clip) cần tăng tốc đăng bài.\n• Các nhân viên cần lưu ý kiểm tra lại hashtag #oppodongthap hoặc trạng thái kênh (đảm bảo ở chế độ công khai) đối với các trường hợp số lượng clip ghi nhận thấp trong tuần để tránh bị sót tiến độ.",
   "results": [
     {
       "rowNumber": 1,
