@@ -2,8 +2,8 @@
   "agent": "Agent TikTok",
   "sourceFile": "Agent truyền thông/danh sách link tiktok/link tiktok.xlsx",
   "configured": true,
-  "updatedAt": "05:05 25/12/2026",
-  "updatedAtIso": "2026-12-24T22:05:31.691Z",
+  "updatedAt": "05:51 25/12/2026",
+  "updatedAtIso": "2026-12-24T22:51:21.297Z",
   "todayIso": "2026-12-25",
   "todayVN": "25/12/2026",
   "yearMonth": "2026-12",
@@ -149,7 +149,7 @@
     "totalMissingVideos": 13,
     "totalMonthMissingVideos": 76
   },
-  "aiAnalysis": "• Tiến độ Tuần 4 (21/12/2026 - 27/12/2026): Tổng đội ngũ đã đăng được 55 clip #oppodongthap, với 3/12 nhân viên hoàn thành target tuần (Trịnh Thị Quỳnh Như, Đoàn Vũ Linh, La Thị Thuỳ Trang, Nguyễn Văn Vũ Luân).\n• Ghi nhận các nhân sự hoạt động năng suất cao trong tuần này và cả tháng: Đoàn Vũ Linh dẫn đầu tuần với 11 clip; La Thị Thuỳ Trang (24 clip) và Nguyễn Văn Vũ Luân (23 clip) đã chính thức vượt target cả tháng (20 clip).\n• Các nhân sự đăng bài còn chậm hoặc thiếu clip trong tuần cần đẩy nhanh tiến độ hoàn thành target (Nguyễn Thị Ngọc Khánh thiếu 3 clip; Nguyễn Việt Thái, Đặng Như Ý, Phạm Thị Như Ý thiếu 2 clip; Đặng Thị Diễm Trang, Hồ Thị Như Quỳnh, Võ Hoàng Phương Linh, Nguyễn Thị Trường An thiếu 1 clip).\n• Toàn đội ngũ cần tiếp tục duy trì đà đăng video đều đặn trong những ngày còn lại của tuần để tối ưu hóa hiệu suất kênh #oppodongthap trước kỳ tổng kết.",
+  "aiAnalysis": "• Tiến độ Tuần 4 (21/12/2026 → 27/12/2026): Tổng đội ngũ đã đăng được 55 clip #oppodongthap, với 3/12 nhân viên hoàn thành target tuần (Trịnh Thị Quỳnh Như, Đoàn Vũ Linh, La Thị Thuỳ Trang).\n• Hoạt động tích cực nhất tuần này: Đoàn Vũ Linh dẫn đầu tuần với 11 clip; tính chung cả tháng, La Thị Thuỳ Trang dẫn đầu với 24 clip và Nguyễn Văn Vũ Luân đạt 23 clip.\n• Nhân viên cần nhắc nhở tăng tốc: Toàn bộ 12 nhân viên đều đã có clip trong tuần (không có ai 0 clip), tuy nhiên các bạn như Nguyễn Thị Ngọc Khánh (2 clip/5) và một số nhân viên mới đạt 3 clip cần đẩy nhanh tiến độ những ngày cuối tuần để hoàn thành chỉ tiêu.\n• Cần lưu ý các cá nhân chưa đạt target tháng (như Đặng Thị Diễm Trang 9/20, Trịnh Thị Quỳnh Như 9/20, Phạm Thị Như Ý 7/20) cần tranh thủ tăng số lượng video #oppodongthap trong thời gian còn lại của tháng 12.",
   "results": [
     {
       "rowNumber": 1,
