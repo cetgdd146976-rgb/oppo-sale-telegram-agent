@@ -2,8 +2,8 @@
   "agent": "Agent TikTok",
   "sourceFile": "Agent truyền thông/danh sách link tiktok/link tiktok.xlsx",
   "configured": true,
-  "updatedAt": "22:41 24/12/2026",
-  "updatedAtIso": "2026-12-24T15:41:26.469Z",
+  "updatedAt": "23:28 24/12/2026",
+  "updatedAtIso": "2026-12-24T16:28:17.086Z",
   "todayIso": "2026-12-24",
   "todayVN": "24/12/2026",
   "yearMonth": "2026-12",
@@ -149,7 +149,7 @@
     "totalMissingVideos": 13,
     "totalMonthMissingVideos": 76
   },
-  "aiAnalysis": "• Tiến độ Tuần 4 (21/12 - 27/12/2026): Toàn đội đã đăng tổng cộng 55 video #oppodongthap, hiện có 3/12 nhân viên hoàn thành hoặc vượt target tuần (Đoàn Vũ Linh: 11 clip, Nguyễn Văn Vũ Luân: 9 clip, Trịnh Thị Quỳnh Như: 6 clip).\n• Ghi nhận các nhân viên năng suất cao: La Thị Thuỳ Trang dẫn đầu tháng với 24 clip (tuần này 5 clip), Nguyễn Văn Vũ Luân đạt 23 clip trong tháng và hoàn thành target tháng (20 clip), Đoàn Vũ Linh bứt phá mạnh trong tuần với 11 clip.\n• Nhóm hoàn thành target tuần (>= 5 clip): Đoàn Vũ Linh (11), Nguyễn Văn Vũ Luân (9), Trịnh Thị Quỳnh Như (6), La Thị Thuỳ Trang (5). Các nhân viên còn lại đang có từ 2 đến 4 clip/tuần, cần nhanh chóng bổ sung để hoàn thành chỉ tiêu trước khi kết thúc tuần.\n• Các nhân viên chưa đạt target tuần (còn thiếu từ 1 đến 3 clip) cần đẩy mạnh đăng bài ngay trong những ngày tới gồm: Nguyễn Việt Thái, Đặng Thị Diễm Trang, Nguyễn Thị Ngọc Khánh, Hồ Thị Như Quỳnh, Võ Hoàng Phương Linh, Nguyễn Thị Trường An, Phạm Thị Như Ý và Đặng Như Ý.",
+  "aiAnalysis": "• Tổng kết Tuần 4 (21/12 - 27/12/2026): Toàn đội ngũ đã đăng tổng cộng 55 video #oppodongthap, ghi nhận 3/12 nhân sự hoàn thành xuất sắc target tuần (>= 5 clip), gồm: Trịnh Thị Quỳnh Như (6), Nguyễn Văn Vũ Luân (9), Đoàn Vũ Linh (11) và La Thị Thuỳ Trang (5).\n• Đội ngũ hoạt động cực kỳ năng suất trong tuần này và cả tháng: Đoàn Vũ Linh dẫn đầu tuần với 11 clip (7 clip trong hôm nay); La Thị Thuỳ Trang (24 clip) và Nguyễn Văn Vũ Luân (23 clip) đã chính thức vượt mốc Target Tháng (>= 20 clip).\n• Các nhân sự chưa đạt target tuần và cần đẩy nhanh tiến độ trong những ngày cuối tuần: Nguyễn Việt Thái, Nguyễn Thị Ngọc Khánh, Phạm Thị Như Ý và Đặng Như Ý (đều đang thiếu 2-3 clip so với mục tiêu 5 clip/tuần).\n• Tình trạng chung: Không có nhân sự nào bỏ trống hoàn toàn, các thành viên đều có tương tác và đăng bài đều đặn; tuy nhiên các bạn thiếu clip cần tận dụng triệt để thời gian còn lại của tuần để hoàn thành chỉ tiêu.",
   "results": [
     {
       "rowNumber": 1,
