@@ -1,7 +1,7 @@
 {
   "agent": "Trưởng Nhóm Agent",
-  "updatedAt": "09:17 24/12/2026",
-  "updatedAtIso": "2026-12-24T02:17:23.386Z",
+  "updatedAt": "16:31 24/12/2026",
+  "updatedAtIso": "2026-12-24T09:31:11.511Z",
   "groups": {
     "sale": {
       "key": "sale",
@@ -100,9 +100,9 @@
       "key": "trainer",
       "title": "Trưởng nhóm TRAINER",
       "icon": "🎓",
-      "updatedAt": "14:23 17/12/2026",
-      "updatedAtIso": "2026-12-17T07:23:50.890Z",
-      "ranMembers": false,
+      "updatedAt": "16:31 24/12/2026",
+      "updatedAtIso": "2026-12-24T09:31:11.510Z",
+      "ranMembers": true,
       "memberKeys": [
         "tiktok",
         "truyen-thong-training"
@@ -112,11 +112,11 @@
           "key": "tiktok",
           "no": 5,
           "label": "Agent TikTok",
-          "updatedAt": "08:19 17/12/2026",
-          "ageHours": 6.1,
+          "updatedAt": "16:30 24/12/2026",
+          "ageHours": 0,
           "lastRun": {
             "conclusion": "success",
-            "url": "https://github.com/cetgdd146976-rgb/oppo-sale-telegram-agent/actions/runs/49949340173"
+            "url": "https://github.com/cetgdd146976-rgb/oppo-sale-telegram-agent/actions/runs/51555804592"
           },
           "ok": true,
           "issues": []
@@ -125,11 +125,11 @@
           "key": "truyen-thong-training",
           "no": 6,
           "label": "Agent Truyền Thông & Training",
-          "updatedAt": "14:06 17/12/2026",
-          "ageHours": 0.3,
+          "updatedAt": "16:29 24/12/2026",
+          "ageHours": 0,
           "lastRun": {
             "conclusion": "success",
-            "url": "https://github.com/cetgdd146976-rgb/oppo-sale-telegram-agent/actions/runs/49997672892"
+            "url": "https://github.com/cetgdd146976-rgb/oppo-sale-telegram-agent/actions/runs/51555810709"
           },
           "ok": true,
           "issues": []
@@ -139,12 +139,12 @@
       "totalMembers": 2,
       "highlights": {
         "tiktok": {
-          "total": 81,
-          "achieved": 0,
-          "zero": 1
+          "total": 162,
+          "achieved": 2,
+          "zero": 0
         },
         "training": {
-          "done": 1,
+          "done": 11,
           "total": 11
         },
         "media": {
@@ -153,8 +153,8 @@
           "missing": 0
         }
       },
-      "reportText": "🎓 BÁO CÁO TRƯỞNG NHÓM TRAINER — 14:23 17/12/2026\n🤖 Agent trong nhóm: 2/2 hoạt động tốt\n\n1️⃣ TIKTOK #OppoĐồngTháp THÁNG 12 (Target 20/NV):\n• Tổng: 81 video · Đạt target: 0/12 NV\n• Chưa đăng (1): ĐẶNG THỊ DIỄM TRANG\n• Dưới 50%: ĐOÀN VŨ LINH (2/20), PHẠM THỊ NHƯ Ý (3/20), ĐẶNG NHƯ Ý (6/20), TRƯƠNG THỊ NHƯ QUỲNH (7/20), VÕ HOÀNG PHƯƠNG LINH (9/20), TRỊNH THỊ QUỲNH NHƯ (2/20), NGUYỄN VIỆT THÁI (7/20)\n\n2️⃣ TRUYỀN THÔNG — Find X10 Master:\n• Hoàn thành: 11/11 NV · Thiếu 0 bài · Link lỗi: 1\n\n3️⃣ TRAINING — T12. Reno 17series:\n• Hoàn thành tất cả: 1/11 NV · Test Online: 0 · Luyện AI: 1 · Check Shop: 1\n• Còn thiếu: HỒ THỊ NHƯ QUỲNH (Luyện TV AI (0/3), Check Shop); LA THỊ THUỲ TRANG (Luyện TV AI (1/3), Check Shop); Nguyễn Thị Ngọc Khánh (Luyện TV AI (0/3), Check Shop); Nguyễn Thị Trường An (Luyện TV AI (0/3), Check Shop); NGUYỄN VĂN VŨ LUÂN (Luyện TV AI (1/3), Check Shop); PHẠM THỊ NHƯ Ý (Luyện TV AI (0/3), Check Shop); TRỊNH THỊ QUỲNH NHƯ (Luyện TV AI (0/3), Check Shop); ĐẶNG NHƯ Ý (Luyện TV AI (1/3), Check Shop); Đặng Thị Diễm Trang (Luyện TV AI (0/3), Check Shop); ĐOÀN VŨ LINH (Luyện TV AI (1/3), Check Shop)",
-      "aiComment": "• Tình hình chung: Truyền thông Find X10 Master đạt 100%, nhưng mảng TikTok tháng 12 rất báo động khi chưa có nhân sự nào đạt target (0/12 NV) và mảng Training Reno 17 series còn nhiều nhân sự chưa hoàn thành Luyện TV AI và Check Shop.\n• Rủi ro lớn nhất: Tiến độ TikTok đang chậm trầm trọng (nhiều nhân sự dưới 50% target và có nhân sự chưa đăng bài) cùng với việc thiếu hụt hoàn thành Training sản phẩm mới, ảnh hưởng trực tiếp đến chất lượng chiến dịch tháng 12.\n• Việc cần giao ngay: Yêu cầu các Agent rà soát, thúc giục ngay Đặng Thị Diễm Trang đăng bài TikTok và các nhân sự còn thiếu hoàn thành gấp phần Luyện TV AI cùng Check Shop trong hôm nay."
+      "reportText": "🎓 BÁO CÁO TRƯỞNG NHÓM TRAINER — 16:31 24/12/2026\n🤖 Agent trong nhóm: 2/2 hoạt động tốt\n\n1️⃣ TIKTOK #OppoĐồngTháp THÁNG 12 (Target 20/NV):\n• Tổng: 162 video · Đạt target: 2/12 NV\n• Dưới 50%: NGUYỄN VIỆT THÁI (9/20), ĐẶNG THỊ DIỄM TRANG (8/20), TRỊNH THỊ QUỲNH NHƯ (5/20), PHẠM THỊ NHƯ Ý (7/20)\n\n2️⃣ TRUYỀN THÔNG — Find X10 Master:\n• Hoàn thành: 11/11 NV · Thiếu 0 bài · Link lỗi: 1\n\n3️⃣ TRAINING — T12. OPPO Watch5:\n• Hoàn thành tất cả: 11/11 NV · Test Online: 11 · Luyện AI: 11 · Check Shop: 11",
+      "aiComment": ""
     }
   }
 }
