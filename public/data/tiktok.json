@@ -2,8 +2,8 @@
   "agent": "Agent TikTok",
   "sourceFile": "Agent truyền thông/danh sách link tiktok/link tiktok.xlsx",
   "configured": true,
-  "updatedAt": "01:31 25/12/2026",
-  "updatedAtIso": "2026-12-24T18:31:19.362Z",
+  "updatedAt": "02:27 25/12/2026",
+  "updatedAtIso": "2026-12-24T19:27:16.469Z",
   "todayIso": "2026-12-25",
   "todayVN": "25/12/2026",
   "yearMonth": "2026-12",
@@ -149,7 +149,7 @@
     "totalMissingVideos": 13,
     "totalMonthMissingVideos": 76
   },
-  "aiAnalysis": "• Tiến độ Tuần 4 (21/12/2026 → 27/12/2026): Tổng số 12 thành viên đã đăng tổng cộng 56 video #oppodongthap, với 3 bạn đã hoàn thành chỉ tiêu tuần gồm Trịnh Thị Quỳnh Như (6 clip), Đoàn Vũ Linh (11 clip) và La Thị Thuỳ Trang (5 clip).\n• Ghi nhận các nhân sự bứt phá mạnh trong tuần này là Đoàn Vũ Linh (11 clip) và Nguyễn Văn Vũ Luân (9 clip); trong khi đó La Thị Thuỳ Trang (24 clip) và Nguyễn Văn Vũ Luân (23 clip) là hai gương mặt dẫn đầu đã hoàn thành xuất sắc target cả tháng (≥20 clip).\n• Các nhân sự có số lượng video tuần này thấp (dưới 3 clip) như Nguyễn Thị Ngọc Khánh (2 clip) cần được nhắc nhở đẩy nhanh tiến độ sản xuất và đăng tải nội dung.\n• Toàn đội ngũ cần tiếp tục duy trì nhịp độ đăng bài đều đặn trong những ngày còn lại của tuần để hoàn thành chỉ tiêu tháng 12 #oppodongthap đề ra.",
+  "aiAnalysis": "",
   "results": [
     {
       "rowNumber": 1,
