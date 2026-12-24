@@ -2,8 +2,8 @@
   "agent": "Agent TikTok",
   "sourceFile": "Agent truyền thông/danh sách link tiktok/link tiktok.xlsx",
   "configured": true,
-  "updatedAt": "00:15 25/12/2026",
-  "updatedAtIso": "2026-12-24T17:15:57.165Z",
+  "updatedAt": "00:54 25/12/2026",
+  "updatedAtIso": "2026-12-24T17:54:24.768Z",
   "todayIso": "2026-12-25",
   "todayVN": "25/12/2026",
   "yearMonth": "2026-12",
@@ -149,7 +149,7 @@
     "totalMissingVideos": 13,
     "totalMonthMissingVideos": 76
   },
-  "aiAnalysis": "• Tiến độ Tuần 4 (21/12/2026 → 27/12/2026): Tổng số 12 nhân viên trong đội ngũ đã đăng tổng cộng 56 clip #oppodongthap, với 3 bạn đã hoàn thành target tuần gồm Trịnh Thị Quỳnh Như (6 clip), Đoàn Vũ Linh (11 clip) và La Thị Thuỳ Trang (5 clip).\n• Các bạn hoạt động tích cực nhất tuần này: Đoàn Vũ Linh dẫn đầu với 11 clip, tiếp theo là Nguyễn Văn Vũ Luân với 9 clip; tính chung cả tháng, La Thị Thuỳ Trang dẫn đầu với 24 clip và Nguyễn Văn Vũ Luân theo sát với 23 clip.\n• Các bạn cần nhắc nhở tăng tốc do lượng clip tuần này còn thấp (dưới target 5 clip): Nguyễn Thị Ngọc Khánh (2 clip), Nguyễn Việt Thái (3 clip), Phạm Thị Như Ý (3 clip) và Đặng Như Ý (3 clip).\n• Tình hình chung: Đội ngũ đang trong giai đoạn nước rút cuối tháng 12 với 2 nhân viên đã hoàn thành xuất sắc target cả tháng là La Thị Thuỳ Trang (24/20 clip) và Nguyễn Văn Vũ Luân (23/20 clip), các thành viên còn lại cần đẩy mạnh tiến độ trong những ngày tới.",
+  "aiAnalysis": "• Tổng kết Tuần 4 (21/12 - 27/12/2026): Toàn đội ngũ đã đăng tổng cộng 62 clip #oppodongthap, với 3/12 nhân sự hoàn thành mục tiêu tuần (từ 5 clip trở lên).\n• Các nhân sự nổi bật nhất tuần và tháng: Đoàn Vũ Linh dẫn đầu tuần này với 11 clip; trong khi La Thị Thuỳ Trân (24 clip) và Nguyễn Văn Vũ Luân (23 clip) đã xuất sắc vượt target tổng của tháng (20 clip).\n• Các nhân sự cần đẩy mạnh tiến độ và hoàn thành bài đăng còn thiếu trong những ngày còn lại của tuần gồm: Nguyễn Thị Ngọc Khánh (2 clip), Nguyễn Việt Thái, Đặng Như Ý, Phạm Thị Như Ý (cùng 3 clip), cùng các bạn Đặng Thị Diễm Trang, Hồ Thị Như Quỳnh, Võ Hoàng Phương Linh, Nguyễn Thị Trường An (cùng 4 clip).\n• Nhìn chung tiến độ toàn team đang tăng tốc tốt vào dịp cuối tuần, các thành viên chưa đủ chỉ tiêu cần tranh thủ quay dựng và đăng tải bù số lượng để đảm bảo hoàn thành KPI tuần 4.",
   "results": [
     {
       "rowNumber": 1,
@@ -158,7 +158,7 @@
       "shop": "",
       "tiktokUrl": "https://www.tiktok.com/@saleoppodongthap7015?is_from_webapp=1&sender_device=pc",
       "username": "saleoppodongthap7015",
-      "nickname": "Thái Làm Sale.",
+      "nickname": "",
       "target": 5,
       "todayCount": 0,
       "weeklyCount": 3,
@@ -2306,7 +2306,7 @@
       "shop": "",
       "tiktokUrl": "https://www.tiktok.com/@ptny_2004?is_from_webapp=1&sender_device=pc",
       "username": "ptny_2004",
-      "nickname": "",
+      "nickname": "Ý OPPO TGDĐ TÂN HỒNG",
       "target": 5,
       "todayCount": 0,
       "weeklyCount": 3,
