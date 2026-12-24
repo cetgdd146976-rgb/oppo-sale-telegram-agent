@@ -2040,6 +2040,7 @@
             timeZone: 'Asia/Ho_Chi_Minh', hour: '2-digit', minute: '2-digit', day: '2-digit', month: '2-digit', year: 'numeric',
           }).format(new Date()) + ' (Live)';
           STATE.otSubTab = 'media';
+          STATE.otSwitchedLive = true;
           STATE.otStatusMsg = `✅ Đã chuyển sang "${d.media.campaignName}" (${mapped.length} NV) — cập nhật tức thì!`;
         } catch (err) {
           STATE.otStatusMsg = `⚠️ Không tải trực tiếp được (${err.message}). Bấm "🚀 Quét đầy đủ" để chạy qua Agent!`;
@@ -2316,7 +2317,7 @@
             <button class="pill ${STATE.otSubTab === 'partner' ? 'active' : ''}" onclick="setOtSubTab('partner')">🤝 3. Chiến Dịch Training — Đối Tác (${tt.partnerOnlineCount || 0})</button>
           </div>
 
-          ${d.aiAnalysis ? `<div class="ai-box"><h4>🤖 Nhận xét Truyền thông &amp; Training từ AI</h4>${esc(d.aiAnalysis)}</div>` : ''}
+          ${d.aiAnalysis && !STATE.otSwitchedLive ? `<div class="ai-box"><h4>🤖 Nhận xét Truyền thông &amp; Training từ AI</h4>${esc(d.aiAnalysis)}</div>` : ''}
 
           ${STATE.otSubTab === 'media' ? `
             <div class="kpi-grid">
