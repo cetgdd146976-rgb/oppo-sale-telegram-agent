@@ -3,8 +3,8 @@
   "sourceOfTruth": "Kho lưu trữ nối tiếp (chờ nâng cấp Apps Script trên Data tháng 12)",
   "usedSheetAsSource": false,
   "appendedToday": 0,
-  "updatedAt": "08:01 24/12/2026",
-  "updatedAtIso": "2026-12-24T01:01:36.320Z",
+  "updatedAt": "09:15 24/12/2026",
+  "updatedAtIso": "2026-12-24T02:15:38.638Z",
   "startDate": "2026-12-01",
   "endDate": "2026-12-23",
   "periodLabel": "01/12/2026 → 23/12/2026",
@@ -36,8 +36,8 @@
   "totalRows": 844,
   "mtd": {
     "totalPhoneQty": 876,
-    "totalPhoneRevTr": 9753.7,
-    "totalPhoneRevText": "9.75 tỷ",
+    "totalPhoneRevTr": 9764.7,
+    "totalPhoneRevText": "9.76 tỷ",
     "totalIotQty": 26,
     "totalIotRevTr": 352.8,
     "totalIotRevText": "352.8 tr",
@@ -71,11 +71,11 @@
       },
       {
         "brand": "Samsung",
-        "qty": 158,
-        "qtyShare": "18.0%",
-        "revTr": 1344.6,
+        "qty": 157,
+        "qtyShare": "17.9%",
+        "revTr": 1336.6,
         "revText": "1.34 tỷ",
-        "revShare": "13.8%"
+        "revShare": "13.7%"
       },
       {
         "brand": "Xiaomi",
@@ -83,15 +83,15 @@
         "qtyShare": "12.9%",
         "revTr": 1097.4,
         "revText": "1.10 tỷ",
-        "revShare": "11.3%"
+        "revShare": "11.2%"
       },
       {
         "brand": "vivo",
-        "qty": 93,
-        "qtyShare": "10.6%",
-        "revTr": 754.4,
-        "revText": "754.4 tr",
-        "revShare": "7.7%"
+        "qty": 94,
+        "qtyShare": "10.7%",
+        "revTr": 773.4,
+        "revText": "773.4 tr",
+        "revShare": "7.9%"
       },
       {
         "brand": "Realme",
@@ -128,16 +128,16 @@
     ]
   },
   "seg1020": {
-    "totalQty": 241,
-    "totalRevTr": 3192,
-    "totalRevText": "3.19 tỷ",
+    "totalQty": 242,
+    "totalRevTr": 3211,
+    "totalRevText": "3.21 tỷ",
     "oppo": {
       "brand": "OPPO",
       "qty": 148,
-      "qtyShare": "61.4%",
+      "qtyShare": "61.2%",
       "revTr": 2001.9,
       "revText": "2.00 tỷ",
-      "revShare": "62.7%"
+      "revShare": "62.3%"
     },
     "oppoBreakdown": {
       "a7Pro": {
@@ -160,18 +160,18 @@
       {
         "brand": "OPPO",
         "qty": 148,
-        "qtyShare": "61.4%",
+        "qtyShare": "61.2%",
         "revTr": 2001.9,
         "revText": "2.00 tỷ",
-        "revShare": "62.7%"
+        "revShare": "62.3%"
       },
       {
         "brand": "Xiaomi",
         "qty": 33,
-        "qtyShare": "13.7%",
+        "qtyShare": "13.6%",
         "revTr": 421.4,
         "revText": "421.4 tr",
-        "revShare": "13.2%"
+        "revShare": "13.1%"
       },
       {
         "brand": "Samsung",
@@ -183,11 +183,11 @@
       },
       {
         "brand": "vivo",
-        "qty": 19,
-        "qtyShare": "7.9%",
-        "revTr": 254.2,
-        "revText": "254.2 tr",
-        "revShare": "8.0%"
+        "qty": 20,
+        "qtyShare": "8.3%",
+        "revTr": 273.2,
+        "revText": "273.2 tr",
+        "revShare": "8.5%"
       },
       {
         "brand": "Realme",
@@ -267,7 +267,7 @@
       }
     }
   },
-  "aiAnalysis": "• Lũy kế tháng 12 (01-23/12): OPPO đạt 331 máy (chiếm 37.8% thị phần, dẫn đầu) và 3.35 tỷ doanh thu (chiếm 34.3%), tổng kèm IoT đạt 357 máy (3.70 tỷ).\n• Phân khúc 10-20 triệu: OPPO dẫn đầu tuyệt đối với 148 máy, chiếm 61.4% số lượng và 62.7% doanh thu (2.00 tỷ), vượt trội so với Xiaomi (13.7%) và Samsung (12.0%).\n• Model chủ lực: A7 Pro đạt 68 máy (907.6 tr) và dòng Reno 16 đạt 35 máy (561.8 tr) tính đến thời điểm hiện tại của tháng.\n• Gợi ý hành động trọng tâm: Tập trung đẩy mạnh trưng bày và tư vấn combo kèm IoT cho hai dòng chủ lực A7 Pro và Reno 16 để củng cố thị phần phân khúc 10-20 triệu.",
+  "aiAnalysis": "• Lũy kế tháng 12 (01-23/12): OPPO đạt 331 máy (37.8% Qty share, dẫn đầu thị trường) và doanh thu 3.35 tỷ (34.3% Rev share, đứng thứ 2 sau Apple).\n• Phân khúc 10–20 triệu: OPPO dẫn đầu tuyệt đối với 148 máy, chiếm 61.2% thị phần số lượng và 2.00 tỷ doanh thu (62.3% thị phần doanh thu), vượt xa các đối thủ như Xiaomi (13.6%) và Samsung (12.0%).\n• Kết quả 2 model chủ lực: OPPO A7 Pro đạt 68 máy (907.6 tr) và dòng Reno16 đạt 35 máy (561.8 tr).\n• Gợi ý hành động: Tiếp tục tập trung dồn lực trưng bày, tư vấn và đẩy mạnh các chương trình kích cầu cho 2 dòng chủ lực là A7 Pro và Reno16 để củng cố vững chắc thị phần phân khúc 10-20 triệu trong những ngày cuối tháng.",
   "sheetSynced": true,
   "sheetUrl": "https://docs.google.com/spreadsheets/d/10XKDigsaA6tQavaau-aQeFiHv4trN0gKxPfhr5aH8a4/edit"
 }
