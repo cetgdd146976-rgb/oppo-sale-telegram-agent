@@ -1867,20 +1867,200 @@
       }
 
       // =======================
-      // TAB 6: TRUYEN THONG & TRAINING (OTRAINING.IO.VN)
+      // TAB 6: TRUYEN THONG & TRAINING (OTRAINING.IO.VN) — LIVE SELECTOR
       // =======================
+      const OT_BASE = 'https://www.otraining.io.vn';
       window.setOtSubTab = (t) => { STATE.otSubTab = t; renderTruyenThongTraining(); };
       window.setOtMediaFilter = (f) => { STATE.otMediaFilter = f; renderTruyenThongTraining(); };
       window.setOtTrainFilter = (f) => { STATE.otTrainFilter = f; renderTruyenThongTraining(); };
       window.setOtTrainSale = (s) => { STATE.otTrainSale = s; renderTruyenThongTraining(); };
+      window.toggleOtTeamOnly = () => {
+        STATE.otTeamOnly = STATE.otTeamOnly === false ? true : false;
+        window.applyOtMediaSelection();
+      };
+
+      function getOtTeamSets(d) {
+        const ids = new Set();
+        const names = new Set();
+        const norm = (s) => String(s || '').trim().toUpperCase().replace(/\s+/g, ' ');
+        for (const s of d?.training?.internalStaff || []) {
+          if (s.userId) ids.add(String(s.userId));
+          if (s.fullName) names.add(norm(s.fullName));
+        }
+        // Bo sung danh sach team co dinh neu training chua tai xong
+        for (const e of d?.media?.employees || []) {
+          if (String(d?.media?.area || '').includes('NGUYỄN VIỆT THÁI')) {
+            if (e.userId) ids.add(String(e.userId));
+            if (e.fullName) names.add(norm(e.fullName));
+          }
+        }
+        return { ids, names, norm };
+      }
+
+      window.applyOtMediaSelection = async () => {
+        const d = STATE.data['truyen-thong-training'];
+        if (!d) return;
+        const campaignType = (document.getElementById('otMediaTypeSel')?.value || STATE.otSelType || d.media?.campaignType || 'a2o').toLowerCase();
+        const listForType = d.catalogs?.media?.[campaignType] || [];
+        let campaignId = document.getElementById('otMediaCampSel')?.value || STATE.otSelCampId || String(d.media?.campaignId || '');
+        if (!listForType.some((c) => String(c.id) === String(campaignId)) && listForType.length) {
+          campaignId = String(listForType[listForType.length - 1].id);
+        }
+        const vung = document.getElementById('otVungSel')?.value ?? STATE.otSelVung ?? 'MIEN NAM';
+        const area = document.getElementById('otAreaSel')?.value ?? STATE.otSelArea ?? 'DONG THAP';
+        const teamOnly = STATE.otTeamOnly !== false;
+
+        STATE.otSelType = campaignType;
+        STATE.otSelCampId = campaignId;
+        STATE.otSelVung = vung;
+        STATE.otSelArea = area;
+        STATE.otLoadingMedia = true;
+        STATE.otStatusMsg = '⏳ Đang tải trực tiếp dữ liệu chiến dịch từ OTraining...';
+        renderTruyenThongTraining();
+
+        try {
+          if (!campaignId) throw new Error('Không có chiến dịch nào trong loại này');
+          // 1. Lay danh muc chuong trinh cua chien dich
+          const catRes = await fetch(`${OT_BASE}/api/media-dashboard/campaigns`);
+          const catJson = await catRes.json();
+          const allCamps = [
+            ...(catJson.a2o_campaigns || []).map((c) => ({ ...c, campaignType: 'a2o' })),
+            ...(catJson.fm_campaigns || []).map((c) => ({ ...c, campaignType: 'fm' })),
+            ...(catJson.internal_campaigns || []).map((c) => ({ ...c, campaignType: 'internal' })),
+          ];
+          const selected = allCamps.find((c) => String(c.id) === String(campaignId) && c.campaignType === campaignType)
+            || allCamps.find((c) => String(c.id) === String(campaignId));
+          const activePrograms = (selected?.programs || []).map((p) => ({
+            id: p.id, name: p.name, platform: p.platform || '', target: Number(p.target_count || p.target || 1),
+          }));
+
+          const qs = new URLSearchParams({ campaignType, campaignId: String(campaignId) });
+          if (vung) qs.set('vung', vung);
+          if (area) qs.set('area', area);
+
+          const [probRes, emp1Res] = await Promise.all([
+            fetch(`${OT_BASE}/api/media-dashboard/problem-links?${qs.toString()}&page=1&limit=100`),
+            fetch(`${OT_BASE}/api/media-dashboard/employees?${qs.toString()}&search=&page=1&limit=200`),
+          ]);
+          const probJson = await probRes.json();
+          const empJson = await emp1Res.json();
+          let allRawEmps = empJson.employees || [];
+          const totalPages = Math.min(Number(empJson.totalPages || 1), 6);
+          for (let pg = 2; pg <= totalPages; pg++) {
+            const r = await fetch(`${OT_BASE}/api/media-dashboard/employees?${qs.toString()}&search=&page=${pg}&limit=200`);
+            const j = await r.json();
+            if (j.employees?.length) allRawEmps = allRawEmps.concat(j.employees);
+          }
+
+          let mapped = allRawEmps.map((e) => {
+            const progMap = new Map((e.programs || []).map((p) => [String(p.program_id), p]));
+            const programDetails = activePrograms.map((ap) => {
+              const p = progMap.get(String(ap.id));
+              const approved = Number(p?.approved || 0);
+              const submitted = Number(p?.submitted || 0);
+              const target = Number(p?.target || ap.target || 1);
+              const missing = Math.max(0, target - approved);
+              return { programId: ap.id, programName: ap.name, submitted, approved, target, missing };
+            });
+            const totalTarget = programDetails.reduce((s, p) => s + p.target, 0);
+            const totalApproved = programDetails.reduce((s, p) => s + p.approved, 0);
+            const totalSubmitted = programDetails.reduce((s, p) => s + p.submitted, 0);
+            const totalMissing = programDetails.reduce((s, p) => s + p.missing, 0);
+            let statusText = '🟡 Đang làm';
+            if (totalTarget > 0 && totalMissing === 0) statusText = '🟢 Hoàn thành';
+            else if (totalApproved === 0 && totalSubmitted === 0) statusText = '🔴 Chưa làm';
+            else if (totalMissing > 0) statusText = `🟡 Thiếu ${totalMissing}`;
+            return {
+              userId: e.user_id,
+              employeeCode: e.employee_code || '',
+              fullName: e.full_name || '',
+              area: e.area || '',
+              vung: e.vung || '',
+              fbApproved: Number(e.facebook_count || 0),
+              fbRejected: Number(e.facebook_rejected_count || 0),
+              ttApproved: Number(e.tiktok_count || 0),
+              ttRejected: Number(e.tiktok_rejected_count || 0),
+              totalSubmitted, totalApproved, totalTarget, totalMissing,
+              programs: programDetails, statusText,
+            };
+          });
+
+          let mappedProbs = (probJson.links || probJson.data || probJson.problem_links || []).slice(0, 80).map((l) => ({
+            userId: l.user_id || '',
+            fullName: l.full_name || l.employee_name || '',
+            employeeCode: l.employee_code || '',
+            area: l.area || '',
+            programName: l.program_name || '',
+            url: l.url || l.link || '',
+            status: l.status || l.tracking_status || 'Bị trừ',
+            reason: l.reason || l.reject_reason || l.error_message || '',
+          }));
+
+          // Neu chon DONG THAP va bat "Chi team Viet Thai" -> loc dung 11 NV team
+          if (teamOnly && (!area || area === 'DONG THAP')) {
+            const { ids, names, norm } = getOtTeamSets(d);
+            if (ids.size > 0 || names.size > 0) {
+              const inTeam = (uid, nm) => (uid && ids.has(String(uid))) || (nm && names.has(norm(nm)));
+              mapped = mapped.filter((e) => inTeam(e.userId, e.fullName));
+              mappedProbs = mappedProbs.filter((l) => inTeam(l.userId, l.fullName));
+            }
+          }
+
+          mapped.sort((a, b) => b.totalApproved - a.totalApproved || a.totalMissing - b.totalMissing);
+          const doneCount = mapped.filter((e) => e.totalTarget > 0 && e.totalMissing === 0).length;
+          const zeroCount = mapped.filter((e) => e.totalApproved === 0 && e.totalSubmitted === 0).length;
+
+          d.catalogs.media = {
+            a2o: (catJson.a2o_campaigns || []).map((c) => ({ id: c.id, name: c.name })),
+            fm: (catJson.fm_campaigns || []).map((c) => ({ id: c.id, name: c.name })),
+            internal: (catJson.internal_campaigns || []).map((c) => ({ id: c.id, name: c.name })),
+          };
+          d.media = {
+            campaignType,
+            campaignTypeLabel: campaignType === 'fm' ? 'Find Master' : campaignType === 'internal' ? 'Nội bộ' : 'A2O',
+            campaignId: Number(campaignId),
+            campaignName: selected?.name || `#${campaignId}`,
+            vung: vung || 'Tất cả Vùng',
+            area: teamOnly && (!area || area === 'DONG THAP') ? `Team NGUYỄN VIỆT THÁI (${area || 'DONG THAP'})` : (area || 'Tất cả Khu vực'),
+            programs: activePrograms,
+            totals: {
+              totalStaff: mapped.length,
+              doneCount,
+              inProgressCount: mapped.length - doneCount - zeroCount,
+              zeroCount,
+              totalApprovedAll: mapped.reduce((s, e) => s + e.totalApproved, 0),
+              totalTargetAll: mapped.reduce((s, e) => s + e.totalTarget, 0),
+              totalMissingAll: mapped.reduce((s, e) => s + e.totalMissing, 0),
+              problemLinkCount: mappedProbs.length,
+            },
+            employees: mapped,
+            problemLinks: mappedProbs,
+          };
+          d.updatedAt = new Intl.DateTimeFormat('vi-VN', {
+            timeZone: 'Asia/Ho_Chi_Minh', hour: '2-digit', minute: '2-digit', day: '2-digit', month: '2-digit', year: 'numeric',
+          }).format(new Date()) + ' (Live)';
+          STATE.otSubTab = 'media';
+          STATE.otStatusMsg = `✅ Đã chuyển sang "${d.media.campaignName}" (${mapped.length} NV) — cập nhật tức thì!`;
+        } catch (err) {
+          STATE.otStatusMsg = `⚠️ Không tải trực tiếp được (${err.message}). Bấm "🚀 Quét đầy đủ" để chạy qua Agent!`;
+        } finally {
+          STATE.otLoadingMedia = false;
+          renderTruyenThongTraining();
+        }
+      };
 
       window.onOtMediaTypeChange = () => {
         const d = STATE.data['truyen-thong-training'];
         const typeEl = document.getElementById('otMediaTypeSel');
-        const campEl = document.getElementById('otMediaCampSel');
-        if (!d || !typeEl || !campEl) return;
+        if (!d || !typeEl) return;
         const list = d.catalogs?.media?.[typeEl.value] || [];
-        campEl.innerHTML = list.map((c) => `<option value="${esc(c.id)}">${esc(c.name)}</option>`).join('');
+        STATE.otSelType = typeEl.value;
+        STATE.otSelCampId = list.length ? String(list[list.length - 1].id) : '';
+        const campEl = document.getElementById('otMediaCampSel');
+        if (campEl) {
+          campEl.innerHTML = list.map((c) => `<option value="${esc(c.id)}" ${String(c.id) === STATE.otSelCampId ? 'selected' : ''}>${esc(c.name)}</option>`).join('');
+        }
+        window.applyOtMediaSelection();
       };
 
       window.onOtVungChange = () => {
@@ -1891,22 +2071,33 @@
         const loc = d.catalogs?.locations || {};
         const areasMap = loc.areasByVung || loc.areas_by_vung || {};
         const areas = vungEl.value ? (areasMap[vungEl.value] || []) : Object.values(areasMap).flat();
-        areaEl.innerHTML = `<option value="">Tất cả Khu vực</option>` + areas.map((a) => `<option value="${esc(a)}">${esc(a)}</option>`).join('');
+        STATE.otSelVung = vungEl.value;
+        STATE.otSelArea = areas.includes('DONG THAP') ? 'DONG THAP' : '';
+        areaEl.innerHTML = `<option value="">Tất cả Khu vực</option>` + areas.map((a) => `<option value="${esc(a)}" ${a === STATE.otSelArea ? 'selected' : ''}>${esc(a)}</option>`).join('');
+        window.applyOtMediaSelection();
+      };
+
+      window.onOtTrainCampChange = () => {
+        const val = document.getElementById('otTrainCampSel')?.value || '';
+        STATE.otSelTrainId = val;
+        STATE.otSubTab = 'training';
+        STATE.otStatusMsg = '⏳ Đang gửi yêu cầu quét chiến dịch Training mới... (mất ~35 giây vì cần đăng nhập OTraining)';
+        window.runOTrainingSelected();
+        renderTruyenThongTraining();
       };
 
       window.runOTrainingSelected = () => {
-        const media_campaign_type = document.getElementById('otMediaTypeSel')?.value || 'a2o';
-        const media_campaign_id = document.getElementById('otMediaCampSel')?.value || '';
-        const vung = document.getElementById('otVungSel')?.value || 'MIEN NAM';
-        const area = document.getElementById('otAreaSel')?.value || 'DONG THAP';
-        const training_campaign_id = document.getElementById('otTrainCampSel')?.value || '';
+        const media_campaign_type = document.getElementById('otMediaTypeSel')?.value || STATE.otSelType || 'a2o';
+        const media_campaign_id = document.getElementById('otMediaCampSel')?.value || STATE.otSelCampId || '';
+        const vung = document.getElementById('otVungSel')?.value ?? STATE.otSelVung ?? 'MIEN NAM';
+        const area = document.getElementById('otAreaSel')?.value ?? STATE.otSelArea ?? 'DONG THAP';
+        const training_campaign_id = document.getElementById('otTrainCampSel')?.value || STATE.otSelTrainId || '';
         triggerSingle('truyen-thong-training', {
           media_campaign_type,
           media_campaign_id,
           vung,
           area,
           training_campaign_id,
-          skip_telegram: 'true',
         });
       };
 
@@ -1957,20 +2148,22 @@
           { val: 'fm', label: 'Find Master' },
           { val: 'internal', label: 'Nội bộ (chung)' },
         ];
-        const curType = m.campaignType || 'a2o';
+        const curType = STATE.otSelType || m.campaignType || 'a2o';
+        const curCampId = STATE.otSelCampId || String(m.campaignId || '');
         const mediaCampOptions = (cats.media?.[curType] || [])
-          .map((c) => `<option value="${esc(c.id)}" ${String(c.id) === String(m.campaignId) ? 'selected' : ''}>${esc(c.name)}</option>`)
+          .map((c) => `<option value="${esc(c.id)}" ${String(c.id) === String(curCampId) ? 'selected' : ''}>${esc(c.name)}</option>`)
           .join('');
+        const curTrainId = STATE.otSelTrainId || String(tr.campaignId || '');
         const trainCampOptions = (cats.training || [])
-          .map((c) => `<option value="${esc(c.id)}" ${String(c.id) === String(tr.campaignId) ? 'selected' : ''}>${esc(c.name)}${c.hasInternal || c.hasPartner ? '' : ' (chưa có bài)'}</option>`)
+          .map((c) => `<option value="${esc(c.id)}" ${String(c.id) === String(curTrainId) ? 'selected' : ''}>${esc(c.name)}${c.hasInternal || c.hasPartner ? '' : ' (chưa có bài)'}</option>`)
           .join('');
 
         const loc = cats.locations || {};
         const vungs = loc.vungs || ['HCM', 'MB1', 'MB2', 'MIEN DONG', 'MIEN NAM', 'MIEN TRUNG'];
         const areasMap = loc.areasByVung || loc.areas_by_vung || { 'MIEN NAM': ['AN GIANG', 'CA MAU', 'CAN THO', 'DONG THAP', 'KIEN GIANG', 'TIEN GIANG', 'VINH LONG'] };
-        const curVung = m.vung && m.vung !== 'Tất cả Vùng' ? m.vung : 'MIEN NAM';
-        const curArea = m.area && m.area !== 'Tất cả Khu vực' ? m.area : 'DONG THAP';
-        const areaList = areasMap[curVung] || [curArea];
+        const curVung = STATE.otSelVung !== undefined ? STATE.otSelVung : (m.vung && m.vung !== 'Tất cả Vùng' ? m.vung : 'MIEN NAM');
+        const curArea = STATE.otSelArea !== undefined ? STATE.otSelArea : 'DONG THAP';
+        const areaList = curVung ? (areasMap[curVung] || [curArea].filter(Boolean)) : Object.values(areasMap).flat();
 
         const selectorStyle = 'background:#0f172a;color:#f8fafc;border:1px solid var(--border);border-radius:8px;padding:7px 10px;font-size:12px;min-width:150px';
 
@@ -2090,29 +2283,31 @@
                 </select>
               </div>
               <div>
-                <div style="font-size:11px;color:#94a3b8;margin-bottom:4px">Chiến dịch Truyền thông</div>
-                <select id="otMediaCampSel" style="${selectorStyle}">${mediaCampOptions}</select>
+                <div style="font-size:11px;color:#b7c9be;margin-bottom:4px">Chiến dịch Truyền thông</div>
+                <select id="otMediaCampSel" style="${selectorStyle}" onchange="applyOtMediaSelection()">${mediaCampOptions}</select>
               </div>
               <div>
-                <div style="font-size:11px;color:#94a3b8;margin-bottom:4px">Vùng (Miền)</div>
+                <div style="font-size:11px;color:#b7c9be;margin-bottom:4px">Vùng (Miền)</div>
                 <select id="otVungSel" style="${selectorStyle}" onchange="onOtVungChange()">
                   <option value="">Tất cả Vùng</option>
                   ${vungs.map((v) => `<option value="${esc(v)}" ${v === curVung ? 'selected' : ''}>${esc(v)}</option>`).join('')}
                 </select>
               </div>
               <div>
-                <div style="font-size:11px;color:#94a3b8;margin-bottom:4px">Khu vực</div>
-                <select id="otAreaSel" style="${selectorStyle}">
+                <div style="font-size:11px;color:#b7c9be;margin-bottom:4px">Khu vực</div>
+                <select id="otAreaSel" style="${selectorStyle}" onchange="applyOtMediaSelection()">
                   <option value="">Tất cả Khu vực</option>
                   ${areaList.map((a) => `<option value="${esc(a)}" ${a === curArea ? 'selected' : ''}>${esc(a)}</option>`).join('')}
                 </select>
               </div>
               <div>
-                <div style="font-size:11px;color:#94a3b8;margin-bottom:4px">Chiến dịch Training (view=campaign)</div>
-                <select id="otTrainCampSel" style="${selectorStyle}">${trainCampOptions}</select>
+                <div style="font-size:11px;color:#b7c9be;margin-bottom:4px">Chiến dịch Training (view=campaign)</div>
+                <select id="otTrainCampSel" style="${selectorStyle}" onchange="onOtTrainCampChange()">${trainCampOptions}</select>
               </div>
-              <button class="btn btn-sm btn-run-all" onclick="runOTrainingSelected()">🚀 Quét Chiến Dịch Đang Chọn</button>
+              <button class="pill ${STATE.otTeamOnly !== false ? 'active' : ''}" onclick="toggleOtTeamOnly()" style="padding:7px 12px">👤 Chỉ Team Việt Thái</button>
+              <button class="btn btn-sm btn-run-all" onclick="runOTrainingSelected()">🚀 Quét đầy đủ</button>
             </div>
+            ${STATE.otStatusMsg ? `<div style="margin-top:10px;font-size:12px;color:#fde68a">${esc(STATE.otStatusMsg)}</div>` : ''}
           </div>
 
           <div class="filter-pills" style="margin-bottom:14px">
