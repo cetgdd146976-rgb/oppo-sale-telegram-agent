@@ -2,8 +2,8 @@ name: Agent Truyền Thông & Training — OTraining
 
 on:
   schedule:
-    # Tu dong vao quanly_kqtt.html cap nhat chien dich moi ngay luc 08:05 sang (GMT+7 = 01:05 UTC)
-    - cron: '5 1 * * *'
+    # Tu dong cap nhat Truyen thong & Training moi 1 tieng (phut :25) ket hop chay tay qua workflow_dispatch
+    - cron: '25 * * * *'
   workflow_dispatch:
     inputs:
       media_campaign_type:

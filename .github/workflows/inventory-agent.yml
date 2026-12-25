@@ -1,7 +1,9 @@
 name: Agent Tồn Kho — ERP Store Inventory
 
 on:
-  # Lich tu dong 07:55 sang (GMT+7) hoac bam chay tu Dashboard
+  schedule:
+    # Tu dong chay moi 1 tieng (phut :15) ket hop chay tay qua workflow_dispatch
+    - cron: '15 * * * *'
   workflow_dispatch:
     inputs:
       skip_telegram:

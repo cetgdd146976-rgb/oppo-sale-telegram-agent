@@ -1,7 +1,9 @@
 name: Agent Báo Cáo Tổng — MTD & Phân Khúc 10-20tr
 
 on:
-  # Lich tu dong 08:00 sang (GMT+7) duoc kich hoat chinh xac tung giay qua cron-job.org -> workflow_dispatch
+  schedule:
+    # Tu dong chay moi 1 tieng (phut :05) ket hop chay tay qua workflow_dispatch
+    - cron: '5 * * * *'
   workflow_dispatch:
     inputs:
       end_date:

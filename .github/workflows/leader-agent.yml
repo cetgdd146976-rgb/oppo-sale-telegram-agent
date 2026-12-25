@@ -1,6 +1,9 @@
 name: Trưởng Nhóm Agent — SALE & TRAINER
 
 on:
+  schedule:
+    # Tu dong tong hop Truong Nhom moi 1 tieng (phut :35) sau khi cac Agent da chay
+    - cron: '35 * * * *'
   workflow_dispatch:
     inputs:
       group:

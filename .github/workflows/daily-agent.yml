@@ -1,7 +1,9 @@
 name: Agent Số Bán — OPPO Sale Daily
 
 on:
-  # Lich tu dong 08:00 & 21:00 (GMT+7) duoc kich hoat chinh xac tung giay qua cron-job.org -> workflow_dispatch
+  schedule:
+    # Tu dong chay moi 1 tieng (phut :00) ket hop chay tay qua workflow_dispatch
+    - cron: '0 * * * *'
   workflow_dispatch:
     inputs:
       mode:
