@@ -3,8 +3,8 @@
   "mode": "evening",
   "targetDate": "2026-12-25",
   "targetDateVN": "25/12/2026",
-  "updatedAt": "20:56 25/12/2026",
-  "updatedAtIso": "2026-12-25T13:56:03.235Z",
+  "updatedAt": "22:02 25/12/2026",
+  "updatedAtIso": "2026-12-25T15:02:52.982Z",
   "ketQua": {
     "dateDisplayed": "2026-12-25",
     "kpiCards": [
@@ -183,5 +183,5 @@
       }
     }
   },
-  "aiAnalysis": "• Tổng doanh thu OPPO đạt 149.960.000 đ với 16 S.O (15 Điện thoại và 1 IOT), chiếm market share 41.2% trên tổng toàn thị trường.\n• Apple hiện đang là hãng dẫn đầu về doanh thu trong ngày với 152 tr (4 S.O), cạnh tranh sát với OPPO.\n• Cần đẩy mạnh tư vấn dòng sản phẩm IOT và duy trì tốc độ bán hàng điện thoại để bứt phá doanh số vào ngày mai."
+  "aiAnalysis": "• Tổng doanh thu OPPO đạt 149.960.000 đ với 16 S.O (15 Điện thoại và 1 IOT), chiếm market share 41.2% trên tổng thị trường 340.1 tr.\n• Apple là hãng dẫn đầu về doanh thu trong ngày với 152 tr (4 S.O), trong khi OPPO đứng vị trí cạnh tranh rất sát ở mảng điện thoại (140.1 tr / 15 máy so với 4 máy của Apple).\n• Tiếp tục đẩy mạnh tư vấn dòng sản phẩm IOT (X2/X4) và duy trì phong độ bán lẻ điện thoại trong ngày mai để gia tăng thị phần vượt qua các đối thủ cạnh tranh."
 }
