@@ -1,14 +1,14 @@
 {
   "agent": "Trưởng Nhóm Agent",
-  "updatedAt": "16:31 24/12/2026",
-  "updatedAtIso": "2026-12-24T09:31:11.511Z",
+  "updatedAt": "22:03 25/12/2026",
+  "updatedAtIso": "2026-12-25T15:03:41.370Z",
   "groups": {
     "sale": {
       "key": "sale",
       "title": "Trưởng nhóm SALE",
       "icon": "💼",
-      "updatedAt": "09:17 24/12/2026",
-      "updatedAtIso": "2026-12-24T02:17:23.385Z",
+      "updatedAt": "22:03 25/12/2026",
+      "updatedAtIso": "2026-12-25T15:03:41.369Z",
       "ranMembers": true,
       "memberKeys": [
         "so-ban",
@@ -21,11 +21,11 @@
           "key": "so-ban",
           "no": 1,
           "label": "Agent Số Bán",
-          "updatedAt": "09:14 24/12/2026",
+          "updatedAt": "22:02 25/12/2026",
           "ageHours": 0,
           "lastRun": {
             "conclusion": "success",
-            "url": "https://github.com/cetgdd146976-rgb/oppo-sale-telegram-agent/actions/runs/51489617421"
+            "url": "https://github.com/cetgdd146976-rgb/oppo-sale-telegram-agent/actions/runs/51803857693"
           },
           "ok": true,
           "issues": []
@@ -34,11 +34,11 @@
           "key": "bao-cao-tong",
           "no": 2,
           "label": "Agent Báo Cáo Tổng",
-          "updatedAt": "09:15 24/12/2026",
+          "updatedAt": "22:03 25/12/2026",
           "ageHours": 0,
           "lastRun": {
             "conclusion": "success",
-            "url": "https://github.com/cetgdd146976-rgb/oppo-sale-telegram-agent/actions/runs/51489623292"
+            "url": "https://github.com/cetgdd146976-rgb/oppo-sale-telegram-agent/actions/runs/51803862857"
           },
           "ok": true,
           "issues": []
@@ -47,11 +47,11 @@
           "key": "danh-gia-shop",
           "no": 3,
           "label": "Agent Đánh Giá Shop",
-          "updatedAt": "09:15 24/12/2026",
+          "updatedAt": "22:03 25/12/2026",
           "ageHours": 0,
           "lastRun": {
             "conclusion": "success",
-            "url": "https://github.com/cetgdd146976-rgb/oppo-sale-telegram-agent/actions/runs/51489629063"
+            "url": "https://github.com/cetgdd146976-rgb/oppo-sale-telegram-agent/actions/runs/51803867955"
           },
           "ok": true,
           "issues": []
@@ -61,28 +61,31 @@
           "no": 4,
           "label": "Agent Tồn Kho",
           "updatedAt": "09:17 24/12/2026",
-          "ageHours": 0,
+          "ageHours": 36.8,
           "lastRun": {
-            "conclusion": "success",
-            "url": "https://github.com/cetgdd146976-rgb/oppo-sale-telegram-agent/actions/runs/51489634999"
+            "conclusion": "failure",
+            "url": "https://github.com/cetgdd146976-rgb/oppo-sale-telegram-agent/actions/runs/51803872968"
           },
-          "ok": true,
-          "issues": []
+          "ok": false,
+          "issues": [
+            "Lần chạy gần nhất bị lỗi (thường do Cookie ERP hết hạn → cập nhật Secret ERP_COOKIE)",
+            "Dữ liệu cũ 37 giờ"
+          ]
         }
       ],
-      "okCount": 4,
+      "okCount": 3,
       "totalMembers": 4,
       "highlights": {
         "dayOppo": {
-          "date": "23/12/2026",
-          "rev": "114.9 tr",
-          "so": "S.O: 9"
+          "date": "25/12/2026",
+          "rev": "140.1 tr",
+          "so": "S.O: 15"
         },
         "mtd": {
-          "qty": 331,
-          "share": "37.8%",
-          "rev": "3.35 tỷ",
-          "seg1020Share": "61.2%"
+          "qty": 363,
+          "share": "38.5%",
+          "rev": "3.67 tỷ",
+          "seg1020Share": "62.8%"
         },
         "shop": {
           "total": 18,
@@ -93,15 +96,15 @@
           "inTransit": 57
         }
       },
-      "reportText": "💼 BÁO CÁO TRƯỞNG NHÓM SALE — 09:17 24/12/2026\n🤖 Agent trong nhóm: 4/4 hoạt động tốt\n\n1️⃣ SỐ BÁN NGÀY 23/12/2026:\n• OPPO: 114.9 tr | S.O: 9 (Tổng hãng: 165.7 tr | S.O: 15)\n• A7 Pro: 2 máy · Reno 16: 2 máy\n• Chưa báo số (3): NGUYỄN THỊ TRƯỜNG AN, TRỊNH THỊ QUỲNH NHƯ, HỒ THỊ NHƯ QUỲNH\n\n2️⃣ LŨY KẾ THÁNG (01/12/2026 → 23/12/2026):\n• OPPO: 331 máy (37.8%) · 3.35 tỷ (34.3%)\n• Phân khúc 10–20tr: OPPO 148/242 máy (61.2%)\n• Reno 16: 35 máy · A7 Pro: 68 máy\n\n3️⃣ SHOP CÓ PG (18 shop · 01/12/2026 → 23/12/2026):\n• Cao hơn vivo: 16 shop · Thấp hơn vivo: 2 shop\n• Cần đẩy: Phú Thành A (-3), Tân Phước (-1)\n\n4️⃣ TỒN KHO ERP (20 siêu thị):\n• Tồn: 620 máy · Đang về: 57 máy\n• Về nhiều nhất: A6c 4GB+64GB (33 máy)\n• Bán nhanh: Hùng Vương (Hồng Ngự) (5/ngày, còn ~24 ngày), 50 Nguyễn Huệ (2/ngày, còn ~34 ngày), Tân Hộ Cơ (1/ngày, còn ~24 ngày)",
-      "aiComment": "• Tình hình chung: Doanh số ngày 23/12 đạt 114.9 triệu (S.O 9), lũy kế tháng đạt 3.35 tỷ (34.3%), phân khúc 10-20 triệu tiếp tục dẫn đầu với 61.2%.\n• Điểm cần chú ý: Còn 3 Agent chưa báo số (Nguyễn Thị Trường An, Trịnh Thị Quỳnh Như, Hồ Thị Như Quỳnh) và 2 shop Phú Thành A, Tân Phước đang tụt so với Vivo.\n• Việc cần giao ngay: Nhắc nhở 3 Agent chưa báo số hoàn thành gấp báo cáo trong sáng nay; đồng thời tập trung hỗ trợ đẩy mạnh doanh số tại Phú Thành A và Tân Phước."
+      "reportText": "💼 BÁO CÁO TRƯỞNG NHÓM SALE — 22:03 25/12/2026\n🤖 Agent trong nhóm: 3/4 hoạt động tốt\n⚠️ Agent Tồn Kho: Lần chạy gần nhất bị lỗi (thường do Cookie ERP hết hạn → cập nhật Secret ERP_COOKIE); Dữ liệu cũ 37 giờ\n\n1️⃣ SỐ BÁN NGÀY 25/12/2026:\n• OPPO: 140.1 tr | S.O: 15 (Tổng hãng: 340.1 tr | S.O: 26)\n• A7 Pro: 2 máy · Reno 16: 1 máy\n• Chưa báo số (2): NGUYỄN THỊ TRƯỜNG AN, TRỊNH THỊ QUỲNH NHƯ\n\n2️⃣ LŨY KẾ THÁNG (01/12/2026 → 25/12/2026):\n• OPPO: 363 máy (38.5%) · 3.67 tỷ (34.7%)\n• Phân khúc 10–20tr: OPPO 162/258 máy (62.8%)\n• Reno 16: 40 máy · A7 Pro: 72 máy\n\n3️⃣ SHOP CÓ PG (18 shop · 01/12/2026 → 25/12/2026):\n• Cao hơn vivo: 16 shop · Thấp hơn vivo: 2 shop\n• Cần đẩy: Phú Thành A (-3), Tân Phước (-1)\n\n4️⃣ TỒN KHO ERP (20 siêu thị):\n• Tồn: 620 máy · Đang về: 57 máy\n• Về nhiều nhất: A6c 4GB+64GB (33 máy)\n• Bán nhanh: Hùng Vương (Hồng Ngự) (5/ngày, còn ~24 ngày), 50 Nguyễn Huệ (2/ngày, còn ~34 ngày), Tân Hộ Cơ (1/ngày, còn ~24 ngày)",
+      "aiComment": "• Tình hình doanh số ngày 25/12: Doanh số OPPO đạt 140.1 triệu (15 máy), lũy kế tháng đạt 3.67 tỷ (363 máy), dẫn đầu phân khúc 10-20tr nhưng còn 2 nhân sự chưa báo số là Nguyễn Thị Trường An và Trịnh Thị Quỳnh Như.\n• Điểm cần chú ý và rủi ro lớn nhất: Agent Tồn Kho đang bị lỗi do Cookie ERP hết hạn, dẫn đến dữ liệu cũ 37 giờ; đồng thời cần lưu ý 2 shop có doanh số thấp hơn vivo là Phú Thành A và Tân Phước.\n• Việc cụ thể cần giao và nhắc ngay: Yêu cầu kỹ thuật hoặc cá nhân phụ trách cập nhật ngay Secret ERP_COOKIE để khôi phục Agent Tồn Kho; nhắc nhở Nguyễn Thị Trường An và Trịnh Thị Quỳnh Như hoàn thành báo cáo số ngay lập tức."
     },
     "trainer": {
       "key": "trainer",
       "title": "Trưởng nhóm TRAINER",
       "icon": "🎓",
-      "updatedAt": "16:31 24/12/2026",
-      "updatedAtIso": "2026-12-24T09:31:11.510Z",
+      "updatedAt": "22:03 25/12/2026",
+      "updatedAtIso": "2026-12-25T15:03:17.886Z",
       "ranMembers": true,
       "memberKeys": [
         "tiktok",
@@ -112,11 +115,11 @@
           "key": "tiktok",
           "no": 5,
           "label": "Agent TikTok",
-          "updatedAt": "16:30 24/12/2026",
+          "updatedAt": "22:03 25/12/2026",
           "ageHours": 0,
           "lastRun": {
             "conclusion": "success",
-            "url": "https://github.com/cetgdd146976-rgb/oppo-sale-telegram-agent/actions/runs/51555804592"
+            "url": "https://github.com/cetgdd146976-rgb/oppo-sale-telegram-agent/actions/runs/51803857637"
           },
           "ok": true,
           "issues": []
@@ -125,11 +128,11 @@
           "key": "truyen-thong-training",
           "no": 6,
           "label": "Agent Truyền Thông & Training",
-          "updatedAt": "16:29 24/12/2026",
+          "updatedAt": "22:02 25/12/2026",
           "ageHours": 0,
           "lastRun": {
             "conclusion": "success",
-            "url": "https://github.com/cetgdd146976-rgb/oppo-sale-telegram-agent/actions/runs/51555810709"
+            "url": "https://github.com/cetgdd146976-rgb/oppo-sale-telegram-agent/actions/runs/51803862817"
           },
           "ok": true,
           "issues": []
@@ -139,7 +142,7 @@
       "totalMembers": 2,
       "highlights": {
         "tiktok": {
-          "total": 162,
+          "total": 190,
           "achieved": 2,
           "zero": 0
         },
@@ -148,13 +151,13 @@
           "total": 11
         },
         "media": {
-          "done": 11,
+          "done": 8,
           "total": 11,
-          "missing": 0
+          "missing": 3
         }
       },
-      "reportText": "🎓 BÁO CÁO TRƯỞNG NHÓM TRAINER — 16:31 24/12/2026\n🤖 Agent trong nhóm: 2/2 hoạt động tốt\n\n1️⃣ TIKTOK #OppoĐồngTháp THÁNG 12 (Target 20/NV):\n• Tổng: 162 video · Đạt target: 2/12 NV\n• Dưới 50%: NGUYỄN VIỆT THÁI (9/20), ĐẶNG THỊ DIỄM TRANG (8/20), TRỊNH THỊ QUỲNH NHƯ (5/20), PHẠM THỊ NHƯ Ý (7/20)\n\n2️⃣ TRUYỀN THÔNG — Find X10 Master:\n• Hoàn thành: 11/11 NV · Thiếu 0 bài · Link lỗi: 1\n\n3️⃣ TRAINING — T12. OPPO Watch5:\n• Hoàn thành tất cả: 11/11 NV · Test Online: 11 · Luyện AI: 11 · Check Shop: 11",
-      "aiComment": ""
+      "reportText": "🎓 BÁO CÁO TRƯỞNG NHÓM TRAINER — 22:03 25/12/2026\n🤖 Agent trong nhóm: 2/2 hoạt động tốt\n\n1️⃣ TIKTOK #OppoĐồngTháp THÁNG 12 (Target 20/NV):\n• Tổng: 190 video · Đạt target: 2/12 NV\n• Dưới 50%: ĐẶNG THỊ DIỄM TRANG (9/20), PHẠM THỊ NHƯ Ý (8/20)\n\n2️⃣ TRUYỀN THÔNG — T12. OPPO Watch5:\n• Hoàn thành: 8/11 NV · Thiếu 3 bài · Link lỗi: 0\n• Còn thiếu: Đặng Thị Diễm Trang (thiếu 1), PHẠM THỊ NHƯ Ý (thiếu 1), TRỊNH THỊ QUỲNH NHƯ (thiếu 1)\n\n3️⃣ TRAINING — T12. OPPO Watch5:\n• Hoàn thành tất cả: 11/11 NV · Test Online: 11 · Luyện AI: 11 · Check Shop: 11",
+      "aiComment": "• Tình hình chung: 2/2 Agent hoạt động ổn định; phần Training OPPO Watch5 đạt 100% hoàn thành (11/11 nhân sự), nhưng hoạt động TikTok tháng 12 đang rất thấp khi mới chỉ có 2/12 nhân sự đạt target.\n• Rủi ro lớn nhất: Hiệu suất TikTok chậm nghiêm trọng với tổng chỉ đạt 190/240 video, trong đó Diễm Trang (9/20) và Như Ý (8/20) hoàn thành dưới 50% target.\n• Công việc cần nhắc ngay: Yêu cầu Diễm Trang và Như Ý đẩy nhanh tiến độ bù video TikTok còn thiếu, đồng thời nhắc nhở 3 nhân sự gồm Diễm Trang, Như Ý và Quỳnh Như hoàn thành gấp bài truyền thông OPPO Watch5 còn thiếu trong tháng 12."
     }
   }
 }
