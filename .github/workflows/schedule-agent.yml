@@ -1,6 +1,9 @@
 name: Agent Lịch Đội Ngũ — Đồng Bộ Ca Làm Việc
 
 on:
+  schedule:
+    # Tu dong dong bo lich doi ngu hang ngay luc 07:00 sang (GMT+7 = 00:00 UTC)
+    - cron: '0 0 * * *'
   workflow_dispatch:
     inputs:
       skip_telegram:
