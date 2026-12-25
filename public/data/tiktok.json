@@ -2,8 +2,8 @@
   "agent": "Agent TikTok",
   "sourceFile": "Agent truyền thông/danh sách link tiktok/link tiktok.xlsx",
   "configured": true,
-  "updatedAt": "21:53 25/12/2026",
-  "updatedAtIso": "2026-12-25T14:53:46.633Z",
+  "updatedAt": "22:03 25/12/2026",
+  "updatedAtIso": "2026-12-25T15:03:09.030Z",
   "todayIso": "2026-12-25",
   "todayVN": "25/12/2026",
   "yearMonth": "2026-12",
@@ -149,7 +149,7 @@
     "totalMissingVideos": 5,
     "totalMonthMissingVideos": 64
   },
-  "aiAnalysis": "• Tổng kết Tuần 4 (21/12 - 27/12/2026): Toàn đội ngũ #oppodongthap đã đăng tổng cộng 82 clip, ghi nhận 7/12 nhân sự hoàn thành hoặc vượt mục tiêu tuần (target 5 clip/tuần).\n• Ghi nhận các cá nhân bứt phá mạnh mẽ trong tuần này và cả tháng: Đoàn Vũ Linh dẫn đầu tuần với 14 clip, Nguyễn Văn Vũ Luân (26 clip) và La Thị Thuỳ Trang (28 clip) là hai gương mặt xuất sắc đã chính thức vượt Target cả tháng (20 clip).\n• Các nhân sự chưa đạt target tuần (thiếu 1 clip) gồm: Nguyễn Việt Thái, Đặng Thị Diễm Trang, Võ Hoàng Phương Linh, Phạm Thị Như Ý và Đặng Như Ý cần nhanh chóng bổ sung bài đăng để hoàn thành chỉ tiêu.\n• Đội ngũ tiếp tục duy trì kỷ luật đăng bài, rà soát lại các kênh cá nhân đảm bảo ở trạng thái công khai và gắn đúng hashtag #oppodongthap theo quy định.",
+  "aiAnalysis": "• Tiến độ Tuần 4 (21/12/2026 - 27/12/2026): Tổng cộng có 12 nhân viên tham gia đăng bài, với 7/12 bạn đã hoàn thành target tuần (đạt từ 5 clip trở lên).\n• Các bạn hoạt động tích cực nhất tuần này: Đoàn Vũ Linh dẫn đầu với 14 clip, Nguyễn Văn Vũ Luân (12 clip) và La Thị Thuỳ Trang (9 clip). Tính chung cả tháng, La Thị Thuỳ Trang (28 clip) và Nguyễn Văn Vũ Luân (26 clip) là hai cá nhân vượt trội nhất.\n• Các nhân viên chưa hoàn thành target tuần (đạt 4/5 clip, thiếu 1 clip) cần lưu ý đẩy nhanh tiến độ hoàn thành: Nguyễn Việt Thái, Đặng Thị Diễm Trang, Võ Hoàng Phương Linh, Phạm Thị Như Ý và Đặng Như Ý.\n• Toàn đội ngũ không có trường hợp nào bỏ trống hoàn toàn clip trong tuần, tuy nhiên các bạn thiếu 1 clip cần tranh thủ đăng bù ngay trước khi kết thúc kỳ đánh giá.",
   "results": [
     {
       "rowNumber": 1,
