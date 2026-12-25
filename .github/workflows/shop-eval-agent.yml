@@ -2,8 +2,11 @@ name: Agent Đánh Giá Siêu Thị — Shop Có PG
 
 on:
   schedule:
-    # Tu dong chay moi 1 tieng (phut :10) ket hop chay tay qua workflow_dispatch
-    - cron: '10 * * * *'
+    # Tu dong chay moi 1 tieng (phut :10) ngoai khung gio cao diem
+    - cron: '10 0-12,15-23 * * *'
+    # Khung gio cao diem 20:30 - 21:30 GMT+7 (13:30 - 14:30 UTC): chay moi 5 phut (lech 2 phut tranh dung git)
+    - cron: '32-59/5 13 * * *'
+    - cron: '2-32/5 14 * * *'
   workflow_dispatch:
     inputs:
       mode:
