@@ -2,10 +2,10 @@
   "agent": "Agent TikTok",
   "sourceFile": "Agent truyền thông/danh sách link tiktok/link tiktok.xlsx",
   "configured": true,
-  "updatedAt": "22:03 25/12/2026",
-  "updatedAtIso": "2026-12-25T15:03:09.030Z",
-  "todayIso": "2026-12-25",
-  "todayVN": "25/12/2026",
+  "updatedAt": "03:37 26/12/2026",
+  "updatedAtIso": "2026-12-25T20:37:48.079Z",
+  "todayIso": "2026-12-26",
+  "todayVN": "26/12/2026",
   "yearMonth": "2026-12",
   "monthTarget": 20,
   "weekNum": 4,
@@ -142,14 +142,14 @@
     "achievedCount": 7,
     "achievedMonthCount": 2,
     "zeroPostCount": 0,
-    "totalTodayVideos": 19,
+    "totalTodayVideos": 0,
     "totalWeeklyVideos": 77,
     "totalMonthVideos": 190,
     "totalAllVideos": 200,
     "totalMissingVideos": 5,
     "totalMonthMissingVideos": 64
   },
-  "aiAnalysis": "• Tiến độ Tuần 4 (21/12/2026 - 27/12/2026): Tổng cộng có 12 nhân viên tham gia đăng bài, với 7/12 bạn đã hoàn thành target tuần (đạt từ 5 clip trở lên).\n• Các bạn hoạt động tích cực nhất tuần này: Đoàn Vũ Linh dẫn đầu với 14 clip, Nguyễn Văn Vũ Luân (12 clip) và La Thị Thuỳ Trang (9 clip). Tính chung cả tháng, La Thị Thuỳ Trang (28 clip) và Nguyễn Văn Vũ Luân (26 clip) là hai cá nhân vượt trội nhất.\n• Các nhân viên chưa hoàn thành target tuần (đạt 4/5 clip, thiếu 1 clip) cần lưu ý đẩy nhanh tiến độ hoàn thành: Nguyễn Việt Thái, Đặng Thị Diễm Trang, Võ Hoàng Phương Linh, Phạm Thị Như Ý và Đặng Như Ý.\n• Toàn đội ngũ không có trường hợp nào bỏ trống hoàn toàn clip trong tuần, tuy nhiên các bạn thiếu 1 clip cần tranh thủ đăng bù ngay trước khi kết thúc kỳ đánh giá.",
+  "aiAnalysis": "• Tiến độ Tuần 4 (21/12 - 27/12/2026): Tổng cộng có 7/12 nhân viên hoàn thành target tuần (đạt từ 5 clip trở lên), các bạn còn lại đang thiếu 1 clip.\n• Các bạn hoạt động năng suất nhất tuần này: Đoàn Vũ Linh (14 clip), Nguyễn Văn Vũ Luân (12 clip) và La Thị Thuỳ Trang (9 clip).\n• Các nhân viên vượt mốc hoàn thành target cả tháng (≥20 clip) sớm là: La Thị Thuỳ Trang (28 clip) và Nguyễn Văn Vũ Luân (26 clip).\n• Các nhân viên còn thiếu 1 clip để hoàn thành target tuần gồm: Nguyễn Việt Thái, Đặng Thị Diễm Trang, Võ Hoàng Phương Linh, Phạm Thị Như Ý và Đặng Như Ý, cần đẩy nhanh tiến độ đăng bài ngay.",
   "results": [
     {
       "rowNumber": 1,
@@ -160,7 +160,7 @@
       "username": "saleoppodongthap7015",
       "nickname": "Thái Làm Sale.",
       "target": 5,
-      "todayCount": 1,
+      "todayCount": 0,
       "weeklyCount": 4,
       "prevWeekCount": 3,
       "monthTarget": 20,
@@ -436,7 +436,7 @@
       "monthDatesText": "03/12, 06/12, 09/12, 10/12, 12/12, 14/12, 15/12, 20/12, 23/12, 24/12 (2), 25/12",
       "totalMatchedRecent": 12,
       "totalScanned": 12,
-      "statusText": "🟢 Hôm nay +1"
+      "statusText": "🟠 Tháng: 12/20"
     },
     {
       "rowNumber": 2,
@@ -756,7 +756,7 @@
       "username": "ngkhahh104",
       "nickname": "ngọc Khánh 🌷 OPPO",
       "target": 5,
-      "todayCount": 3,
+      "todayCount": 0,
       "weeklyCount": 5,
       "prevWeekCount": 6,
       "monthTarget": 20,
@@ -1139,7 +1139,7 @@
       "monthDatesText": "11/12 (2), 13/12 (4), 14/12 (2), 15/12 (2), 17/12, 20/12, 22/12, 24/12, 25/12 (3)",
       "totalMatchedRecent": 17,
       "totalScanned": 21,
-      "statusText": "🟢 Hôm nay +3"
+      "statusText": "🟢 Đạt Tuần"
     },
     {
       "rowNumber": 4,
@@ -1150,7 +1150,7 @@
       "username": "qunh.qunh7055",
       "nickname": "Quỳnh Quỳnh",
       "target": 5,
-      "todayCount": 1,
+      "todayCount": 0,
       "weeklyCount": 5,
       "prevWeekCount": 8,
       "monthTarget": 20,
@@ -1483,7 +1483,7 @@
       "monthDatesText": "07/12, 12/12, 14/12 (5), 18/12, 20/12 (2), 23/12, 24/12 (3), 25/12",
       "totalMatchedRecent": 15,
       "totalScanned": 18,
-      "statusText": "🟢 Hôm nay +1"
+      "statusText": "🟢 Đạt Tuần"
     },
     {
       "rowNumber": 5,
@@ -1826,7 +1826,7 @@
       "username": "cogaiban_oppo",
       "nickname": "OPPObyMe",
       "target": 5,
-      "todayCount": 1,
+      "todayCount": 0,
       "weeklyCount": 5,
       "prevWeekCount": 4,
       "monthTarget": 20,
@@ -2210,7 +2210,7 @@
       "monthDatesText": "05/12, 06/12, 07/12, 09/12 (2), 10/12, 11/12, 13/12 (2), 14/12, 15/12, 17/12, 18/12, 21/12, 23/12 (2), 24/12, 25/12",
       "totalMatchedRecent": 18,
       "totalScanned": 18,
-      "statusText": "🟢 Hôm nay +1"
+      "statusText": "🟢 Đạt Tuần"
     },
     {
       "rowNumber": 7,
@@ -2221,7 +2221,7 @@
       "username": "quynhnhuoppo7",
       "nickname": "Quỳnh Như 🫶🏻",
       "target": 5,
-      "todayCount": 1,
+      "todayCount": 0,
       "weeklyCount": 7,
       "prevWeekCount": 3,
       "monthTarget": 20,
@@ -2451,7 +2451,7 @@
       "monthDatesText": "15/12, 17/12, 20/12, 22/12, 23/12, 24/12 (4), 25/12",
       "totalMatchedRecent": 10,
       "totalScanned": 10,
-      "statusText": "🟢 Hôm nay +1"
+      "statusText": "🟢 Đạt Tuần"
     },
     {
       "rowNumber": 8,
@@ -2462,7 +2462,7 @@
       "username": "ptny_2004",
       "nickname": "Ý OPPO TGDĐ TÂN HỒNG",
       "target": 5,
-      "todayCount": 1,
+      "todayCount": 0,
       "weeklyCount": 4,
       "prevWeekCount": 3,
       "monthTarget": 20,
@@ -2758,7 +2758,7 @@
       "monthDatesText": "10/12, 14/12, 16/12, 20/12, 22/12, 23/12, 24/12, 25/12",
       "totalMatchedRecent": 12,
       "totalScanned": 18,
-      "statusText": "🟢 Hôm nay +1"
+      "statusText": "🟠 Tháng: 8/20"
     },
     {
       "rowNumber": 9,
@@ -2769,7 +2769,7 @@
       "username": "luan_74nguyenhue",
       "nickname": "OPPO -Điện Máy Xanh SARAI",
       "target": 5,
-      "todayCount": 3,
+      "todayCount": 0,
       "weeklyCount": 12,
       "prevWeekCount": 8,
       "monthTarget": 20,
@@ -3315,7 +3315,7 @@
       "username": ".nhuy50nguyenhue",
       "nickname": "Em Ý Oppo ☘️ Tân Hồng☘️",
       "target": 5,
-      "todayCount": 1,
+      "todayCount": 0,
       "weeklyCount": 4,
       "prevWeekCount": 7,
       "monthTarget": 20,
@@ -3611,7 +3611,7 @@
       "monthDatesText": "06/12, 09/12, 10/12, 12/12, 14/12, 15/12, 17/12, 18/12 (3), 19/12, 22/12, 23/12, 24/12, 25/12",
       "totalMatchedRecent": 15,
       "totalScanned": 15,
-      "statusText": "🟢 Hôm nay +1"
+      "statusText": "🟠 Tháng: 15/20"
     },
     {
       "rowNumber": 11,
@@ -3622,7 +3622,7 @@
       "username": "linh.oan27",
       "nickname": "Đùng Đùng",
       "target": 5,
-      "todayCount": 3,
+      "todayCount": 0,
       "weeklyCount": 14,
       "prevWeekCount": 2,
       "monthTarget": 20,
@@ -4073,7 +4073,7 @@
       "monthDatesText": "16/12 (2), 21/12 (2), 22/12, 23/12, 24/12 (7), 25/12 (3)",
       "totalMatchedRecent": 21,
       "totalScanned": 26,
-      "statusText": "🟢 Hôm nay +3"
+      "statusText": "🟢 Đạt Tuần"
     },
     {
       "rowNumber": 12,
@@ -4084,7 +4084,7 @@
       "username": "baoboi20512",
       "nickname": "🍀Chang TGDĐ AN LONG 🩷",
       "target": 5,
-      "todayCount": 4,
+      "todayCount": 0,
       "weeklyCount": 9,
       "prevWeekCount": 12,
       "monthTarget": 20,
