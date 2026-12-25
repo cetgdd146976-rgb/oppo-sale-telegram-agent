@@ -1,7 +1,7 @@
 {
   "agent": "Quản lý Truyền thông & Training",
-  "updatedAt": "16:29 24/12/2026",
-  "updatedAtIso": "2026-12-24T09:29:40.243Z",
+  "updatedAt": "09:02 25/12/2026",
+  "updatedAtIso": "2026-12-25T02:02:39.580Z",
   "sourceUrls": {
     "kqtt": "https://www.otraining.io.vn/quanly_kqtt.html",
     "campaign": "https://www.otraining.io.vn/quanly.html?view=campaign"
@@ -457,57 +457,145 @@
     ]
   },
   "media": {
-    "campaignType": "fm",
-    "campaignTypeLabel": "Find Master",
-    "campaignId": 6,
-    "campaignName": "Find X10 Master",
+    "campaignType": "noibo",
+    "campaignTypeLabel": "Nội bộ (chung)",
+    "campaignId": 25,
+    "campaignName": "T12. OPPO Watch5",
     "vung": "MIEN NAM",
     "area": "Team NGUYỄN VIỆT THÁI (DONG THAP)",
     "programs": [
       {
-        "id": 8,
-        "name": "DIỆN MẠO MỚI - TRẢI NGHIỆM MỚI",
-        "platform": "Tiktok",
+        "id": 55,
+        "name": "Tổng Quan OPPO A7 Pro",
+        "platform": "tiktok",
         "target": 1
       },
       {
-        "id": 9,
-        "name": "KIỆT TÁC CÔNG NGHỆ MỚI",
-        "platform": "Tiktok",
+        "id": 56,
+        "name": "Review Watch 5 - Không truyền thông giá",
+        "platform": "tiktok",
         "target": 1
       },
       {
-        "id": 10,
-        "name": "NÂNG TẦM TRẢI NGHIỆM THÔNG MINH",
-        "platform": "Tiktok",
+        "id": 57,
+        "name": "Review OPPO Watch 5",
+        "platform": "tiktok",
         "target": 1
       }
     ],
     "summary": {
-      "total_submissions": 269,
-      "total_participants": 53,
-      "tracking_success": 263,
-      "tracking_success_hashtag": 263,
-      "tracking_failed": 5,
-      "tracking_duplicate": 1,
+      "total_submissions": 277,
+      "total_participants": 54,
+      "tracking_success": 276,
+      "tracking_success_hashtag": 276,
+      "tracking_failed": 1,
+      "tracking_duplicate": 0,
       "tracking_pending": 0,
-      "total_views": 98989,
-      "total_likes": 1684,
-      "total_shares": 115,
-      "total_comments": 132,
-      "total_favorites": 61
+      "total_views": 50040,
+      "total_likes": 1056,
+      "total_shares": 102,
+      "total_comments": 74,
+      "total_favorites": 68
     },
     "totals": {
       "totalStaff": 11,
-      "doneCount": 11,
-      "inProgressCount": 0,
+      "doneCount": 4,
+      "inProgressCount": 7,
       "zeroCount": 0,
-      "totalApprovedAll": 51,
+      "totalApprovedAll": 56,
       "totalTargetAll": 33,
-      "totalMissingAll": 0,
-      "problemLinkCount": 1
+      "totalMissingAll": 7,
+      "problemLinkCount": 0
     },
     "employees": [
+      {
+        "userId": 469,
+        "employeeCode": "21100130",
+        "fullName": "LA THỊ THUỲ TRANG",
+        "area": "DONG THAP",
+        "vung": "MIEN NAM",
+        "fbApproved": 0,
+        "fbRejected": 0,
+        "ttApproved": 8,
+        "ttRejected": 0,
+        "totalSubmitted": 8,
+        "totalApproved": 8,
+        "totalTarget": 3,
+        "totalMissing": 1,
+        "completedPrograms": 2,
+        "totalPrograms": 3,
+        "programs": [
+          {
+            "programId": 55,
+            "programName": "Tổng Quan OPPO A7 Pro",
+            "submitted": 4,
+            "approved": 4,
+            "target": 1,
+            "missing": 0
+          },
+          {
+            "programId": 56,
+            "programName": "Review Watch 5 - Không truyền thông giá",
+            "submitted": 4,
+            "approved": 4,
+            "target": 1,
+            "missing": 0
+          },
+          {
+            "programId": 57,
+            "programName": "Review OPPO Watch 5",
+            "submitted": 0,
+            "approved": 0,
+            "target": 1,
+            "missing": 1
+          }
+        ],
+        "statusText": "🟡 Thiếu 1"
+      },
+      {
+        "userId": 1047,
+        "employeeCode": "25084689",
+        "fullName": "Võ Hoàng Phương Linh",
+        "area": "DONG THAP",
+        "vung": "MIEN NAM",
+        "fbApproved": 0,
+        "fbRejected": 0,
+        "ttApproved": 7,
+        "ttRejected": 0,
+        "totalSubmitted": 7,
+        "totalApproved": 7,
+        "totalTarget": 3,
+        "totalMissing": 0,
+        "completedPrograms": 3,
+        "totalPrograms": 3,
+        "programs": [
+          {
+            "programId": 55,
+            "programName": "Tổng Quan OPPO A7 Pro",
+            "submitted": 2,
+            "approved": 2,
+            "target": 1,
+            "missing": 0
+          },
+          {
+            "programId": 56,
+            "programName": "Review Watch 5 - Không truyền thông giá",
+            "submitted": 4,
+            "approved": 4,
+            "target": 1,
+            "missing": 0
+          },
+          {
+            "programId": 57,
+            "programName": "Review OPPO Watch 5",
+            "submitted": 1,
+            "approved": 1,
+            "target": 1,
+            "missing": 0
+          }
+        ],
+        "statusText": "🟢 Hoàn thành"
+      },
       {
         "userId": 7181,
         "employeeCode": "26066856",
@@ -526,24 +614,24 @@
         "totalPrograms": 3,
         "programs": [
           {
-            "programId": 8,
-            "programName": "DIỆN MẠO MỚI - TRẢI NGHIỆM MỚI",
-            "submitted": 1,
-            "approved": 1,
+            "programId": 55,
+            "programName": "Tổng Quan OPPO A7 Pro",
+            "submitted": 2,
+            "approved": 2,
             "target": 1,
             "missing": 0
           },
           {
-            "programId": 9,
-            "programName": "KIỆT TÁC CÔNG NGHỆ MỚI",
-            "submitted": 3,
-            "approved": 3,
+            "programId": 56,
+            "programName": "Review Watch 5 - Không truyền thông giá",
+            "submitted": 2,
+            "approved": 2,
             "target": 1,
             "missing": 0
           },
           {
-            "programId": 10,
-            "programName": "NÂNG TẦM TRẢI NGHIỆM THÔNG MINH",
+            "programId": 57,
+            "programName": "Review OPPO Watch 5",
             "submitted": 2,
             "approved": 2,
             "target": 1,
@@ -553,173 +641,41 @@
         "statusText": "🟢 Hoàn thành"
       },
       {
-        "userId": 469,
-        "employeeCode": "21100130",
-        "fullName": "LA THỊ THUỲ TRANG",
+        "userId": 7737,
+        "employeeCode": "26087597",
+        "fullName": "HỒ THỊ NHƯ QUỲNH",
         "area": "DONG THAP",
         "vung": "MIEN NAM",
         "fbApproved": 0,
         "fbRejected": 0,
-        "ttApproved": 5,
-        "ttRejected": 1,
+        "ttApproved": 6,
+        "ttRejected": 0,
         "totalSubmitted": 6,
-        "totalApproved": 5,
+        "totalApproved": 6,
         "totalTarget": 3,
         "totalMissing": 0,
         "completedPrograms": 3,
         "totalPrograms": 3,
         "programs": [
           {
-            "programId": 8,
-            "programName": "DIỆN MẠO MỚI - TRẢI NGHIỆM MỚI",
+            "programId": 55,
+            "programName": "Tổng Quan OPPO A7 Pro",
             "submitted": 2,
             "approved": 2,
             "target": 1,
             "missing": 0
           },
           {
-            "programId": 9,
-            "programName": "KIỆT TÁC CÔNG NGHỆ MỚI",
+            "programId": 56,
+            "programName": "Review Watch 5 - Không truyền thông giá",
             "submitted": 2,
             "approved": 2,
             "target": 1,
             "missing": 0
           },
           {
-            "programId": 10,
-            "programName": "NÂNG TẦM TRẢI NGHIỆM THÔNG MINH",
-            "submitted": 2,
-            "approved": 1,
-            "target": 1,
-            "missing": 0
-          }
-        ],
-        "statusText": "🟢 Hoàn thành"
-      },
-      {
-        "userId": 1047,
-        "employeeCode": "25084689",
-        "fullName": "Võ Hoàng Phương Linh",
-        "area": "DONG THAP",
-        "vung": "MIEN NAM",
-        "fbApproved": 0,
-        "fbRejected": 0,
-        "ttApproved": 5,
-        "ttRejected": 0,
-        "totalSubmitted": 5,
-        "totalApproved": 5,
-        "totalTarget": 3,
-        "totalMissing": 0,
-        "completedPrograms": 3,
-        "totalPrograms": 3,
-        "programs": [
-          {
-            "programId": 8,
-            "programName": "DIỆN MẠO MỚI - TRẢI NGHIỆM MỚI",
-            "submitted": 1,
-            "approved": 1,
-            "target": 1,
-            "missing": 0
-          },
-          {
-            "programId": 9,
-            "programName": "KIỆT TÁC CÔNG NGHỆ MỚI",
-            "submitted": 2,
-            "approved": 2,
-            "target": 1,
-            "missing": 0
-          },
-          {
-            "programId": 10,
-            "programName": "NÂNG TẦM TRẢI NGHIỆM THÔNG MINH",
-            "submitted": 2,
-            "approved": 2,
-            "target": 1,
-            "missing": 0
-          }
-        ],
-        "statusText": "🟢 Hoàn thành"
-      },
-      {
-        "userId": 1140,
-        "employeeCode": "22127232",
-        "fullName": "Nguyễn Thị Trường An",
-        "area": "DONG THAP",
-        "vung": "MIEN NAM",
-        "fbApproved": 0,
-        "fbRejected": 0,
-        "ttApproved": 5,
-        "ttRejected": 0,
-        "totalSubmitted": 5,
-        "totalApproved": 5,
-        "totalTarget": 3,
-        "totalMissing": 0,
-        "completedPrograms": 3,
-        "totalPrograms": 3,
-        "programs": [
-          {
-            "programId": 8,
-            "programName": "DIỆN MẠO MỚI - TRẢI NGHIỆM MỚI",
-            "submitted": 1,
-            "approved": 1,
-            "target": 1,
-            "missing": 0
-          },
-          {
-            "programId": 9,
-            "programName": "KIỆT TÁC CÔNG NGHỆ MỚI",
-            "submitted": 2,
-            "approved": 2,
-            "target": 1,
-            "missing": 0
-          },
-          {
-            "programId": 10,
-            "programName": "NÂNG TẦM TRẢI NGHIỆM THÔNG MINH",
-            "submitted": 2,
-            "approved": 2,
-            "target": 1,
-            "missing": 0
-          }
-        ],
-        "statusText": "🟢 Hoàn thành"
-      },
-      {
-        "userId": 1484,
-        "employeeCode": "22100156",
-        "fullName": "Nguyễn Thị Ngọc Khánh",
-        "area": "DONG THAP",
-        "vung": "MIEN NAM",
-        "fbApproved": 0,
-        "fbRejected": 0,
-        "ttApproved": 5,
-        "ttRejected": 0,
-        "totalSubmitted": 5,
-        "totalApproved": 5,
-        "totalTarget": 3,
-        "totalMissing": 0,
-        "completedPrograms": 3,
-        "totalPrograms": 3,
-        "programs": [
-          {
-            "programId": 8,
-            "programName": "DIỆN MẠO MỚI - TRẢI NGHIỆM MỚI",
-            "submitted": 1,
-            "approved": 1,
-            "target": 1,
-            "missing": 0
-          },
-          {
-            "programId": 9,
-            "programName": "KIỆT TÁC CÔNG NGHỆ MỚI",
-            "submitted": 2,
-            "approved": 2,
-            "target": 1,
-            "missing": 0
-          },
-          {
-            "programId": 10,
-            "programName": "NÂNG TẦM TRẢI NGHIỆM THÔNG MINH",
+            "programId": 57,
+            "programName": "Review OPPO Watch 5",
             "submitted": 2,
             "approved": 2,
             "target": 1,
@@ -746,24 +702,24 @@
         "totalPrograms": 3,
         "programs": [
           {
-            "programId": 8,
-            "programName": "DIỆN MẠO MỚI - TRẢI NGHIỆM MỚI",
-            "submitted": 1,
-            "approved": 1,
+            "programId": 55,
+            "programName": "Tổng Quan OPPO A7 Pro",
+            "submitted": 2,
+            "approved": 2,
             "target": 1,
             "missing": 0
           },
           {
-            "programId": 9,
-            "programName": "KIỆT TÁC CÔNG NGHỆ MỚI",
-            "submitted": 3,
-            "approved": 3,
+            "programId": 56,
+            "programName": "Review Watch 5 - Không truyền thông giá",
+            "submitted": 2,
+            "approved": 2,
             "target": 1,
             "missing": 0
           },
           {
-            "programId": 10,
-            "programName": "NÂNG TẦM TRẢI NGHIỆM THÔNG MINH",
+            "programId": 57,
+            "programName": "Review OPPO Watch 5",
             "submitted": 1,
             "approved": 1,
             "target": 1,
@@ -785,36 +741,80 @@
         "totalSubmitted": 4,
         "totalApproved": 4,
         "totalTarget": 3,
-        "totalMissing": 0,
-        "completedPrograms": 3,
+        "totalMissing": 1,
+        "completedPrograms": 2,
         "totalPrograms": 3,
         "programs": [
           {
-            "programId": 8,
-            "programName": "DIỆN MẠO MỚI - TRẢI NGHIỆM MỚI",
-            "submitted": 1,
-            "approved": 1,
-            "target": 1,
-            "missing": 0
-          },
-          {
-            "programId": 9,
-            "programName": "KIỆT TÁC CÔNG NGHỆ MỚI",
+            "programId": 55,
+            "programName": "Tổng Quan OPPO A7 Pro",
             "submitted": 2,
             "approved": 2,
             "target": 1,
             "missing": 0
           },
           {
-            "programId": 10,
-            "programName": "NÂNG TẦM TRẢI NGHIỆM THÔNG MINH",
-            "submitted": 1,
-            "approved": 1,
+            "programId": 56,
+            "programName": "Review Watch 5 - Không truyền thông giá",
+            "submitted": 2,
+            "approved": 2,
             "target": 1,
             "missing": 0
+          },
+          {
+            "programId": 57,
+            "programName": "Review OPPO Watch 5",
+            "submitted": 0,
+            "approved": 0,
+            "target": 1,
+            "missing": 1
           }
         ],
-        "statusText": "🟢 Hoàn thành"
+        "statusText": "🟡 Thiếu 1"
+      },
+      {
+        "userId": 1140,
+        "employeeCode": "22127232",
+        "fullName": "Nguyễn Thị Trường An",
+        "area": "DONG THAP",
+        "vung": "MIEN NAM",
+        "fbApproved": 0,
+        "fbRejected": 0,
+        "ttApproved": 4,
+        "ttRejected": 0,
+        "totalSubmitted": 4,
+        "totalApproved": 4,
+        "totalTarget": 3,
+        "totalMissing": 1,
+        "completedPrograms": 2,
+        "totalPrograms": 3,
+        "programs": [
+          {
+            "programId": 55,
+            "programName": "Tổng Quan OPPO A7 Pro",
+            "submitted": 2,
+            "approved": 2,
+            "target": 1,
+            "missing": 0
+          },
+          {
+            "programId": 56,
+            "programName": "Review Watch 5 - Không truyền thông giá",
+            "submitted": 2,
+            "approved": 2,
+            "target": 1,
+            "missing": 0
+          },
+          {
+            "programId": 57,
+            "programName": "Review OPPO Watch 5",
+            "submitted": 0,
+            "approved": 0,
+            "target": 1,
+            "missing": 1
+          }
+        ],
+        "statusText": "🟡 Thiếu 1"
       },
       {
         "userId": 1142,
@@ -829,36 +829,80 @@
         "totalSubmitted": 4,
         "totalApproved": 4,
         "totalTarget": 3,
-        "totalMissing": 0,
-        "completedPrograms": 3,
+        "totalMissing": 1,
+        "completedPrograms": 2,
         "totalPrograms": 3,
         "programs": [
           {
-            "programId": 8,
-            "programName": "DIỆN MẠO MỚI - TRẢI NGHIỆM MỚI",
-            "submitted": 1,
-            "approved": 1,
-            "target": 1,
-            "missing": 0
-          },
-          {
-            "programId": 9,
-            "programName": "KIỆT TÁC CÔNG NGHỆ MỚI",
+            "programId": 55,
+            "programName": "Tổng Quan OPPO A7 Pro",
             "submitted": 2,
             "approved": 2,
             "target": 1,
             "missing": 0
           },
           {
-            "programId": 10,
-            "programName": "NÂNG TẦM TRẢI NGHIỆM THÔNG MINH",
-            "submitted": 1,
-            "approved": 1,
+            "programId": 56,
+            "programName": "Review Watch 5 - Không truyền thông giá",
+            "submitted": 2,
+            "approved": 2,
             "target": 1,
             "missing": 0
+          },
+          {
+            "programId": 57,
+            "programName": "Review OPPO Watch 5",
+            "submitted": 0,
+            "approved": 0,
+            "target": 1,
+            "missing": 1
           }
         ],
-        "statusText": "🟢 Hoàn thành"
+        "statusText": "🟡 Thiếu 1"
+      },
+      {
+        "userId": 1484,
+        "employeeCode": "22100156",
+        "fullName": "Nguyễn Thị Ngọc Khánh",
+        "area": "DONG THAP",
+        "vung": "MIEN NAM",
+        "fbApproved": 0,
+        "fbRejected": 0,
+        "ttApproved": 4,
+        "ttRejected": 0,
+        "totalSubmitted": 4,
+        "totalApproved": 4,
+        "totalTarget": 3,
+        "totalMissing": 1,
+        "completedPrograms": 2,
+        "totalPrograms": 3,
+        "programs": [
+          {
+            "programId": 55,
+            "programName": "Tổng Quan OPPO A7 Pro",
+            "submitted": 2,
+            "approved": 2,
+            "target": 1,
+            "missing": 0
+          },
+          {
+            "programId": 56,
+            "programName": "Review Watch 5 - Không truyền thông giá",
+            "submitted": 2,
+            "approved": 2,
+            "target": 1,
+            "missing": 0
+          },
+          {
+            "programId": 57,
+            "programName": "Review OPPO Watch 5",
+            "submitted": 0,
+            "approved": 0,
+            "target": 1,
+            "missing": 1
+          }
+        ],
+        "statusText": "🟡 Thiếu 1"
       },
       {
         "userId": 6947,
@@ -873,36 +917,36 @@
         "totalSubmitted": 4,
         "totalApproved": 4,
         "totalTarget": 3,
-        "totalMissing": 0,
-        "completedPrograms": 3,
+        "totalMissing": 1,
+        "completedPrograms": 2,
         "totalPrograms": 3,
         "programs": [
           {
-            "programId": 8,
-            "programName": "DIỆN MẠO MỚI - TRẢI NGHIỆM MỚI",
-            "submitted": 1,
-            "approved": 1,
-            "target": 1,
-            "missing": 0
-          },
-          {
-            "programId": 9,
-            "programName": "KIỆT TÁC CÔNG NGHỆ MỚI",
+            "programId": 55,
+            "programName": "Tổng Quan OPPO A7 Pro",
             "submitted": 2,
             "approved": 2,
             "target": 1,
             "missing": 0
           },
           {
-            "programId": 10,
-            "programName": "NÂNG TẦM TRẢI NGHIỆM THÔNG MINH",
-            "submitted": 1,
-            "approved": 1,
+            "programId": 56,
+            "programName": "Review Watch 5 - Không truyền thông giá",
+            "submitted": 2,
+            "approved": 2,
             "target": 1,
             "missing": 0
+          },
+          {
+            "programId": 57,
+            "programName": "Review OPPO Watch 5",
+            "submitted": 0,
+            "approved": 0,
+            "target": 1,
+            "missing": 1
           }
         ],
-        "statusText": "🟢 Hoàn thành"
+        "statusText": "🟡 Thiếu 1"
       },
       {
         "userId": 7320,
@@ -917,94 +961,39 @@
         "totalSubmitted": 4,
         "totalApproved": 4,
         "totalTarget": 3,
-        "totalMissing": 0,
-        "completedPrograms": 3,
+        "totalMissing": 1,
+        "completedPrograms": 2,
         "totalPrograms": 3,
         "programs": [
           {
-            "programId": 8,
-            "programName": "DIỆN MẠO MỚI - TRẢI NGHIỆM MỚI",
-            "submitted": 1,
-            "approved": 1,
-            "target": 1,
-            "missing": 0
-          },
-          {
-            "programId": 9,
-            "programName": "KIỆT TÁC CÔNG NGHỆ MỚI",
+            "programId": 55,
+            "programName": "Tổng Quan OPPO A7 Pro",
             "submitted": 2,
             "approved": 2,
             "target": 1,
             "missing": 0
           },
           {
-            "programId": 10,
-            "programName": "NÂNG TẦM TRẢI NGHIỆM THÔNG MINH",
-            "submitted": 1,
-            "approved": 1,
-            "target": 1,
-            "missing": 0
-          }
-        ],
-        "statusText": "🟢 Hoàn thành"
-      },
-      {
-        "userId": 7737,
-        "employeeCode": "26087597",
-        "fullName": "HỒ THỊ NHƯ QUỲNH",
-        "area": "DONG THAP",
-        "vung": "MIEN NAM",
-        "fbApproved": 0,
-        "fbRejected": 0,
-        "ttApproved": 4,
-        "ttRejected": 0,
-        "totalSubmitted": 4,
-        "totalApproved": 4,
-        "totalTarget": 3,
-        "totalMissing": 0,
-        "completedPrograms": 3,
-        "totalPrograms": 3,
-        "programs": [
-          {
-            "programId": 8,
-            "programName": "DIỆN MẠO MỚI - TRẢI NGHIỆM MỚI",
-            "submitted": 1,
-            "approved": 1,
-            "target": 1,
-            "missing": 0
-          },
-          {
-            "programId": 9,
-            "programName": "KIỆT TÁC CÔNG NGHỆ MỚI",
+            "programId": 56,
+            "programName": "Review Watch 5 - Không truyền thông giá",
             "submitted": 2,
             "approved": 2,
             "target": 1,
             "missing": 0
           },
           {
-            "programId": 10,
-            "programName": "NÂNG TẦM TRẢI NGHIỆM THÔNG MINH",
-            "submitted": 1,
-            "approved": 1,
+            "programId": 57,
+            "programName": "Review OPPO Watch 5",
+            "submitted": 0,
+            "approved": 0,
             "target": 1,
-            "missing": 0
+            "missing": 1
           }
         ],
-        "statusText": "🟢 Hoàn thành"
+        "statusText": "🟡 Thiếu 1"
       }
     ],
-    "problemLinks": [
-      {
-        "userId": "",
-        "fullName": "LA THỊ THUỲ TRANG",
-        "employeeCode": "21100130",
-        "area": "DONG THAP",
-        "programName": "NÂNG TẦM TRẢI NGHIỆM THÔNG MINH",
-        "url": "https://www.tiktok.com/@trangrubi12520/video/7706776484773432597",
-        "status": "error",
-        "reason": "Video không tồn tại hoặc đã bị xoá. Vui lòng kiểm tra lại link."
-      }
-    ]
+    "problemLinks": []
   },
   "training": {
     "authenticated": true,
@@ -1028,7 +1017,7 @@
         },
         {
           "label": "MIEN TRUNG",
-          "total_pg": 545,
+          "total_pg": 544,
           "checkshop_pass_qty": 202,
           "ai_consult_qty": 199,
           "pass_online_qty": 388,
@@ -1037,33 +1026,33 @@
         {
           "label": "MB2",
           "total_pg": 471,
-          "checkshop_pass_qty": 207,
-          "ai_consult_qty": 172,
-          "pass_online_qty": 321,
+          "checkshop_pass_qty": 206,
+          "ai_consult_qty": 171,
+          "pass_online_qty": 320,
           "media_by_program": {}
         },
         {
           "label": "MIEN DONG",
           "total_pg": 418,
-          "checkshop_pass_qty": 203,
-          "ai_consult_qty": 207,
+          "checkshop_pass_qty": 205,
+          "ai_consult_qty": 209,
           "pass_online_qty": 294,
           "media_by_program": {}
         },
         {
           "label": "HCM",
-          "total_pg": 342,
-          "checkshop_pass_qty": 272,
-          "ai_consult_qty": 276,
+          "total_pg": 338,
+          "checkshop_pass_qty": 271,
+          "ai_consult_qty": 275,
           "pass_online_qty": 317,
           "media_by_program": {}
         },
         {
           "label": "MB1",
-          "total_pg": 292,
-          "checkshop_pass_qty": 204,
-          "ai_consult_qty": 207,
-          "pass_online_qty": 248,
+          "total_pg": 289,
+          "checkshop_pass_qty": 205,
+          "ai_consult_qty": 208,
+          "pass_online_qty": 246,
           "media_by_program": {}
         }
       ]
@@ -1083,7 +1072,7 @@
           "f2f_shop_done": 0,
           "f2f_students_plan": 0,
           "f2f_students": 0,
-          "f2f_test_qty": 226,
+          "f2f_test_qty": 227,
           "f2f_checkin_qty": 0,
           "f2f_ai_consult_qty": 0,
           "f2f_survey_qty": 0,
@@ -1119,7 +1108,7 @@
           "f2f_shop_done": 0,
           "f2f_students_plan": 0,
           "f2f_students": 0,
-          "f2f_test_qty": 413,
+          "f2f_test_qty": 414,
           "f2f_checkin_qty": 0,
           "f2f_ai_consult_qty": 0,
           "f2f_survey_qty": 0,
@@ -1137,7 +1126,7 @@
           "f2f_shop_done": 0,
           "f2f_students_plan": 0,
           "f2f_students": 0,
-          "f2f_test_qty": 169,
+          "f2f_test_qty": 170,
           "f2f_checkin_qty": 0,
           "f2f_ai_consult_qty": 0,
           "f2f_survey_qty": 0,
@@ -1190,33 +1179,33 @@
       },
       {
         "label": "MIEN TRUNG",
-        "total_pg": 545,
-        "done_qty": 394,
+        "total_pg": 544,
+        "done_qty": 395,
         "perfect_qty": 388
       },
       {
         "label": "MB2",
         "total_pg": 471,
-        "done_qty": 332,
+        "done_qty": 333,
         "perfect_qty": 320
       },
       {
         "label": "MIEN DONG",
         "total_pg": 418,
-        "done_qty": 306,
+        "done_qty": 307,
         "perfect_qty": 294
       },
       {
         "label": "HCM",
-        "total_pg": 342,
-        "done_qty": 323,
+        "total_pg": 338,
+        "done_qty": 322,
         "perfect_qty": 317
       },
       {
         "label": "MB1",
-        "total_pg": 292,
-        "done_qty": 254,
-        "perfect_qty": 248
+        "total_pg": 289,
+        "done_qty": 252,
+        "perfect_qty": 246
       }
     ],
     "partnerOnlineSummary": {
@@ -1487,5 +1476,5 @@
     ],
     "partnerOnline": []
   },
-  "aiAnalysis": "• Truyền thông (Find X10 Master - Team Nguyễn Việt Thái): 11/11 nhân viên hoàn thành, không có nhân viên chưa làm, đã nộp đủ bài nhưng có 1 link bị lỗi cần kiểm tra lại.\n• Training (T12. OPPO Watch5): 11/11 nhân viên hoàn thành, Check Shop Done đạt 11/11 và Luyện AI đạt 11/11.\n• Gợi ý hành động ưu tiên: Nhắc nhân viên có link bài truyền thông bị lỗi sửa và cập nhật lại ngay trong hôm nay để đảm bảo hợp lệ."
+  "aiAnalysis": "• Truyền thông T12 OPPO Watch5 (Team Nguyễn Việt Thái): 4/11 nhân viên hoàn thành, còn thiếu 7 bài, không có link lỗi và chưa có nhân viên bỏ trống.\n• Training T12 OPPO Watch5: 11/11 nhân viên đã hoàn thành 100%, hoàn tất Check Shop Done (11/11) và đạt Luyện AI (11/11).\n• Gợi ý hành động: Nhắc nhở ngay 7 nhân viên chưa hoàn thành bài truyền thông nhanh chóng nộp bài trong hôm nay."
 }
