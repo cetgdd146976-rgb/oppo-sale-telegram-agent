@@ -2,8 +2,8 @@
   "agent": "Agent TikTok",
   "sourceFile": "Agent truyền thông/danh sách link tiktok/link tiktok.xlsx",
   "configured": true,
-  "updatedAt": "07:05 25/12/2026",
-  "updatedAtIso": "2026-12-25T00:05:25.933Z",
+  "updatedAt": "08:11 25/12/2026",
+  "updatedAtIso": "2026-12-25T01:11:24.873Z",
   "todayIso": "2026-12-25",
   "todayVN": "25/12/2026",
   "yearMonth": "2026-12",
@@ -149,7 +149,7 @@
     "totalMissingVideos": 13,
     "totalMonthMissingVideos": 76
   },
-  "aiAnalysis": "• Tiến độ Tuần 4 (21/12 - 27/12/2026): Tổng số video #oppodongthap toàn đội đã đăng là 64 clip, có 3/12 nhân sự hoàn thành chỉ tiêu tuần (>= 5 clip).\n• Ghi nhận các nhân sự tích cực dẫn đầu: Đoàn Vũ Linh (11 clip tuần này), Nguyễn Văn Vũ Luân (10 clip tuần này, tổng 24 clip/tháng), và La Thị Thuỳ Trang (đạt Target tháng với 24 clip).\n• Nhắc nhở các nhân sự hoàn thành dưới chỉ tiêu tuần cần tăng tốc đẩy mạnh nội dung ngay trong những ngày tới (như Nguyễn Thị Ngọc Khánh mới đạt 2 clip; Nguyễn Việt Thái, Phạm Thị Như Ý, Đặng Như Ý mới đạt 3 clip).\n• Các nhân sự chưa đạt mục tiêu tháng cần rà soát lại tiến độ để đảm bảo hoàn thành đủ định mức 20 video #oppodongthap trong tháng 12.",
+  "aiAnalysis": "• Tiến độ Tuần 4 (21/12 - 27/12/2026): Tổng số video #oppodongthap toàn đội đạt được là 63 clip, với 3/12 nhân viên hoàn thành target tuần (Trịnh Thị Quỳnh Như, Đoàn Vũ Linh, La Thị Thuỳ Trang).\n• Ghi nhận hoạt động tích cực: Đoàn Vũ Linh (11 clip) và Nguyễn Văn Vũ Luân (10 clip) dẫn đầu tuần này; tính cả tháng, Nguyễn Văn Vũ Luân và La Thị Thuỳ Trang đã xuất sắc vượt target với 24/20 clip.\n• Nhóm cần lưu ý tiến độ tuần: Nguyễn Thị Ngọc Khánh mới đạt 2/5 clip; các bạn Nguyễn Việt Thái, Phạm Thị NHư Ý, Đặng Như Ý mới đạt 3/5 clip cần tăng tốc bổ sung ngay trước khi kết thúc tuần.\n• Tình hình chung: Còn nhiều nhân viên chưa hoàn thành định mức tuần 4 và chỉ số tháng, các thành viên cần kiểm tra lại trạng thái hiển thị kênh và nhanh chóng đẩy mạnh số lượng video #oppodongthap để về đích.",
   "results": [
     {
       "rowNumber": 1,
@@ -1050,7 +1050,7 @@
       "shop": "",
       "tiktokUrl": "https://www.tiktok.com/@qunh.qunh7055?_r=1&_t=ZS-9CLb0glMfjB",
       "username": "qunh.qunh7055",
-      "nickname": "",
+      "nickname": "Quỳnh Quỳnh",
       "target": 5,
       "todayCount": 0,
       "weeklyCount": 4,
