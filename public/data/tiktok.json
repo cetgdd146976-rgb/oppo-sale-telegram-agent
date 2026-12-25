@@ -2,8 +2,8 @@
   "agent": "Agent TikTok",
   "sourceFile": "Agent truyền thông/danh sách link tiktok/link tiktok.xlsx",
   "configured": true,
-  "updatedAt": "11:39 25/12/2026",
-  "updatedAtIso": "2026-12-25T04:39:08.758Z",
+  "updatedAt": "12:34 25/12/2026",
+  "updatedAtIso": "2026-12-25T05:34:33.038Z",
   "todayIso": "2026-12-25",
   "todayVN": "25/12/2026",
   "yearMonth": "2026-12",
@@ -149,7 +149,7 @@
     "totalMissingVideos": 8,
     "totalMonthMissingVideos": 71
   },
-  "aiAnalysis": "• Tiến độ Tuần 4 (21/12/2026 → 27/12/2026): Tổng cộng có 4/12 nhân viên hoàn thành target tuần (đạt từ 5 clip trở lên gồm: Nguyễn Thị Ngọc Khánh, Trịnh Thị Quỳnh Như, Đoàn Vũ Linh, La Thị Thuỳ Trang, Nguyễn Văn Vũ Luân).\n• Ghi nhận các nhân viên hoạt động cực kỳ tích cực trong tuần này và trong tháng: Đoàn Vũ Linh dẫn đầu tuần với 11 clip, Nguyễn Văn Vũ Luân đạt 10 clip và La Thị Thuỳ Trang đạt 8 clip.\n• Xét về thành tích cả tháng 12: Đã có 2 nhân viên xuất sắc hoàn thành vượt mức Target tháng (20 clip) là La Thị Thuỳ Trang (27 clip) và Nguyễn Văn Vũ Luân (24 clip).\n• Các nhân viên còn lại có weeklyCount từ 3 đến 4 clip (còn thiếu 1-2 clip để đạt target tuần) cần nhanh chóng bổ sung bài đăng để hoàn thành chỉ tiêu Tuần 4.",
+  "aiAnalysis": "• Tiến độ Tuần 4 (21/12/2026 - 27/12/2026): Tổng cộng đội ngũ đã đăng được nhiều clip #oppodongthap, với 4/12 nhân viên hoàn thành hoặc vượt target tuần (Nguyễn Thị Ngọc Khánh, Trịnh Thị Quỳnh Như, Đoàn Vũ Linh, La Thị Thuỳ Trang, Nguyễn Văn Vũ Luân).\n• Các nhân viên hoạt động xuất sắc nhất tuần này: Đoàn Vũ Linh dẫn đầu với 11 clip, Nguyễn Văn Vũ Luân (10 clip) và La Thị Thuỳ Trang (8 clip). Về tiến độ tháng, La Thị Thuỳ Trang (27 clip) và Nguyễn Văn Vũ Luân (24 clip) đã chính thức cán mốc Target Tháng (20 clip).\n• Các nhân viên còn thiếu clip tuần (target 5 clip) cần nhanh chóng tăng tốc đăng bài trước khi kết thúc tuần gồm: Nguyễn Việt Thái (3/5), Đặng Thị Diễm Trang (4/5), Hồ Thị Như Quỳnh (4/5), Võ Hoàng Phương Linh (4/5), Nguyễn Thị Trường An (4/5), Phạm Thị Như Ý (4/5) và Đặng Như Ý (4/5).\n• Đề nghị toàn đội tiếp tục duy trì nhiệt huyết, rà soát lại số lượng video #oppodongthap trên kênh cá nhân để đảm bảo không bị thiếu hụt tiến độ vào giai đoạn cuối tuần.",
   "results": [
     {
       "rowNumber": 1,
