@@ -3,8 +3,8 @@
   "mode": "morning",
   "targetDate": "2026-12-25",
   "targetDateVN": "25/12/2026",
-  "updatedAt": "02:25 26/12/2026",
-  "updatedAtIso": "2026-12-25T19:25:31.351Z",
+  "updatedAt": "02:39 26/12/2026",
+  "updatedAtIso": "2026-12-25T19:39:34.784Z",
   "ketQua": {
     "dateDisplayed": "2026-12-25",
     "kpiCards": [
@@ -183,5 +183,5 @@
       }
     }
   },
-  "aiAnalysis": "• Tổng doanh thu OPPO đạt 140,1 tr (S.O: 15 máy), chiếm 41,2% market share toàn thị trường (340,1 tr / 26 máy).\n• Apple đang dẫn đầu thị trường với doanh thu 152 tr (S.O: 4 máy), vượt nhẹ so với OPPO về giá trị doanh thu.\n• Các đối thủ còn lại có khoảng cách khá xa so với OPPO: Samsung (18,3 tr / 3 máy), Xiaomi (15,4 tr / 2 máy), Realme (9,3 tr / 1 máy), vivo (5 tr / 1 máy).\n• Về IoT, doanh thu đạt 9,8 tr với 1 sản phẩm bán ra.\n• Cần xử lý gấp việc báo số: Nhắc nhở ngay 2 PG chưa báo cáo là Nguyễn Thị Trường An (ĐML_DTH_HNG - An Thạnh) và Trịnh Thị Quỳnh Như (Điện máy Chợ Lớn_KA Hồng Ngự), đồng thời kiểm tra số liệu từ 10 shop không có PG.\n• Tập trung thúc đẩy các dòng máy chủ lực như A7 Pro (đã bán 2 máy, 27 tr) và Reno16 (đã bán 1 máy, 16 tr) để bứt phá doanh số trong ngày."
+  "aiAnalysis": "• Tổng doanh thu OPPO đạt 140,1 tr (S.O: 15 máy), chiếm 41,2% thị phần toàn thị trường (340,1 tr / 26 máy).\n• Apple hiện dẫn đầu thị trường với doanh thu 152 tr (S.O: 4 máy), vượt nhẹ so với OPPO về giá trị doanh thu.\n• Các đối thủ khác bám phía sau gồm Samsung (18,3 tr - S.O: 3), Xiaomi (15,4 tr - S.O: 2), Realme (9,3 tr - S.O: 1) và vivo (5 tr - S.O: 1).\n• Hành động ưu tiên 1: Lập tức nhắc nhở 2 PG chưa báo số là Nguyễn Thị Trường An (TGDĐ An Thạnh) và Trịnh Thị Quỳnh Như (ĐM Chợ Lớn Hồng Ngự).\n• Hành động ưu tiên 2: Kiểm soát và cập nhật số liệu từ 10 shop không có PG (TGDĐ LKB, Thường Phước 1, FPT 72 Hùng Vương, An Phong, Tân Phước, Thông Bình, Phú Thuận B, Giồng Găng, Phú Thành A, Tân Hộ Cơ)."
 }
