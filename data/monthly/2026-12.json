@@ -1,6 +1,6 @@
 {
   "yearMonth": "2026-12",
-  "updatedAt": "2026-12-25T15:32:50.202Z",
+  "updatedAt": "2026-12-25T19:26:21.909Z",
   "savedDates": [
     "2026-12-01",
     "2026-12-02",
@@ -12426,6 +12426,20 @@
       }
     ],
     "2026-12-25": [
+      {
+        "date": "2026-12-25",
+        "shop": "TGDĐ - 2315 - ĐMM_DTH_TNO - An Long",
+        "channelGroup": "TGDDFF",
+        "reporter": "NV: HỒ THỊ NHƯ QUỲNH",
+        "brand": "No Sell (0đ)",
+        "model": "Chiều · Không bán được Máy & IOT",
+        "qty": 0,
+        "revenueText": "0 đ (No Sell)",
+        "revenueTr": 0,
+        "unitPriceTr": 0,
+        "isIot": true,
+        "isNoSell": true
+      },
       {
         "date": "2026-12-25",
         "shop": "TGDĐ - 2537 - ĐML_DTH_THO - 74 Nguyễn Huệ",
