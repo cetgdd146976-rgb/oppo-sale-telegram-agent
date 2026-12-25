@@ -2,8 +2,8 @@
   "agent": "Agent TikTok",
   "sourceFile": "Agent truyền thông/danh sách link tiktok/link tiktok.xlsx",
   "configured": true,
-  "updatedAt": "12:34 25/12/2026",
-  "updatedAtIso": "2026-12-25T05:34:33.038Z",
+  "updatedAt": "13:34 25/12/2026",
+  "updatedAtIso": "2026-12-25T06:34:17.822Z",
   "todayIso": "2026-12-25",
   "todayVN": "25/12/2026",
   "yearMonth": "2026-12",
@@ -149,7 +149,7 @@
     "totalMissingVideos": 8,
     "totalMonthMissingVideos": 71
   },
-  "aiAnalysis": "• Tiến độ Tuần 4 (21/12/2026 - 27/12/2026): Tổng cộng đội ngũ đã đăng được nhiều clip #oppodongthap, với 4/12 nhân viên hoàn thành hoặc vượt target tuần (Nguyễn Thị Ngọc Khánh, Trịnh Thị Quỳnh Như, Đoàn Vũ Linh, La Thị Thuỳ Trang, Nguyễn Văn Vũ Luân).\n• Các nhân viên hoạt động xuất sắc nhất tuần này: Đoàn Vũ Linh dẫn đầu với 11 clip, Nguyễn Văn Vũ Luân (10 clip) và La Thị Thuỳ Trang (8 clip). Về tiến độ tháng, La Thị Thuỳ Trang (27 clip) và Nguyễn Văn Vũ Luân (24 clip) đã chính thức cán mốc Target Tháng (20 clip).\n• Các nhân viên còn thiếu clip tuần (target 5 clip) cần nhanh chóng tăng tốc đăng bài trước khi kết thúc tuần gồm: Nguyễn Việt Thái (3/5), Đặng Thị Diễm Trang (4/5), Hồ Thị Như Quỳnh (4/5), Võ Hoàng Phương Linh (4/5), Nguyễn Thị Trường An (4/5), Phạm Thị Như Ý (4/5) và Đặng Như Ý (4/5).\n• Đề nghị toàn đội tiếp tục duy trì nhiệt huyết, rà soát lại số lượng video #oppodongthap trên kênh cá nhân để đảm bảo không bị thiếu hụt tiến độ vào giai đoạn cuối tuần.",
+  "aiAnalysis": "• Tiến độ Tuần 4 (21/12/2026 → 27/12/2026): Tổng cộng có 4/12 nhân sự đã hoàn thành target tuần (đạt từ 5 clip trở lên).\n• Ghi nhận các nhân sự xuất sắc nhất tuần này và trong tháng: Đoàn Vũ Linh dẫn đầu tuần với 11 clip, Nguyễn Văn Vũ Luân (10 clip/tuần, tổng 24 clip/tháng) và La Thị Thuỳ Trang (8 clip/tuần, tổng 27 clip/tháng) đã chính thức vượt target tháng.\n• Các nhân sự chưa hoàn thành target tuần (còn thiếu 1-2 clip): Nguyễn Việt Thái, Đặng Thị Diễm Trang, Hồ Thị Như Quỳnh, Võ Hoàng Phương Linh, Nguyễn Thị Trường An, Phạm Thị Như Ý và Đặng Như Ý cần đẩy nhanh tiến độ đăng bài ngay.\n• Lưu ý toàn đội ngũ: Kỳ đánh giá Tuần 4 đang đi đến giai đoạn nước rút, các bạn còn thiếu số lượng clip cần khẩn trương hoàn thành để đảm bảo chỉ tiêu chung của toàn chiến dịch #oppodongthap.",
   "results": [
     {
       "rowNumber": 1,
