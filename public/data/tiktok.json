@@ -2,8 +2,8 @@
   "agent": "Agent TikTok",
   "sourceFile": "Agent truyền thông/danh sách link tiktok/link tiktok.xlsx",
   "configured": true,
-  "updatedAt": "09:11 25/12/2026",
-  "updatedAtIso": "2026-12-25T02:11:14.868Z",
+  "updatedAt": "09:58 25/12/2026",
+  "updatedAtIso": "2026-12-25T02:58:17.873Z",
   "todayIso": "2026-12-25",
   "todayVN": "25/12/2026",
   "yearMonth": "2026-12",
@@ -149,7 +149,7 @@
     "totalMissingVideos": 12,
     "totalMonthMissingVideos": 75
   },
-  "aiAnalysis": "• Tiến độ Tuần 4 (21/12 - 27/12/2026): Toàn đội đã đăng tổng cộng 62 clip #oppodongthap, với 4 nhân sự đã hoàn thành target tuần (≥ 5 clip) gồm: Trịnh Thị Quỳnh Như, Đoàn Vũ Linh, Nguyễn Văn Vũ Luân và La Thị Thuỳ Trang.\n• Hoạt động tích cực nhất tuần này: Đoàn Vũ Linh dẫn đầu với 11 clip, theo sát là Nguyễn Văn Vũ Luân (10 clip). Tính tổng trong tháng 12, La Thị Thuỳ Trang (26 clip) và Nguyễn Văn Vũ Luân (24 clip) là hai cá nhân xuất sắc đã vượt mốc target tháng (20 clip).\n• Cần nhắc nhở bổ sung bài: Nguyễn Thị Ngọc Khánh (2 clip), Nguyễn Việt Thái và Đặng Như Ý (đều 3 clip) chưa đạt target tuần; các nhân sự này cần đẩy nhanh tiến độ đăng clip #oppodongthap ngay trước khi kết thúc tuần.",
+  "aiAnalysis": "• Tiến độ Tuần 4 (21/12/2026 → 27/12/2026): Tổng đội ngũ đã đăng tổng cộng 63 clip #oppodongthap, với 4/12 nhân sự hoàn thành mục tiêu tuần (Trịnh Thị Quỳnh Như, Nguyễn Văn Vũ Luân, Đoàn Vũ Linh, La Thị Thuỳ Trang).\n• Hoạt động tích cực nhất tuần này: Đoàn Vũ Linh dẫn đầu với 11 clip, tiếp theo là Nguyễn Văn Vũ Luân (10 clip). Tính tổng trong tháng, La Thị Thuỳ Trang (26 clip) và Nguyễn Văn Vũ Luân (24 clip) là hai cá nhân xuất sắc đã vượt Target tháng (20 clip).\n• Các nhân sự cần lưu ý tăng tốc: Nguyễn Thị Ngọc Khánh (2 clip), Nguyễn Việt Thái và Đặng Như Ý (đều đạt 3 clip trong tuần) cần tranh thủ đăng bài gấp để hoàn thành chỉ tiêu tuần còn thiếu.\n• Tình hình chung: Hầu hết các thành viên còn lại đều đã đạt từ 4 clip trong tuần, chỉ còn cách mục tiêu 1 clip; các bạn cần duy trì nhịp độ đăng video đều đặn trong những ngày còn lại của tuần để cán đích an toàn.",
   "results": [
     {
       "rowNumber": 1,
