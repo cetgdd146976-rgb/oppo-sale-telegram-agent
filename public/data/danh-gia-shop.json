@@ -1,8 +1,8 @@
 {
   "agent": "Agent Đánh Giá Siêu Thị",
   "mode": "evening",
-  "updatedAt": "21:16 25/12/2026",
-  "updatedAtIso": "2026-12-25T14:16:11.997Z",
+  "updatedAt": "22:03 25/12/2026",
+  "updatedAtIso": "2026-12-25T15:03:07.358Z",
   "startDate": "2026-12-01",
   "endDate": "2026-12-25",
   "periodLabel": "01/12/2026 → 25/12/2026",
@@ -2524,5 +2524,5 @@
       "grade": "🔴 Báo động"
     }
   ],
-  "coaching": "• Top shop làm tốt nhất: TGDĐ 677 Hùng Vương (Hồng Ngự) dẫn đầu với 129 máy / 1.371 tỷ (2 PG), tiếp theo là TGDĐ 1311 An Thạnh với 49 máy / 515.6 triệu (1 PG), duy trì thị phần doanh thu gần 50%.\n• Điểm mặt shop thua vivo & báo động: TGDĐ 7597 Phú Thành A (1 PG) thấp hơn vivo (OPPO chỉ bán 1 máy / 18.6 triệu, vivo bán 4 máy / 31.2 triệu); đặc biệt TGDĐ 12064 Tân Phước rớt hạng \"Báo động\" với 0 máy, thua cả vivo (1 máy / 8 triệu).\n• Thúc đẩy model chiến lược (A7 Pro & Reno 16): Cần chấn chỉnh ngay các shop năng suất thấp như TGDĐ 7597 (0 A7 Pro, 1 Reno 16), TGDĐ 12844 Phú Thuận B (0 A7 Pro, 0 Reno 16) và shop báo động Tân Phước, yêu cầu PG tập trung tư vấn mạnh tay dòng A7 Pro và Reno 16 để kéo lại doanh số.\n• Định hướng hành động cho Sale: Yêu cầu các PG tại shop \"Cần đẩy\" như TGDĐ 2315 An Long, TGDĐ 10311 An Phong và TGDĐ 7597 bám sát quầy kệ, rà soát khách hàng quan tâm Android để chặn đứng đà lấn lướt của Xiaomi và Samsung."
+  "coaching": "• Shop TGDĐ - 677 - Hùng Vương (Hồng Ngự) (2 PG, 129 máy, 1.37 tỷ) và TGDĐ - 1311 - ĐML_DTH_HNG - An Thạnh (1 PG, 49 máy, 515.6 tr) là 2 điểm sáng dẫn đầu hệ thống về cả sản lượng lẫn doanh thu.\n• Shop TGDĐ - 7597 - ĐMS_DTH_TNO - Phú Thành A đang thấp hơn vivo (OPPO bán 1 máy / 18.6 tr trong khi vivo bán 4 máy / 31.2 tr); đặc biệt TGDĐ - 12064 - ĐMS_DTH_THO - Tân Phước đang ở mức báo động đỏ (0 máy, thua cả vivo 1 máy / 8 tr).\n• Cần chấn chỉnh ngay các shop yếu như TGDĐ - 2315 An Long, TGDĐ - 10311 An Phong, TGDĐ - 7597 Phú Thành A, TGDĐ - 12844 Phú Thuận B và TGDĐ - 12064 Tân Phước, yêu cầu PG đẩy mạnh tư vấn dòng A7 Pro và Reno 16 để vực lại doanh số.\n• Yêu cầu các PG tại các shop có doanh số thấp hoặc thua vivo phải rà soát lại kỹ năng tư vấn, tăng cường bám sát khách hàng đối với 2 model chủ lực A7 Pro và Reno 16 trong những ngày cuối tháng."
 }
