@@ -2,8 +2,8 @@
   "agent": "Agent TikTok",
   "sourceFile": "Agent truyền thông/danh sách link tiktok/link tiktok.xlsx",
   "configured": true,
-  "updatedAt": "06:30 25/12/2026",
-  "updatedAtIso": "2026-12-24T23:30:44.506Z",
+  "updatedAt": "07:05 25/12/2026",
+  "updatedAtIso": "2026-12-25T00:05:25.933Z",
   "todayIso": "2026-12-25",
   "todayVN": "25/12/2026",
   "yearMonth": "2026-12",
@@ -18,17 +18,17 @@
     {
       "tag": "#oppodongthap",
       "key": "#oppodongthap",
-      "count": 181
+      "count": 182
     },
     {
       "tag": "#xuhuong",
       "key": "#xuhuong",
-      "count": 65
+      "count": 66
     },
     {
       "tag": "#OPPO",
       "key": "#oppo",
-      "count": 56
+      "count": 57
     },
     {
       "tag": "#VOR17",
@@ -38,7 +38,7 @@
     {
       "tag": "#HuấnLuyệnViênAI",
       "key": "#huanluyenvienai",
-      "count": 34
+      "count": 35
     },
     {
       "tag": "#oppowatch5",
@@ -66,13 +66,13 @@
       "count": 10
     },
     {
-      "tag": "#dmxsarai",
-      "key": "#dmxsarai",
-      "count": 8
-    },
-    {
       "tag": "#HuấnLuyệnViênAl",
       "key": "#huanluyenvienal",
+      "count": 9
+    },
+    {
+      "tag": "#dmxsarai",
+      "key": "#dmxsarai",
       "count": 8
     },
     {
@@ -142,14 +142,14 @@
     "achievedCount": 4,
     "achievedMonthCount": 2,
     "zeroPostCount": 0,
-    "totalTodayVideos": 0,
-    "totalWeeklyVideos": 58,
-    "totalMonthVideos": 171,
-    "totalAllVideos": 181,
+    "totalTodayVideos": 1,
+    "totalWeeklyVideos": 59,
+    "totalMonthVideos": 172,
+    "totalAllVideos": 182,
     "totalMissingVideos": 13,
     "totalMonthMissingVideos": 76
   },
-  "aiAnalysis": "• Tổng quan Tuần 4 (21/12 - 27/12/2026): Team đã đăng tổng cộng 56 video #oppodongthap, với 4 nhân viên hoàn thành mục tiêu tuần (Đoàn Vũ Linh, Nguyễn Văn Vũ Luân, La Thị Thuỳ Trang, Trịnh Thị Quỳnh Như).\n• Đạt và vượt Target tháng (≥ 20 clip): La Thị Thuỳ Trang dẫn đầu với 24 video và Nguyễn Văn Vũ Luân theo sát với 23 video tính đến thời điểm hiện tại.\n• Tăng tốc cuối tuần: Đoàn Vũ Linh (11 clip) và Nguyễn Văn Vũ Luân (9 clip) là hai nhân viên có số lượng video đăng tải cao nhất trong tuần này.\n• Cần nhắc nhở: Các nhân viên như Nguyễn Thị Ngọc Khánh (2 clip/tuần), Nguyễn Việt Thái, Phạm Thị Như Ý, Đặng Như Ý (đều 3 clip/tuần) cần nhanh chóng bổ sung clip để hoàn thành chỉ tiêu tuần còn thiếu.",
+  "aiAnalysis": "• Tiến độ Tuần 4 (21/12 - 27/12/2026): Tổng số video #oppodongthap toàn đội đã đăng là 64 clip, có 3/12 nhân sự hoàn thành chỉ tiêu tuần (>= 5 clip).\n• Ghi nhận các nhân sự tích cực dẫn đầu: Đoàn Vũ Linh (11 clip tuần này), Nguyễn Văn Vũ Luân (10 clip tuần này, tổng 24 clip/tháng), và La Thị Thuỳ Trang (đạt Target tháng với 24 clip).\n• Nhắc nhở các nhân sự hoàn thành dưới chỉ tiêu tuần cần tăng tốc đẩy mạnh nội dung ngay trong những ngày tới (như Nguyễn Thị Ngọc Khánh mới đạt 2 clip; Nguyễn Việt Thái, Phạm Thị Như Ý, Đặng Như Ý mới đạt 3 clip).\n• Các nhân sự chưa đạt mục tiêu tháng cần rà soát lại tiến độ để đảm bảo hoàn thành đủ định mức 20 video #oppodongthap trong tháng 12.",
   "results": [
     {
       "rowNumber": 1,
@@ -1050,7 +1050,7 @@
       "shop": "",
       "tiktokUrl": "https://www.tiktok.com/@qunh.qunh7055?_r=1&_t=ZS-9CLb0glMfjB",
       "username": "qunh.qunh7055",
-      "nickname": "Quỳnh Quỳnh",
+      "nickname": "",
       "target": 5,
       "todayCount": 0,
       "weeklyCount": 4,
@@ -2595,11 +2595,11 @@
       "username": "luan_74nguyenhue",
       "nickname": "OPPO -Điện Máy Xanh SARAI",
       "target": 5,
-      "todayCount": 0,
-      "weeklyCount": 9,
+      "todayCount": 1,
+      "weeklyCount": 10,
       "prevWeekCount": 8,
       "monthTarget": 20,
-      "monthCount": 23,
+      "monthCount": 24,
       "monthMissing": 0,
       "monthVideos": [
         {
@@ -3080,14 +3080,28 @@
             "#xuhuong"
           ],
           "url": "https://www.tiktok.com/@luan_74nguyenhue/video/7722821548242963718"
+        },
+        {
+          "id": "7723025028119514388",
+          "date": "2026-12-25",
+          "dateVN": "25/12",
+          "caption": "#OPPODongThap #xuhuong #OPPO #HuấnLuyệnViênai #HuấnLuyệnViênAl ",
+          "hashtags": [
+            "#OPPODongThap",
+            "#xuhuong",
+            "#OPPO",
+            "#HuấnLuyệnViênai",
+            "#HuấnLuyệnViênAl"
+          ],
+          "url": "https://www.tiktok.com/@luan_74nguyenhue/video/7723025028119514388"
         }
       ],
       "missingCount": 0,
-      "postedDatesText": "Tháng 12: 12/12 (4), 13/12 (2), 14/12 (3), 15/12 (2), 17/12, 19/12, 20/12, 22/12 (5), 23/12 (2), 24/12 (2)",
-      "weeklyDatesOnly": "22/12 (5), 23/12 (2), 24/12 (2)",
-      "monthDatesText": "12/12 (4), 13/12 (2), 14/12 (3), 15/12 (2), 17/12, 19/12, 20/12, 22/12 (5), 23/12 (2), 24/12 (2)",
-      "totalMatchedRecent": 23,
-      "totalScanned": 27,
+      "postedDatesText": "Tháng 12: 12/12 (4), 13/12 (2), 14/12 (3), 15/12 (2), 17/12, 19/12, 20/12, 22/12 (5), 23/12 (2), 24/12 (2), 25/12",
+      "weeklyDatesOnly": "22/12 (5), 23/12 (2), 24/12 (2), 25/12",
+      "monthDatesText": "12/12 (4), 13/12 (2), 14/12 (3), 15/12 (2), 17/12, 19/12, 20/12, 22/12 (5), 23/12 (2), 24/12 (2), 25/12",
+      "totalMatchedRecent": 24,
+      "totalScanned": 28,
       "statusText": "🟢 Đạt Target Tháng (20)"
     },
     {
