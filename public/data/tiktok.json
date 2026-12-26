@@ -2,8 +2,8 @@
   "agent": "Agent TikTok",
   "sourceFile": "Agent truyền thông/danh sách link tiktok/link tiktok.xlsx",
   "configured": true,
-  "updatedAt": "14:24 26/12/2026",
-  "updatedAtIso": "2026-12-26T07:24:11.155Z",
+  "updatedAt": "14:43 26/12/2026",
+  "updatedAtIso": "2026-12-26T07:43:26.954Z",
   "todayIso": "2026-12-26",
   "todayVN": "26/12/2026",
   "yearMonth": "2026-12",
@@ -149,7 +149,7 @@
     "totalMissingVideos": 2,
     "totalMonthMissingVideos": 56
   },
-  "aiAnalysis": "• Tiến độ Tuần 4 (21/12/2026 → 27/12/2026): Tổng team đã đăng rất sôi nổi, có 10/12 nhân sự hoàn thành hoặc vượt target tuần (tối thiểu 5 clip).\n• Ghi nhận các cá nhân bứt phá mạnh mẽ tuần này và trong tháng: Đoàn Vũ Linh (16 clip/tuần), Nguyễn Văn Vũ Luân (14 clip/tuần, đạt 28 clip/tháng), La Thị Thuỳ Trang (13 clip/tuần, đạt 32 clip/tháng).\n• Cần nhắc nhở gấp: Nguyễn Việt Thái (@saleoppodongthap7015) và Đặng Thị Diễm Trang (@chanchangggggg) mới đạt 4/5 clip, còn thiếu 1 clip để hoàn thành chỉ tiêu tuần 4.",
+  "aiAnalysis": "• Tiến độ Tuần 4 (21/12/2026 - 27/12/2026): Toàn đội ngũ OPPO Đồng Tháp đã đăng tổng cộng 90 clip #oppodongthap, với 10/12 nhân viên đã hoàn thành hoặc vượt target tuần (tối thiểu 5 clip/tuần).\n• Ghi nhận các thành viên có năng suất đăng bài rất cao trong tuần này và cả tháng: Đoàn Vũ Linh (16 clip), Nguyễn Văn Vũ Luân (14 clip, đã đạt target tháng 28 clip) và La Thị Thuỳ Trang (13 clip, đã đạt target tháng 32 clip).\n• Các nhân viên chưa hoàn thành target tuần 4 gồm Nguyễn Việt Thái và Đặng Thị Diễm Trang (mới đạt 4/5 clip, còn thiếu 1 clip), cần nhanh chóng bổ sung bài đăng để hoàn thành chỉ tiêu.\n• Các kênh TikTok đều duy trì hoạt động tốt, không có trường hợp nào chưa có video hay để kênh riêng tư trong kỳ đánh giá này.",
   "results": [
     {
       "rowNumber": 1,
