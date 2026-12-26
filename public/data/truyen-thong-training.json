@@ -1,7 +1,7 @@
 {
   "agent": "Quản lý Truyền thông & Training",
-  "updatedAt": "14:27 26/12/2026",
-  "updatedAtIso": "2026-12-26T07:27:26.711Z",
+  "updatedAt": "14:42 26/12/2026",
+  "updatedAtIso": "2026-12-26T07:42:51.060Z",
   "sourceUrls": {
     "kqtt": "https://www.otraining.io.vn/quanly_kqtt.html",
     "campaign": "https://www.otraining.io.vn/quanly.html?view=campaign"
@@ -1180,8 +1180,8 @@
       {
         "label": "MIEN TRUNG",
         "total_pg": 545,
-        "done_qty": 399,
-        "perfect_qty": 391
+        "done_qty": 400,
+        "perfect_qty": 392
       },
       {
         "label": "MB2",
@@ -1476,5 +1476,5 @@
     ],
     "partnerOnline": []
   },
-  "aiAnalysis": "• Truyền thông T12 OPPO Watch5 (Team Nguyễn Việt Thái): 10/11 nhân viên hoàn thành, còn thiếu đúng 1 bài, không có link lỗi.\n• Training T12 OPPO Watch5: 11/11 nhân viên hoàn thành 100%, ghi nhận 11 Shop Done và 11 nhân viên đạt Luyện AI.\n• Gợi ý hành động ưu tiên: Nhắc nhở ngay nhân viên còn thiếu 1 bài truyền thông hoàn thành nốt trong hôm nay để đạt chỉ tiêu 100%."
+  "aiAnalysis": "• Truyền thông T12 OPPO Watch5 (Team Nguyễn Việt Thái, Đồng Tháp): 10/11 nhân viên hoàn thành, còn thiếu đúng 1 bài, không có link lỗi.\n• Training T12 OPPO Watch5: 11/11 nhân viên hoàn thành xuất sắc, Check Shop Done đạt 11/11 và Luyện AI đạt 11/11.\n• Gợi ý hành động ưu tiên hôm nay: Nhắc nhở nhân viên còn lại nhanh chóng hoàn thành nốt 1 bài truyền thông để team đạt 100% chỉ tiêu."
 }
