@@ -1,17 +1,17 @@
 {
   "agent": "Agent Số Bán",
-  "mode": "morning",
-  "targetDate": "2026-12-25",
-  "targetDateVN": "25/12/2026",
-  "updatedAt": "15:07 26/12/2026",
-  "updatedAtIso": "2026-12-26T08:07:57.876Z",
+  "mode": "evening",
+  "targetDate": "2026-12-26",
+  "targetDateVN": "26/12/2026",
+  "updatedAt": "20:55 26/12/2026",
+  "updatedAtIso": "2026-12-26T13:55:59.340Z",
   "ketQua": {
-    "dateDisplayed": "2026-12-25",
+    "dateDisplayed": "2026-12-26",
     "kpiCards": [
-      "DT (PHONE + IOT) 157.850.000 đ Tổng S.O: 17 (ĐT: 16 · IOT: 1)",
-      "DT PHONE 148.010.000 đ Số bán S.O: 16 máy",
-      "DT IOT (X2/X4) 9.840.000 đ Số bán IOT: 1 sản phẩm",
-      "TIẾN ĐỘ TARGET 15785000000.0% 157.8 tr / 1 đ SHARE OPPO 39.3% 148 tr / 376.5 tr"
+      "DT (PHONE + IOT) 134.700.000 đ Tổng S.O: 13 (ĐT: 12 · IOT: 1)",
+      "DT PHONE 131.180.000 đ Số bán S.O: 12 máy",
+      "DT IOT (X2/X4) 3.520.000 đ Số bán IOT: 1 sản phẩm",
+      "TIẾN ĐỘ TARGET 13470000000.0% 134.7 tr / 1 đ SHARE OPPO 43.6% 131.2 tr / 300.8 tr"
     ],
     "headers": [
       "Shop / Nhân Sự",
@@ -33,65 +33,65 @@
     "teamTotals": [
       {
         "brand": "OPPO ĐT",
-        "revenueText": "148 tr",
-        "soText": "S.O: 16",
-        "soCount": 16,
-        "isOppoLower": true
+        "revenueText": "131.2 tr",
+        "soText": "S.O: 12",
+        "soCount": 12,
+        "isOppoLower": false
       },
       {
         "brand": "IOT (X2/X4)",
-        "revenueText": "9.8 tr",
+        "revenueText": "3.5 tr",
         "soText": "S.O: 1",
         "soCount": 1,
         "isOppoLower": false
       },
       {
         "brand": "ĐT + IOT",
-        "revenueText": "157.8 tr",
-        "soText": "S.O: 17",
-        "soCount": 17,
+        "revenueText": "134.7 tr",
+        "soText": "S.O: 13",
+        "soCount": 13,
         "isOppoLower": false
       },
       {
         "brand": "Samsung",
-        "revenueText": "24.9 tr",
+        "revenueText": "42.6 tr",
         "soText": "S.O: 4",
         "soCount": 4,
         "isOppoLower": false
       },
       {
         "brand": "Apple",
-        "revenueText": "152 tr",
-        "soText": "S.O: 4",
-        "soCount": 4,
-        "isOppoLower": false
-      },
-      {
-        "brand": "Xiaomi",
-        "revenueText": "31.4 tr",
-        "soText": "S.O: 3",
-        "soCount": 3,
-        "isOppoLower": false
-      },
-      {
-        "brand": "vivo",
-        "revenueText": "11 tr",
+        "revenueText": "76 tr",
         "soText": "S.O: 2",
         "soCount": 2,
         "isOppoLower": false
       },
       {
+        "brand": "Xiaomi",
+        "revenueText": "25.4 tr",
+        "soText": "S.O: 4",
+        "soCount": 4,
+        "isOppoLower": false
+      },
+      {
+        "brand": "vivo",
+        "revenueText": "5 tr",
+        "soText": "S.O: 1",
+        "soCount": 1,
+        "isOppoLower": false
+      },
+      {
         "brand": "Realme",
-        "revenueText": "9.3 tr",
+        "revenueText": "5.6 tr",
         "soText": "S.O: 1",
         "soCount": 1,
         "isOppoLower": false
       },
       {
         "brand": "Honor",
-        "revenueText": "0 đ",
-        "soText": "S.O: 0",
-        "soCount": 0,
+        "revenueText": "9.9 tr",
+        "soText": "S.O: 1",
+        "soCount": 1,
         "isOppoLower": false
       },
       {
@@ -110,16 +110,16 @@
       },
       {
         "brand": "Khác",
-        "revenueText": "0 đ",
-        "soText": "S.O: 0",
-        "soCount": 0,
+        "revenueText": "5.2 tr",
+        "soText": "S.O: 1",
+        "soCount": 1,
         "isOppoLower": false
       },
       {
         "brand": "TỔNG HÃNG",
-        "revenueText": "376.5 tr",
-        "soText": "S.O: 30",
-        "soCount": 30,
+        "revenueText": "300.8 tr",
+        "soText": "S.O: 26",
+        "soCount": 26,
         "isOppoLower": false
       }
     ],
@@ -128,11 +128,19 @@
     "weakShops": []
   },
   "baoSo": {
-    "progressText": "Tiến độ: 10/11 PGs đã gửi báo cáo. Còn 1 PGs chưa báo số— Cần Sale nhắc nhở gấp!",
+    "progressText": "Tiến độ: 8/11 PGs đã gửi báo cáo. Còn 3 PGs chưa báo số— Cần Sale nhắc nhở gấp!",
     "unreportedPGs": [
+      {
+        "name": "VÕ HOÀNG PHƯƠNG LINH",
+        "shop": "Viettel - DTP20, X, 02 Hùng Vương, Hồng Ngự"
+      },
       {
         "name": "TRỊNH THỊ QUỲNH NHƯ",
         "shop": "Điện máy Chợ Lớn_KA Hồng Ngự"
+      },
+      {
+        "name": "HỒ THỊ NHƯ QUỲNH",
+        "shop": "TGDĐ - 2315 - ĐMM_DTH_TNO - An Long"
       }
     ],
     "unreportedZeroPgShops": [
@@ -147,9 +155,11 @@
       "TGDĐ - 7597 - ĐMS_DTH_TNO - Phú Thành A (0 PG)",
       "TGDĐ - 9297 - ĐMS_DTH_THO - Tân Hộ Cơ (0 PG)"
     ],
-    "reportedShopsCount": 8,
+    "reportedShopsCount": 6,
     "unreportedShopsFromDropdown": [
+      "○ [CHƯA BÁO] [VTS · Normal] Viettel - DTP20, X, 02 Hùng Vương, Hồng Ngự — 1 PGs (VÕ HOÀNG PHƯƠNG LINH)",
       "○ [CHƯA BÁO] [ĐMCL · Normal] Điện máy Chợ Lớn_KA Hồng Ngự — 1 PGs (TRỊNH THỊ QUỲNH NHƯ)",
+      "○ [CHƯA BÁO] [TGDD · FF] TGDĐ - 2315 - ĐMM_DTH_TNO - An Long — 1 PGs (HỒ THỊ NHƯ QUỲNH)",
       "○ [CHƯA BÁO] [TGDD · FF] TGDĐ - 10312 - ĐMS_DTH_HNG - LKB — Shop không PGs (Sale trực tiếp báo)",
       "○ [CHƯA BÁO] [TGDD · FF] TGDĐ - 12776 - ĐMS_DTH_HNG - Thường Phước 1 — Shop không PGs (Sale trực tiếp báo)",
       "○ [CHƯA BÁO] [FPT · Normal] FPT-DTP 72 Hùng Vương — Shop không PGs (Sale trực tiếp báo)",
@@ -163,20 +173,24 @@
     ],
     "heroModels": {
       "a7Pro": {
-        "qty": 2,
-        "revTr": 27,
+        "qty": 4,
+        "revTr": 54,
         "details": [
-          "A7pro 8-128 (2) - TGDĐ - 677 - TGD_DTH_HNG - Hùng Vương (Hồng Ngự)"
+          "A7pro 8-128 (1) - TGDĐ - 7303 - ĐMS_DTH_HNG - Thường Thới Tiền",
+          "A7 pro 8-128 (1) - TGDĐ - 1311 - ĐML_DTH_HNG - An Thạnh",
+          "A7 pro (1) - TGDĐ - 1073 - TGD_DTH_THO - 50 Nguyễn Huệ",
+          "A7pro 128 (1) - TGDĐ - 677 - TGD_DTH_HNG - Hùng Vương (Hồng Ngự)"
         ]
       },
       "reno16": {
-        "qty": 1,
-        "revTr": 16,
+        "qty": 2,
+        "revTr": 32.7,
         "details": [
-          "Reno16f 5g 8-256 (1) - TGDĐ - 7303 - ĐMS_DTH_HNG - Thường Thới Tiền"
+          "Reno16F (1) - TGDĐ - 1073 - TGD_DTH_THO - 50 Nguyễn Huệ",
+          "Reno16F (8-256) (1) - TGDĐ - 9255 - TGD_DTH_TNO - An Long"
         ]
       }
     }
   },
-  "aiAnalysis": "• Tổng doanh thu OPPO đạt 148 triệu đồng với 16 máy bán ra, chiếm thị phần 39.3% trên tổng toàn thị trường (376.5 triệu đồng), dẫn đầu về cả doanh thu và số lượng bán (S.O: 16/30 máy).\n• Apple là đối thủ lớn nhất đang vượt trội về doanh thu khi đạt 152 triệu đồng dù chỉ bán được 4 máy (nhờ dòng máy giá trị cao).\n• Các hãng khác có khoảng cách khá xa so với OPPO: Xiaomi (31.4 triệu đồng, 3 S.O), Samsung (24.9 triệu đồng, 4 S.O), vivo (11 triệu đồng, 2 S.O), Realme (9.3 triệu đồng, 1 S.O) và IOT OPPO (9.8 triệu đồng, 1 sản phẩm).\n• Các hãng Honor, Tecno, Infinix và Khác chưa phát sinh doanh thu trong ngày.\n• Hành động gấp sáng nay: Nhắc nhở PG Trịnh Thị Quỳnh Như tại Điện máy Chợ Lớn_KA Hồng Ngự nhanh chóng gửi báo cáo số liệu.\n• Tập trung đôn đốc các shop không có PG (như TGDĐ LKB, Thường Phước 1, FPT 72 Hùng Vương và các điểm bán TGDĐ tuyến huyện) để cập nhật đầy đủ số liệu cho Sale."
+  "aiAnalysis": "• Doanh thu tổng OPPO đạt 134,7 triệu đồng với 13 S.O (12 điện thoại, 1 IOT), chiếm 43,6% thị phần doanh thu toàn thị trường.\n• OPPO dẫn đầu bảng xếp hạng ngày hôm nay, vượt qua Apple (76 triệu đồng / 2 S.O) và Samsung (42,6 triệu đồng / 4 S.O).\n• Tiếp tục đẩy mạnh mảng IOT (X2/X4) vì sản lượng bán ra còn khiêm tốn (1 sản phẩm) để tối ưu thêm doanh thu trong ngày mai."
 }
