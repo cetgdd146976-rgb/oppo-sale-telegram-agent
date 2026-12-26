@@ -1,7 +1,7 @@
 {
   "agent": "Quản lý Truyền thông & Training",
-  "updatedAt": "08:23 26/12/2026",
-  "updatedAtIso": "2026-12-26T01:23:07.003Z",
+  "updatedAt": "08:31 26/12/2026",
+  "updatedAtIso": "2026-12-26T01:31:17.091Z",
   "sourceUrls": {
     "kqtt": "https://www.otraining.io.vn/quanly_kqtt.html",
     "campaign": "https://www.otraining.io.vn/quanly.html?view=campaign"
@@ -1476,5 +1476,5 @@
     ],
     "partnerOnline": []
   },
-  "aiAnalysis": "• Truyền thông (OPPO Watch5): 8/11 nhân viên team Nguyễn Việt Thái đã hoàn thành, còn thiếu 3 bài nộp, không có link lỗi.\n• Training (OPPO Watch5): 11/11 nhân viên đã hoàn thành xuất sắc, 11/11 Shop Done và 11/11 đạt Luyện AI.\n• Gợi ý hành động: Nhắc nhở ngay 3 nhân viên chưa hoàn thành bài truyền thông nhanh chóng nộp bài trong ngày."
+  "aiAnalysis": "• Truyền thông T12 OPPO Watch5 (Team Nguyễn Việt Thái): 8/11 nhân viên hoàn thành, còn thiếu 3 bài, không có link lỗi.\n• Training T12 OPPO Watch5: 11/11 nhân viên hoàn thành, 11/11 shop done và 11/11 nhân viên luyện AI đạt.\n• Gợi ý hành động ưu tiên: Nhắc nhở ngay 3 nhân viên chưa hoàn thành bài truyền thông nhanh chóng nộp bài trong hôm nay."
 }
