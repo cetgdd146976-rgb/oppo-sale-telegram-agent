@@ -1,10 +1,10 @@
 {
   "agent": "Agent Lịch Đội Ngũ",
   "sourceUrl": "https://oppo-lich-doi-ngu.netlify.app/",
-  "updatedAt": "22:03 26/12/2026",
-  "updatedAtIso": "2026-12-26T15:03:51.786Z",
+  "updatedAt": "02:33 27/12/2026",
+  "updatedAtIso": "2026-12-26T19:33:31.928Z",
   "cloudUpdatedAt": "2026-12-20T15:57:18.209+00:00",
-  "todayIso": "2026-12-26",
+  "todayIso": "2026-12-27",
   "currentMonday": "2026-12-21",
   "stores": [
     {
@@ -348,103 +348,6 @@
     "viettel-dtp20|hoang-phuong-linh|2026-12-27": "Gẫy"
   },
   "today": {
-    "date": "2026-12-26",
-    "dateVN": "26/12/2026",
-    "workingCount": 5,
-    "offCount": 0,
-    "emptyCount": 6,
-    "items": [
-      {
-        "storeId": "tgd-677",
-        "storeName": "TGDĐ - 677 - TGD_DTH_HNG - Hùng Vương (Hồng Ngự)",
-        "shortStore": "TGDĐ Hùng Vương (HN)",
-        "staffId": "doan-linh",
-        "staffName": "ĐOÀN VŨ LINH",
-        "shift": "Chưa điền"
-      },
-      {
-        "storeId": "tgd-677",
-        "storeName": "TGDĐ - 677 - TGD_DTH_HNG - Hùng Vương (Hồng Ngự)",
-        "shortStore": "TGDĐ Hùng Vương (HN)",
-        "staffId": "diem-trang",
-        "staffName": "ĐẶNG THỊ DIỄM TRANG",
-        "shift": "Chưa điền"
-      },
-      {
-        "storeId": "tgd-1311",
-        "storeName": "TGDĐ - 1311 - ĐML_DTH_HNG - An Thạnh",
-        "shortStore": "ĐML An Thạnh",
-        "staffId": "truong-an",
-        "staffName": "NGUYỄN THỊ TRƯỜNG AN",
-        "shift": "Chưa điền"
-      },
-      {
-        "storeId": "tgd-1073",
-        "storeName": "TGDĐ - 1073 - TGD_DTH_THO - 50 Nguyễn Huệ",
-        "shortStore": "TGDĐ 50 Nguyễn Huệ",
-        "staffId": "nhu-y-pham",
-        "staffName": "PHẠM THỊ NHƯ Ý",
-        "shift": "Chiều"
-      },
-      {
-        "storeId": "tgd-1073",
-        "storeName": "TGDĐ - 1073 - TGD_DTH_THO - 50 Nguyễn Huệ",
-        "shortStore": "TGDĐ 50 Nguyễn Huệ",
-        "staffId": "nhu-y-dang",
-        "staffName": "ĐẶNG NHƯ Ý",
-        "shift": "Sáng"
-      },
-      {
-        "storeId": "tgd-2315",
-        "storeName": "TGDĐ - 2315 - ĐMM_DTH_TNO - An Long",
-        "shortStore": "ĐMM An Long (2315)",
-        "staffId": "nhu-quynh",
-        "staffName": "HỒ THỊ NHƯ QUỲNH",
-        "shift": "Chưa điền"
-      },
-      {
-        "storeId": "tgd-2537",
-        "storeName": "TGDĐ - 2537 - ĐML_DTH_THO - 74 Nguyễn Huệ",
-        "shortStore": "ĐML 74 Nguyễn Huệ",
-        "staffId": "vu-luan",
-        "staffName": "NGUYỄN VĂN VŨ LUÂN",
-        "shift": "Chiều"
-      },
-      {
-        "storeId": "tgd-7303",
-        "storeName": "TGDĐ - 7303 - ĐMS_DTH_HNG - Thường Thới Tiền",
-        "shortStore": "ĐMS Thường Thới Tiền",
-        "staffId": "ngoc-khanh",
-        "staffName": "NGUYỄN THỊ NGỌC KHÁNH",
-        "shift": "Full"
-      },
-      {
-        "storeId": "viettel-dtp20",
-        "storeName": "Viettel - DTP20, X, 02 Hùng Vương, Hồng Ngự",
-        "shortStore": "Viettel 02 Hùng Vương",
-        "staffId": "phuong-linh",
-        "staffName": "VÕ HOÀNG PHƯƠNG LINH",
-        "shift": "Chưa điền"
-      },
-      {
-        "storeId": "tgd-9255",
-        "storeName": "TGDĐ - 9255 - TGD_DTH_TNO - An Long",
-        "shortStore": "TGDĐ An Long (9255)",
-        "staffId": "thuy-trang",
-        "staffName": "LA THỊ THÙY TRANG",
-        "shift": "Chiều"
-      },
-      {
-        "storeId": "dmcl-hongngu",
-        "storeName": "Điện máy Chợ Lớn_KA Hồng Ngự",
-        "shortStore": "ĐMCL KA Hồng Ngự",
-        "staffId": "quynh-nhu",
-        "staffName": "TRỊNH THỊ QUỲNH NHƯ",
-        "shift": "Chưa điền"
-      }
-    ]
-  },
-  "tomorrow": {
     "date": "2026-12-27",
     "dateVN": "27/12/2026",
     "workingCount": 5,
@@ -530,6 +433,103 @@
         "staffId": "thuy-trang",
         "staffName": "LA THỊ THÙY TRANG",
         "shift": "Chiều"
+      },
+      {
+        "storeId": "dmcl-hongngu",
+        "storeName": "Điện máy Chợ Lớn_KA Hồng Ngự",
+        "shortStore": "ĐMCL KA Hồng Ngự",
+        "staffId": "quynh-nhu",
+        "staffName": "TRỊNH THỊ QUỲNH NHƯ",
+        "shift": "Chưa điền"
+      }
+    ]
+  },
+  "tomorrow": {
+    "date": "2026-12-28",
+    "dateVN": "28/12/2026",
+    "workingCount": 0,
+    "offCount": 0,
+    "emptyCount": 11,
+    "items": [
+      {
+        "storeId": "tgd-677",
+        "storeName": "TGDĐ - 677 - TGD_DTH_HNG - Hùng Vương (Hồng Ngự)",
+        "shortStore": "TGDĐ Hùng Vương (HN)",
+        "staffId": "doan-linh",
+        "staffName": "ĐOÀN VŨ LINH",
+        "shift": "Chưa điền"
+      },
+      {
+        "storeId": "tgd-677",
+        "storeName": "TGDĐ - 677 - TGD_DTH_HNG - Hùng Vương (Hồng Ngự)",
+        "shortStore": "TGDĐ Hùng Vương (HN)",
+        "staffId": "diem-trang",
+        "staffName": "ĐẶNG THỊ DIỄM TRANG",
+        "shift": "Chưa điền"
+      },
+      {
+        "storeId": "tgd-1311",
+        "storeName": "TGDĐ - 1311 - ĐML_DTH_HNG - An Thạnh",
+        "shortStore": "ĐML An Thạnh",
+        "staffId": "truong-an",
+        "staffName": "NGUYỄN THỊ TRƯỜNG AN",
+        "shift": "Chưa điền"
+      },
+      {
+        "storeId": "tgd-1073",
+        "storeName": "TGDĐ - 1073 - TGD_DTH_THO - 50 Nguyễn Huệ",
+        "shortStore": "TGDĐ 50 Nguyễn Huệ",
+        "staffId": "nhu-y-pham",
+        "staffName": "PHẠM THỊ NHƯ Ý",
+        "shift": "Chưa điền"
+      },
+      {
+        "storeId": "tgd-1073",
+        "storeName": "TGDĐ - 1073 - TGD_DTH_THO - 50 Nguyễn Huệ",
+        "shortStore": "TGDĐ 50 Nguyễn Huệ",
+        "staffId": "nhu-y-dang",
+        "staffName": "ĐẶNG NHƯ Ý",
+        "shift": "Chưa điền"
+      },
+      {
+        "storeId": "tgd-2315",
+        "storeName": "TGDĐ - 2315 - ĐMM_DTH_TNO - An Long",
+        "shortStore": "ĐMM An Long (2315)",
+        "staffId": "nhu-quynh",
+        "staffName": "HỒ THỊ NHƯ QUỲNH",
+        "shift": "Chưa điền"
+      },
+      {
+        "storeId": "tgd-2537",
+        "storeName": "TGDĐ - 2537 - ĐML_DTH_THO - 74 Nguyễn Huệ",
+        "shortStore": "ĐML 74 Nguyễn Huệ",
+        "staffId": "vu-luan",
+        "staffName": "NGUYỄN VĂN VŨ LUÂN",
+        "shift": "Chưa điền"
+      },
+      {
+        "storeId": "tgd-7303",
+        "storeName": "TGDĐ - 7303 - ĐMS_DTH_HNG - Thường Thới Tiền",
+        "shortStore": "ĐMS Thường Thới Tiền",
+        "staffId": "ngoc-khanh",
+        "staffName": "NGUYỄN THỊ NGỌC KHÁNH",
+        "shift": "Chưa điền"
+      },
+      {
+        "storeId": "viettel-dtp20",
+        "storeName": "Viettel - DTP20, X, 02 Hùng Vương, Hồng Ngự",
+        "shortStore": "Viettel 02 Hùng Vương",
+        "staffId": "phuong-linh",
+        "staffName": "VÕ HOÀNG PHƯƠNG LINH",
+        "shift": "Chưa điền"
+      },
+      {
+        "storeId": "tgd-9255",
+        "storeName": "TGDĐ - 9255 - TGD_DTH_TNO - An Long",
+        "shortStore": "TGDĐ An Long (9255)",
+        "staffId": "thuy-trang",
+        "staffName": "LA THỊ THÙY TRANG",
+        "shift": "Chưa điền"
       },
       {
         "storeId": "dmcl-hongngu",
