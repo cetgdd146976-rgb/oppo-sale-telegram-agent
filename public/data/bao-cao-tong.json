@@ -3,8 +3,8 @@
   "sourceOfTruth": "Kho lưu trữ nối tiếp (chờ nâng cấp Apps Script trên Data tháng 12)",
   "usedSheetAsSource": false,
   "appendedToday": 0,
-  "updatedAt": "08:01 26/12/2026",
-  "updatedAtIso": "2026-12-26T01:01:11.193Z",
+  "updatedAt": "08:31 26/12/2026",
+  "updatedAtIso": "2026-12-26T01:31:29.481Z",
   "startDate": "2026-12-01",
   "endDate": "2026-12-25",
   "periodLabel": "01/12/2026 → 25/12/2026",
@@ -35,33 +35,33 @@
     "2026-12-24",
     "2026-12-25"
   ],
-  "totalRows": 905,
+  "totalRows": 909,
   "mtd": {
-    "totalPhoneQty": 942,
-    "totalPhoneRevTr": 10569.8,
-    "totalPhoneRevText": "10.57 tỷ",
+    "totalPhoneQty": 946,
+    "totalPhoneRevTr": 10606.3,
+    "totalPhoneRevText": "10.61 tỷ",
     "totalIotQty": 28,
     "totalIotRevTr": 366.2,
     "totalIotRevText": "366.2 tr",
     "oppoPhone": {
       "brand": "OPPO",
-      "qty": 363,
+      "qty": 364,
       "qtyShare": "38.5%",
-      "revTr": 3666.6,
+      "revTr": 3674.5,
       "revText": "3.67 tỷ",
-      "revShare": "34.7%"
+      "revShare": "34.6%"
     },
-    "oppoTotalWithIotQty": 391,
-    "oppoTotalWithIotRevTr": 4032.8,
-    "oppoTotalWithIotRevText": "4.03 tỷ",
+    "oppoTotalWithIotQty": 392,
+    "oppoTotalWithIotRevTr": 4040.7,
+    "oppoTotalWithIotRevText": "4.04 tỷ",
     "brands": [
       {
         "brand": "OPPO",
-        "qty": 363,
+        "qty": 364,
         "qtyShare": "38.5%",
-        "revTr": 3666.6,
+        "revTr": 3674.5,
         "revText": "3.67 tỷ",
-        "revShare": "34.7%"
+        "revShare": "34.6%"
       },
       {
         "brand": "Apple",
@@ -69,30 +69,30 @@
         "qtyShare": "7.3%",
         "revTr": 2682.6,
         "revText": "2.68 tỷ",
-        "revShare": "25.4%"
+        "revShare": "25.3%"
       },
       {
         "brand": "Samsung",
-        "qty": 167,
-        "qtyShare": "17.7%",
-        "revTr": 1462.7,
-        "revText": "1.46 tỷ",
-        "revShare": "13.8%"
+        "qty": 168,
+        "qtyShare": "17.8%",
+        "revTr": 1469.3,
+        "revText": "1.47 tỷ",
+        "revShare": "13.9%"
       },
       {
         "brand": "Xiaomi",
-        "qty": 122,
+        "qty": 123,
         "qtyShare": "13.0%",
-        "revTr": 1147.8,
-        "revText": "1.15 tỷ",
-        "revShare": "10.9%"
+        "revTr": 1163.8,
+        "revText": "1.16 tỷ",
+        "revShare": "11.0%"
       },
       {
         "brand": "vivo",
-        "qty": 96,
-        "qtyShare": "10.2%",
-        "revTr": 783.4,
-        "revText": "783.4 tr",
+        "qty": 97,
+        "qtyShare": "10.3%",
+        "revTr": 789.4,
+        "revText": "789.4 tr",
         "revShare": "7.4%"
       },
       {
@@ -130,16 +130,16 @@
     ]
   },
   "seg1020": {
-    "totalQty": 258,
-    "totalRevTr": 3428,
-    "totalRevText": "3.43 tỷ",
+    "totalQty": 259,
+    "totalRevTr": 3444,
+    "totalRevText": "3.44 tỷ",
     "oppo": {
       "brand": "OPPO",
       "qty": 162,
-      "qtyShare": "62.8%",
+      "qtyShare": "62.5%",
       "revTr": 2198.1,
       "revText": "2.20 tỷ",
-      "revShare": "64.1%"
+      "revShare": "63.8%"
     },
     "oppoBreakdown": {
       "a7Pro": {
@@ -162,18 +162,18 @@
       {
         "brand": "OPPO",
         "qty": 162,
-        "qtyShare": "62.8%",
+        "qtyShare": "62.5%",
         "revTr": 2198.1,
         "revText": "2.20 tỷ",
-        "revShare": "64.1%"
+        "revShare": "63.8%"
       },
       {
         "brand": "Xiaomi",
-        "qty": 33,
-        "qtyShare": "12.8%",
-        "revTr": 421.4,
-        "revText": "421.4 tr",
-        "revShare": "12.3%"
+        "qty": 34,
+        "qtyShare": "13.1%",
+        "revTr": 437.4,
+        "revText": "437.4 tr",
+        "revShare": "12.7%"
       },
       {
         "brand": "Samsung",
@@ -186,10 +186,10 @@
       {
         "brand": "vivo",
         "qty": 20,
-        "qtyShare": "7.8%",
+        "qtyShare": "7.7%",
         "revTr": 273.2,
         "revText": "273.2 tr",
-        "revShare": "8.0%"
+        "revShare": "7.9%"
       },
       {
         "brand": "Realme",
@@ -272,7 +272,7 @@
       }
     }
   },
-  "aiAnalysis": "• Lũy kế 25 ngày tháng 12: OPPO đạt 363 máy (38.5% thị phần) và 3.67 tỷ doanh thu (34.7% thị phần), dẫn đầu toàn thị trường.\n• Phân khúc 10–20 triệu: OPPO áp đảo với 162 máy, chiếm 62.8% thị phần và 2.20 tỷ doanh thu (64.1%), bỏ xa các đối thủ như Xiaomi (12.8%) và Samsung (11.6%).\n• Kết quả 2 model chủ lực: A7 Pro dẫn đầu với 72 máy (963.6 tr), tiếp theo là Reno 16 với 40 máy (644.5 tr).\n• Gợi ý hành động: Tập trung đẩy mạnh trưng bày và tư vấn combo ưu đãi cho bộ đôi chủ lực A7 Pro và Reno 16 nhằm giữ vững ngôi vương phân khúc 10–20 triệu trong những ngày cuối tháng.",
+  "aiAnalysis": "• Lũy kế tháng 12 (đến 25/12): OPPO đạt 364 máy (dẫn đầu thị phần 38.5%) và 3.67 tỷ doanh thu (chiếm 34.6%), vượt trội so với các đối thủ như Samsung (168 máy) và Apple (69 máy).\n• Phân khúc 10–20 triệu: OPPO dẫn đầu tuyệt đối với 162 máy, chiếm 62.5% số lượng và 63.8% doanh thu của toàn phân khúc (2.20 tỷ / 3.44 tỷ), bỏ xa Xiaomi (34 máy) và Samsung (30 máy).\n• Hai model chủ lực đạt kết quả ấn tượng: OPPO A7 Pro đạt 72 máy (963.6 triệu) và Reno 16 đạt 40 máy (644.5 triệu).\n• Gợi ý trọng tâm: Tập trung nguồn lực đẩy mạnh tối đa doanh số dòng A7 Pro và Reno 16 để củng cố vững chắc ngôi vương tại phân khúc 10–20 triệu trong những ngày cuối tháng.",
   "sheetSynced": true,
   "sheetUrl": "https://docs.google.com/spreadsheets/d/10XKDigsaA6tQavaau-aQeFiHv4trN0gKxPfhr5aH8a4/edit"
 }

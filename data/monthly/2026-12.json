@@ -1,6 +1,6 @@
 {
   "yearMonth": "2026-12",
-  "updatedAt": "2026-12-26T01:01:05.484Z",
+  "updatedAt": "2026-12-26T01:31:24.455Z",
   "savedDates": [
     "2026-12-01",
     "2026-12-02",
@@ -12426,6 +12426,62 @@
       }
     ],
     "2026-12-25": [
+      {
+        "date": "2026-12-25",
+        "shop": "TGDĐ - 1311 - ĐML_DTH_HNG - An Thạnh",
+        "channelGroup": "ĐMXFocus",
+        "reporter": "NV: NGUYỄN THỊ TRƯỜNG AN",
+        "brand": "Xiaomi",
+        "model": "Note 17 promax 8-256",
+        "qty": 1,
+        "revenueText": "16 tr",
+        "revenueTr": 16,
+        "unitPriceTr": 16,
+        "isIot": false,
+        "isNoSell": false
+      },
+      {
+        "date": "2026-12-25",
+        "shop": "TGDĐ - 1311 - ĐML_DTH_HNG - An Thạnh",
+        "channelGroup": "ĐMXFocus",
+        "reporter": "NV: NGUYỄN THỊ TRƯỜNG AN",
+        "brand": "vivo",
+        "model": "Y05 4-128",
+        "qty": 1,
+        "revenueText": "6 tr",
+        "revenueTr": 6,
+        "unitPriceTr": 6,
+        "isIot": false,
+        "isNoSell": false
+      },
+      {
+        "date": "2026-12-25",
+        "shop": "TGDĐ - 1311 - ĐML_DTH_HNG - An Thạnh",
+        "channelGroup": "ĐMXFocus",
+        "reporter": "NV: NGUYỄN THỊ TRƯỜNG AN",
+        "brand": "Samsung",
+        "model": "a18 4-128",
+        "qty": 1,
+        "revenueText": "6.6 tr",
+        "revenueTr": 6.6,
+        "unitPriceTr": 6.6,
+        "isIot": false,
+        "isNoSell": false
+      },
+      {
+        "date": "2026-12-25",
+        "shop": "TGDĐ - 1311 - ĐML_DTH_HNG - An Thạnh",
+        "channelGroup": "ĐMXFocus",
+        "reporter": "NV: NGUYỄN THỊ TRƯỜNG AN",
+        "brand": "OPPO",
+        "model": "A6X 4-128",
+        "qty": 1,
+        "revenueText": "7.9 tr",
+        "revenueTr": 7.9,
+        "unitPriceTr": 7.9,
+        "isIot": false,
+        "isNoSell": false
+      },
       {
         "date": "2026-12-25",
         "shop": "TGDĐ - 2315 - ĐMM_DTH_TNO - An Long",
