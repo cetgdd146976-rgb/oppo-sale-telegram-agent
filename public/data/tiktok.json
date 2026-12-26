@@ -2,8 +2,8 @@
   "agent": "Agent TikTok",
   "sourceFile": "Agent truyền thông/danh sách link tiktok/link tiktok.xlsx",
   "configured": true,
-  "updatedAt": "02:28 27/12/2026",
-  "updatedAtIso": "2026-12-26T19:29:00.577Z",
+  "updatedAt": "02:37 27/12/2026",
+  "updatedAtIso": "2026-12-26T19:37:30.277Z",
   "todayIso": "2026-12-27",
   "todayVN": "27/12/2026",
   "yearMonth": "2026-12",
@@ -149,7 +149,7 @@
     "totalMissingVideos": 0,
     "totalMonthMissingVideos": 46
   },
-  "aiAnalysis": "• Tiến độ Tuần 4 (21/12/2026 → 27/12/2026): Toàn bộ 12/12 nhân sự đều hoàn thành xuất sắc target tuần (đạt từ 5 clip trở lên), không có ai thiếu clip, với tổng cộng 100 video #oppodongthap được đăng tải trong tuần này.\n• Các bạn hoạt động tích cực và năng suất nhất trong tuần gồm: Đoàn Vũ Linh (16 clip), Nguyễn Văn Vũ Luân (15 clip), và La Thị Thuỳ Trang (13 clip); tính đến hiện tại đã có 3 nhân sự chính thức vượt mốc 20 clip trong tháng là La Thị Thuỳ Trang (32), Nguyễn Văn Vũ Luân (29) và Nguyễn Thị Trường An (20).\n• Hiện tại tất cả các thành viên trong đội ngũ đều đã hoàn thành tốt chỉ tiêu, không có nhân sự nào chưa có video hay để kênh thiếu bài trong tuần này.\n• Đề nghị toàn đội tiếp tục duy trì phong độ ổn định, đẩy mạnh chất lượng nội dung và tiếp tục giữ nhịp đăng video đều đặn trong những ngày còn lại của tháng.",
+  "aiAnalysis": "• Tiến độ Tuần 4 (21/12/2026 → 27/12/2026): Toàn bộ 12/12 nhân sự đều hoàn thành xuất sắc target tuần (đạt từ 5 clip trở lên), không có trường hợp thiếu bài.\n• Hoạt động tích cực nhất tuần này: Đoàn Vũ Linh (16 clip), Nguyễn Văn Vũ Luân (15 clip), La Thị Thuỳ Trang (13 clip); tính lũy kế cả tháng dẫn đầu có La Thị Thuỳ Trang (32 clip) và Nguyễn Văn Vũ Luân (29 clip).\n• Các cá nhân đã sớm cán mốc hoàn thành target cả tháng (≥20 clip): Nguyễn Thị Trường An, Nguyễn Văn Vũ Luân và La Thị Thuỳ Trang.\n• Danh sách cần nhắc nhở: Tuần này 100% nhân sự đều hoàn thành tốt chỉ tiêu, không có trường hợp kênh riêng tư hay chưa có video #oppodongthap nào.",
   "results": [
     {
       "rowNumber": 1,
