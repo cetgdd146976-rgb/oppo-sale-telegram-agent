@@ -1,8 +1,8 @@
 {
   "agent": "Agent Đánh Giá Siêu Thị",
   "mode": "morning",
-  "updatedAt": "14:43 26/12/2026",
-  "updatedAtIso": "2026-12-26T07:43:35.118Z",
+  "updatedAt": "16:53 26/12/2026",
+  "updatedAtIso": "2026-12-26T09:53:05.664Z",
   "startDate": "2026-12-01",
   "endDate": "2026-12-25",
   "periodLabel": "01/12/2026 → 25/12/2026",
@@ -2524,5 +2524,5 @@
       "grade": "🔴 Báo động"
     }
   ],
-  "coaching": "• Khen ngợi TGDĐ Hùng Vương (Hồng Ngự) dẫn đầu toàn khu vực với 129 máy, doanh thu 1.371 triệu, bán chạy 29 máy A7 Pro và 7 máy Reno 16; kế đến là TGDĐ An Thạnh đạt 50 máy, doanh thu 523.5 triệu.\n• Điểm mặt các shop có PG để thua vivo hoặc cần báo động: TGDĐ Phú Thành A thua vivo (OPPO bán 1 máy / 18.6 triệu, vivo bán 4 máy / 31.2 triệu); đặc biệt TGDĐ Tân Phước rớt xuống mức báo động 0 máy, thua cả vivo (1 máy / 8 triệu).\n• Nhắc nhở các PG tại các shop yếu như TGDĐ An Phong, Phú Thành A, Phú Thuận B và Tân Phước đẩy mạnh tư vấn ngay các dòng máy chủ lực A7 Pro và Reno 16 để vực dậy doanh số.\n• Yêu cầu giám sát chặt chẽ các shop xếp hạng \"Cần đẩy\" và \"Báo động\" (như An Long, An Phong, Phú Thành A, Phú Thuận B, Tân Phước) để cải thiện thị phần doanh thu Android so với các đối thủ Samsung và Xiaomi."
+  "coaching": ""
 }
