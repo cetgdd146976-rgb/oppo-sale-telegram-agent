@@ -2,8 +2,8 @@
   "agent": "Agent TikTok",
   "sourceFile": "Agent truyền thông/danh sách link tiktok/link tiktok.xlsx",
   "configured": true,
-  "updatedAt": "08:17 26/12/2026",
-  "updatedAtIso": "2026-12-26T01:17:51.068Z",
+  "updatedAt": "08:31 26/12/2026",
+  "updatedAtIso": "2026-12-26T01:31:44.527Z",
   "todayIso": "2026-12-26",
   "todayVN": "26/12/2026",
   "yearMonth": "2026-12",
@@ -149,7 +149,7 @@
     "totalMissingVideos": 5,
     "totalMonthMissingVideos": 64
   },
-  "aiAnalysis": "• Tiến độ Tuần 4 (21/12/2026 → 27/12/2026): Tổng cộng có 6/12 nhân sự hoàn thành mục tiêu tuần (tối thiểu 5 clip), gồm: Khánh, Quỳnh, An, Như, Luân, Vũ Linh.\n• Các nhân sự hoạt động tích cực nhất trong tuần này: Đoàn Vũ Linh (14 clip), Nguyễn Văn Vũ Luân (12 clip) và La Thị Thuỳ Trang (9 clip).\n• Các nhân sự có số clip tuần này chưa đạt target (thiếu 1 clip) gồm: Nguyễn Việt Thái, Đặng Thị Diễm Trang, Võ Hoàng Phương Linh, Phạm Thị Như Ý và Đặng Như Ý.\n• Nhân sự La Thị Thuỳ Trang và Nguyễn Văn Vũ Luân đã xuất sắc hoàn thành target tháng (đạt từ 20 clip trở lên).",
+  "aiAnalysis": "• Tiến độ Tuần 4 (21/12/2026 - 27/12/2026): Tổng cộng có 6/12 nhân viên hoàn thành target tuần (đạt từ 5 clip trở lên).\n• Các bạn hoạt động tích cực nhất tuần này: Đoàn Vũ Linh (14 clip), Nguyễn Văn Vũ Luân (12 clip) và La Thị Thuỳ Trang (9 clip, đã hoàn thành target tháng với 28 clip).\n• Các nhân viên chưa đạt target tuần (mới chỉ đạt 4/5 clip và còn thiếu 1 clip) gồm: Nguyễn Việt Thái, Đặng Thị Diễm Trang, Võ Hoàng Phương Linh, Phạm Thị Như Ý và Đặng Như Ý.\n• Toàn đội cần tiếp tục duy trì tiến độ, các bạn còn thiếu clip cần nhanh chóng đăng bài bù để hoàn thành chỉ tiêu tuần và tháng đề ra.",
   "results": [
     {
       "rowNumber": 1,
