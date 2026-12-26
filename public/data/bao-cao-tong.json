@@ -3,8 +3,8 @@
   "sourceOfTruth": "Kho lưu trữ nối tiếp (chờ nâng cấp Apps Script trên Data tháng 12)",
   "usedSheetAsSource": false,
   "appendedToday": 0,
-  "updatedAt": "06:33 27/12/2026",
-  "updatedAtIso": "2026-12-26T23:33:47.428Z",
+  "updatedAt": "06:55 27/12/2026",
+  "updatedAtIso": "2026-12-26T23:55:30.733Z",
   "startDate": "2026-12-01",
   "endDate": "2026-12-26",
   "periodLabel": "01/12/2026 → 26/12/2026",
@@ -283,7 +283,7 @@
       }
     }
   },
-  "aiAnalysis": "• Lũy kế tháng 12 (01/12 - 26/12): OPPO đạt 384 máy điện thoại (thị phần 38.9%, dẫn đầu) với doanh thu 3.89 tỷ (thị phần 34.9%, đứng thứ 2 sau Apple 2.89 tỷ); tổng kèm IoT đạt 413 máy và 4.26 tỷ.\n• Phân khúc 10–20 triệu: OPPO dẫn đầu tuyệt đối với 175 máy, chiếm 63.6% thị phần và 2.37 tỷ doanh thu (chiếm 64.8%), vượt xa Xiaomi (35 máy, 12.7%) và Samsung (31 máy, 11.3%).\n• Doanh số 2 model chủ lực: A7 Pro đạt 78 máy với doanh thu 1.05 tỷ, và Reno 16 đạt 43 máy với doanh thu 692.2 triệu.\n• Hành động trọng tâm: Tiếp tục tập trung dồn lực đẩy mạnh các chương trình trưng bày và tư vấn bán hàng cho hai dòng chủ lực A7 Pro và Reno 16 để củng cố vững chắc ngôi vương ở phân khúc 10–20 triệu.",
+  "aiAnalysis": "• Lũy kế tháng 12 (01-26/12): OPPO đạt 384 máy điện thoại (thị phần 38.9%, dẫn đầu thị trường) và doanh thu 3.89 tỷ đồng (thị phần 34.9%), tổng kèm IoT đạt 413 máy với doanh thu 4.26 tỷ đồng.\n• Phân khúc 10–20 triệu: OPPO dẫn đầu tuyệt đối với 175 máy bán ra, chiếm 63.6% số lượng và 64.8% doanh thu (2.37 tỷ đồng), vượt xa các hãng như Xiaomi (12.7%) và Samsung (11.3%).\n• Model chủ lực toàn tháng: OPPO A7 Pro đạt 78 máy (doanh thu 1.05 tỷ đồng) và dòng Reno16 đạt 43 máy (doanh thu 692.2 triệu đồng).\n• Gợi ý hành động trọng tâm: Tiếp tục tập trung nguồn lực đẩy mạnh trưng bày và các chương trình ưu đãi cho hai dòng chủ lực A7 Pro và Reno16 nhằm củng cố vững chắc thị phần tại phân khúc trọng điểm 10–20 triệu.",
   "sheetSynced": true,
   "sheetUrl": "https://docs.google.com/spreadsheets/d/10XKDigsaA6tQavaau-aQeFiHv4trN0gKxPfhr5aH8a4/edit"
 }
