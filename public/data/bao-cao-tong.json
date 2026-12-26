@@ -3,8 +3,8 @@
   "sourceOfTruth": "Kho lưu trữ nối tiếp (chờ nâng cấp Apps Script trên Data tháng 12)",
   "usedSheetAsSource": false,
   "appendedToday": 0,
-  "updatedAt": "14:43 26/12/2026",
-  "updatedAtIso": "2026-12-26T07:43:18.073Z",
+  "updatedAt": "16:32 26/12/2026",
+  "updatedAtIso": "2026-12-26T09:32:07.767Z",
   "startDate": "2026-12-01",
   "endDate": "2026-12-26",
   "periodLabel": "01/12/2026 → 26/12/2026",
@@ -273,7 +273,7 @@
       }
     }
   },
-  "aiAnalysis": "• Lũy kế tháng hiện tại: OPPO dẫn đầu thị trường với 367 máy (chiếm 38.5% thị phần lượng) và doanh thu đạt 3.70 tỷ đồng (chiếm 34.4% thị phần doanh thu), vượt xa các đối thủ như Samsung (169 máy) và Apple (2.76 tỷ đồng).\n• Phân khúc 10–20 triệu: OPPO thống trị tuyệt đối với 163 máy, đạt thị phần lượng 62.5% và thị phần doanh thu 63.7% (2.21 tỷ đồng), áp đảo hoàn toàn các hãng cạnh tranh chính như Xiaomi (35 máy) và Samsung (30 máy).\n• Kết quả 2 model chủ lực: A7 Pro đạt 73 máy (doanh thu 977.1 triệu) và Reno 16 đạt 40 máy (doanh thu 644.5 triệu), khẳng định sức hút lớn tại thị trường Đồng Tháp.\n• Gợi ý 1 hành động trọng tâm: Tập trung đẩy mạnh các chương trình trưng bày nổi bật và gói ưu đãi trả góp 0% chuyên biệt cho bộ đôi chủ lực A7 Pro và Reno 16 để củng cố vững chắc ngôi vương ở phân khúc 10–20 triệu.",
+  "aiAnalysis": "• Lũy kế tháng 12 (01-26/12): OPPO dẫn đầu thị trường với 367 máy (chiếm 38.5%) và doanh thu 3.70 tỷ (chiếm 34.4%), tổng kèm IoT đạt 395 máy (4.07 tỷ).\n• Phân khúc 10–20 triệu: Tổng thị trường đạt 261 máy (3.47 tỷ), OPPO thống trị tuyệt đối với 163 máy (chiếm 62.5% sản lượng) và 2.21 tỷ doanh thu (chiếm 63.7%), vượt xa các hãng như Xiaomi (35 máy) và Samsung (30 máy).\n• Model chủ lực toàn tháng: OPPO A7 Pro đạt 73 máy (977.1 tr) và dòng Reno16 đạt 40 máy (644.5 tr).\n• Hành động trọng tâm: Tập trung dồn lực đẩy mạnh trưng bày, tư vấn và các chương trình kích cầu trực tiếp cho 2 dòng chủ lực A7 Pro và Reno16 để giữ vững và nới rộng khoảng cách thị phần ở phân khúc 10–20 triệu.",
   "sheetSynced": true,
   "sheetUrl": "https://docs.google.com/spreadsheets/d/10XKDigsaA6tQavaau-aQeFiHv4trN0gKxPfhr5aH8a4/edit"
 }
