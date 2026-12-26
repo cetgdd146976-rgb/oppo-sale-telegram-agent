@@ -3,8 +3,8 @@
   "mode": "evening",
   "targetDate": "2026-12-26",
   "targetDateVN": "26/12/2026",
-  "updatedAt": "22:09 26/12/2026",
-  "updatedAtIso": "2026-12-26T15:09:12.609Z",
+  "updatedAt": "22:26 26/12/2026",
+  "updatedAtIso": "2026-12-26T15:26:29.283Z",
   "ketQua": {
     "dateDisplayed": "2026-12-26",
     "kpiCards": [
@@ -190,5 +190,5 @@
       }
     }
   },
-  "aiAnalysis": "• OPPO Đồng Tháp ngày 26/12/2026 đạt doanh thu Điện thoại 215.9 triệu đồng với 20 máy S.O, cùng 3.5 triệu đồng từ IOT (1 sản phẩm).\n• Share doanh thu OPPO đạt 40.1% (215.9 tr / tổng 539.1 tr toàn thị trường), dẫn đầu doanh thu vượt qua Apple (204.5 tr) và Samsung (67.6 tr).\n• Cần tiếp tục đẩy mạnh các sản phẩm IOT (X2/X4) vì số lượng bán còn khá khiêm tốn (1 sản phẩm) để tối ưu thêm doanh thu tổng vào ngày mai."
+  "aiAnalysis": "• Doanh thu OPPO đạt 215.9 triệu với 20 máy bán ra (tổng ĐT+IOT đạt 219.4 triệu, S.O: 21), giữ vững thị phần doanh thu toàn thị trường ở mức 40.1%.\n• Apple là hãng dẫn đầu về doanh thu toàn thị trường trong ngày với 204.5 triệu (S.O: 6), theo sau là Samsung với 67.6 triệu (S.O: 7).\n• Cần tiếp tục đẩy mạnh mảng IOT (X2/X4) vì số lượng bán ra hôm nay còn khá khiêm tốn (1 sản phẩm) để tối ưu doanh thu phụ kiện trong ngày mai."
 }
