@@ -1,7 +1,7 @@
 {
   "agent": "Quản lý Truyền thông & Training",
-  "updatedAt": "02:29 27/12/2026",
-  "updatedAtIso": "2026-12-26T19:29:30.935Z",
+  "updatedAt": "02:36 27/12/2026",
+  "updatedAtIso": "2026-12-26T19:36:56.607Z",
   "sourceUrls": {
     "kqtt": "https://www.otraining.io.vn/quanly_kqtt.html",
     "campaign": "https://www.otraining.io.vn/quanly.html?view=campaign"
@@ -491,9 +491,9 @@
       "tracking_failed": 2,
       "tracking_duplicate": 0,
       "tracking_pending": 0,
-      "total_views": 57492,
-      "total_likes": 1182,
-      "total_shares": 117,
+      "total_views": 58639,
+      "total_likes": 1199,
+      "total_shares": 118,
       "total_comments": 82,
       "total_favorites": 74
     },
@@ -1476,5 +1476,5 @@
     ],
     "partnerOnline": []
   },
-  "aiAnalysis": "• Truyền thông T12 OPPO Watch5 (Team Nguyễn Việt Thái, Đồng Tháp): 11/11 nhân viên hoàn thành, không có nhân viên chưa làm, không thiếu bài và không có link lỗi.\n• Training T12 OPPO Watch5: 11/11 nhân viên hoàn thành, ghi nhận 11/11 Shop Done và 11 nhân sự luyện AI đạt yêu cầu.\n• Gợi ý hành động ưu tiên hôm nay: Duy trì phong độ 100% hoàn thành, tiếp tục đôn đốc team giữ vững tiến độ và chuẩn bị sẵn sàng cho các chiến dịch tiếp theo trong tháng."
+  "aiAnalysis": "• Truyền thông T12 OPPO Watch5 (Team Nguyễn Việt Thái, Đồng Tháp): 11/11 nhân viên đã hoàn thành, không có nhân viên chưa làm, không thiếu bài và không có link lỗi.\n• Training T12 OPPO Watch5: 11/11 nhân viên hoàn thành tuyệt đối, hoàn thành Check Shop (11/11) và Luyện AI đạt (11/11).\n• Gợi ý hành động: Biểu dương tinh thần hoàn thành 100% mục tiêu sớm của team và duy trì kiểm tra chéo chất lượng thực tế tại các shop hôm nay."
 }
