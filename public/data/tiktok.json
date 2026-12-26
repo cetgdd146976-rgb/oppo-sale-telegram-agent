@@ -2,8 +2,8 @@
   "agent": "Agent TikTok",
   "sourceFile": "Agent truyền thông/danh sách link tiktok/link tiktok.xlsx",
   "configured": true,
-  "updatedAt": "19:40 26/12/2026",
-  "updatedAtIso": "2026-12-26T12:40:31.693Z",
+  "updatedAt": "21:58 26/12/2026",
+  "updatedAtIso": "2026-12-26T14:58:15.853Z",
   "todayIso": "2026-12-26",
   "todayVN": "26/12/2026",
   "yearMonth": "2026-12",
@@ -18,32 +18,32 @@
     {
       "tag": "#oppodongthap",
       "key": "#oppodongthap",
-      "count": 216
+      "count": 222
     },
     {
       "tag": "#xuhuong",
       "key": "#xuhuong",
-      "count": 88
+      "count": 90
     },
     {
       "tag": "#OPPO",
       "key": "#oppo",
-      "count": 79
+      "count": 81
     },
     {
       "tag": "#VOR17",
       "key": "#vor17",
-      "count": 73
+      "count": 75
     },
     {
       "tag": "#oppowatch5",
       "key": "#oppowatch5",
-      "count": 43
+      "count": 45
     },
     {
       "tag": "#HuấnLuyệnViênAI",
       "key": "#huanluyenvienai",
-      "count": 42
+      "count": 44
     },
     {
       "tag": "#VNOPPOA7PRO",
@@ -51,14 +51,14 @@
       "count": 31
     },
     {
+      "tag": "#OPPOUltraBurnChallenge",
+      "key": "#oppoultraburnchallenge",
+      "count": 18
+    },
+    {
       "tag": "#TGDDHONGNGU",
       "key": "#tgddhongngu",
       "count": 17
-    },
-    {
-      "tag": "#OPPOUltraBurnChallenge",
-      "key": "#oppoultraburnchallenge",
-      "count": 16
     },
     {
       "tag": "#VNOPPOFINDX10SERIES",
@@ -76,14 +76,19 @@
       "count": 9
     },
     {
+      "tag": "#DIENMAYXANHHONGNGU",
+      "key": "#dienmayxanhhongngu",
+      "count": 8
+    },
+    {
       "tag": "#dmxsarai",
       "key": "#dmxsarai",
       "count": 8
     },
     {
-      "tag": "#DIENMAYXANHHONGNGU",
-      "key": "#dienmayxanhhongngu",
-      "count": 7
+      "tag": "#DMXsarai74nguyenhue",
+      "key": "#dmxsarai74nguyenhue",
+      "count": 8
     },
     {
       "tag": "#DMCLHongNgu",
@@ -93,11 +98,6 @@
     {
       "tag": "#ÓCS",
       "key": "#ocs",
-      "count": 7
-    },
-    {
-      "tag": "#DMXsarai74nguyenhue",
-      "key": "#dmxsarai74nguyenhue",
       "count": 7
     },
     {
@@ -121,6 +121,11 @@
       "count": 6
     },
     {
+      "tag": "#OPPOWTACH5",
+      "key": "#oppowtach5",
+      "count": 5
+    },
+    {
       "tag": "#VNCOLOROS17",
       "key": "#vncoloros17",
       "count": 5
@@ -129,27 +134,22 @@
       "tag": "#DMXThuongThoiTien",
       "key": "#dmxthuongthoitien",
       "count": 5
-    },
-    {
-      "tag": "#KHAMPHAFINDX10",
-      "key": "#khamphafindx10",
-      "count": 5
     }
   ],
   "sheetUrl": "https://docs.google.com/spreadsheets/d/1xuLARk1zF_yNM4tUIKV0rgfJh5D1DGH_1Ep-ns3uo3g/edit",
   "totals": {
     "totalStaff": 12,
-    "achievedCount": 10,
-    "achievedMonthCount": 2,
+    "achievedCount": 11,
+    "achievedMonthCount": 3,
     "zeroPostCount": 0,
-    "totalTodayVideos": 16,
-    "totalWeeklyVideos": 93,
-    "totalMonthVideos": 206,
-    "totalAllVideos": 216,
-    "totalMissingVideos": 2,
-    "totalMonthMissingVideos": 54
+    "totalTodayVideos": 22,
+    "totalWeeklyVideos": 99,
+    "totalMonthVideos": 212,
+    "totalAllVideos": 222,
+    "totalMissingVideos": 1,
+    "totalMonthMissingVideos": 49
   },
-  "aiAnalysis": "• Tiến độ Tuần 4 (21/12/2026 → 27/12/2026): Tổng cộng có 10/12 nhân sự đã hoàn thành hoặc vượt target tuần (tối thiểu 5 clip), chỉ còn 2 nhân sự chưa đạt.\n• Ghi nhận các bạn hoạt động tích cực nhất tuần này: Đoàn Vũ Linh (16 clip), Nguyễn Văn Vũ Luân (14 clip), La Thị Thuỳ Trnag (13 clip); trong đó Nguyễn Văn Vũ Luân và La Thị Thuỳ Trang đã xuất sắc vượt Target tháng (20 clip).\n• Các nhân sự chưa hoàn thành target tuần (thiếu 1 clip) gồm: Nguyễn Việt Thái (@saleoppodongthap7015) và Đặng Thị Diễm Trang (@chanchangggggg) cần nhanh chóng bổ sung bài đăng để hoàn chỉ tiêu.",
+  "aiAnalysis": "• Tiến độ Tuần 4 (21/12 - 27/12/2026): Toàn đội đã đăng tổng cộng 103 clip #oppodongthap, với 11/12 nhân viên hoàn thành hoặc vượt target tuần (5 clip).\n• Ghi nhận các bạn hoạt động tích cực nhất tuần này: Đoàn Vũ Linh (16 clip), Nguyễn Văn Vũ Luân (15 clip), La Thị Thuỳ Trang (13 clip); tính cả tháng La Thị Thuỳ Trang dẫn đầu với 32 clip, tiếp theo là Nguyễn Văn Vũ Luân (29 clip) và Nguyễn Thị Trường An (20 clip).\n• Các nhân viên đã xuất sắc hoàn thành target Tháng 12 (đạt từ 20 clip trở lên): Nguyễn Thị Trường An, Nguyễn Văn Vũ Luân và La Thị Thuỳ Trang.\n• Cần nhắc nhở Đặng Thị Diễm Trang là nhân viên duy nhất chưa hoàn thành target tuần này (mới đạt 4/5 clip, thiếu 1 clip), cần nhanh chóng bổ sung bài đăng để hoàn thành chỉ tiêu.",
   "results": [
     {
       "rowNumber": 1,
@@ -160,12 +160,12 @@
       "username": "saleoppodongthap7015",
       "nickname": "Thái Làm Sale.",
       "target": 5,
-      "todayCount": 0,
-      "weeklyCount": 4,
+      "todayCount": 1,
+      "weeklyCount": 5,
       "prevWeekCount": 3,
       "monthTarget": 20,
-      "monthCount": 12,
-      "monthMissing": 8,
+      "monthCount": 13,
+      "monthMissing": 7,
       "monthVideos": [
         {
           "id": "7715058939565624583",
@@ -238,6 +238,12 @@
           "date": "2026-12-25",
           "dateVN": "25/12",
           "url": "https://www.tiktok.com/@saleoppodongthap7015/video/7723209231784054036"
+        },
+        {
+          "id": "7723595937569901845",
+          "date": "2026-12-26",
+          "dateVN": "26/12",
+          "url": "https://www.tiktok.com/@saleoppodongthap7015/video/7723595937569901845"
         }
       ],
       "monthVideoLinks": [
@@ -253,7 +259,7 @@
         "https://www.tiktok.com/@saleoppodongthap7015/video/7722825835559832853",
         "https://www.tiktok.com/@saleoppodongthap7015/video/7722842353010036020",
         "https://www.tiktok.com/@saleoppodongthap7015/video/7723209231784054036",
-        "",
+        "https://www.tiktok.com/@saleoppodongthap7015/video/7723595937569901845",
         "",
         "",
         "",
@@ -428,15 +434,28 @@
             "#xuhuong"
           ],
           "url": "https://www.tiktok.com/@saleoppodongthap7015/video/7723209231784054036"
+        },
+        {
+          "id": "7723595937569901845",
+          "date": "2026-12-26",
+          "dateVN": "26/12",
+          "caption": "#oppodongthap #xuhuong #VOR17 #OPPOWTACH5 #xuhuong RENO 17",
+          "hashtags": [
+            "#oppodongthap",
+            "#xuhuong",
+            "#VOR17",
+            "#OPPOWTACH5"
+          ],
+          "url": "https://www.tiktok.com/@saleoppodongthap7015/video/7723595937569901845"
         }
       ],
-      "missingCount": 1,
-      "postedDatesText": "Tháng 12: 03/12, 06/12, 09/12, 10/12, 12/12, 14/12, 15/12, 20/12, 23/12, 24/12 (2), 25/12",
-      "weeklyDatesOnly": "23/12, 24/12 (2), 25/12",
-      "monthDatesText": "03/12, 06/12, 09/12, 10/12, 12/12, 14/12, 15/12, 20/12, 23/12, 24/12 (2), 25/12",
-      "totalMatchedRecent": 12,
-      "totalScanned": 12,
-      "statusText": "🟠 Tháng: 12/20"
+      "missingCount": 0,
+      "postedDatesText": "Tháng 12: 03/12, 06/12, 09/12, 10/12, 12/12, 14/12, 15/12, 20/12, 23/12, 24/12 (2), 25/12, 26/12",
+      "weeklyDatesOnly": "23/12, 24/12 (2), 25/12, 26/12",
+      "monthDatesText": "03/12, 06/12, 09/12, 10/12, 12/12, 14/12, 15/12, 20/12, 23/12, 24/12 (2), 25/12, 26/12",
+      "totalMatchedRecent": 13,
+      "totalScanned": 13,
+      "statusText": "🟢 Hôm nay +1"
     },
     {
       "rowNumber": 2,
@@ -1183,12 +1202,12 @@
       "username": "qunh.qunh7055",
       "nickname": "Quỳnh Quỳnh",
       "target": 5,
-      "todayCount": 0,
-      "weeklyCount": 5,
+      "todayCount": 1,
+      "weeklyCount": 6,
       "prevWeekCount": 8,
       "monthTarget": 20,
-      "monthCount": 15,
-      "monthMissing": 5,
+      "monthCount": 16,
+      "monthMissing": 4,
       "monthVideos": [
         {
           "id": "7716392751083851015",
@@ -1279,6 +1298,12 @@
           "date": "2026-12-25",
           "dateVN": "25/12",
           "url": "https://www.tiktok.com/@qunh.qunh7055/video/7723206854649580808"
+        },
+        {
+          "id": "7723612631747054856",
+          "date": "2026-12-26",
+          "dateVN": "26/12",
+          "url": "https://www.tiktok.com/@qunh.qunh7055/video/7723612631747054856"
         }
       ],
       "monthVideoLinks": [
@@ -1297,7 +1322,7 @@
         "https://www.tiktok.com/@qunh.qunh7055/video/7722692478406610194",
         "https://www.tiktok.com/@qunh.qunh7055/video/7722692595469651208",
         "https://www.tiktok.com/@qunh.qunh7055/video/7723206854649580808",
-        "",
+        "https://www.tiktok.com/@qunh.qunh7055/video/7723612631747054856",
         "",
         "",
         "",
@@ -1508,15 +1533,25 @@
             "#OppoDongThap"
           ],
           "url": "https://www.tiktok.com/@qunh.qunh7055/video/7723206854649580808"
+        },
+        {
+          "id": "7723612631747054856",
+          "date": "2026-12-26",
+          "dateVN": "26/12",
+          "caption": "#OppoDongThap",
+          "hashtags": [
+            "#OppoDongThap"
+          ],
+          "url": "https://www.tiktok.com/@qunh.qunh7055/video/7723612631747054856"
         }
       ],
       "missingCount": 0,
-      "postedDatesText": "Tháng 12: 07/12, 12/12, 14/12 (5), 18/12, 20/12 (2), 23/12, 24/12 (3), 25/12",
-      "weeklyDatesOnly": "23/12, 24/12 (3), 25/12",
-      "monthDatesText": "07/12, 12/12, 14/12 (5), 18/12, 20/12 (2), 23/12, 24/12 (3), 25/12",
-      "totalMatchedRecent": 15,
-      "totalScanned": 18,
-      "statusText": "🟢 Đạt Tuần"
+      "postedDatesText": "Tháng 12: 07/12, 12/12, 14/12 (5), 18/12, 20/12 (2), 23/12, 24/12 (3), 25/12, 26/12",
+      "weeklyDatesOnly": "23/12, 24/12 (3), 25/12, 26/12",
+      "monthDatesText": "07/12, 12/12, 14/12 (5), 18/12, 20/12 (2), 23/12, 24/12 (3), 25/12, 26/12",
+      "totalMatchedRecent": 16,
+      "totalScanned": 19,
+      "statusText": "🟢 Hôm nay +1"
     },
     {
       "rowNumber": 5,
@@ -1898,12 +1933,12 @@
       "username": "cogaiban_oppo",
       "nickname": "OPPObyMe",
       "target": 5,
-      "todayCount": 1,
-      "weeklyCount": 6,
+      "todayCount": 2,
+      "weeklyCount": 7,
       "prevWeekCount": 4,
       "monthTarget": 20,
-      "monthCount": 19,
-      "monthMissing": 1,
+      "monthCount": 20,
+      "monthMissing": 0,
       "monthVideos": [
         {
           "id": "7715816898616659218",
@@ -2018,6 +2053,12 @@
           "date": "2026-12-26",
           "dateVN": "26/12",
           "url": "https://www.tiktok.com/@cogaiban_oppo/video/7723557383124880648"
+        },
+        {
+          "id": "7723618597406264596",
+          "date": "2026-12-26",
+          "dateVN": "26/12",
+          "url": "https://www.tiktok.com/@cogaiban_oppo/video/7723618597406264596"
         }
       ],
       "monthVideoLinks": [
@@ -2040,7 +2081,7 @@
         "https://www.tiktok.com/@cogaiban_oppo/video/7722696945256467718",
         "https://www.tiktok.com/@cogaiban_oppo/video/7723192020847660289",
         "https://www.tiktok.com/@cogaiban_oppo/video/7723557383124880648",
-        ""
+        "https://www.tiktok.com/@cogaiban_oppo/video/7723618597406264596"
       ],
       "allVideos": [
         {
@@ -2294,15 +2335,28 @@
             "#xuhuong"
           ],
           "url": "https://www.tiktok.com/@cogaiban_oppo/video/7723557383124880648"
+        },
+        {
+          "id": "7723618597406264596",
+          "date": "2026-12-26",
+          "dateVN": "26/12",
+          "caption": "Chốt 1 chiếc RENO 16F màu trắng cho khách yêu. Giá chỉ 1x.xxx hỗ trợ trả trước 0đồng góp không lãi suất lên đến 8 tháng Ghé ngay Điện Máy Xanh Hồng Ngự để rinh em nó về nha  #OPPO #OPPORENO16SR  #OPPODONGTHAP  #Đienmayxanhhongngu ",
+          "hashtags": [
+            "#OPPO",
+            "#OPPORENO16SR",
+            "#OPPODONGTHAP",
+            "#Đienmayxanhhongngu"
+          ],
+          "url": "https://www.tiktok.com/@cogaiban_oppo/video/7723618597406264596"
         }
       ],
       "missingCount": 0,
-      "postedDatesText": "Tháng 12: 05/12, 06/12, 07/12, 09/12 (2), 10/12, 11/12, 13/12 (2), 14/12, 15/12, 17/12, 18/12, 21/12, 23/12 (2), 24/12, 25/12, 26/12",
-      "weeklyDatesOnly": "21/12, 23/12 (2), 24/12, 25/12, 26/12",
-      "monthDatesText": "05/12, 06/12, 07/12, 09/12 (2), 10/12, 11/12, 13/12 (2), 14/12, 15/12, 17/12, 18/12, 21/12, 23/12 (2), 24/12, 25/12, 26/12",
-      "totalMatchedRecent": 19,
-      "totalScanned": 19,
-      "statusText": "🟢 Hôm nay +1"
+      "postedDatesText": "Tháng 12: 05/12, 06/12, 07/12, 09/12 (2), 10/12, 11/12, 13/12 (2), 14/12, 15/12, 17/12, 18/12, 21/12, 23/12 (2), 24/12, 25/12, 26/12 (2)",
+      "weeklyDatesOnly": "21/12, 23/12 (2), 24/12, 25/12, 26/12 (2)",
+      "monthDatesText": "05/12, 06/12, 07/12, 09/12 (2), 10/12, 11/12, 13/12 (2), 14/12, 15/12, 17/12, 18/12, 21/12, 23/12 (2), 24/12, 25/12, 26/12 (2)",
+      "totalMatchedRecent": 20,
+      "totalScanned": 20,
+      "statusText": "🟢 Đạt Target Tháng (20)"
     },
     {
       "rowNumber": 7,
@@ -2313,12 +2367,12 @@
       "username": "quynhnhuoppo7",
       "nickname": "Quỳnh Như 🫶🏻",
       "target": 5,
-      "todayCount": 1,
-      "weeklyCount": 8,
+      "todayCount": 2,
+      "weeklyCount": 9,
       "prevWeekCount": 3,
       "monthTarget": 20,
-      "monthCount": 11,
-      "monthMissing": 9,
+      "monthCount": 12,
+      "monthMissing": 8,
       "monthVideos": [
         {
           "id": "7719522640511405332",
@@ -2385,6 +2439,12 @@
           "date": "2026-12-26",
           "dateVN": "26/12",
           "url": "https://www.tiktok.com/@quynhnhuoppo7/video/7723555661329485077"
+        },
+        {
+          "id": "7723607151343586581",
+          "date": "2026-12-26",
+          "dateVN": "26/12",
+          "url": "https://www.tiktok.com/@quynhnhuoppo7/video/7723607151343586581"
         }
       ],
       "monthVideoLinks": [
@@ -2399,7 +2459,7 @@
         "https://www.tiktok.com/@quynhnhuoppo7/video/7722849652743163137",
         "https://www.tiktok.com/@quynhnhuoppo7/video/7723193738738126100",
         "https://www.tiktok.com/@quynhnhuoppo7/video/7723555661329485077",
-        "",
+        "https://www.tiktok.com/@quynhnhuoppo7/video/7723607151343586581",
         "",
         "",
         "",
@@ -2555,15 +2615,28 @@
             "#xuhuong"
           ],
           "url": "https://www.tiktok.com/@quynhnhuoppo7/video/7723555661329485077"
+        },
+        {
+          "id": "7723607151343586581",
+          "date": "2026-12-26",
+          "dateVN": "26/12",
+          "caption": "#OPPODongThap #OPPOWatch5 #HuấnLuyệnViênAI #OPPOUltraBurnChallenge",
+          "hashtags": [
+            "#OPPODongThap",
+            "#OPPOWatch5",
+            "#HuấnLuyệnViênAI",
+            "#OPPOUltraBurnChallenge"
+          ],
+          "url": "https://www.tiktok.com/@quynhnhuoppo7/video/7723607151343586581"
         }
       ],
       "missingCount": 0,
-      "postedDatesText": "Tháng 12: 15/12, 17/12, 20/12, 22/12, 23/12, 24/12 (4), 25/12, 26/12",
-      "weeklyDatesOnly": "22/12, 23/12, 24/12 (4), 25/12, 26/12",
-      "monthDatesText": "15/12, 17/12, 20/12, 22/12, 23/12, 24/12 (4), 25/12, 26/12",
-      "totalMatchedRecent": 11,
-      "totalScanned": 11,
-      "statusText": "🟢 Hôm nay +1"
+      "postedDatesText": "Tháng 12: 15/12, 17/12, 20/12, 22/12, 23/12, 24/12 (4), 25/12, 26/12 (2)",
+      "weeklyDatesOnly": "22/12, 23/12, 24/12 (4), 25/12, 26/12 (2)",
+      "monthDatesText": "15/12, 17/12, 20/12, 22/12, 23/12, 24/12 (4), 25/12, 26/12 (2)",
+      "totalMatchedRecent": 12,
+      "totalScanned": 12,
+      "statusText": "🟢 Hôm nay +2"
     },
     {
       "rowNumber": 8,
@@ -2574,12 +2647,12 @@
       "username": "ptny_2004",
       "nickname": "Ý OPPO TGDĐ TÂN HỒNG",
       "target": 5,
-      "todayCount": 2,
-      "weeklyCount": 6,
+      "todayCount": 3,
+      "weeklyCount": 7,
       "prevWeekCount": 3,
       "monthTarget": 20,
-      "monthCount": 10,
-      "monthMissing": 10,
+      "monthCount": 11,
+      "monthMissing": 9,
       "monthVideos": [
         {
           "id": "7717643774654041364",
@@ -2640,6 +2713,12 @@
           "date": "2026-12-26",
           "dateVN": "26/12",
           "url": "https://www.tiktok.com/@ptny_2004/video/7723501198837370132"
+        },
+        {
+          "id": "7723592345869913365",
+          "date": "2026-12-26",
+          "dateVN": "26/12",
+          "url": "https://www.tiktok.com/@ptny_2004/video/7723592345869913365"
         }
       ],
       "monthVideoLinks": [
@@ -2653,7 +2732,7 @@
         "https://www.tiktok.com/@ptny_2004/video/7723043574777908501",
         "https://www.tiktok.com/@ptny_2004/video/7723432244852837652",
         "https://www.tiktok.com/@ptny_2004/video/7723501198837370132",
-        "",
+        "https://www.tiktok.com/@ptny_2004/video/7723592345869913365",
         "",
         "",
         "",
@@ -2901,15 +2980,28 @@
             "#OPPOUltraBurnChallenge"
           ],
           "url": "https://www.tiktok.com/@ptny_2004/video/7723501198837370132"
+        },
+        {
+          "id": "7723592345869913365",
+          "date": "2026-12-26",
+          "dateVN": "26/12",
+          "caption": "Anh chị hay chơi bộ môn Pickleball thì xem clip này nhoa 🤩 #OPPODongThap #OPPOWatch5 #HuấnLuyệnViênAI #OPPOUltraBurnChallenge",
+          "hashtags": [
+            "#OPPODongThap",
+            "#OPPOWatch5",
+            "#HuấnLuyệnViênAI",
+            "#OPPOUltraBurnChallenge"
+          ],
+          "url": "https://www.tiktok.com/@ptny_2004/video/7723592345869913365"
         }
       ],
       "missingCount": 0,
-      "postedDatesText": "Tháng 12: 10/12, 14/12, 16/12, 20/12, 22/12, 23/12, 24/12, 25/12, 26/12 (2)",
-      "weeklyDatesOnly": "22/12, 23/12, 24/12, 25/12, 26/12 (2)",
-      "monthDatesText": "10/12, 14/12, 16/12, 20/12, 22/12, 23/12, 24/12, 25/12, 26/12 (2)",
-      "totalMatchedRecent": 14,
-      "totalScanned": 20,
-      "statusText": "🟢 Hôm nay +2"
+      "postedDatesText": "Tháng 12: 10/12, 14/12, 16/12, 20/12, 22/12, 23/12, 24/12, 25/12, 26/12 (3)",
+      "weeklyDatesOnly": "22/12, 23/12, 24/12, 25/12, 26/12 (3)",
+      "monthDatesText": "10/12, 14/12, 16/12, 20/12, 22/12, 23/12, 24/12, 25/12, 26/12 (3)",
+      "totalMatchedRecent": 15,
+      "totalScanned": 21,
+      "statusText": "🟢 Hôm nay +3"
     },
     {
       "rowNumber": 9,
@@ -2920,11 +3012,11 @@
       "username": "luan_74nguyenhue",
       "nickname": "OPPO -Điện Máy Xanh SARAI",
       "target": 5,
-      "todayCount": 2,
-      "weeklyCount": 14,
+      "todayCount": 3,
+      "weeklyCount": 15,
       "prevWeekCount": 8,
       "monthTarget": 20,
-      "monthCount": 28,
+      "monthCount": 29,
       "monthMissing": 0,
       "monthVideos": [
         {
@@ -3475,14 +3567,28 @@
             "#xuhuong"
           ],
           "url": "https://www.tiktok.com/@luan_74nguyenhue/video/7723484266570583316"
+        },
+        {
+          "id": "7723620347114769665",
+          "date": "2026-12-26",
+          "dateVN": "26/12",
+          "caption": "#VOR17 #xuhuong #DMXsarai74nguyenhue #OPPODongThap #OPPO ",
+          "hashtags": [
+            "#VOR17",
+            "#xuhuong",
+            "#DMXsarai74nguyenhue",
+            "#OPPODongThap",
+            "#OPPO"
+          ],
+          "url": "https://www.tiktok.com/@luan_74nguyenhue/video/7723620347114769665"
         }
       ],
       "missingCount": 0,
-      "postedDatesText": "Tháng 12: 12/12 (4), 13/12 (2), 14/12 (3), 15/12 (2), 17/12, 19/12, 20/12, 22/12 (5), 23/12 (2), 24/12 (2), 25/12 (3), 26/12 (2)",
-      "weeklyDatesOnly": "22/12 (5), 23/12 (2), 24/12 (2), 25/12 (3), 26/12 (2)",
-      "monthDatesText": "12/12 (4), 13/12 (2), 14/12 (3), 15/12 (2), 17/12, 19/12, 20/12, 22/12 (5), 23/12 (2), 24/12 (2), 25/12 (3), 26/12 (2)",
-      "totalMatchedRecent": 28,
-      "totalScanned": 32,
+      "postedDatesText": "Tháng 12: 12/12 (4), 13/12 (2), 14/12 (3), 15/12 (2), 17/12, 19/12, 20/12, 22/12 (5), 23/12 (2), 24/12 (2), 25/12 (3), 26/12 (3)",
+      "weeklyDatesOnly": "22/12 (5), 23/12 (2), 24/12 (2), 25/12 (3), 26/12 (3)",
+      "monthDatesText": "12/12 (4), 13/12 (2), 14/12 (3), 15/12 (2), 17/12, 19/12, 20/12, 22/12 (5), 23/12 (2), 24/12 (2), 25/12 (3), 26/12 (3)",
+      "totalMatchedRecent": 29,
+      "totalScanned": 33,
       "statusText": "🟢 Đạt Target Tháng (20)"
     },
     {
