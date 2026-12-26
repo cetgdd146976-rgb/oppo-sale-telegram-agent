@@ -2,8 +2,8 @@
   "agent": "Agent TikTok",
   "sourceFile": "Agent truyền thông/danh sách link tiktok/link tiktok.xlsx",
   "configured": true,
-  "updatedAt": "06:44 27/12/2026",
-  "updatedAtIso": "2026-12-26T23:45:00.132Z",
+  "updatedAt": "06:55 27/12/2026",
+  "updatedAtIso": "2026-12-26T23:55:41.915Z",
   "todayIso": "2026-12-27",
   "todayVN": "27/12/2026",
   "yearMonth": "2026-12",
@@ -149,7 +149,7 @@
     "totalMissingVideos": 0,
     "totalMonthMissingVideos": 46
   },
-  "aiAnalysis": "• Tiến độ Tuần 4 (21/12/2026 → 27/12/2026): Toàn đội ngũ đã đăng tổng cộng 99 clip #oppodongthap, với 100% nhân sự (12/12 bạn) hoàn thành xuất sắc target tuần (đạt từ 5 clip trở lên).\n• Ghi nhận các nhân sự bứt phá mạnh mẽ trong tuần này: Đoàn Vũ Linh dẫn đầu với 16 clip, Nguyễn Văn Vũ Luân (15 clip), La Thị Thuỳ Trang (13 clip) và Trịnh Thị Quỳnh Như (9 clip).\n• Tình hình hoàn thành Target Tháng: Đã có 3 nhân sự chính thức cán mốc/vượt target tháng (20 clip) gồm La Thị Thuỳ Trang (32 clip), Nguyễn Văn Vũ Luân (29 clip) và Nguyễn Thị Trường An (20 clip).\n• Tình trạng nhân sự: Không có nhân viên nào bỏ trống hoặc chưa đăng bài; tất cả 12/12 thành viên đều duy trì hoạt động rất tích cực và không có trường hợp cần nhắc nhở thiếu clip trong tuần này.",
+  "aiAnalysis": "• Tiến độ Tuần 4 (21/12/2026 → 27/12/2026): Toàn bộ 12/12 nhân sự đều đã hoàn thành xuất sắc target tuần (đạt từ 5 clip/tuần trở lên), với tổng số lượng video đăng tải trong tuần rất cao.\n• Về thành tích cá nhân: Đoàn Vũ Linh (16 clip), Nguyễn Văn Vũ Luân (15 clip) và La Thị Thuỳ Trang (13 clip) là những nhân sự có năng suất đăng video tuần này cao nhất; đặc biệt Nguyễn Văn Vũ Luân, La Thị Thuỳ Trang và Nguyễn Thị Trường An đã sớm đạt Target Tháng (từ 20 clip trở lên).\n• Về việc thiếu video: Rất đáng khen ngợi khi trong tuần này không có nhân sự nào bị thiếu clip hay chưa đăng bài, tất cả các thành viên đều hoàn thành hoặc vượt chỉ tiêu đề ra.\n• Định hướng tiếp theo: Đội ngũ cần tiếp tục duy trì phong độ ổn định, giữ nhịp độ sáng tạo nội dung đều đặn cho những ngày cuối tháng 12/2026.",
   "results": [
     {
       "rowNumber": 1,
