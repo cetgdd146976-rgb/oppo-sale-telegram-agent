@@ -2,8 +2,8 @@
   "agent": "Agent TikTok",
   "sourceFile": "Agent truyền thông/danh sách link tiktok/link tiktok.xlsx",
   "configured": true,
-  "updatedAt": "02:37 27/12/2026",
-  "updatedAtIso": "2026-12-26T19:37:30.277Z",
+  "updatedAt": "06:44 27/12/2026",
+  "updatedAtIso": "2026-12-26T23:45:00.132Z",
   "todayIso": "2026-12-27",
   "todayVN": "27/12/2026",
   "yearMonth": "2026-12",
@@ -149,7 +149,7 @@
     "totalMissingVideos": 0,
     "totalMonthMissingVideos": 46
   },
-  "aiAnalysis": "• Tiến độ Tuần 4 (21/12/2026 → 27/12/2026): Toàn bộ 12/12 nhân sự đều hoàn thành xuất sắc target tuần (đạt từ 5 clip trở lên), không có trường hợp thiếu bài.\n• Hoạt động tích cực nhất tuần này: Đoàn Vũ Linh (16 clip), Nguyễn Văn Vũ Luân (15 clip), La Thị Thuỳ Trang (13 clip); tính lũy kế cả tháng dẫn đầu có La Thị Thuỳ Trang (32 clip) và Nguyễn Văn Vũ Luân (29 clip).\n• Các cá nhân đã sớm cán mốc hoàn thành target cả tháng (≥20 clip): Nguyễn Thị Trường An, Nguyễn Văn Vũ Luân và La Thị Thuỳ Trang.\n• Danh sách cần nhắc nhở: Tuần này 100% nhân sự đều hoàn thành tốt chỉ tiêu, không có trường hợp kênh riêng tư hay chưa có video #oppodongthap nào.",
+  "aiAnalysis": "• Tiến độ Tuần 4 (21/12/2026 → 27/12/2026): Toàn đội ngũ đã đăng tổng cộng 99 clip #oppodongthap, với 100% nhân sự (12/12 bạn) hoàn thành xuất sắc target tuần (đạt từ 5 clip trở lên).\n• Ghi nhận các nhân sự bứt phá mạnh mẽ trong tuần này: Đoàn Vũ Linh dẫn đầu với 16 clip, Nguyễn Văn Vũ Luân (15 clip), La Thị Thuỳ Trang (13 clip) và Trịnh Thị Quỳnh Như (9 clip).\n• Tình hình hoàn thành Target Tháng: Đã có 3 nhân sự chính thức cán mốc/vượt target tháng (20 clip) gồm La Thị Thuỳ Trang (32 clip), Nguyễn Văn Vũ Luân (29 clip) và Nguyễn Thị Trường An (20 clip).\n• Tình trạng nhân sự: Không có nhân viên nào bỏ trống hoặc chưa đăng bài; tất cả 12/12 thành viên đều duy trì hoạt động rất tích cực và không có trường hợp cần nhắc nhở thiếu clip trong tuần này.",
   "results": [
     {
       "rowNumber": 1,
