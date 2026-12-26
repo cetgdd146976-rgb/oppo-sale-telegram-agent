@@ -1,6 +1,6 @@
 {
   "yearMonth": "2026-12",
-  "updatedAt": "2026-12-26T02:05:39.729Z",
+  "updatedAt": "2026-12-26T07:43:13.347Z",
   "savedDates": [
     "2026-12-01",
     "2026-12-02",
@@ -26,7 +26,8 @@
     "2026-12-22",
     "2026-12-23",
     "2026-12-24",
-    "2026-12-25"
+    "2026-12-25",
+    "2026-12-26"
   ],
   "byDate": {
     "2026-12-04": [
@@ -12801,6 +12802,106 @@
         "revenueText": "5 tr",
         "revenueTr": 5,
         "unitPriceTr": 5,
+        "isIot": false,
+        "isNoSell": false
+      }
+    ],
+    "2026-12-26": [
+      {
+        "date": "2026-12-26",
+        "shop": "TGDĐ - 677 - TGD_DTH_HNG - Hùng Vương (Hồng Ngự)",
+        "channelGroup": "TGDDFocus",
+        "reporter": "NV: ĐẶNG THỊ DIỄM TRANG",
+        "brand": "Khác",
+        "model": "Motorola G37",
+        "qty": 1,
+        "revenueText": "5.2 tr",
+        "revenueTr": 5.2,
+        "unitPriceTr": 5.2,
+        "isIot": false,
+        "isNoSell": false
+      },
+      {
+        "date": "2026-12-26",
+        "shop": "TGDĐ - 677 - TGD_DTH_HNG - Hùng Vương (Hồng Ngự)",
+        "channelGroup": "TGDDFocus",
+        "reporter": "NV: ĐẶNG THỊ DIỄM TRANG",
+        "brand": "Xiaomi",
+        "model": "Note17 Pro 5G",
+        "qty": 1,
+        "revenueText": "12.5 tr",
+        "revenueTr": 12.5,
+        "unitPriceTr": 12.5,
+        "isIot": false,
+        "isNoSell": false
+      },
+      {
+        "date": "2026-12-26",
+        "shop": "TGDĐ - 677 - TGD_DTH_HNG - Hùng Vương (Hồng Ngự)",
+        "channelGroup": "TGDDFocus",
+        "reporter": "NV: ĐẶNG THỊ DIỄM TRANG",
+        "brand": "Apple",
+        "model": "17 Pro Max",
+        "qty": 2,
+        "revenueText": "76 tr",
+        "revenueTr": 76,
+        "unitPriceTr": 38,
+        "isIot": false,
+        "isNoSell": false
+      },
+      {
+        "date": "2026-12-26",
+        "shop": "TGDĐ - 677 - TGD_DTH_HNG - Hùng Vương (Hồng Ngự)",
+        "channelGroup": "TGDDFocus",
+        "reporter": "NV: ĐẶNG THỊ DIỄM TRANG",
+        "brand": "Samsung",
+        "model": "S26FE 256",
+        "qty": 1,
+        "revenueText": "22 tr",
+        "revenueTr": 22,
+        "unitPriceTr": 22,
+        "isIot": false,
+        "isNoSell": false
+      },
+      {
+        "date": "2026-12-26",
+        "shop": "TGDĐ - 677 - TGD_DTH_HNG - Hùng Vương (Hồng Ngự)",
+        "channelGroup": "TGDDFocus",
+        "reporter": "NV: ĐẶNG THỊ DIỄM TRANG",
+        "brand": "OPPO",
+        "model": "A7pro 128",
+        "qty": 1,
+        "revenueText": "13.5 tr",
+        "revenueTr": 13.5,
+        "unitPriceTr": 13.5,
+        "isIot": false,
+        "isNoSell": false
+      },
+      {
+        "date": "2026-12-26",
+        "shop": "TGDĐ - 677 - TGD_DTH_HNG - Hùng Vương (Hồng Ngự)",
+        "channelGroup": "TGDDFocus",
+        "reporter": "NV: ĐẶNG THỊ DIỄM TRANG",
+        "brand": "OPPO",
+        "model": "A6c 64",
+        "qty": 1,
+        "revenueText": "5.7 tr",
+        "revenueTr": 5.7,
+        "unitPriceTr": 5.7,
+        "isIot": false,
+        "isNoSell": false
+      },
+      {
+        "date": "2026-12-26",
+        "shop": "TGDĐ - 677 - TGD_DTH_HNG - Hùng Vương (Hồng Ngự)",
+        "channelGroup": "TGDDFocus",
+        "reporter": "NV: ĐẶNG THỊ DIỄM TRANG",
+        "brand": "OPPO",
+        "model": "A6c 128",
+        "qty": 1,
+        "revenueText": "7.1 tr",
+        "revenueTr": 7.1,
+        "unitPriceTr": 7.1,
         "isIot": false,
         "isNoSell": false
       }
