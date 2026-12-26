@@ -1,10 +1,10 @@
 {
   "agent": "Agent Số Bán",
-  "mode": "evening",
+  "mode": "morning",
   "targetDate": "2026-12-26",
   "targetDateVN": "26/12/2026",
-  "updatedAt": "22:26 26/12/2026",
-  "updatedAtIso": "2026-12-26T15:26:29.283Z",
+  "updatedAt": "01:16 27/12/2026",
+  "updatedAtIso": "2026-12-26T18:16:30.646Z",
   "ketQua": {
     "dateDisplayed": "2026-12-26",
     "kpiCards": [
@@ -190,5 +190,5 @@
       }
     }
   },
-  "aiAnalysis": "• Doanh thu OPPO đạt 215.9 triệu với 20 máy bán ra (tổng ĐT+IOT đạt 219.4 triệu, S.O: 21), giữ vững thị phần doanh thu toàn thị trường ở mức 40.1%.\n• Apple là hãng dẫn đầu về doanh thu toàn thị trường trong ngày với 204.5 triệu (S.O: 6), theo sau là Samsung với 67.6 triệu (S.O: 7).\n• Cần tiếp tục đẩy mạnh mảng IOT (X2/X4) vì số lượng bán ra hôm nay còn khá khiêm tốn (1 sản phẩm) để tối ưu doanh thu phụ kiện trong ngày mai."
+  "aiAnalysis": "• Tổng doanh thu toàn thị trường đạt 539.1 triệu đồng với 41 S.O, trong đó OPPO dẫn đầu thị phần doanh thu với 40.1% tương đương 215.9 triệu đồng và 20 S.O trên tổng số 21 sản phẩm (gồm 20 ĐT và 1 IOT).\n• Apple đứng sát phía sau về doanh thu với 204.5 triệu đồng dù chỉ bán được 6 S.O, cho thấy giá trị giỏ hàng của Apple rất cao; Samsung đạt 67.6 triệu đồng với 7 S.O.\n• Các hãng khác có doanh thu thấp hơn đáng kể: Xiaomi 25.4 triệu đồng (4 S.O), Honor 9.9 triệu đồng (1 S.O), Realme 5.6 triệu đồng (1 S.O), vivo 5 triệu đồng (1 S.O) và Khác 5.2 triệu đồng (1 S.O).\n• Về dòng máy chủ lực, A7 Pro đóng góp 6 máy (83 triệu đồng) và Reno16 đóng góp 3 máy (47.7 triệu đồng) vào doanh số của OPPO.\n• Hành động ưu tiên sáng nay: Nhắc nhở gấp 2 PG chưa báo cáo là Trịnh Thị Quỳnh Như (ĐM Chợ Lớn KA Hồng Ngự) và Hồ Thị Như Quỳnh (TGDĐ An Long), đồng thời đốc thúc 10 điểm bán không có PG nhanh chóng cập nhật số liệu."
 }
