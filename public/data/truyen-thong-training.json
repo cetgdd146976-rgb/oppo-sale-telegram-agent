@@ -1,7 +1,7 @@
 {
   "agent": "Quản lý Truyền thông & Training",
-  "updatedAt": "22:08 26/12/2026",
-  "updatedAtIso": "2026-12-26T15:08:53.795Z",
+  "updatedAt": "02:29 27/12/2026",
+  "updatedAtIso": "2026-12-26T19:29:30.935Z",
   "sourceUrls": {
     "kqtt": "https://www.otraining.io.vn/quanly_kqtt.html",
     "campaign": "https://www.otraining.io.vn/quanly.html?view=campaign"
@@ -486,16 +486,16 @@
     "summary": {
       "total_submissions": 337,
       "total_participants": 54,
-      "tracking_success": 336,
-      "tracking_success_hashtag": 336,
-      "tracking_failed": 1,
+      "tracking_success": 335,
+      "tracking_success_hashtag": 335,
+      "tracking_failed": 2,
       "tracking_duplicate": 0,
       "tracking_pending": 0,
-      "total_views": 55133,
-      "total_likes": 1155,
-      "total_shares": 108,
-      "total_comments": 77,
-      "total_favorites": 73
+      "total_views": 57492,
+      "total_likes": 1182,
+      "total_shares": 117,
+      "total_comments": 82,
+      "total_favorites": 74
     },
     "totals": {
       "totalStaff": 11,
@@ -1025,7 +1025,7 @@
         },
         {
           "label": "MB2",
-          "total_pg": 472,
+          "total_pg": 471,
           "checkshop_pass_qty": 208,
           "ai_consult_qty": 173,
           "pass_online_qty": 321,
@@ -1180,12 +1180,12 @@
       {
         "label": "MIEN TRUNG",
         "total_pg": 546,
-        "done_qty": 400,
+        "done_qty": 401,
         "perfect_qty": 392
       },
       {
         "label": "MB2",
-        "total_pg": 472,
+        "total_pg": 471,
         "done_qty": 335,
         "perfect_qty": 321
       },
@@ -1476,5 +1476,5 @@
     ],
     "partnerOnline": []
   },
-  "aiAnalysis": "• Truyền thông T12 OPPO Watch5 (Team Nguyễn Việt Thái, Đồng Tháp): 11/11 nhân viên hoàn thành, không có nhân viên chưa làm, không thiếu bài và không có link lỗi.\n• Training T12 OPPO Watch5: 11/11 nhân viên hoàn thành hết, ghi nhận Check Shop Done đạt 11/11 và Luyện AI đạt 11/11.\n• Gợi ý hành động ưu tiên: Duy trì phong độ 100% tiến độ, khích lệ team tiếp tục giữ vững tinh thần hoàn thành xuất sắc các chỉ số truyền thông và training trong thời gian tới."
+  "aiAnalysis": "• Truyền thông T12 OPPO Watch5 (Team Nguyễn Việt Thái, Đồng Tháp): 11/11 nhân viên hoàn thành, không có nhân viên chưa làm, không thiếu bài và không có link lỗi.\n• Training T12 OPPO Watch5: 11/11 nhân viên hoàn thành, ghi nhận 11/11 Shop Done và 11 nhân sự luyện AI đạt yêu cầu.\n• Gợi ý hành động ưu tiên hôm nay: Duy trì phong độ 100% hoàn thành, tiếp tục đôn đốc team giữ vững tiến độ và chuẩn bị sẵn sàng cho các chiến dịch tiếp theo trong tháng."
 }
