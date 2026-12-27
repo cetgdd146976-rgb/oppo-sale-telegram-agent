@@ -2,8 +2,8 @@
   "agent": "Agent TikTok",
   "sourceFile": "Agent truyền thông/danh sách link tiktok/link tiktok.xlsx",
   "configured": true,
-  "updatedAt": "01:56 28/12/2026",
-  "updatedAtIso": "2026-12-27T18:56:23.297Z",
+  "updatedAt": "02:03 28/12/2026",
+  "updatedAtIso": "2026-12-27T19:03:23.327Z",
   "todayIso": "2026-12-28",
   "todayVN": "28/12/2026",
   "yearMonth": "2026-12",
@@ -149,7 +149,7 @@
     "totalMissingVideos": 60,
     "totalMonthMissingVideos": 36
   },
-  "aiAnalysis": "• Tiến độ tuần hiện tại (Tuần 4: 28/12/2026 - 03/01/2027): Toàn bộ 12 nhân sự hiện ghi nhận 0 clip #oppodongthap được đăng trong tuần này, chưa có ai hoàn thành target tuần.\n• Về thành tích trong tháng 12: Đã có 5/12 nhân sự xuất sắc hoàn thành target tháng gồm La Thị Thuỳ Trang (36 clip), Nguyễn Văn Vũ Luân (32 clip), Võ Hoàng Phương Linh (21 clip), Nguyễn Thị Trường An (21 clip) và Đoàn Vũ Linh (21 clip).\n• Các nhân sự đang sát mốc hoàn thành tháng (19/20 clip) cần tăng tốc ngay gồm Nguyễn Thị Ngọc Khánh và Đặng Như Ý; các bạn còn lại cần nhanh chóng bổ sung bài đăng để đạt chỉ tiêu.\n• Nhắc nhở toàn đội ngũ kiểm tra lại trạng thái kênh (tránh để riêng tư) và khẩn trương lên kịch bản, đăng video #oppodongthap mới trong tuần này để đảm bảo tiến độ chung.",
+  "aiAnalysis": "• Tiến độ Tuần 4 (28/12/2026 - 03/01/2027): Toàn đội ngũ hiện ghi nhận 0 clip #oppodongthap được đăng trong tuần này, chưa có nhân viên nào hoàn thành target tuần.\n• Ghi nhận các nhân sự dẫn đầu tổng số clip tính đến hết tháng 12: La Thị Thuỳ Trang (36 clip), Nguyễn Văn Vũ Luân (32 clip), cùng các bạn đã đạt mốc 21 clip gồm Võ Hoàng Phương Linh, Nguyễn Thị Trường An, Đoàn Vũ Linh.\n• Các nhân sự đang sát mốc hoàn thành target tháng (19/20 clip) gồm Nguyễn Thị Ngọc Khánh và Đặng Như Ý cần tăng tốc thêm 1 clip để về đích.\n• Toàn bộ 12 nhân viên trong danh sách tuần này đều chưa có bài đăng #oppodongthap, yêu cầu tất cả khẩn trương kiểm tra kênh (tránh để chế độ riêng tư) và đẩy mạnh sản xuất, đăng bài ngay để đảm bảo chỉ tiêu.",
   "results": [
     {
       "rowNumber": 1,
