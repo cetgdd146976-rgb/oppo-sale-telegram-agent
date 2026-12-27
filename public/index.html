@@ -2111,18 +2111,26 @@
       };
 
       window.onOtTrainCampChange = () => {
+        const d = STATE.data['truyen-thong-training'];
         const sel = document.getElementById('otTrainCampSel');
         const val = sel?.value || '';
         const name = sel?.options?.[sel.selectedIndex]?.text || `#${val}`;
         STATE.otSelTrainId = val;
         if (STATE.otSubTab !== 'partner') STATE.otSubTab = 'training';
-        STATE.otTrainStatusMsg = `⏳ Đang gửi yêu cầu quét chiến dịch Training "${name}"... (mất ~35 giây vì cần đăng nhập OTraining)`;
+        const cached = d?.trainingByCampaign?.[String(val)];
+        if (cached) {
+          d.training = cached;
+          STATE.otTrainStatusMsg = `✅ Đã chuyển sang "${name}" tức thì (dữ liệu đã lưu sẵn)!`;
+          renderChienDichTraining();
+          return;
+        }
+        STATE.otTrainStatusMsg = `⏳ Chiến dịch "${name}" chưa có bản lưu sẵn — đang gửi yêu cầu quét từ OTraining... (~45 giây)`;
         window.runOTrainingSelected();
         renderChienDichTraining();
       };
 
       window.runOTrainingSelected = () => {
-        const media_campaign_type = document.getElementById('otMediaTypeSel')?.value || STATE.otSelType || 'a2o';
+        const media_campaign_type = document.getElementById('otMediaTypeSel')?.value || STATE.otSelType || 'noibo';
         const media_campaign_id = document.getElementById('otMediaCampSel')?.value || STATE.otSelCampId || '';
         const vung = document.getElementById('otVungSel')?.value ?? STATE.otSelVung ?? 'MIEN NAM';
         const area = document.getElementById('otAreaSel')?.value ?? STATE.otSelArea ?? 'DONG THAP';
@@ -2388,7 +2396,11 @@
         const cats = d.catalogs || {};
         const curTrainId = STATE.otSelTrainId || String(tr.campaignId || '');
         const trainCampOptions = (cats.training || [])
-          .map((c) => `<option value="${esc(c.id)}" ${String(c.id) === String(curTrainId) ? 'selected' : ''}>${esc(c.name)}${c.hasInternal || c.hasPartner ? '' : ' (chưa có bài)'}</option>`)
+          .map((c) => {
+            const isCached = Boolean(d.trainingByCampaign?.[String(c.id)]);
+            const note = !(c.hasInternal || c.hasPartner) ? ' (chưa có bài)' : (isCached ? ' ⚡' : '');
+            return `<option value="${esc(c.id)}" ${String(c.id) === String(curTrainId) ? 'selected' : ''}>${esc(c.name)}${note}</option>`;
+          })
           .join('');
         const curArea = STATE.otSelArea !== undefined ? STATE.otSelArea : 'DONG THAP';
         const selectorStyle = 'background:#0f172a;color:#f8fafc;border:1px solid var(--border);border-radius:8px;padding:7px 10px;font-size:12px;min-width:180px';

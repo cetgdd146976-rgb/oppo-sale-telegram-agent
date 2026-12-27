@@ -515,11 +515,48 @@ async function main() {
   }
 
   // Loc Doi tac Online chi giu Sale dang nhap neu co cot sale
-  if (auth.ok && auth.user?.full_name && Array.isArray(training.partnerOnline)) {
-    const mySaleNorm = normName(auth.user.full_name);
-    const filteredPartner = training.partnerOnline.filter((p) => !p.sale || normName(p.sale) === mySaleNorm);
-    training.partnerOnline = filteredPartner;
-    if (training.totals) training.totals.partnerOnlineCount = filteredPartner.length;
+  const filterPartnerBySale = (sec) => {
+    if (auth.ok && auth.user?.full_name && Array.isArray(sec?.partnerOnline)) {
+      const mySaleNorm = normName(auth.user.full_name);
+      const filteredPartner = sec.partnerOnline.filter((p) => !p.sale || normName(p.sale) === mySaleNorm);
+      sec.partnerOnline = filteredPartner;
+      if (sec.totals) sec.totals.partnerOnlineCount = filteredPartner.length;
+    }
+    return sec;
+  };
+  filterPartnerBySale(training);
+
+  // Quet san toi da 10 chien dich Training gan nhat co bai hoc de Tab 7 chuyen tuc thi (0 giay)
+  const trainingByCampaign = {};
+  if (training?.campaignId) {
+    trainingByCampaign[String(training.campaignId)] = training;
+  }
+  if (auth.ok) {
+    const preCacheTargets = trainingCatalog
+      .filter((c) => (c.internal_lessons?.length || 0) > 0 || (c.partner_lessons?.length || 0) > 0)
+      .filter((c) => String(c.id) !== String(training?.campaignId || ''))
+      .slice(0, 10);
+    console.log(`[Agent 7] Luu san ${preCacheTargets.length} chien dich Training gan nhat...`);
+    for (let i = 0; i < preCacheTargets.length; i += 3) {
+      const batch = preCacheTargets.slice(i, i + 3);
+      const results = await Promise.all(
+        batch.map((c) =>
+          fetchTrainingSection({
+            trainingCampaignId: String(c.id),
+            trainingCatalog,
+            auth,
+            area,
+            saleFilter: trainingSale,
+          }).catch(() => null)
+        )
+      );
+      for (const sec of results) {
+        if (sec && sec.campaignId) {
+          trainingByCampaign[String(sec.campaignId)] = filterPartnerBySale(sec);
+        }
+      }
+    }
+    console.log(`[Agent 7] Da luu san tong cong ${Object.keys(trainingByCampaign).length} chien dich Training!`);
   }
 
   // 2. Quet Truyen thong (quanly_kqtt.html) va chi loc rieng TEAM cua Sale dang nhap
@@ -593,6 +630,7 @@ async function main() {
     },
     media,
     training,
+    trainingByCampaign,
     aiAnalysis,
   };
 
