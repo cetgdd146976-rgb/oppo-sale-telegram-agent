@@ -1,17 +1,17 @@
 {
   "agent": "Agent Số Bán",
-  "mode": "evening",
+  "mode": "morning",
   "targetDate": "2026-12-27",
   "targetDateVN": "27/12/2026",
-  "updatedAt": "20:55 27/12/2026",
-  "updatedAtIso": "2026-12-27T13:55:57.440Z",
+  "updatedAt": "00:13 28/12/2026",
+  "updatedAtIso": "2026-12-27T17:13:37.119Z",
   "ketQua": {
     "dateDisplayed": "2026-12-27",
     "kpiCards": [
-      "DT (PHONE + IOT) 159.480.000 đ Tổng S.O: 16 (ĐT: 14 · IOT: 2)",
-      "DT PHONE 127.560.000 đ Số bán S.O: 14 máy",
+      "DT (PHONE + IOT) 269.000.000 đ Tổng S.O: 24 (ĐT: 22 · IOT: 2)",
+      "DT PHONE 237.080.000 đ Số bán S.O: 22 máy",
       "DT IOT (X2/X4) 31.920.000 đ Số bán IOT: 2 sản phẩm",
-      "TIẾN ĐỘ TARGET 15948000000.0% 159.5 tr / 1 đ SHARE OPPO 37.9% 127.6 tr / 336.3 tr"
+      "TIẾN ĐỘ TARGET 26900000000.0% 269 tr / 1 đ SHARE OPPO 46.3% 237.1 tr / 512.3 tr"
     ],
     "headers": [
       "Shop / Nhân Sự",
@@ -33,9 +33,9 @@
     "teamTotals": [
       {
         "brand": "OPPO ĐT",
-        "revenueText": "127.6 tr",
-        "soText": "S.O: 14",
-        "soCount": 14,
+        "revenueText": "237.1 tr",
+        "soText": "S.O: 22",
+        "soCount": 22,
         "isOppoLower": false
       },
       {
@@ -47,9 +47,9 @@
       },
       {
         "brand": "ĐT + IOT",
-        "revenueText": "159.5 tr",
-        "soText": "S.O: 16",
-        "soCount": 16,
+        "revenueText": "269 tr",
+        "soText": "S.O: 24",
+        "soCount": 24,
         "isOppoLower": false
       },
       {
@@ -61,16 +61,16 @@
       },
       {
         "brand": "Apple",
-        "revenueText": "102 tr",
-        "soText": "S.O: 3",
-        "soCount": 3,
+        "revenueText": "144 tr",
+        "soText": "S.O: 4",
+        "soCount": 4,
         "isOppoLower": false
       },
       {
         "brand": "Xiaomi",
-        "revenueText": "44.6 tr",
-        "soText": "S.O: 7",
-        "soCount": 7,
+        "revenueText": "69.1 tr",
+        "soText": "S.O: 9",
+        "soCount": 9,
         "isOppoLower": false
       },
       {
@@ -117,9 +117,9 @@
       },
       {
         "brand": "TỔNG HÃNG",
-        "revenueText": "336.3 tr",
-        "soText": "S.O: 31",
-        "soCount": 31,
+        "revenueText": "512.3 tr",
+        "soText": "S.O: 42",
+        "soCount": 42,
         "isOppoLower": false
       }
     ],
@@ -173,9 +173,10 @@
     ],
     "heroModels": {
       "a7Pro": {
-        "qty": 4,
-        "revTr": 54.7,
+        "qty": 5,
+        "revTr": 68.2,
         "details": [
+          "A7Pro 128 (1) - TGDĐ - 677 - TGD_DTH_HNG - Hùng Vương (Hồng Ngự)",
           "A7pro (1) - TGDĐ - 1073 - TGD_DTH_THO - 50 Nguyễn Huệ",
           "OPPO A7 Pro (8-128) (1) - TGDĐ - 9255 - TGD_DTH_TNO - An Long",
           "A7 pro (1) - TGDĐ - 1073 - TGD_DTH_THO - 50 Nguyễn Huệ",
@@ -189,5 +190,5 @@
       }
     }
   },
-  "aiAnalysis": "• Hôm nay OPPO Đồng Tháp đạt tổng doanh thu 159,5 triệu đồng với 16 S.O (gồm 14 máy điện thoại doanh thu 127,6 triệu đồng và 2 sản phẩm IoT doanh thu 31,9 triệu đồng), chiếm 37,9% thị phần doanh thu toàn thị trường.\n• OPPO dẫn đầu về doanh thu toàn thị trường trong ngày (127,6 triệu đồng cho mảng điện thoại), vượt qua các đối thủ lớn như Apple (102 triệu đồng), Samsung (62,2 triệu đồng) và Xiaomi (44,6 triệu đồng).\n• Apple là hãng cạnh tranh sát về giá trị doanh thu (đạt 102 triệu đồng dù chỉ bán được 3 máy), cần chú ý bám sát phân khúc giá cao này trong ngày mai.\n• Ngày mai cần tiếp tục đẩy mạnh các sản phẩm IoT đi kèm điện thoại để gia tăng thêm giá trị trên mỗi giao dịch và duy trì vững chắc thị phần."
+  "aiAnalysis": "• Tổng doanh thu toàn thị trường đạt 512.3 triệu đồng với 42 S.O, trong đó OPPO dẫn đầu thị phần với doanh thu 237.1 triệu đồng (chiếm 46.3%) và 22 S.O.\n• Về số lượng bán (S.O), OPPO áp đảo hoàn toàn các đối thủ với 22 máy, gấp đôi Xiaomi (9 máy) và Samsung (7 máy).\n• Về doanh thu, Apple đứng thứ hai thị trường với 144 triệu đồng (4 S.O), tiếp theo là Xiaomi (69.1 triệu đồng / 9 S.O) và Samsung (62.2 triệu đồng / 7 S.O); các hãng như vivo, Realme, Honor, Tecno, Infinix chưa phát sinh doanh số.\n• Dòng máy chủ lực A7 Pro đóng góp tốt với 5 máy bán ra, mang lại 68.2 triệu đồng doanh thu.\n• Cần gấp rút đôn đốc 3 PG chưa báo số gồm: Nguyễn Văn Vũ Luân (TGDĐ 2537 Nguyễn Huệ), Trịnh Thị Quỳnh Như (Điện máy Chợ Lớn Hồng Ngự) và Hồ Thị Như Quỳnh (TGDĐ An Long).\n• Nhắc nhở sale trực tiếp bám sát và cập nhật số liệu ngay cho 10 cửa hàng không có PG nhưng chưa báo cáo."
 }
