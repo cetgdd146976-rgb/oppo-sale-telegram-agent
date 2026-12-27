@@ -1,7 +1,7 @@
 {
   "agent": "Quản lý Truyền thông & Training",
-  "updatedAt": "13:21 27/12/2026",
-  "updatedAtIso": "2026-12-27T06:21:37.235Z",
+  "updatedAt": "20:40 27/12/2026",
+  "updatedAtIso": "2026-12-27T13:40:36.569Z",
   "sourceUrls": {
     "kqtt": "https://www.otraining.io.vn/quanly_kqtt.html",
     "campaign": "https://www.otraining.io.vn/quanly.html?view=campaign"
@@ -484,10 +484,10 @@
       }
     ],
     "summary": {
-      "total_submissions": 337,
+      "total_submissions": 338,
       "total_participants": 54,
-      "tracking_success": 335,
-      "tracking_success_hashtag": 335,
+      "tracking_success": 336,
+      "tracking_success_hashtag": 336,
       "tracking_failed": 2,
       "tracking_duplicate": 0,
       "tracking_pending": 0,
@@ -502,7 +502,7 @@
       "doneCount": 11,
       "inProgressCount": 0,
       "zeroCount": 0,
-      "totalApprovedAll": 75,
+      "totalApprovedAll": 76,
       "totalTargetAll": 33,
       "totalMissingAll": 0,
       "problemLinkCount": 0
@@ -688,6 +688,50 @@
         "userId": 1140,
         "employeeCode": "22127232",
         "fullName": "Nguyễn Thị Trường An",
+        "area": "DONG THAP",
+        "vung": "MIEN NAM",
+        "fbApproved": 0,
+        "fbRejected": 0,
+        "ttApproved": 6,
+        "ttRejected": 0,
+        "totalSubmitted": 6,
+        "totalApproved": 6,
+        "totalTarget": 3,
+        "totalMissing": 0,
+        "completedPrograms": 3,
+        "totalPrograms": 3,
+        "programs": [
+          {
+            "programId": 55,
+            "programName": "Tổng Quan OPPO A7 Pro",
+            "submitted": 2,
+            "approved": 2,
+            "target": 1,
+            "missing": 0
+          },
+          {
+            "programId": 56,
+            "programName": "Review Watch 5 - Không truyền thông giá",
+            "submitted": 2,
+            "approved": 2,
+            "target": 1,
+            "missing": 0
+          },
+          {
+            "programId": 57,
+            "programName": "Review OPPO Watch 5",
+            "submitted": 2,
+            "approved": 2,
+            "target": 1,
+            "missing": 0
+          }
+        ],
+        "statusText": "🟢 Hoàn thành"
+      },
+      {
+        "userId": 1142,
+        "employeeCode": "19030292",
+        "fullName": "ĐOÀN VŨ LINH",
         "area": "DONG THAP",
         "vung": "MIEN NAM",
         "fbApproved": 0,
@@ -947,50 +991,6 @@
           }
         ],
         "statusText": "🟢 Hoàn thành"
-      },
-      {
-        "userId": 1142,
-        "employeeCode": "19030292",
-        "fullName": "ĐOÀN VŨ LINH",
-        "area": "DONG THAP",
-        "vung": "MIEN NAM",
-        "fbApproved": 0,
-        "fbRejected": 0,
-        "ttApproved": 5,
-        "ttRejected": 0,
-        "totalSubmitted": 5,
-        "totalApproved": 5,
-        "totalTarget": 3,
-        "totalMissing": 0,
-        "completedPrograms": 3,
-        "totalPrograms": 3,
-        "programs": [
-          {
-            "programId": 55,
-            "programName": "Tổng Quan OPPO A7 Pro",
-            "submitted": 2,
-            "approved": 2,
-            "target": 1,
-            "missing": 0
-          },
-          {
-            "programId": 56,
-            "programName": "Review Watch 5 - Không truyền thông giá",
-            "submitted": 2,
-            "approved": 2,
-            "target": 1,
-            "missing": 0
-          },
-          {
-            "programId": 57,
-            "programName": "Review OPPO Watch 5",
-            "submitted": 1,
-            "approved": 1,
-            "target": 1,
-            "missing": 0
-          }
-        ],
-        "statusText": "🟢 Hoàn thành"
       }
     ],
     "problemLinks": []
@@ -1049,10 +1049,10 @@
         },
         {
           "label": "MB1",
-          "total_pg": 285,
-          "checkshop_pass_qty": 202,
-          "ai_consult_qty": 205,
-          "pass_online_qty": 244,
+          "total_pg": 283,
+          "checkshop_pass_qty": 201,
+          "ai_consult_qty": 204,
+          "pass_online_qty": 242,
           "media_by_program": {}
         }
       ]
@@ -1144,7 +1144,7 @@
           "f2f_shop_done": 0,
           "f2f_students_plan": 0,
           "f2f_students": 0,
-          "f2f_test_qty": 341,
+          "f2f_test_qty": 342,
           "f2f_checkin_qty": 0,
           "f2f_ai_consult_qty": 0,
           "f2f_survey_qty": 0,
@@ -1186,7 +1186,7 @@
       {
         "label": "MB2",
         "total_pg": 470,
-        "done_qty": 335,
+        "done_qty": 336,
         "perfect_qty": 321
       },
       {
@@ -1203,9 +1203,9 @@
       },
       {
         "label": "MB1",
-        "total_pg": 285,
-        "done_qty": 250,
-        "perfect_qty": 244
+        "total_pg": 283,
+        "done_qty": 248,
+        "perfect_qty": 242
       }
     ],
     "partnerOnlineSummary": {
@@ -1510,7 +1510,7 @@
             "total_pg": 470,
             "checkshop_pass_qty": 4,
             "ai_consult_qty": 117,
-            "pass_online_qty": 219,
+            "pass_online_qty": 220,
             "media_by_program": {}
           },
           {
@@ -1531,10 +1531,10 @@
           },
           {
             "label": "MB1",
-            "total_pg": 285,
+            "total_pg": 283,
             "checkshop_pass_qty": 0,
-            "ai_consult_qty": 166,
-            "pass_online_qty": 176,
+            "ai_consult_qty": 164,
+            "pass_online_qty": 174,
             "media_by_program": {}
           }
         ]
@@ -1590,7 +1590,7 @@
             "f2f_shop_done": 14,
             "f2f_students_plan": 31,
             "f2f_students": 42,
-            "f2f_test_qty": 517,
+            "f2f_test_qty": 518,
             "f2f_checkin_qty": 0,
             "f2f_ai_consult_qty": 0,
             "f2f_survey_qty": 36,
@@ -1668,7 +1668,7 @@
         {
           "label": "MB2",
           "total_pg": 470,
-          "done_qty": 166,
+          "done_qty": 167,
           "perfect_qty": 151
         },
         {
@@ -1685,9 +1685,9 @@
         },
         {
           "label": "MB1",
-          "total_pg": 285,
-          "done_qty": 174,
-          "perfect_qty": 173
+          "total_pg": 283,
+          "done_qty": 172,
+          "perfect_qty": 171
         }
       ],
       "partnerOnlineSummary": {
@@ -2018,10 +2018,10 @@
           },
           {
             "label": "MB1",
-            "total_pg": 285,
+            "total_pg": 283,
             "checkshop_pass_qty": 0,
-            "ai_consult_qty": 174,
-            "pass_online_qty": 181,
+            "ai_consult_qty": 172,
+            "pass_online_qty": 179,
             "media_by_program": {}
           }
         ]
@@ -2044,7 +2044,7 @@
             "f2f_test_qty": 313,
             "f2f_checkin_qty": 0,
             "f2f_ai_consult_qty": 800,
-            "f2f_survey_qty": 697,
+            "f2f_survey_qty": 698,
             "f2f_avg_survey_score": 5
           },
           {
@@ -2080,7 +2080,7 @@
             "f2f_test_qty": 514,
             "f2f_checkin_qty": 0,
             "f2f_ai_consult_qty": 883,
-            "f2f_survey_qty": 816,
+            "f2f_survey_qty": 815,
             "f2f_avg_survey_score": 5
           },
           {
@@ -2172,9 +2172,9 @@
         },
         {
           "label": "MB1",
-          "total_pg": 285,
-          "done_qty": 181,
-          "perfect_qty": 179
+          "total_pg": 283,
+          "done_qty": 179,
+          "perfect_qty": 177
         }
       ],
       "partnerOnlineSummary": {
@@ -2499,10 +2499,10 @@
           },
           {
             "label": "MB1",
-            "total_pg": 285,
+            "total_pg": 283,
             "checkshop_pass_qty": 0,
-            "ai_consult_qty": 187,
-            "pass_online_qty": 210,
+            "ai_consult_qty": 185,
+            "pass_online_qty": 208,
             "media_by_program": {}
           }
         ]
@@ -2653,9 +2653,9 @@
         },
         {
           "label": "MB1",
-          "total_pg": 285,
-          "done_qty": 210,
-          "perfect_qty": 210
+          "total_pg": 283,
+          "done_qty": 208,
+          "perfect_qty": 208
         }
       ],
       "partnerOnlineSummary": null,
@@ -2967,10 +2967,10 @@
           },
           {
             "label": "MB1",
-            "total_pg": 285,
+            "total_pg": 283,
             "checkshop_pass_qty": 0,
-            "ai_consult_qty": 187,
-            "pass_online_qty": 192,
+            "ai_consult_qty": 185,
+            "pass_online_qty": 190,
             "media_by_program": {}
           }
         ]
@@ -3121,9 +3121,9 @@
         },
         {
           "label": "MB1",
-          "total_pg": 285,
-          "done_qty": 195,
-          "perfect_qty": 192
+          "total_pg": 283,
+          "done_qty": 193,
+          "perfect_qty": 190
         }
       ],
       "partnerOnlineSummary": null,
@@ -3476,14 +3476,14 @@
           },
           {
             "label": "MB1",
-            "total_pg": 285,
-            "checkshop_pass_qty": 186,
-            "ai_consult_qty": 185,
-            "pass_online_qty": 198,
+            "total_pg": 283,
+            "checkshop_pass_qty": 184,
+            "ai_consult_qty": 183,
+            "pass_online_qty": 196,
             "media_by_program": {
-              "4": 919,
-              "5": 525,
-              "6": 371
+              "4": 901,
+              "5": 519,
+              "6": 367
             }
           }
         ]
@@ -3506,7 +3506,7 @@
             "f2f_test_qty": 306,
             "f2f_checkin_qty": 0,
             "f2f_ai_consult_qty": 379,
-            "f2f_survey_qty": 1155,
+            "f2f_survey_qty": 1156,
             "f2f_avg_survey_score": 5
           },
           {
@@ -3541,8 +3541,8 @@
             "f2f_students": 1992,
             "f2f_test_qty": 502,
             "f2f_checkin_qty": 0,
-            "f2f_ai_consult_qty": 936,
-            "f2f_survey_qty": 1412,
+            "f2f_ai_consult_qty": 937,
+            "f2f_survey_qty": 1411,
             "f2f_avg_survey_score": 5
           },
           {
@@ -3560,7 +3560,7 @@
             "f2f_test_qty": 142,
             "f2f_checkin_qty": 0,
             "f2f_ai_consult_qty": 629,
-            "f2f_survey_qty": 865,
+            "f2f_survey_qty": 866,
             "f2f_avg_survey_score": 5
           },
           {
@@ -3578,7 +3578,7 @@
             "f2f_test_qty": 443,
             "f2f_checkin_qty": 0,
             "f2f_ai_consult_qty": 901,
-            "f2f_survey_qty": 1047,
+            "f2f_survey_qty": 1048,
             "f2f_avg_survey_score": 5
           },
           {
@@ -3634,9 +3634,9 @@
         },
         {
           "label": "MB1",
-          "total_pg": 285,
-          "done_qty": 201,
-          "perfect_qty": 198
+          "total_pg": 283,
+          "done_qty": 199,
+          "perfect_qty": 196
         }
       ],
       "partnerOnlineSummary": {
@@ -3961,7 +3961,7 @@
           },
           {
             "label": "MB1",
-            "total_pg": 285,
+            "total_pg": 283,
             "checkshop_pass_qty": 0,
             "ai_consult_qty": 0,
             "pass_online_qty": 0,
@@ -4023,7 +4023,7 @@
             "f2f_test_qty": 0,
             "f2f_checkin_qty": 0,
             "f2f_ai_consult_qty": 0,
-            "f2f_survey_qty": 674,
+            "f2f_survey_qty": 675,
             "f2f_avg_survey_score": 5
           },
           {
@@ -4059,7 +4059,7 @@
             "f2f_test_qty": 0,
             "f2f_checkin_qty": 0,
             "f2f_ai_consult_qty": 0,
-            "f2f_survey_qty": 636,
+            "f2f_survey_qty": 637,
             "f2f_avg_survey_score": 4.99
           },
           {
@@ -4394,10 +4394,10 @@
           },
           {
             "label": "MB1",
-            "total_pg": 285,
+            "total_pg": 283,
             "checkshop_pass_qty": 55,
-            "ai_consult_qty": 253,
-            "pass_online_qty": 255,
+            "ai_consult_qty": 251,
+            "pass_online_qty": 253,
             "media_by_program": {}
           }
         ]
@@ -4418,7 +4418,7 @@
             "f2f_students_plan": 1238,
             "f2f_students": 1247,
             "f2f_test_qty": 308,
-            "f2f_checkin_qty": 372,
+            "f2f_checkin_qty": 376,
             "f2f_ai_consult_qty": 0,
             "f2f_survey_qty": 1379,
             "f2f_avg_survey_score": 5
@@ -4456,7 +4456,7 @@
             "f2f_test_qty": 529,
             "f2f_checkin_qty": 11,
             "f2f_ai_consult_qty": 0,
-            "f2f_survey_qty": 1637,
+            "f2f_survey_qty": 1634,
             "f2f_avg_survey_score": 5
           },
           {
@@ -4492,7 +4492,7 @@
             "f2f_test_qty": 438,
             "f2f_checkin_qty": 11,
             "f2f_ai_consult_qty": 0,
-            "f2f_survey_qty": 1227,
+            "f2f_survey_qty": 1228,
             "f2f_avg_survey_score": 5
           },
           {
@@ -4510,7 +4510,7 @@
             "f2f_test_qty": 456,
             "f2f_checkin_qty": 0,
             "f2f_ai_consult_qty": 0,
-            "f2f_survey_qty": 1855,
+            "f2f_survey_qty": 1856,
             "f2f_avg_survey_score": 5
           }
         ]
@@ -4548,9 +4548,9 @@
         },
         {
           "label": "MB1",
-          "total_pg": 285,
-          "done_qty": 256,
-          "perfect_qty": 255
+          "total_pg": 283,
+          "done_qty": 254,
+          "perfect_qty": 253
         }
       ],
       "partnerOnlineSummary": {
@@ -4875,10 +4875,10 @@
           },
           {
             "label": "MB1",
-            "total_pg": 285,
-            "checkshop_pass_qty": 190,
-            "ai_consult_qty": 200,
-            "pass_online_qty": 255,
+            "total_pg": 283,
+            "checkshop_pass_qty": 189,
+            "ai_consult_qty": 199,
+            "pass_online_qty": 253,
             "media_by_program": {}
           }
         ]
@@ -4919,7 +4919,7 @@
             "f2f_test_qty": 229,
             "f2f_checkin_qty": 0,
             "f2f_ai_consult_qty": 153,
-            "f2f_survey_qty": 1074,
+            "f2f_survey_qty": 1076,
             "f2f_avg_survey_score": 5
           },
           {
@@ -4964,7 +4964,7 @@
             "workshop_done_qty": 9,
             "workshop_students_plan": 745,
             "workshop_students": 738,
-            "workshop_survey_count": 623,
+            "workshop_survey_count": 624,
             "workshop_avg_survey_score": 4.98,
             "f2f_shop_total": 245,
             "f2f_shop_done": 245,
@@ -4973,7 +4973,7 @@
             "f2f_test_qty": 398,
             "f2f_checkin_qty": 0,
             "f2f_ai_consult_qty": 479,
-            "f2f_survey_qty": 472,
+            "f2f_survey_qty": 473,
             "f2f_avg_survey_score": 5
           },
           {
@@ -5029,9 +5029,9 @@
         },
         {
           "label": "MB1",
-          "total_pg": 285,
-          "done_qty": 260,
-          "perfect_qty": 255
+          "total_pg": 283,
+          "done_qty": 258,
+          "perfect_qty": 253
         }
       ],
       "partnerOnlineSummary": {
@@ -5358,10 +5358,10 @@
           },
           {
             "label": "MB1",
-            "total_pg": 285,
-            "checkshop_pass_qty": 258,
-            "ai_consult_qty": 259,
-            "pass_online_qty": 247,
+            "total_pg": 283,
+            "checkshop_pass_qty": 256,
+            "ai_consult_qty": 257,
+            "pass_online_qty": 245,
             "media_by_program": {}
           }
         ]
@@ -5512,9 +5512,9 @@
         },
         {
           "label": "MB1",
-          "total_pg": 285,
-          "done_qty": 250,
-          "perfect_qty": 247
+          "total_pg": 283,
+          "done_qty": 248,
+          "perfect_qty": 245
         }
       ],
       "partnerOnlineSummary": {
@@ -5846,10 +5846,10 @@
           },
           {
             "label": "MB1",
-            "total_pg": 285,
-            "checkshop_pass_qty": 202,
-            "ai_consult_qty": 205,
-            "pass_online_qty": 244,
+            "total_pg": 283,
+            "checkshop_pass_qty": 201,
+            "ai_consult_qty": 204,
+            "pass_online_qty": 242,
             "media_by_program": {}
           }
         ]
@@ -5941,7 +5941,7 @@
             "f2f_shop_done": 0,
             "f2f_students_plan": 0,
             "f2f_students": 0,
-            "f2f_test_qty": 341,
+            "f2f_test_qty": 342,
             "f2f_checkin_qty": 0,
             "f2f_ai_consult_qty": 0,
             "f2f_survey_qty": 0,
@@ -5983,7 +5983,7 @@
         {
           "label": "MB2",
           "total_pg": 470,
-          "done_qty": 335,
+          "done_qty": 336,
           "perfect_qty": 321
         },
         {
@@ -6000,9 +6000,9 @@
         },
         {
           "label": "MB1",
-          "total_pg": 285,
-          "done_qty": 250,
-          "perfect_qty": 244
+          "total_pg": 283,
+          "done_qty": 248,
+          "perfect_qty": 242
         }
       ],
       "partnerOnlineSummary": {
@@ -6288,7 +6288,7 @@
           {
             "label": "MIEN NAM",
             "total_pg": 607,
-            "checkshop_pass_qty": 455,
+            "checkshop_pass_qty": 463,
             "ai_consult_qty": 1,
             "pass_online_qty": 0,
             "media_by_program": {}
@@ -6296,7 +6296,7 @@
           {
             "label": "MIEN TRUNG",
             "total_pg": 544,
-            "checkshop_pass_qty": 182,
+            "checkshop_pass_qty": 199,
             "ai_consult_qty": 0,
             "pass_online_qty": 0,
             "media_by_program": {}
@@ -6304,7 +6304,7 @@
           {
             "label": "MB2",
             "total_pg": 470,
-            "checkshop_pass_qty": 147,
+            "checkshop_pass_qty": 152,
             "ai_consult_qty": 0,
             "pass_online_qty": 0,
             "media_by_program": {}
@@ -6312,7 +6312,7 @@
           {
             "label": "MIEN DONG",
             "total_pg": 417,
-            "checkshop_pass_qty": 217,
+            "checkshop_pass_qty": 221,
             "ai_consult_qty": 0,
             "pass_online_qty": 0,
             "media_by_program": {}
@@ -6320,15 +6320,15 @@
           {
             "label": "HCM",
             "total_pg": 338,
-            "checkshop_pass_qty": 328,
+            "checkshop_pass_qty": 329,
             "ai_consult_qty": 0,
             "pass_online_qty": 0,
             "media_by_program": {}
           },
           {
             "label": "MB1",
-            "total_pg": 285,
-            "checkshop_pass_qty": 218,
+            "total_pg": 283,
+            "checkshop_pass_qty": 239,
             "ai_consult_qty": 0,
             "pass_online_qty": 0,
             "media_by_program": {}
@@ -6347,13 +6347,13 @@
             "workshop_survey_count": 299,
             "workshop_avg_survey_score": 4.95,
             "f2f_shop_total": 465,
-            "f2f_shop_done": 159,
+            "f2f_shop_done": 173,
             "f2f_students_plan": 1166,
-            "f2f_students": 422,
+            "f2f_students": 466,
             "f2f_test_qty": 0,
             "f2f_checkin_qty": 0,
-            "f2f_ai_consult_qty": 123,
-            "f2f_survey_qty": 632,
+            "f2f_ai_consult_qty": 167,
+            "f2f_survey_qty": 675,
             "f2f_avg_survey_score": 5
           },
           {
@@ -6365,13 +6365,13 @@
             "workshop_survey_count": 117,
             "workshop_avg_survey_score": 5,
             "f2f_shop_total": 585,
-            "f2f_shop_done": 365,
+            "f2f_shop_done": 382,
             "f2f_students_plan": 1249,
-            "f2f_students": 773,
+            "f2f_students": 807,
             "f2f_test_qty": 0,
             "f2f_checkin_qty": 0,
-            "f2f_ai_consult_qty": 513,
-            "f2f_survey_qty": 680,
+            "f2f_ai_consult_qty": 533,
+            "f2f_survey_qty": 723,
             "f2f_avg_survey_score": 5
           },
           {
@@ -6383,13 +6383,13 @@
             "workshop_survey_count": 377,
             "workshop_avg_survey_score": 4.98,
             "f2f_shop_total": 987,
-            "f2f_shop_done": 419,
+            "f2f_shop_done": 431,
             "f2f_students_plan": 2178,
-            "f2f_students": 968,
+            "f2f_students": 996,
             "f2f_test_qty": 0,
             "f2f_checkin_qty": 0,
-            "f2f_ai_consult_qty": 589,
-            "f2f_survey_qty": 804,
+            "f2f_ai_consult_qty": 606,
+            "f2f_survey_qty": 850,
             "f2f_avg_survey_score": 5
           },
           {
@@ -6398,16 +6398,16 @@
             "workshop_done_qty": 2,
             "workshop_students_plan": 577,
             "workshop_students": 222,
-            "workshop_survey_count": 47,
+            "workshop_survey_count": 49,
             "workshop_avg_survey_score": 5,
             "f2f_shop_total": 565,
-            "f2f_shop_done": 176,
+            "f2f_shop_done": 184,
             "f2f_students_plan": 1542,
-            "f2f_students": 506,
+            "f2f_students": 532,
             "f2f_test_qty": 0,
             "f2f_checkin_qty": 0,
-            "f2f_ai_consult_qty": 396,
-            "f2f_survey_qty": 465,
+            "f2f_ai_consult_qty": 419,
+            "f2f_survey_qty": 511,
             "f2f_avg_survey_score": 5
           },
           {
@@ -6416,16 +6416,16 @@
             "workshop_done_qty": 9,
             "workshop_students_plan": 855,
             "workshop_students": 118,
-            "workshop_survey_count": 79,
+            "workshop_survey_count": 83,
             "workshop_avg_survey_score": 5,
             "f2f_shop_total": 756,
-            "f2f_shop_done": 546,
+            "f2f_shop_done": 553,
             "f2f_students_plan": 1927,
-            "f2f_students": 1496,
+            "f2f_students": 1512,
             "f2f_test_qty": 0,
             "f2f_checkin_qty": 0,
-            "f2f_ai_consult_qty": 1048,
-            "f2f_survey_qty": 611,
+            "f2f_ai_consult_qty": 1076,
+            "f2f_survey_qty": 637,
             "f2f_avg_survey_score": 5
           },
           {
@@ -6433,17 +6433,17 @@
             "workshop_plan_qty": 19,
             "workshop_done_qty": 12,
             "workshop_students_plan": 889,
-            "workshop_students": 849,
-            "workshop_survey_count": 683,
+            "workshop_students": 850,
+            "workshop_survey_count": 691,
             "workshop_avg_survey_score": 4.99,
             "f2f_shop_total": 906,
-            "f2f_shop_done": 246,
+            "f2f_shop_done": 291,
             "f2f_students_plan": 2440,
-            "f2f_students": 653,
+            "f2f_students": 777,
             "f2f_test_qty": 0,
             "f2f_checkin_qty": 0,
-            "f2f_ai_consult_qty": 474,
-            "f2f_survey_qty": 855,
+            "f2f_ai_consult_qty": 541,
+            "f2f_survey_qty": 913,
             "f2f_avg_survey_score": 5
           }
         ]
@@ -6709,5 +6709,5 @@
       "partnerOnline": []
     }
   },
-  "aiAnalysis": "• Truyền thông T12 OPPO Watch5 (Team Nguyễn Việt Thái, Đồng Tháp): 11/11 nhân viên hoàn thành, không có nhân viên chưa làm, không thiếu bài và không có link lỗi.\n• Training T12 OPPO Watch5: 11/11 nhân viên hoàn thành, ghi nhận 11/11 Check Shop Done và 11 nhân sự luyện AI đạt yêu cầu.\n• Gợi ý hành động: Team đã hoàn thành xuất sắc 100% mục tiêu, cần tiếp tục duy trì phong độ, giữ vững tinh thần làm việc và sẵn sàng đón nhận các chiến dịch tiếp theo trong tháng."
+  "aiAnalysis": "• Truyền thông T12 OPPO Watch5 (Team Nguyễn Việt Thái, Đồng Tháp): 11/11 nhân viên đã hoàn thành 100%, không có nhân viên chưa làm, không thiếu bài và không có link lỗi.\n• Training T12 OPPO Watch5: 11/11 nhân viên hoàn thành xuất sắc, ghi nhận 11/11 Check Shop Done và 11/11 đạt Luyện AI.\n• Gợi ý hành động ưu tiên: Biểu dương tinh thần làm việc đúng hạn và tuyệt đối của toàn team; tiếp tục duy trì phong độ cho các chiến dịch tiếp theo."
 }
