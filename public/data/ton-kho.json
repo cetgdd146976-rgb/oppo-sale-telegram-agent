@@ -1,7 +1,7 @@
 {
   "agent": "Agent Tồn Kho",
-  "updatedAt": "03:44 28/12/2026",
-  "updatedAtIso": "2026-12-27T20:44:40.599Z",
+  "updatedAt": "06:10 28/12/2026",
+  "updatedAtIso": "2026-12-27T23:11:04.373Z",
   "fromDate": "2026-12-21",
   "toDate": "2026-12-28",
   "totals": {
@@ -235,51 +235,51 @@
   "topModelsInStock": [
     {
       "model": "A7 Pro 5G 8GB+128GB",
-      "totalQty": 166,
-      "storeCount": 13,
-      "colorBreakdown": "Titan: 89, Xanh: 77"
+      "totalQty": 167,
+      "storeCount": 12,
+      "colorBreakdown": "Titan: 92, Xanh: 75"
     },
     {
       "model": "A6c 4GB+64GB",
-      "totalQty": 164,
+      "totalQty": 157,
       "storeCount": 13,
-      "colorBreakdown": "Tím: 66, Nâu: 98"
+      "colorBreakdown": "Tím: 72, Nâu: 85"
     },
     {
       "model": "A6 6GB+128GB",
-      "totalQty": 75,
-      "storeCount": 9,
-      "colorBreakdown": "Hồng: 23, Xanh đậm: 23, Gold: 29"
+      "totalQty": 67,
+      "storeCount": 8,
+      "colorBreakdown": "Hồng: 17, Xanh đậm: 23, Gold: 27"
     },
     {
       "model": "Reno17 F 5G 8GB+256GB",
-      "totalQty": 67,
-      "storeCount": 8,
-      "colorBreakdown": "Trắng: 14, Nâu: 22, Xanh: 31"
-    },
-    {
-      "model": "A6x 4GB+128GB",
-      "totalQty": 47,
-      "storeCount": 9,
-      "colorBreakdown": "Tím: 40, Titan tím: 7"
+      "totalQty": 55,
+      "storeCount": 7,
+      "colorBreakdown": "Trắng: 12, Nâu: 19, Xanh: 24"
     },
     {
       "model": "A6c 4GB+128GB",
-      "totalQty": 40,
-      "storeCount": 8,
-      "colorBreakdown": "Nâu: 25, Tím: 15"
+      "totalQty": 47,
+      "storeCount": 7,
+      "colorBreakdown": "Nâu: 33, Tím: 14"
+    },
+    {
+      "model": "A6x 4GB+128GB",
+      "totalQty": 39,
+      "storeCount": 9,
+      "colorBreakdown": "Tím: 35, Titan tím: 4"
     },
     {
       "model": "Reno17 F 5G 8GB+128GB",
-      "totalQty": 26,
-      "storeCount": 8,
-      "colorBreakdown": "Xanh: 8, Trắng: 8, Nâu: 10"
+      "totalQty": 21,
+      "storeCount": 7,
+      "colorBreakdown": "Xanh: 7, Trắng: 7, Nâu: 7"
     },
     {
       "model": "A7 Pro 5G 6GB+256GB",
-      "totalQty": 14,
+      "totalQty": 15,
       "storeCount": 8,
-      "colorBreakdown": "Xanh: 6, Titan: 8"
+      "colorBreakdown": "Titan: 9, Xanh: 6"
     },
     {
       "model": "Reno16 F 5G 8GB+256GB",
@@ -292,6 +292,12 @@
       "totalQty": 5,
       "storeCount": 2,
       "colorBreakdown": "Titan: 4, Xanh: 1"
+    },
+    {
+      "model": "A6t 4GB+128GB",
+      "totalQty": 3,
+      "storeCount": 1,
+      "colorBreakdown": "Tím: 3"
     },
     {
       "model": "Find X10 Pro Max 16GB+512GB",
@@ -322,36 +328,42 @@
       "totalQty": 1,
       "storeCount": 1,
       "colorBreakdown": "Xám titan: 1"
+    },
+    {
+      "model": "A6t 6GB+256GB",
+      "totalQty": 1,
+      "storeCount": 1,
+      "colorBreakdown": "Xanh: 1"
     }
   ],
   "topModelsInTransit": [
     {
-      "model": "A6 8GB+256GB",
-      "totalQty": 2,
-      "storeCount": 1,
-      "storesList": "Điện máy Chợ Lớn_KA Hồng Ngự",
-      "colorBreakdown": "Hồng: 1, Xanh đậm: 1"
+      "model": "Reno17 F 5G 8GB+256GB",
+      "totalQty": 40,
+      "storeCount": 3,
+      "storesList": "TGDĐ - 677 - TGD_DTH_HNG - Hùng Vương (Hồng Ngự) | TGDĐ - 1311 - ĐML_DTH_HNG - An Thạnh | TGDĐ - 10311 - ĐMS_DTH_TBI - An Phong",
+      "colorBreakdown": "Trắng: 8, Xanh: 17, Nâu: 15"
     },
     {
       "model": "Reno17 F 5G 8GB+128GB",
-      "totalQty": 2,
-      "storeCount": 1,
-      "storesList": "Điện máy Chợ Lớn_KA Hồng Ngự",
-      "colorBreakdown": "Xanh: 1, Nâu: 1"
+      "totalQty": 24,
+      "storeCount": 3,
+      "storesList": "TGDĐ - 677 - TGD_DTH_HNG - Hùng Vương (Hồng Ngự) | TGDĐ - 1311 - ĐML_DTH_HNG - An Thạnh | TGDĐ - 10311 - ĐMS_DTH_TBI - An Phong",
+      "colorBreakdown": "Xanh: 9, Nâu: 7, Trắng: 8"
     },
     {
-      "model": "A7 Pro 5G 6GB+256GB",
-      "totalQty": 1,
-      "storeCount": 1,
-      "storesList": "Điện máy Chợ Lớn_KA Hồng Ngự",
-      "colorBreakdown": "Xanh: 1"
+      "model": "Reno17 5G 12GB+256GB",
+      "totalQty": 8,
+      "storeCount": 2,
+      "storesList": "TGDĐ - 677 - TGD_DTH_HNG - Hùng Vương (Hồng Ngự) | TGDĐ - 1311 - ĐML_DTH_HNG - An Thạnh",
+      "colorBreakdown": "Trắng: 2, Nâu: 2, Xanh: 4"
     },
     {
-      "model": "Reno16 F 5G 8GB+256GB",
-      "totalQty": 1,
-      "storeCount": 1,
-      "storesList": "Điện máy Chợ Lớn_KA Hồng Ngự",
-      "colorBreakdown": "Tím nhạt: 1"
+      "model": "Reno17 5G 8GB+256GB",
+      "totalQty": 7,
+      "storeCount": 2,
+      "storesList": "TGDĐ - 677 - TGD_DTH_HNG - Hùng Vương (Hồng Ngự) | TGDĐ - 1311 - ĐML_DTH_HNG - An Thạnh",
+      "colorBreakdown": "Trắng: 2, Nâu: 2, Xanh: 3"
     }
   ],
   "storeModelDetails": [
@@ -396,66 +408,6 @@
       "totalQty": 1
     },
     {
-      "storeName": "Điện máy Chợ Lớn_KA Hồng Ngự",
-      "model": "A6",
-      "storage": "8GB+256GB",
-      "fullModel": "A6 8GB+256GB",
-      "color": "Hồng",
-      "stockQty": 0,
-      "inTransitQty": 1,
-      "totalQty": 1
-    },
-    {
-      "storeName": "Điện máy Chợ Lớn_KA Hồng Ngự",
-      "model": "A6",
-      "storage": "8GB+256GB",
-      "fullModel": "A6 8GB+256GB",
-      "color": "Xanh đậm",
-      "stockQty": 0,
-      "inTransitQty": 1,
-      "totalQty": 1
-    },
-    {
-      "storeName": "Điện máy Chợ Lớn_KA Hồng Ngự",
-      "model": "A7 Pro 5G",
-      "storage": "6GB+256GB",
-      "fullModel": "A7 Pro 5G 6GB+256GB",
-      "color": "Xanh",
-      "stockQty": 0,
-      "inTransitQty": 1,
-      "totalQty": 1
-    },
-    {
-      "storeName": "Điện máy Chợ Lớn_KA Hồng Ngự",
-      "model": "Reno16 F 5G",
-      "storage": "8GB+256GB",
-      "fullModel": "Reno16 F 5G 8GB+256GB",
-      "color": "Tím nhạt",
-      "stockQty": 0,
-      "inTransitQty": 1,
-      "totalQty": 1
-    },
-    {
-      "storeName": "Điện máy Chợ Lớn_KA Hồng Ngự",
-      "model": "Reno17 F 5G",
-      "storage": "8GB+128GB",
-      "fullModel": "Reno17 F 5G 8GB+128GB",
-      "color": "Nâu",
-      "stockQty": 0,
-      "inTransitQty": 1,
-      "totalQty": 1
-    },
-    {
-      "storeName": "Điện máy Chợ Lớn_KA Hồng Ngự",
-      "model": "Reno17 F 5G",
-      "storage": "8GB+128GB",
-      "fullModel": "Reno17 F 5G 8GB+128GB",
-      "color": "Xanh",
-      "stockQty": 0,
-      "inTransitQty": 1,
-      "totalQty": 1
-    },
-    {
       "storeName": "TGDĐ - 10311 - ĐMS_DTH_TBI - An Phong",
       "model": "A7 Pro 5G",
       "storage": "8GB+128GB",
@@ -516,164 +468,64 @@
       "totalQty": 1
     },
     {
-      "storeName": "TGDĐ - 10312 - ĐMS_DTH_HNG - LKB",
-      "model": "A6c",
-      "storage": "4GB+64GB",
-      "fullModel": "A6c 4GB+64GB",
-      "color": "Nâu",
-      "stockQty": 4,
-      "inTransitQty": 0,
-      "totalQty": 4
-    },
-    {
-      "storeName": "TGDĐ - 10312 - ĐMS_DTH_HNG - LKB",
-      "model": "A7 Pro 5G",
-      "storage": "8GB+128GB",
-      "fullModel": "A7 Pro 5G 8GB+128GB",
-      "color": "Xanh",
-      "stockQty": 3,
-      "inTransitQty": 0,
-      "totalQty": 3
-    },
-    {
-      "storeName": "TGDĐ - 10312 - ĐMS_DTH_HNG - LKB",
-      "model": "Reno17 F 5G",
-      "storage": "8GB+256GB",
-      "fullModel": "Reno17 F 5G 8GB+256GB",
-      "color": "Nâu",
-      "stockQty": 3,
-      "inTransitQty": 0,
-      "totalQty": 3
-    },
-    {
-      "storeName": "TGDĐ - 10312 - ĐMS_DTH_HNG - LKB",
-      "model": "Reno17 F 5G",
-      "storage": "8GB+256GB",
-      "fullModel": "Reno17 F 5G 8GB+256GB",
-      "color": "Xanh",
-      "stockQty": 3,
-      "inTransitQty": 0,
-      "totalQty": 3
-    },
-    {
-      "storeName": "TGDĐ - 10312 - ĐMS_DTH_HNG - LKB",
-      "model": "A6",
-      "storage": "6GB+128GB",
-      "fullModel": "A6 6GB+128GB",
-      "color": "Gold",
-      "stockQty": 2,
-      "inTransitQty": 0,
-      "totalQty": 2
-    },
-    {
-      "storeName": "TGDĐ - 10312 - ĐMS_DTH_HNG - LKB",
-      "model": "A6",
-      "storage": "6GB+128GB",
-      "fullModel": "A6 6GB+128GB",
-      "color": "Hồng",
-      "stockQty": 2,
-      "inTransitQty": 0,
-      "totalQty": 2
-    },
-    {
-      "storeName": "TGDĐ - 10312 - ĐMS_DTH_HNG - LKB",
-      "model": "A6x",
-      "storage": "4GB+128GB",
-      "fullModel": "A6x 4GB+128GB",
-      "color": "Tím",
-      "stockQty": 2,
-      "inTransitQty": 0,
-      "totalQty": 2
-    },
-    {
-      "storeName": "TGDĐ - 10312 - ĐMS_DTH_HNG - LKB",
-      "model": "A7 Pro 5G",
-      "storage": "8GB+128GB",
-      "fullModel": "A7 Pro 5G 8GB+128GB",
-      "color": "Titan",
-      "stockQty": 2,
-      "inTransitQty": 0,
-      "totalQty": 2
-    },
-    {
-      "storeName": "TGDĐ - 10312 - ĐMS_DTH_HNG - LKB",
-      "model": "Reno17 F 5G",
-      "storage": "8GB+256GB",
-      "fullModel": "Reno17 F 5G 8GB+256GB",
-      "color": "Trắng",
-      "stockQty": 2,
-      "inTransitQty": 0,
-      "totalQty": 2
-    },
-    {
-      "storeName": "TGDĐ - 10312 - ĐMS_DTH_HNG - LKB",
-      "model": "A6",
-      "storage": "6GB+128GB",
-      "fullModel": "A6 6GB+128GB",
-      "color": "Xanh đậm",
-      "stockQty": 1,
-      "inTransitQty": 0,
-      "totalQty": 1
-    },
-    {
-      "storeName": "TGDĐ - 10312 - ĐMS_DTH_HNG - LKB",
-      "model": "A6c",
-      "storage": "4GB+64GB",
-      "fullModel": "A6c 4GB+64GB",
-      "color": "Tím",
-      "stockQty": 1,
-      "inTransitQty": 0,
-      "totalQty": 1
-    },
-    {
-      "storeName": "TGDĐ - 10312 - ĐMS_DTH_HNG - LKB",
-      "model": "A7 Pro 5G",
-      "storage": "6GB+256GB",
-      "fullModel": "A7 Pro 5G 6GB+256GB",
-      "color": "Titan",
-      "stockQty": 1,
-      "inTransitQty": 0,
-      "totalQty": 1
-    },
-    {
-      "storeName": "TGDĐ - 10312 - ĐMS_DTH_HNG - LKB",
-      "model": "A7 Pro 5G",
-      "storage": "6GB+256GB",
-      "fullModel": "A7 Pro 5G 6GB+256GB",
-      "color": "Xanh",
-      "stockQty": 1,
-      "inTransitQty": 0,
-      "totalQty": 1
-    },
-    {
-      "storeName": "TGDĐ - 10312 - ĐMS_DTH_HNG - LKB",
+      "storeName": "TGDĐ - 10311 - ĐMS_DTH_TBI - An Phong",
       "model": "Reno17 F 5G",
       "storage": "8GB+128GB",
       "fullModel": "Reno17 F 5G 8GB+128GB",
       "color": "Nâu",
-      "stockQty": 1,
-      "inTransitQty": 0,
+      "stockQty": 0,
+      "inTransitQty": 1,
       "totalQty": 1
     },
     {
-      "storeName": "TGDĐ - 10312 - ĐMS_DTH_HNG - LKB",
+      "storeName": "TGDĐ - 10311 - ĐMS_DTH_TBI - An Phong",
       "model": "Reno17 F 5G",
       "storage": "8GB+128GB",
       "fullModel": "Reno17 F 5G 8GB+128GB",
       "color": "Trắng",
-      "stockQty": 1,
-      "inTransitQty": 0,
+      "stockQty": 0,
+      "inTransitQty": 1,
       "totalQty": 1
     },
     {
-      "storeName": "TGDĐ - 10312 - ĐMS_DTH_HNG - LKB",
+      "storeName": "TGDĐ - 10311 - ĐMS_DTH_TBI - An Phong",
       "model": "Reno17 F 5G",
       "storage": "8GB+128GB",
       "fullModel": "Reno17 F 5G 8GB+128GB",
       "color": "Xanh",
-      "stockQty": 1,
-      "inTransitQty": 0,
+      "stockQty": 0,
+      "inTransitQty": 1,
       "totalQty": 1
+    },
+    {
+      "storeName": "TGDĐ - 10311 - ĐMS_DTH_TBI - An Phong",
+      "model": "Reno17 F 5G",
+      "storage": "8GB+256GB",
+      "fullModel": "Reno17 F 5G 8GB+256GB",
+      "color": "Nâu",
+      "stockQty": 0,
+      "inTransitQty": 3,
+      "totalQty": 3
+    },
+    {
+      "storeName": "TGDĐ - 10311 - ĐMS_DTH_TBI - An Phong",
+      "model": "Reno17 F 5G",
+      "storage": "8GB+256GB",
+      "fullModel": "Reno17 F 5G 8GB+256GB",
+      "color": "Trắng",
+      "stockQty": 0,
+      "inTransitQty": 2,
+      "totalQty": 2
+    },
+    {
+      "storeName": "TGDĐ - 10311 - ĐMS_DTH_TBI - An Phong",
+      "model": "Reno17 F 5G",
+      "storage": "8GB+256GB",
+      "fullModel": "Reno17 F 5G 8GB+256GB",
+      "color": "Xanh",
+      "stockQty": 0,
+      "inTransitQty": 3,
+      "totalQty": 3
     },
     {
       "storeName": "TGDĐ - 1073 - TGD_DTH_THO - 50 Nguyễn Huệ",
@@ -926,127 +778,87 @@
       "totalQty": 1
     },
     {
-      "storeName": "TGDĐ - 12776 - ĐMS_DTH_HNG - Thường Phước 1",
+      "storeName": "TGDĐ - 12844 - ĐMS_DTH_HNG - Phú Thuận B",
       "model": "A6c",
       "storage": "4GB+64GB",
       "fullModel": "A6c 4GB+64GB",
-      "color": "Tím",
-      "stockQty": 5,
+      "color": "Nâu",
+      "stockQty": 6,
       "inTransitQty": 0,
-      "totalQty": 5
+      "totalQty": 6
     },
     {
-      "storeName": "TGDĐ - 12776 - ĐMS_DTH_HNG - Thường Phước 1",
-      "model": "A7 Pro 5G",
-      "storage": "8GB+128GB",
-      "fullModel": "A7 Pro 5G 8GB+128GB",
-      "color": "Titan",
-      "stockQty": 5,
+      "storeName": "TGDĐ - 12844 - ĐMS_DTH_HNG - Phú Thuận B",
+      "model": "Reno17 F 5G",
+      "storage": "8GB+256GB",
+      "fullModel": "Reno17 F 5G 8GB+256GB",
+      "color": "Nâu",
+      "stockQty": 3,
       "inTransitQty": 0,
-      "totalQty": 5
+      "totalQty": 3
     },
     {
-      "storeName": "TGDĐ - 12776 - ĐMS_DTH_HNG - Thường Phước 1",
+      "storeName": "TGDĐ - 12844 - ĐMS_DTH_HNG - Phú Thuận B",
       "model": "Reno17 F 5G",
       "storage": "8GB+256GB",
       "fullModel": "Reno17 F 5G 8GB+256GB",
       "color": "Xanh",
-      "stockQty": 5,
+      "stockQty": 3,
       "inTransitQty": 0,
-      "totalQty": 5
+      "totalQty": 3
     },
     {
-      "storeName": "TGDĐ - 12776 - ĐMS_DTH_HNG - Thường Phước 1",
-      "model": "A6c",
+      "storeName": "TGDĐ - 12844 - ĐMS_DTH_HNG - Phú Thuận B",
+      "model": "A7 Pro 5G",
+      "storage": "8GB+128GB",
+      "fullModel": "A7 Pro 5G 8GB+128GB",
+      "color": "Titan",
+      "stockQty": 2,
+      "inTransitQty": 0,
+      "totalQty": 2
+    },
+    {
+      "storeName": "TGDĐ - 12844 - ĐMS_DTH_HNG - Phú Thuận B",
+      "model": "Reno17 F 5G",
+      "storage": "8GB+256GB",
+      "fullModel": "Reno17 F 5G 8GB+256GB",
+      "color": "Trắng",
+      "stockQty": 2,
+      "inTransitQty": 0,
+      "totalQty": 2
+    },
+    {
+      "storeName": "TGDĐ - 12844 - ĐMS_DTH_HNG - Phú Thuận B",
+      "model": "A6x",
       "storage": "4GB+128GB",
-      "fullModel": "A6c 4GB+128GB",
+      "fullModel": "A6x 4GB+128GB",
       "color": "Tím",
-      "stockQty": 3,
+      "stockQty": 1,
       "inTransitQty": 0,
-      "totalQty": 3
+      "totalQty": 1
     },
     {
-      "storeName": "TGDĐ - 12776 - ĐMS_DTH_HNG - Thường Phước 1",
+      "storeName": "TGDĐ - 12844 - ĐMS_DTH_HNG - Phú Thuận B",
       "model": "A7 Pro 5G",
       "storage": "8GB+128GB",
       "fullModel": "A7 Pro 5G 8GB+128GB",
       "color": "Xanh",
-      "stockQty": 3,
+      "stockQty": 1,
       "inTransitQty": 0,
-      "totalQty": 3
+      "totalQty": 1
     },
     {
-      "storeName": "TGDĐ - 12776 - ĐMS_DTH_HNG - Thường Phước 1",
-      "model": "Reno17 F 5G",
-      "storage": "8GB+256GB",
-      "fullModel": "Reno17 F 5G 8GB+256GB",
-      "color": "Nâu",
-      "stockQty": 3,
-      "inTransitQty": 0,
-      "totalQty": 3
-    },
-    {
-      "storeName": "TGDĐ - 12776 - ĐMS_DTH_HNG - Thường Phước 1",
-      "model": "A6",
-      "storage": "6GB+128GB",
-      "fullModel": "A6 6GB+128GB",
-      "color": "Gold",
-      "stockQty": 2,
-      "inTransitQty": 0,
-      "totalQty": 2
-    },
-    {
-      "storeName": "TGDĐ - 12776 - ĐMS_DTH_HNG - Thường Phước 1",
-      "model": "A6",
-      "storage": "6GB+128GB",
-      "fullModel": "A6 6GB+128GB",
-      "color": "Hồng",
-      "stockQty": 2,
-      "inTransitQty": 0,
-      "totalQty": 2
-    },
-    {
-      "storeName": "TGDĐ - 12776 - ĐMS_DTH_HNG - Thường Phước 1",
+      "storeName": "TGDĐ - 12844 - ĐMS_DTH_HNG - Phú Thuận B",
       "model": "Reno17 F 5G",
       "storage": "8GB+128GB",
       "fullModel": "Reno17 F 5G 8GB+128GB",
       "color": "Nâu",
-      "stockQty": 2,
-      "inTransitQty": 0,
-      "totalQty": 2
-    },
-    {
-      "storeName": "TGDĐ - 12776 - ĐMS_DTH_HNG - Thường Phước 1",
-      "model": "Reno17 F 5G",
-      "storage": "8GB+256GB",
-      "fullModel": "Reno17 F 5G 8GB+256GB",
-      "color": "Trắng",
-      "stockQty": 2,
-      "inTransitQty": 0,
-      "totalQty": 2
-    },
-    {
-      "storeName": "TGDĐ - 12776 - ĐMS_DTH_HNG - Thường Phước 1",
-      "model": "A7 Pro 5G",
-      "storage": "6GB+256GB",
-      "fullModel": "A7 Pro 5G 6GB+256GB",
-      "color": "Titan",
       "stockQty": 1,
       "inTransitQty": 0,
       "totalQty": 1
     },
     {
-      "storeName": "TGDĐ - 12776 - ĐMS_DTH_HNG - Thường Phước 1",
-      "model": "A7 Pro 5G",
-      "storage": "6GB+256GB",
-      "fullModel": "A7 Pro 5G 6GB+256GB",
-      "color": "Xanh",
-      "stockQty": 1,
-      "inTransitQty": 0,
-      "totalQty": 1
-    },
-    {
-      "storeName": "TGDĐ - 12776 - ĐMS_DTH_HNG - Thường Phước 1",
+      "storeName": "TGDĐ - 12844 - ĐMS_DTH_HNG - Phú Thuận B",
       "model": "Reno17 F 5G",
       "storage": "8GB+128GB",
       "fullModel": "Reno17 F 5G 8GB+128GB",
@@ -1056,91 +868,11 @@
       "totalQty": 1
     },
     {
-      "storeName": "TGDĐ - 12776 - ĐMS_DTH_HNG - Thường Phước 1",
+      "storeName": "TGDĐ - 12844 - ĐMS_DTH_HNG - Phú Thuận B",
       "model": "Reno17 F 5G",
       "storage": "8GB+128GB",
       "fullModel": "Reno17 F 5G 8GB+128GB",
       "color": "Xanh",
-      "stockQty": 1,
-      "inTransitQty": 0,
-      "totalQty": 1
-    },
-    {
-      "storeName": "TGDĐ - 12779 - ĐMS_DTH_THO - Thông Bình",
-      "model": "A6c",
-      "storage": "4GB+64GB",
-      "fullModel": "A6c 4GB+64GB",
-      "color": "Nâu",
-      "stockQty": 10,
-      "inTransitQty": 0,
-      "totalQty": 10
-    },
-    {
-      "storeName": "TGDĐ - 12779 - ĐMS_DTH_THO - Thông Bình",
-      "model": "A7 Pro 5G",
-      "storage": "8GB+128GB",
-      "fullModel": "A7 Pro 5G 8GB+128GB",
-      "color": "Titan",
-      "stockQty": 3,
-      "inTransitQty": 0,
-      "totalQty": 3
-    },
-    {
-      "storeName": "TGDĐ - 12779 - ĐMS_DTH_THO - Thông Bình",
-      "model": "Reno17 F 5G",
-      "storage": "8GB+256GB",
-      "fullModel": "Reno17 F 5G 8GB+256GB",
-      "color": "Xanh",
-      "stockQty": 3,
-      "inTransitQty": 0,
-      "totalQty": 3
-    },
-    {
-      "storeName": "TGDĐ - 12779 - ĐMS_DTH_THO - Thông Bình",
-      "model": "A7 Pro 5G",
-      "storage": "8GB+128GB",
-      "fullModel": "A7 Pro 5G 8GB+128GB",
-      "color": "Xanh",
-      "stockQty": 2,
-      "inTransitQty": 0,
-      "totalQty": 2
-    },
-    {
-      "storeName": "TGDĐ - 12779 - ĐMS_DTH_THO - Thông Bình",
-      "model": "Reno17 F 5G",
-      "storage": "8GB+256GB",
-      "fullModel": "Reno17 F 5G 8GB+256GB",
-      "color": "Nâu",
-      "stockQty": 2,
-      "inTransitQty": 0,
-      "totalQty": 2
-    },
-    {
-      "storeName": "TGDĐ - 12779 - ĐMS_DTH_THO - Thông Bình",
-      "model": "Reno17 F 5G",
-      "storage": "8GB+128GB",
-      "fullModel": "Reno17 F 5G 8GB+128GB",
-      "color": "Trắng",
-      "stockQty": 1,
-      "inTransitQty": 0,
-      "totalQty": 1
-    },
-    {
-      "storeName": "TGDĐ - 12779 - ĐMS_DTH_THO - Thông Bình",
-      "model": "Reno17 F 5G",
-      "storage": "8GB+128GB",
-      "fullModel": "Reno17 F 5G 8GB+128GB",
-      "color": "Xanh",
-      "stockQty": 1,
-      "inTransitQty": 0,
-      "totalQty": 1
-    },
-    {
-      "storeName": "TGDĐ - 12779 - ĐMS_DTH_THO - Thông Bình",
-      "model": "Reno17 F 5G",
-      "storage": "8GB+256GB",
-      "fullModel": "Reno17 F 5G 8GB+256GB",
-      "color": "Trắng",
       "stockQty": 1,
       "inTransitQty": 0,
       "totalQty": 1
@@ -1274,6 +1006,126 @@
       "stockQty": 1,
       "inTransitQty": 0,
       "totalQty": 1
+    },
+    {
+      "storeName": "TGDĐ - 1311 - ĐML_DTH_HNG - An Thạnh",
+      "model": "Reno17 5G",
+      "storage": "12GB+256GB",
+      "fullModel": "Reno17 5G 12GB+256GB",
+      "color": "Nâu",
+      "stockQty": 0,
+      "inTransitQty": 1,
+      "totalQty": 1
+    },
+    {
+      "storeName": "TGDĐ - 1311 - ĐML_DTH_HNG - An Thạnh",
+      "model": "Reno17 5G",
+      "storage": "12GB+256GB",
+      "fullModel": "Reno17 5G 12GB+256GB",
+      "color": "Trắng",
+      "stockQty": 0,
+      "inTransitQty": 1,
+      "totalQty": 1
+    },
+    {
+      "storeName": "TGDĐ - 1311 - ĐML_DTH_HNG - An Thạnh",
+      "model": "Reno17 5G",
+      "storage": "12GB+256GB",
+      "fullModel": "Reno17 5G 12GB+256GB",
+      "color": "Xanh",
+      "stockQty": 0,
+      "inTransitQty": 2,
+      "totalQty": 2
+    },
+    {
+      "storeName": "TGDĐ - 1311 - ĐML_DTH_HNG - An Thạnh",
+      "model": "Reno17 5G",
+      "storage": "8GB+256GB",
+      "fullModel": "Reno17 5G 8GB+256GB",
+      "color": "Nâu",
+      "stockQty": 0,
+      "inTransitQty": 1,
+      "totalQty": 1
+    },
+    {
+      "storeName": "TGDĐ - 1311 - ĐML_DTH_HNG - An Thạnh",
+      "model": "Reno17 5G",
+      "storage": "8GB+256GB",
+      "fullModel": "Reno17 5G 8GB+256GB",
+      "color": "Trắng",
+      "stockQty": 0,
+      "inTransitQty": 1,
+      "totalQty": 1
+    },
+    {
+      "storeName": "TGDĐ - 1311 - ĐML_DTH_HNG - An Thạnh",
+      "model": "Reno17 5G",
+      "storage": "8GB+256GB",
+      "fullModel": "Reno17 5G 8GB+256GB",
+      "color": "Xanh",
+      "stockQty": 0,
+      "inTransitQty": 1,
+      "totalQty": 1
+    },
+    {
+      "storeName": "TGDĐ - 1311 - ĐML_DTH_HNG - An Thạnh",
+      "model": "Reno17 F 5G",
+      "storage": "8GB+128GB",
+      "fullModel": "Reno17 F 5G 8GB+128GB",
+      "color": "Nâu",
+      "stockQty": 0,
+      "inTransitQty": 3,
+      "totalQty": 3
+    },
+    {
+      "storeName": "TGDĐ - 1311 - ĐML_DTH_HNG - An Thạnh",
+      "model": "Reno17 F 5G",
+      "storage": "8GB+128GB",
+      "fullModel": "Reno17 F 5G 8GB+128GB",
+      "color": "Trắng",
+      "stockQty": 0,
+      "inTransitQty": 3,
+      "totalQty": 3
+    },
+    {
+      "storeName": "TGDĐ - 1311 - ĐML_DTH_HNG - An Thạnh",
+      "model": "Reno17 F 5G",
+      "storage": "8GB+128GB",
+      "fullModel": "Reno17 F 5G 8GB+128GB",
+      "color": "Xanh",
+      "stockQty": 0,
+      "inTransitQty": 4,
+      "totalQty": 4
+    },
+    {
+      "storeName": "TGDĐ - 1311 - ĐML_DTH_HNG - An Thạnh",
+      "model": "Reno17 F 5G",
+      "storage": "8GB+256GB",
+      "fullModel": "Reno17 F 5G 8GB+256GB",
+      "color": "Nâu",
+      "stockQty": 0,
+      "inTransitQty": 6,
+      "totalQty": 6
+    },
+    {
+      "storeName": "TGDĐ - 1311 - ĐML_DTH_HNG - An Thạnh",
+      "model": "Reno17 F 5G",
+      "storage": "8GB+256GB",
+      "fullModel": "Reno17 F 5G 8GB+256GB",
+      "color": "Trắng",
+      "stockQty": 0,
+      "inTransitQty": 3,
+      "totalQty": 3
+    },
+    {
+      "storeName": "TGDĐ - 1311 - ĐML_DTH_HNG - An Thạnh",
+      "model": "Reno17 F 5G",
+      "storage": "8GB+256GB",
+      "fullModel": "Reno17 F 5G 8GB+256GB",
+      "color": "Xanh",
+      "stockQty": 0,
+      "inTransitQty": 7,
+      "totalQty": 7
     },
     {
       "storeName": "TGDĐ - 2315 - ĐMM_DTH_TNO - An Long",
@@ -1686,167 +1538,237 @@
       "totalQty": 1
     },
     {
-      "storeName": "TGDĐ - 7257 - ĐMS_DTH_TNO - Phú Hiệp",
-      "model": "A6c",
-      "storage": "4GB+64GB",
-      "fullModel": "A6c 4GB+64GB",
-      "color": "Tím",
-      "stockQty": 6,
-      "inTransitQty": 0,
-      "totalQty": 6
-    },
-    {
-      "storeName": "TGDĐ - 7257 - ĐMS_DTH_TNO - Phú Hiệp",
-      "model": "Reno17 F 5G",
-      "storage": "8GB+256GB",
-      "fullModel": "Reno17 F 5G 8GB+256GB",
-      "color": "Xanh",
-      "stockQty": 3,
-      "inTransitQty": 0,
-      "totalQty": 3
-    },
-    {
-      "storeName": "TGDĐ - 7257 - ĐMS_DTH_TNO - Phú Hiệp",
-      "model": "Reno17 F 5G",
-      "storage": "8GB+256GB",
-      "fullModel": "Reno17 F 5G 8GB+256GB",
+      "storeName": "TGDĐ - 677 - TGD_DTH_HNG - Hùng Vương (Hồng Ngự)",
+      "model": "Reno17 5G",
+      "storage": "12GB+256GB",
+      "fullModel": "Reno17 5G 12GB+256GB",
       "color": "Nâu",
-      "stockQty": 2,
-      "inTransitQty": 0,
+      "stockQty": 0,
+      "inTransitQty": 1,
+      "totalQty": 1
+    },
+    {
+      "storeName": "TGDĐ - 677 - TGD_DTH_HNG - Hùng Vương (Hồng Ngự)",
+      "model": "Reno17 5G",
+      "storage": "12GB+256GB",
+      "fullModel": "Reno17 5G 12GB+256GB",
+      "color": "Trắng",
+      "stockQty": 0,
+      "inTransitQty": 1,
+      "totalQty": 1
+    },
+    {
+      "storeName": "TGDĐ - 677 - TGD_DTH_HNG - Hùng Vương (Hồng Ngự)",
+      "model": "Reno17 5G",
+      "storage": "12GB+256GB",
+      "fullModel": "Reno17 5G 12GB+256GB",
+      "color": "Xanh",
+      "stockQty": 0,
+      "inTransitQty": 2,
       "totalQty": 2
     },
     {
-      "storeName": "TGDĐ - 7257 - ĐMS_DTH_TNO - Phú Hiệp",
-      "model": "A7 Pro 5G",
-      "storage": "8GB+128GB",
-      "fullModel": "A7 Pro 5G 8GB+128GB",
-      "color": "Titan",
-      "stockQty": 1,
-      "inTransitQty": 0,
+      "storeName": "TGDĐ - 677 - TGD_DTH_HNG - Hùng Vương (Hồng Ngự)",
+      "model": "Reno17 5G",
+      "storage": "8GB+256GB",
+      "fullModel": "Reno17 5G 8GB+256GB",
+      "color": "Nâu",
+      "stockQty": 0,
+      "inTransitQty": 1,
       "totalQty": 1
     },
     {
-      "storeName": "TGDĐ - 7257 - ĐMS_DTH_TNO - Phú Hiệp",
-      "model": "A7 Pro 5G",
-      "storage": "8GB+128GB",
-      "fullModel": "A7 Pro 5G 8GB+128GB",
+      "storeName": "TGDĐ - 677 - TGD_DTH_HNG - Hùng Vương (Hồng Ngự)",
+      "model": "Reno17 5G",
+      "storage": "8GB+256GB",
+      "fullModel": "Reno17 5G 8GB+256GB",
+      "color": "Trắng",
+      "stockQty": 0,
+      "inTransitQty": 1,
+      "totalQty": 1
+    },
+    {
+      "storeName": "TGDĐ - 677 - TGD_DTH_HNG - Hùng Vương (Hồng Ngự)",
+      "model": "Reno17 5G",
+      "storage": "8GB+256GB",
+      "fullModel": "Reno17 5G 8GB+256GB",
       "color": "Xanh",
-      "stockQty": 1,
-      "inTransitQty": 0,
-      "totalQty": 1
+      "stockQty": 0,
+      "inTransitQty": 2,
+      "totalQty": 2
     },
     {
-      "storeName": "TGDĐ - 7257 - ĐMS_DTH_TNO - Phú Hiệp",
+      "storeName": "TGDĐ - 677 - TGD_DTH_HNG - Hùng Vương (Hồng Ngự)",
+      "model": "Reno17 F 5G",
+      "storage": "8GB+128GB",
+      "fullModel": "Reno17 F 5G 8GB+128GB",
+      "color": "Nâu",
+      "stockQty": 0,
+      "inTransitQty": 3,
+      "totalQty": 3
+    },
+    {
+      "storeName": "TGDĐ - 677 - TGD_DTH_HNG - Hùng Vương (Hồng Ngự)",
       "model": "Reno17 F 5G",
       "storage": "8GB+128GB",
       "fullModel": "Reno17 F 5G 8GB+128GB",
       "color": "Trắng",
-      "stockQty": 1,
-      "inTransitQty": 0,
-      "totalQty": 1
+      "stockQty": 0,
+      "inTransitQty": 4,
+      "totalQty": 4
     },
     {
-      "storeName": "TGDĐ - 7257 - ĐMS_DTH_TNO - Phú Hiệp",
+      "storeName": "TGDĐ - 677 - TGD_DTH_HNG - Hùng Vương (Hồng Ngự)",
       "model": "Reno17 F 5G",
       "storage": "8GB+128GB",
       "fullModel": "Reno17 F 5G 8GB+128GB",
       "color": "Xanh",
-      "stockQty": 1,
-      "inTransitQty": 0,
-      "totalQty": 1
+      "stockQty": 0,
+      "inTransitQty": 4,
+      "totalQty": 4
     },
     {
-      "storeName": "TGDĐ - 7257 - ĐMS_DTH_TNO - Phú Hiệp",
+      "storeName": "TGDĐ - 677 - TGD_DTH_HNG - Hùng Vương (Hồng Ngự)",
+      "model": "Reno17 F 5G",
+      "storage": "8GB+256GB",
+      "fullModel": "Reno17 F 5G 8GB+256GB",
+      "color": "Nâu",
+      "stockQty": 0,
+      "inTransitQty": 6,
+      "totalQty": 6
+    },
+    {
+      "storeName": "TGDĐ - 677 - TGD_DTH_HNG - Hùng Vương (Hồng Ngự)",
       "model": "Reno17 F 5G",
       "storage": "8GB+256GB",
       "fullModel": "Reno17 F 5G 8GB+256GB",
       "color": "Trắng",
-      "stockQty": 1,
-      "inTransitQty": 0,
-      "totalQty": 1
+      "stockQty": 0,
+      "inTransitQty": 3,
+      "totalQty": 3
     },
     {
-      "storeName": "TGDĐ - 7303 - ĐMS_DTH_HNG - Thường Thới Tiền",
-      "model": "A6c",
-      "storage": "4GB+64GB",
-      "fullModel": "A6c 4GB+64GB",
-      "color": "Nâu",
-      "stockQty": 12,
-      "inTransitQty": 0,
-      "totalQty": 12
-    },
-    {
-      "storeName": "TGDĐ - 7303 - ĐMS_DTH_HNG - Thường Thới Tiền",
-      "model": "A7 Pro 5G",
-      "storage": "8GB+128GB",
-      "fullModel": "A7 Pro 5G 8GB+128GB",
-      "color": "Titan",
-      "stockQty": 9,
-      "inTransitQty": 0,
-      "totalQty": 9
-    },
-    {
-      "storeName": "TGDĐ - 7303 - ĐMS_DTH_HNG - Thường Thới Tiền",
-      "model": "A6c",
-      "storage": "4GB+64GB",
-      "fullModel": "A6c 4GB+64GB",
-      "color": "Tím",
-      "stockQty": 7,
-      "inTransitQty": 0,
+      "storeName": "TGDĐ - 677 - TGD_DTH_HNG - Hùng Vương (Hồng Ngự)",
+      "model": "Reno17 F 5G",
+      "storage": "8GB+256GB",
+      "fullModel": "Reno17 F 5G 8GB+256GB",
+      "color": "Xanh",
+      "stockQty": 0,
+      "inTransitQty": 7,
       "totalQty": 7
     },
     {
-      "storeName": "TGDĐ - 7303 - ĐMS_DTH_HNG - Thường Thới Tiền",
-      "model": "A6x",
-      "storage": "4GB+128GB",
-      "fullModel": "A6x 4GB+128GB",
+      "storeName": "TGDĐ - 7257 - ĐMS_DTH_TNO - Phú Hiệp",
+      "model": "A6c",
+      "storage": "4GB+64GB",
+      "fullModel": "A6c 4GB+64GB",
       "color": "Tím",
       "stockQty": 6,
       "inTransitQty": 0,
       "totalQty": 6
     },
     {
-      "storeName": "TGDĐ - 7303 - ĐMS_DTH_HNG - Thường Thới Tiền",
+      "storeName": "TGDĐ - 7257 - ĐMS_DTH_TNO - Phú Hiệp",
       "model": "Reno17 F 5G",
       "storage": "8GB+256GB",
       "fullModel": "Reno17 F 5G 8GB+256GB",
       "color": "Xanh",
-      "stockQty": 5,
-      "inTransitQty": 0,
-      "totalQty": 5
-    },
-    {
-      "storeName": "TGDĐ - 7303 - ĐMS_DTH_HNG - Thường Thới Tiền",
-      "model": "A6c",
-      "storage": "4GB+128GB",
-      "fullModel": "A6c 4GB+128GB",
-      "color": "Tím",
       "stockQty": 3,
       "inTransitQty": 0,
       "totalQty": 3
     },
     {
-      "storeName": "TGDĐ - 7303 - ĐMS_DTH_HNG - Thường Thới Tiền",
-      "model": "A6x",
-      "storage": "4GB+128GB",
-      "fullModel": "A6x 4GB+128GB",
-      "color": "Titan tím",
-      "stockQty": 3,
+      "storeName": "TGDĐ - 7257 - ĐMS_DTH_TNO - Phú Hiệp",
+      "model": "Reno17 F 5G",
+      "storage": "8GB+256GB",
+      "fullModel": "Reno17 F 5G 8GB+256GB",
+      "color": "Nâu",
+      "stockQty": 2,
       "inTransitQty": 0,
-      "totalQty": 3
+      "totalQty": 2
     },
     {
-      "storeName": "TGDĐ - 7303 - ĐMS_DTH_HNG - Thường Thới Tiền",
+      "storeName": "TGDĐ - 7257 - ĐMS_DTH_TNO - Phú Hiệp",
+      "model": "A7 Pro 5G",
+      "storage": "8GB+128GB",
+      "fullModel": "A7 Pro 5G 8GB+128GB",
+      "color": "Titan",
+      "stockQty": 1,
+      "inTransitQty": 0,
+      "totalQty": 1
+    },
+    {
+      "storeName": "TGDĐ - 7257 - ĐMS_DTH_TNO - Phú Hiệp",
       "model": "A7 Pro 5G",
       "storage": "8GB+128GB",
       "fullModel": "A7 Pro 5G 8GB+128GB",
       "color": "Xanh",
-      "stockQty": 3,
+      "stockQty": 1,
       "inTransitQty": 0,
-      "totalQty": 3
+      "totalQty": 1
     },
     {
-      "storeName": "TGDĐ - 7303 - ĐMS_DTH_HNG - Thường Thới Tiền",
+      "storeName": "TGDĐ - 7257 - ĐMS_DTH_TNO - Phú Hiệp",
+      "model": "Reno17 F 5G",
+      "storage": "8GB+128GB",
+      "fullModel": "Reno17 F 5G 8GB+128GB",
+      "color": "Trắng",
+      "stockQty": 1,
+      "inTransitQty": 0,
+      "totalQty": 1
+    },
+    {
+      "storeName": "TGDĐ - 7257 - ĐMS_DTH_TNO - Phú Hiệp",
+      "model": "Reno17 F 5G",
+      "storage": "8GB+128GB",
+      "fullModel": "Reno17 F 5G 8GB+128GB",
+      "color": "Xanh",
+      "stockQty": 1,
+      "inTransitQty": 0,
+      "totalQty": 1
+    },
+    {
+      "storeName": "TGDĐ - 7257 - ĐMS_DTH_TNO - Phú Hiệp",
+      "model": "Reno17 F 5G",
+      "storage": "8GB+256GB",
+      "fullModel": "Reno17 F 5G 8GB+256GB",
+      "color": "Trắng",
+      "stockQty": 1,
+      "inTransitQty": 0,
+      "totalQty": 1
+    },
+    {
+      "storeName": "TGDĐ - 7273 - ĐMS_DTH_THO - Tân Phước (Chợ Giồng Găng)",
+      "model": "A6c",
+      "storage": "4GB+64GB",
+      "fullModel": "A6c 4GB+64GB",
+      "color": "Tím",
+      "stockQty": 13,
+      "inTransitQty": 0,
+      "totalQty": 13
+    },
+    {
+      "storeName": "TGDĐ - 7273 - ĐMS_DTH_THO - Tân Phước (Chợ Giồng Găng)",
+      "model": "A7 Pro 5G",
+      "storage": "8GB+128GB",
+      "fullModel": "A7 Pro 5G 8GB+128GB",
+      "color": "Titan",
+      "stockQty": 11,
+      "inTransitQty": 0,
+      "totalQty": 11
+    },
+    {
+      "storeName": "TGDĐ - 7273 - ĐMS_DTH_THO - Tân Phước (Chợ Giồng Găng)",
+      "model": "A7 Pro 5G",
+      "storage": "8GB+128GB",
+      "fullModel": "A7 Pro 5G 8GB+128GB",
+      "color": "Xanh",
+      "stockQty": 6,
+      "inTransitQty": 0,
+      "totalQty": 6
+    },
+    {
+      "storeName": "TGDĐ - 7273 - ĐMS_DTH_THO - Tân Phước (Chợ Giồng Găng)",
       "model": "Reno17 F 5G",
       "storage": "8GB+256GB",
       "fullModel": "Reno17 F 5G 8GB+256GB",
@@ -1856,27 +1778,27 @@
       "totalQty": 3
     },
     {
-      "storeName": "TGDĐ - 7303 - ĐMS_DTH_HNG - Thường Thới Tiền",
-      "model": "A6",
-      "storage": "6GB+128GB",
-      "fullModel": "A6 6GB+128GB",
-      "color": "Hồng",
-      "stockQty": 2,
-      "inTransitQty": 0,
-      "totalQty": 2
-    },
-    {
-      "storeName": "TGDĐ - 7303 - ĐMS_DTH_HNG - Thường Thới Tiền",
+      "storeName": "TGDĐ - 7273 - ĐMS_DTH_THO - Tân Phước (Chợ Giồng Găng)",
       "model": "Reno17 F 5G",
-      "storage": "8GB+128GB",
-      "fullModel": "Reno17 F 5G 8GB+128GB",
-      "color": "Nâu",
+      "storage": "8GB+256GB",
+      "fullModel": "Reno17 F 5G 8GB+256GB",
+      "color": "Xanh",
+      "stockQty": 3,
+      "inTransitQty": 0,
+      "totalQty": 3
+    },
+    {
+      "storeName": "TGDĐ - 7273 - ĐMS_DTH_THO - Tân Phước (Chợ Giồng Găng)",
+      "model": "A6x",
+      "storage": "4GB+128GB",
+      "fullModel": "A6x 4GB+128GB",
+      "color": "Tím",
       "stockQty": 2,
       "inTransitQty": 0,
       "totalQty": 2
     },
     {
-      "storeName": "TGDĐ - 7303 - ĐMS_DTH_HNG - Thường Thới Tiền",
+      "storeName": "TGDĐ - 7273 - ĐMS_DTH_THO - Tân Phước (Chợ Giồng Găng)",
       "model": "Reno17 F 5G",
       "storage": "8GB+256GB",
       "fullModel": "Reno17 F 5G 8GB+256GB",
@@ -1886,7 +1808,17 @@
       "totalQty": 2
     },
     {
-      "storeName": "TGDĐ - 7303 - ĐMS_DTH_HNG - Thường Thới Tiền",
+      "storeName": "TGDĐ - 7273 - ĐMS_DTH_THO - Tân Phước (Chợ Giồng Găng)",
+      "model": "A6",
+      "storage": "6GB+128GB",
+      "fullModel": "A6 6GB+128GB",
+      "color": "Gold",
+      "stockQty": 1,
+      "inTransitQty": 0,
+      "totalQty": 1
+    },
+    {
+      "storeName": "TGDĐ - 7273 - ĐMS_DTH_THO - Tân Phước (Chợ Giồng Găng)",
       "model": "A6",
       "storage": "6GB+128GB",
       "fullModel": "A6 6GB+128GB",
@@ -1896,7 +1828,7 @@
       "totalQty": 1
     },
     {
-      "storeName": "TGDĐ - 7303 - ĐMS_DTH_HNG - Thường Thới Tiền",
+      "storeName": "TGDĐ - 7273 - ĐMS_DTH_THO - Tân Phước (Chợ Giồng Găng)",
       "model": "A7 Pro 5G",
       "storage": "6GB+256GB",
       "fullModel": "A7 Pro 5G 6GB+256GB",
@@ -1906,17 +1838,17 @@
       "totalQty": 1
     },
     {
-      "storeName": "TGDĐ - 7303 - ĐMS_DTH_HNG - Thường Thới Tiền",
-      "model": "A7 Pro 5G",
-      "storage": "6GB+256GB",
-      "fullModel": "A7 Pro 5G 6GB+256GB",
-      "color": "Xanh",
+      "storeName": "TGDĐ - 7273 - ĐMS_DTH_THO - Tân Phước (Chợ Giồng Găng)",
+      "model": "Reno17 F 5G",
+      "storage": "8GB+128GB",
+      "fullModel": "Reno17 F 5G 8GB+128GB",
+      "color": "Nâu",
       "stockQty": 1,
       "inTransitQty": 0,
       "totalQty": 1
     },
     {
-      "storeName": "TGDĐ - 7303 - ĐMS_DTH_HNG - Thường Thới Tiền",
+      "storeName": "TGDĐ - 7273 - ĐMS_DTH_THO - Tân Phước (Chợ Giồng Găng)",
       "model": "Reno17 F 5G",
       "storage": "8GB+128GB",
       "fullModel": "Reno17 F 5G 8GB+128GB",
@@ -1926,7 +1858,7 @@
       "totalQty": 1
     },
     {
-      "storeName": "TGDĐ - 7303 - ĐMS_DTH_HNG - Thường Thới Tiền",
+      "storeName": "TGDĐ - 7273 - ĐMS_DTH_THO - Tân Phước (Chợ Giồng Găng)",
       "model": "Reno17 F 5G",
       "storage": "8GB+128GB",
       "fullModel": "Reno17 F 5G 8GB+128GB",
@@ -2104,6 +2036,196 @@
       "stockQty": 1,
       "inTransitQty": 0,
       "totalQty": 1
+    },
+    {
+      "storeName": "TGDĐ - 9297 - ĐMS_DTH_THO - Tân Hộ Cơ",
+      "model": "A7 Pro 5G",
+      "storage": "8GB+128GB",
+      "fullModel": "A7 Pro 5G 8GB+128GB",
+      "color": "Titan",
+      "stockQty": 9,
+      "inTransitQty": 0,
+      "totalQty": 9
+    },
+    {
+      "storeName": "TGDĐ - 9297 - ĐMS_DTH_THO - Tân Hộ Cơ",
+      "model": "A6c",
+      "storage": "4GB+64GB",
+      "fullModel": "A6c 4GB+64GB",
+      "color": "Nâu",
+      "stockQty": 7,
+      "inTransitQty": 0,
+      "totalQty": 7
+    },
+    {
+      "storeName": "TGDĐ - 9297 - ĐMS_DTH_THO - Tân Hộ Cơ",
+      "model": "A6c",
+      "storage": "4GB+64GB",
+      "fullModel": "A6c 4GB+64GB",
+      "color": "Tím",
+      "stockQty": 5,
+      "inTransitQty": 0,
+      "totalQty": 5
+    },
+    {
+      "storeName": "TGDĐ - 9297 - ĐMS_DTH_THO - Tân Hộ Cơ",
+      "model": "Reno17 F 5G",
+      "storage": "8GB+256GB",
+      "fullModel": "Reno17 F 5G 8GB+256GB",
+      "color": "Xanh",
+      "stockQty": 3,
+      "inTransitQty": 0,
+      "totalQty": 3
+    },
+    {
+      "storeName": "TGDĐ - 9297 - ĐMS_DTH_THO - Tân Hộ Cơ",
+      "model": "A7 Pro 5G",
+      "storage": "8GB+128GB",
+      "fullModel": "A7 Pro 5G 8GB+128GB",
+      "color": "Xanh",
+      "stockQty": 2,
+      "inTransitQty": 0,
+      "totalQty": 2
+    },
+    {
+      "storeName": "TGDĐ - 9297 - ĐMS_DTH_THO - Tân Hộ Cơ",
+      "model": "Reno17 F 5G",
+      "storage": "8GB+256GB",
+      "fullModel": "Reno17 F 5G 8GB+256GB",
+      "color": "Nâu",
+      "stockQty": 2,
+      "inTransitQty": 0,
+      "totalQty": 2
+    },
+    {
+      "storeName": "TGDĐ - 9297 - ĐMS_DTH_THO - Tân Hộ Cơ",
+      "model": "A6",
+      "storage": "6GB+128GB",
+      "fullModel": "A6 6GB+128GB",
+      "color": "Gold",
+      "stockQty": 1,
+      "inTransitQty": 0,
+      "totalQty": 1
+    },
+    {
+      "storeName": "TGDĐ - 9297 - ĐMS_DTH_THO - Tân Hộ Cơ",
+      "model": "A6",
+      "storage": "6GB+128GB",
+      "fullModel": "A6 6GB+128GB",
+      "color": "Xanh đậm",
+      "stockQty": 1,
+      "inTransitQty": 0,
+      "totalQty": 1
+    },
+    {
+      "storeName": "TGDĐ - 9297 - ĐMS_DTH_THO - Tân Hộ Cơ",
+      "model": "A7 Pro 5G",
+      "storage": "6GB+256GB",
+      "fullModel": "A7 Pro 5G 6GB+256GB",
+      "color": "Xanh",
+      "stockQty": 1,
+      "inTransitQty": 0,
+      "totalQty": 1
+    },
+    {
+      "storeName": "TGDĐ - 9297 - ĐMS_DTH_THO - Tân Hộ Cơ",
+      "model": "Reno17 F 5G",
+      "storage": "8GB+128GB",
+      "fullModel": "Reno17 F 5G 8GB+128GB",
+      "color": "Trắng",
+      "stockQty": 1,
+      "inTransitQty": 0,
+      "totalQty": 1
+    },
+    {
+      "storeName": "TGDĐ - 9297 - ĐMS_DTH_THO - Tân Hộ Cơ",
+      "model": "Reno17 F 5G",
+      "storage": "8GB+128GB",
+      "fullModel": "Reno17 F 5G 8GB+128GB",
+      "color": "Xanh",
+      "stockQty": 1,
+      "inTransitQty": 0,
+      "totalQty": 1
+    },
+    {
+      "storeName": "TGDĐ - 9297 - ĐMS_DTH_THO - Tân Hộ Cơ",
+      "model": "Reno17 F 5G",
+      "storage": "8GB+256GB",
+      "fullModel": "Reno17 F 5G 8GB+256GB",
+      "color": "Trắng",
+      "stockQty": 1,
+      "inTransitQty": 0,
+      "totalQty": 1
+    },
+    {
+      "storeName": "Viettel - DTP20, X, 02 Hùng Vương, Hồng Ngự",
+      "model": "A6c",
+      "storage": "4GB+128GB",
+      "fullModel": "A6c 4GB+128GB",
+      "color": "Nâu",
+      "stockQty": 8,
+      "inTransitQty": 0,
+      "totalQty": 8
+    },
+    {
+      "storeName": "Viettel - DTP20, X, 02 Hùng Vương, Hồng Ngự",
+      "model": "A6c",
+      "storage": "4GB+128GB",
+      "fullModel": "A6c 4GB+128GB",
+      "color": "Tím",
+      "stockQty": 5,
+      "inTransitQty": 0,
+      "totalQty": 5
+    },
+    {
+      "storeName": "Viettel - DTP20, X, 02 Hùng Vương, Hồng Ngự",
+      "model": "A6t",
+      "storage": "4GB+128GB",
+      "fullModel": "A6t 4GB+128GB",
+      "color": "Tím",
+      "stockQty": 3,
+      "inTransitQty": 0,
+      "totalQty": 3
+    },
+    {
+      "storeName": "Viettel - DTP20, X, 02 Hùng Vương, Hồng Ngự",
+      "model": "A7 Pro 5G",
+      "storage": "6GB+256GB",
+      "fullModel": "A7 Pro 5G 6GB+256GB",
+      "color": "Titan",
+      "stockQty": 3,
+      "inTransitQty": 0,
+      "totalQty": 3
+    },
+    {
+      "storeName": "Viettel - DTP20, X, 02 Hùng Vương, Hồng Ngự",
+      "model": "A7 Pro 5G",
+      "storage": "6GB+256GB",
+      "fullModel": "A7 Pro 5G 6GB+256GB",
+      "color": "Xanh",
+      "stockQty": 2,
+      "inTransitQty": 0,
+      "totalQty": 2
+    },
+    {
+      "storeName": "Viettel - DTP20, X, 02 Hùng Vương, Hồng Ngự",
+      "model": "A6c",
+      "storage": "4GB+64GB",
+      "fullModel": "A6c 4GB+64GB",
+      "color": "Tím",
+      "stockQty": 1,
+      "inTransitQty": 0,
+      "totalQty": 1
+    },
+    {
+      "storeName": "Viettel - DTP20, X, 02 Hùng Vương, Hồng Ngự",
+      "model": "A6t",
+      "storage": "6GB+256GB",
+      "fullModel": "A6t 6GB+256GB",
+      "color": "Xanh",
+      "stockQty": 1,
+      "inTransitQty": 0,
+      "totalQty": 1
     }
   ],
   "fastSellingStores": [
@@ -2218,7 +2340,7 @@
       "estimatedDays": 62
     }
   ],
-  "aiAnalysis": "• Tổng quan: Toàn khu vực Đồng Tháp có 775 máy tồn kho tại 20 siêu thị và 140 máy đang trên đường giao, với tốc độ bán ra trung bình 7 ngày qua là 16 máy/ngày.\n• Siêu thị & Model bán nhanh: Cửa hàng Hùng Vương (Hồng Ngự) bán tốt nhất (5 máy/ngày, tồn 108 máy), trong khi dòng A7 Pro 5G 8GB+128GB (166 máy) và A6c 4GB+64GB (164 máy) đang dẫn đầu lượng tồn kho.\n• Hàng đang về: Hệ thống chưa ghi nhận các model về hàng số lượng lớn trong danh sách topModelsInTransit (chỉ có vài máy lẻ trên đường về Chợ Lớn KA Hồng Ngự).\n• Hành động đề xuất: Thúc đẩy bán hàng tại các cửa hàng có tồn kho cao như Hùng Vương, Nguyễn Huệ và lập kế hoạch điều chuyển nội bộ sang các điểm bán tiềm năng.",
+  "aiAnalysis": "• Tổng quan: 20 siêu thị OPPO Đồng Tháp đang có tổng tồn kho 775 máy, hàng đang trên đường về là 140 máy và tốc độ kích hoạt trung bình 7 ngày qua là 16 máy/ngày.\n• Siêu thị Hùng Vương (Hồng Ngự) chạy nhanh nhất với lượng bán 5 máy/ngày, tồn 108 máy và 35 máy đang trên đường; các model A7 Pro 5G 8GB+128GB (167 máy) và A6c 4GB+64GB (157 máy) chiếm tồn kho lớn nhất toàn khu vực.\n• Model đang trên đường về nhiều nhất là Reno17 F 5G 8GB+256GB (40 máy) và Reno17 F 5G 8GB+128GB (24 máy), tập trung chủ yếu về các shop lớn tại Hồng Ngự và An Thạnh.\n• Hành động sáng nay: Thúc đẩy bán hàng tại các shop tồn cao như Hùng Vương, Nguyễn Huệ và rà soát trưng bày sẵn sàng đón lô hàng Reno17 F mới sắp về.",
   "sheetSynced": true,
   "sheetUrl": "https://docs.google.com/spreadsheets/d/15uI4WSki80SyUzbcO3ozGJBYL98lEh-NAe3_RkK6uVM/edit"
 }
