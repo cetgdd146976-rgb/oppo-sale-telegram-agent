@@ -1,9 +1,9 @@
 {
   "agent": "Agent Lịch Đội Ngũ",
   "sourceUrl": "https://oppo-lich-doi-ngu.netlify.app/",
-  "updatedAt": "13:17 27/12/2026",
-  "updatedAtIso": "2026-12-27T06:17:52.364Z",
-  "cloudUpdatedAt": "2026-12-20T15:57:18.209+00:00",
+  "updatedAt": "20:49 27/12/2026",
+  "updatedAtIso": "2026-12-27T13:49:29.730Z",
+  "cloudUpdatedAt": "2026-12-27T06:53:09.982+00:00",
   "todayIso": "2026-12-27",
   "currentMonday": "2026-12-21",
   "stores": [
@@ -124,7 +124,7 @@
       ]
     }
   ],
-  "totalEntries": 220,
+  "totalEntries": 227,
   "entries": {
     "tgd-2537|vu-luan|2026-11-30": "Sáng",
     "tgd-2537|vu-luan|2026-12-01": "Chiều",
@@ -154,6 +154,13 @@
     "tgd-2537|vu-luan|2026-12-25": "Sáng",
     "tgd-2537|vu-luan|2026-12-26": "Chiều",
     "tgd-2537|vu-luan|2026-12-27": "Sáng",
+    "tgd-2537|vu-luan|2026-12-28": "Chiều",
+    "tgd-2537|vu-luan|2026-12-29": "Sáng",
+    "tgd-2537|vu-luan|2026-12-30": "Gẫy",
+    "tgd-2537|vu-luan|2026-12-31": "Sáng",
+    "tgd-2537|vu-luan|2027-01-01": "Chiều",
+    "tgd-2537|vu-luan|2027-01-02": "Gẫy",
+    "tgd-2537|vu-luan|2027-01-03": "Gẫy",
     "tgd-677|tri-nhan|2026-11-30": "Chiều",
     "tgd-677|doan-linh|2026-12-01": "Chiều",
     "tgd-677|doan-linh|2026-12-02": "Sáng",
@@ -447,9 +454,9 @@
   "tomorrow": {
     "date": "2026-12-28",
     "dateVN": "28/12/2026",
-    "workingCount": 0,
+    "workingCount": 1,
     "offCount": 0,
-    "emptyCount": 11,
+    "emptyCount": 10,
     "items": [
       {
         "storeId": "tgd-677",
@@ -505,7 +512,7 @@
         "shortStore": "ĐML 74 Nguyễn Huệ",
         "staffId": "vu-luan",
         "staffName": "NGUYỄN VĂN VŨ LUÂN",
-        "shift": "Chưa điền"
+        "shift": "Chiều"
       },
       {
         "storeId": "tgd-7303",
@@ -2527,7 +2534,7 @@
           "short": "03/01"
         }
       ],
-      "filledShifts": 0,
+      "filledShifts": 7,
       "totalSlots": 77,
       "rows": [
         {
@@ -2780,34 +2787,34 @@
           "shifts": [
             {
               "date": "2026-12-28",
-              "shift": ""
+              "shift": "Chiều"
             },
             {
               "date": "2026-12-29",
-              "shift": ""
+              "shift": "Sáng"
             },
             {
               "date": "2026-12-30",
-              "shift": ""
+              "shift": "Gẫy"
             },
             {
               "date": "2026-12-31",
-              "shift": ""
+              "shift": "Sáng"
             },
             {
               "date": "2027-01-01",
-              "shift": ""
+              "shift": "Chiều"
             },
             {
               "date": "2027-01-02",
-              "shift": ""
+              "shift": "Gẫy"
             },
             {
               "date": "2027-01-03",
-              "shift": ""
+              "shift": "Gẫy"
             }
           ],
-          "filledCount": 0,
+          "filledCount": 7,
           "offCount": 0
         },
         {
