@@ -761,19 +761,23 @@
         return null;
       }
 
+      const IS_GH_PAGES = location.hostname.endsWith('github.io');
+
       async function loadAllData() {
-        // Uu tien doc qua Netlify Backend API (khong can nhap token tren dien thoai!)
-        try {
-          const apiRes = await fetch(`/api/dashboard?action=data&t=${Date.now()}`);
-          if (apiRes.ok) {
-            const j = await apiRes.json();
-            if (j.ok && j.data) {
-              Object.entries(j.data).forEach(([k, v]) => { if (v) STATE.data[k] = v; });
-              renderAllPanels();
-              return;
+        // Uu tien doc qua Netlify Backend API (bo qua tren GitHub Pages de tranh tre 404)
+        if (!IS_GH_PAGES) {
+          try {
+            const apiRes = await fetch(`/api/dashboard?action=data&t=${Date.now()}`);
+            if (apiRes.ok) {
+              const j = await apiRes.json();
+              if (j.ok && j.data) {
+                Object.entries(j.data).forEach(([k, v]) => { if (v) STATE.data[k] = v; });
+                renderAllPanels();
+                return;
+              }
             }
-          }
-        } catch {}
+          } catch {}
+        }
 
         await Promise.all(
           Object.keys(STATE.data).map(async (key) => {
@@ -788,29 +792,31 @@
         let anyRunning = false;
         const runningNames = [];
 
-        // Thu lay trang thai qua Netlify Backend API truoc
+        // Thu lay trang thai qua Netlify Backend API truoc (bo qua tren GitHub Pages)
         let usedBackend = false;
-        try {
-          const apiRes = await fetch(`/api/dashboard?action=status&t=${Date.now()}`);
-          if (apiRes.ok) {
-            const j = await apiRes.json();
-            if (j.ok && j.statuses) {
-              usedBackend = true;
-              for (const [key, st] of Object.entries(j.statuses)) {
-                const dot = document.getElementById(`dot-${key}`);
-                const wasRunning = STATE.status[key] === 'running';
-                STATE.status[key] = st;
-                if (dot) dot.className = `dot ${st === 'idle' ? '' : st}`;
-                if (st === 'running') {
-                  anyRunning = true;
-                  runningNames.push(WORKFLOWS[key].label);
-                } else if (wasRunning && st === 'ok') {
-                  await loadAllData();
+        if (!IS_GH_PAGES) {
+          try {
+            const apiRes = await fetch(`/api/dashboard?action=status&t=${Date.now()}`);
+            if (apiRes.ok) {
+              const j = await apiRes.json();
+              if (j.ok && j.statuses) {
+                usedBackend = true;
+                for (const [key, st] of Object.entries(j.statuses)) {
+                  const dot = document.getElementById(`dot-${key}`);
+                  const wasRunning = STATE.status[key] === 'running';
+                  STATE.status[key] = st;
+                  if (dot) dot.className = `dot ${st === 'idle' ? '' : st}`;
+                  if (st === 'running') {
+                    anyRunning = true;
+                    runningNames.push(WORKFLOWS[key].label);
+                  } else if (wasRunning && st === 'ok') {
+                    await loadAllData();
+                  }
                 }
               }
             }
-          }
-        } catch {}
+          } catch {}
+        }
 
         if (!usedBackend) {
           const token = localStorage.getItem('oppo_gh_token') || '';
