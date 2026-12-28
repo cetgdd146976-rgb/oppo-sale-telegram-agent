@@ -2,8 +2,8 @@
   "agent": "Agent TikTok",
   "sourceFile": "Agent truyền thông/danh sách link tiktok/link tiktok.xlsx",
   "configured": true,
-  "updatedAt": "05:38 29/12/2026",
-  "updatedAtIso": "2026-12-28T22:38:17.119Z",
+  "updatedAt": "05:54 29/12/2026",
+  "updatedAtIso": "2026-12-28T22:54:43.750Z",
   "todayIso": "2026-12-29",
   "todayVN": "29/12/2026",
   "yearMonth": "2026-12",
@@ -149,7 +149,7 @@
     "totalMissingVideos": 49,
     "totalMonthMissingVideos": 31
   },
-  "aiAnalysis": "• Tuần 5 (28/12/2026 → 03/01/2027) tổng cộng có 11 clip #oppodongthap được đăng; hiện có 6/12 nhân sự đã hoàn thành target tháng (20 clip).\n• Các nhân sự nổi bật tuần này và có tổng số clip tháng cao dẫn đầu team gồm La Thị Thuỳ Trang (38 clip), Nguyễn Văn Vũ Luân (32 clip) và Đoàn Vũ Linh (23 clip).\n• Các nhân sự chưa ghi nhận clip trong tuần gồm Nguyễn Việt Thái, Đặng Thị Diễm Trang, Hồ Thị Như Quỳnh và Nguyễn Văn Vũ Luân, cần nhanh chóng tăng tốc đăng bài.\n• Các bạn Nguyễn Việt Thái, Đặng Thị Diễm Trang, Hồ Thị Như Quỳnh, Trịnh Thị Quỳnh Như và Phạm Thị NHư Ý chưa đạt target tháng (mới đạt từ 11-16/20 clip) cần rà soát lại hashtag #oppodongthap hoặc trạng thái kênh để bổ sung bài kịp thời.",
+  "aiAnalysis": "• Tiến độ Tuần 5 (28/12/2026 → 03/01/2027): Đội ngũ mới ghi nhận các clip đăng vào ngày 28/12 từ một số nhân sự, nhìn chung tuần mới vừa bắt đầu và đa số các bạn chưa hoàn thành target tuần.\n• Ghi nhận các nhân sự nổi bật tích cực trong tháng với tổng số clip vượt trội: La Thị Thuỳ Trang (38 clip), Nguyễn Văn Vũ Luân (32 clip) và Đoàn Vũ Linh (23 clip).\n• Các nhân sự đã xuất sắc hoàn thành Target Tháng (từ 20 clip trở lên): Nguyễn Thị Ngọc Khánh (20), Võ Hoàng Phương Linh (22), Nguyễn Thị Trường An (21), Nguyễn Văn Vũ Luân (32), Đặng Như Ý (21), Đoàn Vũ Linh (23) và La Thị Thuỳ Trang (38).\n• Các nhân sự chưa cập nhật clip mới hoặc còn thiếu nhiều clip trong tuần này (như Nguyễn Việt Thái, Đặng Thị Diễm Trang, Hồ Thị Như Quỳnh, Nguyễn Thị Trường An, Nguyễn Văn Vũ Luân...) cần nhanh chóng tăng tốc và đăng bài ngay để đảm bảo tiến độ.",
   "results": [
     {
       "rowNumber": 1,
