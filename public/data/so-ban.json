@@ -3,8 +3,8 @@
   "mode": "morning",
   "targetDate": "2026-12-27",
   "targetDateVN": "27/12/2026",
-  "updatedAt": "08:01 28/12/2026",
-  "updatedAtIso": "2026-12-28T01:01:33.404Z",
+  "updatedAt": "08:52 28/12/2026",
+  "updatedAtIso": "2026-12-28T01:52:00.945Z",
   "ketQua": {
     "dateDisplayed": "2026-12-27",
     "kpiCards": [
@@ -190,5 +190,5 @@
       }
     }
   },
-  "aiAnalysis": "• Tổng doanh thu toàn thị trường đạt 512,3 tr (S.O: 42), trong đó OPPO dẫn đầu với 237,1 tr (chiếm share 46,3%) và 22 máy bán ra.\n• Apple bám sát ở phân khúc doanh thu với 144 tr từ 4 máy; Xiaomi dẫn đầu về số lượng máy bán ngoài OPPO với 9 máy (69,1 tr); Samsung đạt 62,2 tr (7 máy); các hãng vivo, Realme, Honor, Tecno, Infinix chưa phát sinh doanh thu.\n• Hành động ưu tiên sáng nay: Khẩn trương đôn đốc 3 PG chưa báo số gồm Nguyễn Văn Vũ Luân (TGDĐ 2537 Nguyễn Huệ), Trịnh Thị Quỳnh Như (Điện máy Chợ Lớn Hồng Ngự) và Hồ Thị Như Quỳnh (TGDĐ An Long).\n• Tiếp tục bám sát cập nhật dữ liệu từ 10 shop không có PG (như TGDĐ LKB, Thường Phước 1, FPT 72 Hùng Vương, An Phong, Tân Phước...) để hoàn thiện số liệu hệ thống.\n• Tập trung đẩy mạnh các dòng máy chiến lược, đặc biệt là model A7Pro đang ghi nhận tín hiệu tốt với 5 máy bán ra (đạt 68,2 tr)."
+  "aiAnalysis": "• Tổng doanh thu OPPO đạt 237,1 tr (Phone 237,08 tr + IOT 31,92 tr), tổng S.O 24 máy (22 Phone + 2 IOT) trên toàn thị trường 512,3 tr / 42 S.O.\n• Market share doanh thu của OPPO đang dẫn đầu thị trường với 46,3% (237,1 tr / 512,3 tr).\n• Về đối thủ cạnh tranh, Apple đứng sát phía sau về doanh thu với 144 tr (4 S.O), Xiaomi dẫn đầu về số lượng bán với 9 S.O (doanh thu 69,1 tr), còn Samsung đạt 62,2 tr với 7 S.O.\n• Các hãng như vivo, Realme, Honor, Tecno, Infinix hiện chưa phát sinh doanh thu và số bán (0 đ / 0 S.O).\n• Về mô hình chủ lực, dòng A7 Pro đang làm tốt với 5 máy bán ra tương đương 68,2 tr doanh thu.\n• Hành động ưu tiên sáng nay: Đốc thúc ngay các PG và shop chưa báo số (đặc biệt là 3 PG: Nguyễn Văn Vũ Luân, Trịnh Thị Quỳnh Như, Hồ Thị Như Quỳnh và 10 shop 0 PG trong danh sách) để cập nhật dữ liệu chính xác."
 }
