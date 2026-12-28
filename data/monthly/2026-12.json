@@ -1,6 +1,6 @@
 {
   "yearMonth": "2026-12",
-  "updatedAt": "2026-12-28T01:58:38.669Z",
+  "updatedAt": "2026-12-28T03:15:40.770Z",
   "savedDates": [
     "2026-12-01",
     "2026-12-02",
@@ -10802,7 +10802,7 @@
         "channelGroup": "ĐMCLNormal",
         "reporter": "NV: TRỊNH THỊ QUỲNH NHƯ",
         "brand": "No Sell (0đ)",
-        "model": "Chiều · Không bán được Máy & IOT",
+        "model": "Ca gãy Chiều · Không bán được Máy & IOT",
         "qty": 0,
         "revenueText": "0 đ (No Sell)",
         "revenueTr": 0,
@@ -11106,6 +11106,20 @@
       }
     ],
     "2026-12-22": [
+      {
+        "date": "2026-12-22",
+        "shop": "Điện máy Chợ Lớn_KA Hồng Ngự",
+        "channelGroup": "ĐMCLNormal",
+        "reporter": "NV: TRỊNH THỊ QUỲNH NHƯ",
+        "brand": "No Sell (0đ)",
+        "model": "Ca gãy Chiều · Không bán được Máy & IOT",
+        "qty": 0,
+        "revenueText": "0 đ (No Sell)",
+        "revenueTr": 0,
+        "unitPriceTr": 0,
+        "isIot": true,
+        "isNoSell": true
+      },
       {
         "date": "2026-12-22",
         "shop": "Viettel - DTP20, X, 02 Hùng Vương, Hồng Ngự",
@@ -11740,6 +11754,20 @@
     "2026-12-23": [
       {
         "date": "2026-12-23",
+        "shop": "Điện máy Chợ Lớn_KA Hồng Ngự",
+        "channelGroup": "ĐMCLNormal",
+        "reporter": "NV: TRỊNH THỊ QUỲNH NHƯ",
+        "brand": "No Sell (0đ)",
+        "model": "Ca gãy Chiều · Không bán được Máy & IOT",
+        "qty": 0,
+        "revenueText": "0 đ (No Sell)",
+        "revenueTr": 0,
+        "unitPriceTr": 0,
+        "isIot": true,
+        "isNoSell": true
+      },
+      {
+        "date": "2026-12-23",
         "shop": "TGDĐ - 1311 - ĐML_DTH_HNG - An Thạnh",
         "channelGroup": "ĐMXFocus",
         "reporter": "NV: NGUYỄN THỊ TRƯỜNG AN",
@@ -12062,6 +12090,20 @@
       }
     ],
     "2026-12-24": [
+      {
+        "date": "2026-12-24",
+        "shop": "Điện máy Chợ Lớn_KA Hồng Ngự",
+        "channelGroup": "ĐMCLNormal",
+        "reporter": "NV: TRỊNH THỊ QUỲNH NHƯ",
+        "brand": "No Sell (0đ)",
+        "model": "Off ca · Không bán được Máy & IOT",
+        "qty": 0,
+        "revenueText": "0 đ (No Sell)",
+        "revenueTr": 0,
+        "unitPriceTr": 0,
+        "isIot": true,
+        "isNoSell": true
+      },
       {
         "date": "2026-12-24",
         "shop": "TGDĐ - 1311 - ĐML_DTH_HNG - An Thạnh",
@@ -12428,6 +12470,20 @@
       }
     ],
     "2026-12-25": [
+      {
+        "date": "2026-12-25",
+        "shop": "Điện máy Chợ Lớn_KA Hồng Ngự",
+        "channelGroup": "ĐMCLNormal",
+        "reporter": "NV: TRỊNH THỊ QUỲNH NHƯ",
+        "brand": "No Sell (0đ)",
+        "model": "Ca gãy Chiều · Không bán được Máy & IOT",
+        "qty": 0,
+        "revenueText": "0 đ (No Sell)",
+        "revenueTr": 0,
+        "unitPriceTr": 0,
+        "isIot": true,
+        "isNoSell": true
+      },
       {
         "date": "2026-12-25",
         "shop": "TGDĐ - 1311 - ĐML_DTH_HNG - An Thạnh",
@@ -12808,6 +12864,76 @@
       }
     ],
     "2026-12-26": [
+      {
+        "date": "2026-12-26",
+        "shop": "TGDĐ - 2315 - ĐMM_DTH_TNO - An Long",
+        "channelGroup": "TGDDFF",
+        "reporter": "NV: HỒ THỊ NHƯ QUỲNH",
+        "brand": "Xiaomi",
+        "model": "c71",
+        "qty": 1,
+        "revenueText": "4.4 tr",
+        "revenueTr": 4.4,
+        "unitPriceTr": 4.4,
+        "isIot": false,
+        "isNoSell": false
+      },
+      {
+        "date": "2026-12-26",
+        "shop": "TGDĐ - 2315 - ĐMM_DTH_TNO - An Long",
+        "channelGroup": "TGDDFF",
+        "reporter": "NV: HỒ THỊ NHƯ QUỲNH",
+        "brand": "Realme",
+        "model": "c100",
+        "qty": 1,
+        "revenueText": "8.9 tr",
+        "revenueTr": 8.9,
+        "unitPriceTr": 8.9,
+        "isIot": false,
+        "isNoSell": false
+      },
+      {
+        "date": "2026-12-26",
+        "shop": "TGDĐ - 2315 - ĐMM_DTH_TNO - An Long",
+        "channelGroup": "TGDDFF",
+        "reporter": "NV: HỒ THỊ NHƯ QUỲNH",
+        "brand": "Realme",
+        "model": "c100x",
+        "qty": 1,
+        "revenueText": "7.9 tr",
+        "revenueTr": 7.9,
+        "unitPriceTr": 7.9,
+        "isIot": false,
+        "isNoSell": false
+      },
+      {
+        "date": "2026-12-26",
+        "shop": "TGDĐ - 2315 - ĐMM_DTH_TNO - An Long",
+        "channelGroup": "TGDDFF",
+        "reporter": "NV: HỒ THỊ NHƯ QUỲNH",
+        "brand": "Realme",
+        "model": "note 80",
+        "qty": 1,
+        "revenueText": "4.7 tr",
+        "revenueTr": 4.7,
+        "unitPriceTr": 4.7,
+        "isIot": false,
+        "isNoSell": false
+      },
+      {
+        "date": "2026-12-26",
+        "shop": "Điện máy Chợ Lớn_KA Hồng Ngự",
+        "channelGroup": "ĐMCLNormal",
+        "reporter": "NV: TRỊNH THỊ QUỲNH NHƯ",
+        "brand": "No Sell (0đ)",
+        "model": "Ca gãy Sáng · Không bán được Máy & IOT",
+        "qty": 0,
+        "revenueText": "0 đ (No Sell)",
+        "revenueTr": 0,
+        "unitPriceTr": 0,
+        "isIot": true,
+        "isNoSell": true
+      },
       {
         "date": "2026-12-26",
         "shop": "Viettel - DTP20, X, 02 Hùng Vương, Hồng Ngự",
@@ -13328,6 +13454,62 @@
       }
     ],
     "2026-12-27": [
+      {
+        "date": "2026-12-27",
+        "shop": "TGDĐ - 2537 - ĐML_DTH_THO - 74 Nguyễn Huệ",
+        "channelGroup": "ĐMXFF",
+        "reporter": "NV: NGUYỄN VĂN VŨ LUÂN",
+        "brand": "OPPO",
+        "model": "a6c",
+        "qty": 1,
+        "revenueText": "7.1 tr",
+        "revenueTr": 7.1,
+        "unitPriceTr": 7.1,
+        "isIot": false,
+        "isNoSell": false
+      },
+      {
+        "date": "2026-12-27",
+        "shop": "TGDĐ - 2315 - ĐMM_DTH_TNO - An Long",
+        "channelGroup": "TGDDFF",
+        "reporter": "NV: HỒ THỊ NHƯ QUỲNH",
+        "brand": "OPPO",
+        "model": "a6c",
+        "qty": 1,
+        "revenueText": "7.1 tr",
+        "revenueTr": 7.1,
+        "unitPriceTr": 7.1,
+        "isIot": false,
+        "isNoSell": false
+      },
+      {
+        "date": "2026-12-27",
+        "shop": "TGDĐ - 2315 - ĐMM_DTH_TNO - An Long",
+        "channelGroup": "TGDDFF",
+        "reporter": "NV: HỒ THỊ NHƯ QUỲNH",
+        "brand": "vivo",
+        "model": "y32",
+        "qty": 1,
+        "revenueText": "7.9 tr",
+        "revenueTr": 7.9,
+        "unitPriceTr": 7.9,
+        "isIot": false,
+        "isNoSell": false
+      },
+      {
+        "date": "2026-12-27",
+        "shop": "Điện máy Chợ Lớn_KA Hồng Ngự",
+        "channelGroup": "ĐMCLNormal",
+        "reporter": "NV: TRỊNH THỊ QUỲNH NHƯ",
+        "brand": "No Sell (0đ)",
+        "model": "Ca gãy Sáng · Không bán được Máy & IOT",
+        "qty": 0,
+        "revenueText": "0 đ (No Sell)",
+        "revenueTr": 0,
+        "unitPriceTr": 0,
+        "isIot": true,
+        "isNoSell": true
+      },
       {
         "date": "2026-12-27",
         "shop": "TGDĐ - 677 - TGD_DTH_HNG - Hùng Vương (Hồng Ngự)",
