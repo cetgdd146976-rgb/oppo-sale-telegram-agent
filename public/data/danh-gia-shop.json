@@ -1,8 +1,8 @@
 {
   "agent": "Agent Đánh Giá Siêu Thị",
   "mode": "morning",
-  "updatedAt": "05:54 29/12/2026",
-  "updatedAtIso": "2026-12-28T22:54:22.900Z",
+  "updatedAt": "06:29 29/12/2026",
+  "updatedAtIso": "2026-12-28T23:29:49.891Z",
   "startDate": "2026-12-01",
   "endDate": "2026-12-28",
   "periodLabel": "01/12/2026 → 28/12/2026",
@@ -1231,5 +1231,5 @@
       "grade": "🔴 Báo động"
     }
   ],
-  "coaching": "• Tuyệt vời khi ghi nhận không có shop nào làm tốt trong giai đoạn này, toàn bộ 9/9 shop có PG đều rơi vào trạng thái 🔴 Báo động với doanh số OPPO tụt về 0.\n• Toàn bộ 9 shop (gồm Hùng Vương Hồng Ngự, An Long, Thường Thới Tiền, An Thạnh, 50 & 74 Nguyễn Huệ, Viettel Hùng Vương, Điện máy Chợ Lớn KA Hồng Ngự) đều đang có doanh số OPPO hoàn toàn bằng 0, ngang bằng với đối thủ vivo (0 máy / 0 tr) nhưng đang bị Samsung bỏ xa (ví dụ shop Hùng Vương Hồng Ngự đang để Samsung áp đảo 1 máy / 21 tr).\n• Yêu cầu các PG tại tất cả các shop lập tức chấn chỉnh tác phong, tăng cường tiếp cận khách hàng để đẩy mạnh hai dòng trọng điểm A7 Pro và Reno 16 hiện đang có số lượng bán ra bằng 0.\n• Anh Thái cần trực tiếp xuống thị trường kiểm tra ca trực của PG tại các điểm nóng như TGDĐ Hùng Vương (Hồng Ngự) và Nguyễn Huệ (Tân Hồng), xử lý ngay tình trạng PG đứng nhìn khách hàng mua hãng khác."
+  "coaching": "• Ổn định: Hiện tại toàn bộ 9 siêu thị có PG trong hệ thống đều đang ở mức 🔴 Báo động với doanh số OPPO lũy kế đạt 0 máy/0 triệu, chưa có shop nào phát sinh doanh số để ghi nhận điểm sáng.\n• Báo động đỏ: Cả 9/9 siêu thị (gồm TGDĐ Hùng Vương Hồng Ngự, An Long, Thường Thới Tiền, An Thạnh, 50 Nguyễn Huệ, 74 Nguyễn Huệ, ĐMM An Long, Viettel và Điện máy Chợ Lớn Hồng Ngự) đều đang có doanh số ngang bằng vivo với mức 0 máy / 0 triệu.\n• Thúc đẩy sản phẩm chủ lực: Yêu cầu PG tại các điểm bán lập tức rà soát trưng bày và đẩy mạnh tư vấn 2 model trọng điểm là A7 Pro và Reno 16 để phá thế băng giá, kéo khách hàng quan tâm trở lại.\n• Hành động của Sale: Anh Thái cần trực tiếp xuống các shop trọng điểm trong khu vực Hồng Ngự và Tân Nông để kiểm tra chấm công PG, siết chặt kỷ luật ca trực và hỗ trợ kích cầu ngay lập tức."
 }
