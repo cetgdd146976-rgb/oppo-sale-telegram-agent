@@ -3,8 +3,8 @@
   "mode": "morning",
   "targetDate": "2026-12-27",
   "targetDateVN": "27/12/2026",
-  "updatedAt": "10:09 28/12/2026",
-  "updatedAtIso": "2026-12-28T03:09:22.219Z",
+  "updatedAt": "16:06 28/12/2026",
+  "updatedAtIso": "2026-12-28T09:06:33.041Z",
   "ketQua": {
     "dateDisplayed": "2026-12-27",
     "kpiCards": [
@@ -163,5 +163,5 @@
       }
     }
   },
-  "aiAnalysis": "• Vị thế OPPO: Dẫn đầu thị trường ngày 27/12/2026 với doanh thu Phone 251.3 tr (chiếm share 47.0% trên tổng 534.4 tr toàn thị trường) và bán ra 24 máy (S.O: 24).\n• So với đối thủ về Doanh thu: OPPO áp đảo hoàn toàn các hãng khác (Apple 144 tr, Xiaomi 69.1 tr, Samsung 62.2 tr, vivo 7.9 tr, các hãng còn lại 0 đ).\n• So với đối thủ về Số lượng (S.O): OPPO dẫn đầu với 24 máy, xếp trên Xiaomi (9 máy), Samsung (7 máy), Apple (4 máy) và vivo (1 máy).\n• Đối thủ bám sát: Apple tuy chỉ bán 4 máy nhưng đạt doanh thu cao thứ hai (144 tr) nhờ dòng máy giá trị lớn; Xiaomi có số lượng bán khá tốt (9 máy) đạt 69.1 tr.\n• Hành động ưu tiên 1: Đốc thúc hoàn thành báo cáo đối với 10 shop chưa báo số trong danh sách (gồm các điểm bán tại Hồng Ngự, Thường Phước, An Phong, Tân Phước, Thông Bình,...).\n• Hành động ưu tiên 2: Tiếp tục duy trì phong độ dòng chủ lực A7 Pro (đã bán được 5 máy, doanh thu 68.2 tr) và thúc đẩy thêm doanh số mảng IOT (hiện mới đạt 2 sản phẩm, 31.9 tr)."
+  "aiAnalysis": ""
 }
