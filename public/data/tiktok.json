@@ -2,8 +2,8 @@
   "agent": "Agent TikTok",
   "sourceFile": "Agent truyền thông/danh sách link tiktok/link tiktok.xlsx",
   "configured": true,
-  "updatedAt": "19:15 28/12/2026",
-  "updatedAtIso": "2026-12-28T12:15:55.933Z",
+  "updatedAt": "20:45 28/12/2026",
+  "updatedAtIso": "2026-12-28T13:45:43.898Z",
   "todayIso": "2026-12-28",
   "todayVN": "28/12/2026",
   "yearMonth": "2026-12",
@@ -149,7 +149,7 @@
     "totalMissingVideos": 49,
     "totalMonthMissingVideos": 31
   },
-  "aiAnalysis": "• Tiến độ Tuần 4 (28/12/2026 → 03/01/2027): Đội ngũ mới ghi nhận tổng cộng 10 clip #oppodongthap được đăng trong tuần, hiện có 7/12 nhân viên đã hoàn thành Target tháng (20 clip).\n• Ghi nhận các nhân viên tích cực nhất trong tháng về tổng số lượng video #oppodongthap: La Thị Thuỳ Trang dẫn đầu với 38 clip, tiếp theo là Nguyễn Văn Vũ Luân (32 clip) và Võ Hoàng Phương Linh (22 clip).\n• Các nhân viên chưa có clip #oppodongthap nào trong tuần này (Nguyễn Việt Thái, Đặng Thị Diễm Trang, Hồ Thị Như Quỳnh, Nguyễn Thị Trường An, Nguyễn Văn Vũ Luân) cần kiểm tra lại chế độ hiển thị kênh và nhanh chóng đăng bài để đảm bảo tiến độ.\n• Những nhân viên còn thiếu clip trong tuần (Nguyễn Thị Ngọc Khánh, Võ Hoàng Phương Linh, Trịnh Thị Quỳnh Như, Phạm Thị Như Ý, Đặng Như Ý, Đoàn Vũ Linh, La Thị Thuỳ Trang) cần nhanh chóng bổ sung để hoàn thành chỉ tiêu đề ra.",
+  "aiAnalysis": "• Tổng số clip #oppodongthap đã đăng trong Tuần 4 (28/12/2026 → 03/01/2027) là 10 clip, hiện có 7/12 nhân sự đã hoàn thành target tháng (≥20 clip).\n• Các nhân sự tích cực đăng clip trong tuần này gồm Phạm Thị Như Ý (2), Đặng Như Ý (2), Đoàn Vũ Linh (2), La Thị Thuỳ Trang (2), cùng những cá nhân dẫn đầu số lượng clip trong tháng như La Thị Thuỳ Trang (38), Nguyễn Văn Vũ Luân (32).\n• Các nhân sự chưa có clip #oppodongthap trong tuần này gồm Nguyễn Việt Thái, Đặng Thị Diễm Trang, Hồ Thị Như Quỳnh, Nguyễn Thị Trường An và Nguyễn Văn Vũ Luân, cần nhanh chóng kiểm tra lại kênh và đẩy mạnh đăng bài để hoàn thành tiến độ.",
   "results": [
     {
       "rowNumber": 1,
@@ -4919,7 +4919,7 @@
       "shop": "",
       "tiktokUrl": "https://www.tiktok.com/@baoboi20512?is_from_webapp=1&sender_device=pc",
       "username": "baoboi20512",
-      "nickname": "",
+      "nickname": "🍀Chang TGDĐ AN LONG 🩷",
       "target": 5,
       "todayCount": 2,
       "weeklyCount": 2,
