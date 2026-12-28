@@ -2,8 +2,8 @@
   "agent": "Agent TikTok",
   "sourceFile": "Agent truyền thông/danh sách link tiktok/link tiktok.xlsx",
   "configured": true,
-  "updatedAt": "09:56 28/12/2026",
-  "updatedAtIso": "2026-12-28T02:56:11.082Z",
+  "updatedAt": "10:10 28/12/2026",
+  "updatedAtIso": "2026-12-28T03:10:50.571Z",
   "todayIso": "2026-12-28",
   "todayVN": "28/12/2026",
   "yearMonth": "2026-12",
@@ -149,7 +149,7 @@
     "totalMissingVideos": 56,
     "totalMonthMissingVideos": 35
   },
-  "aiAnalysis": "• Tiến độ Tuần 4 (28/12/2026 - 03/01/2027) hiện mới ghi nhận tổng cộng 4 clip #oppodongthap được đăng tải (Đặng Như Ý và La Thị Thuỳ Trang mỗi bạn 2 clip), chưa có nhân viên nào hoàn thành target tuần.\n• Các nhân viên dẫn đầu về tổng số clip tích cực trong tháng bao gồm La Thị Thuỳ Trang (38 clip), Nguyễn Văn Vũ Luân (32 clip), cùng Võ Hoàng Phương Linh, Nguyễn Thị Trường An, Đoàn Vũ Linh và Đặng Như Ý (đều đạt 21 clip).\n• 8 nhân viên hiện chưa có clip nào trong tuần này gồm: Nguyễn Việt Thái, Đặng Thị Diễm Trang, Nguyễn Thị Ngọc Khánh, Hồ Thị Như Quỳnh, Trịnh Thị Quỳnh Như, Phạm Thị Như Ý, Nguyễn Thị Trường An và Đoàn Vũ Linh, cần nhanh chóng tăng tốc đăng bài.",
+  "aiAnalysis": "• Tiến độ Tuần 4 (28/12/2026 → 03/01/2027): Tổng đội ngũ mới ghi nhận 4 clip #oppodongthap được đăng (Đặng Như Ý 2 clip, La Thị Thuỳ Trang 2 clip), hiện chưa có nhân viên nào hoàn thành target 5 clip của tuần này.\n• Về thành tích cả tháng 12: Đã có 6/12 nhân viên xuất sắc hoàn thành target tháng (từ 20 clip trở lên), dẫn đầu là La Thị Thuỳ Trang (38 clip), Nguyễn Văn Vũ Luân (32 clip), Võ Hoàng Phương Linh, Nguyễn Thị Trường An, Đặng Như Ý và Đoàn Vũ Linh (cùng 21 clip).\n• Các bạn đã có clip mở màn tuần mới gồm Đặng Như Ý (@.nhuy50nguyenhue) và La Thị Thuỳ Trang (@baoboi20512) với 2 clip mỗi bạn, cần tiếp tục giữ phong độ để hoàn thành target tuần.\n• Cần nhắc nhở gấp các nhân viên chưa có clip nào trong tuần này (Nguyễn Việt Thái, Đặng Thị Diễm Trang, Nguyễn Thị Ngọc Khánh, Hồ Thị Như Quỳnh, Võ Hoàng Phương Linh, Nguyễn Thị Trường An, Trịnh Thị Quỳnh Như, Phạm Thị Như Ý, Nguyễn Văn Vũ Luân, Đoàn Vũ Linh) nhanh chóng sản xuất và đăng bài để không bị tụt lại tiến độ.",
   "results": [
     {
       "rowNumber": 1,
@@ -3827,7 +3827,7 @@
       "shop": "",
       "tiktokUrl": "https://www.tiktok.com/@.nhuy50nguyenhue?is_from_webapp=1&sender_device=pc",
       "username": ".nhuy50nguyenhue",
-      "nickname": "Em Ý Oppo ☘️ Tân Hồng☘️",
+      "nickname": "",
       "target": 5,
       "todayCount": 2,
       "weeklyCount": 2,
