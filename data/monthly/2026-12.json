@@ -1,6 +1,6 @@
 {
   "yearMonth": "2026-12",
-  "updatedAt": "2026-12-28T09:29:50.666Z",
+  "updatedAt": "2026-12-28T12:13:51.968Z",
   "savedDates": [
     "2026-12-01",
     "2026-12-02",
@@ -28,7 +28,8 @@
     "2026-12-24",
     "2026-12-25",
     "2026-12-26",
-    "2026-12-27"
+    "2026-12-27",
+    "2026-12-28"
   ],
   "byDate": {
     "2026-12-04": [
@@ -14095,6 +14096,120 @@
         "revenueText": "13.5 tr",
         "revenueTr": 13.5,
         "unitPriceTr": 13.5,
+        "isIot": false,
+        "isNoSell": false
+      }
+    ],
+    "2026-12-28": [
+      {
+        "date": "2026-12-28",
+        "shop": "TGDĐ - 677 - TGD_DTH_HNG - Hùng Vương (Hồng Ngự)",
+        "channelGroup": "TGDDFocus",
+        "reporter": "NV: ĐẶNG THỊ DIỄM TRANG",
+        "brand": "Khác",
+        "model": "Motorola G06",
+        "qty": 1,
+        "revenueText": "4 tr",
+        "revenueTr": 4,
+        "unitPriceTr": 4,
+        "isIot": false,
+        "isNoSell": false
+      },
+      {
+        "date": "2026-12-28",
+        "shop": "TGDĐ - 677 - TGD_DTH_HNG - Hùng Vương (Hồng Ngự)",
+        "channelGroup": "TGDDFocus",
+        "reporter": "NV: ĐẶNG THỊ DIỄM TRANG",
+        "brand": "Realme",
+        "model": "C100 6-128",
+        "qty": 2,
+        "revenueText": "17.6 tr",
+        "revenueTr": 17.6,
+        "unitPriceTr": 8.8,
+        "isIot": false,
+        "isNoSell": false
+      },
+      {
+        "date": "2026-12-28",
+        "shop": "TGDĐ - 677 - TGD_DTH_HNG - Hùng Vương (Hồng Ngự)",
+        "channelGroup": "TGDDFocus",
+        "reporter": "NV: ĐẶNG THỊ DIỄM TRANG",
+        "brand": "vivo",
+        "model": "Y05 64",
+        "qty": 1,
+        "revenueText": "5 tr",
+        "revenueTr": 5,
+        "unitPriceTr": 5,
+        "isIot": false,
+        "isNoSell": false
+      },
+      {
+        "date": "2026-12-28",
+        "shop": "TGDĐ - 677 - TGD_DTH_HNG - Hùng Vương (Hồng Ngự)",
+        "channelGroup": "TGDDFocus",
+        "reporter": "NV: ĐẶNG THỊ DIỄM TRANG",
+        "brand": "OPPO",
+        "model": "S26 FE",
+        "qty": 1,
+        "revenueText": "22 tr",
+        "revenueTr": 22,
+        "unitPriceTr": 22,
+        "isIot": false,
+        "isNoSell": false
+      },
+      {
+        "date": "2026-12-28",
+        "shop": "TGDĐ - 677 - TGD_DTH_HNG - Hùng Vương (Hồng Ngự)",
+        "channelGroup": "TGDDFocus",
+        "reporter": "NV: ĐẶNG THỊ DIỄM TRANG",
+        "brand": "OPPO",
+        "model": "A07s",
+        "qty": 1,
+        "revenueText": "4.2 tr",
+        "revenueTr": 4.2,
+        "unitPriceTr": 4.2,
+        "isIot": false,
+        "isNoSell": false
+      },
+      {
+        "date": "2026-12-28",
+        "shop": "TGDĐ - 677 - TGD_DTH_HNG - Hùng Vương (Hồng Ngự)",
+        "channelGroup": "TGDDFocus",
+        "reporter": "NV: ĐẶNG THỊ DIỄM TRANG",
+        "brand": "Khác (X4)",
+        "model": "Watch 5",
+        "qty": 1,
+        "revenueText": "16 tr",
+        "revenueTr": 16,
+        "unitPriceTr": 16,
+        "isIot": true,
+        "isNoSell": false
+      },
+      {
+        "date": "2026-12-28",
+        "shop": "TGDĐ - 677 - TGD_DTH_HNG - Hùng Vương (Hồng Ngự)",
+        "channelGroup": "TGDDFocus",
+        "reporter": "NV: ĐẶNG THỊ DIỄM TRANG",
+        "brand": "OPPO",
+        "model": "A7 Pro",
+        "qty": 1,
+        "revenueText": "13.5 tr",
+        "revenueTr": 13.5,
+        "unitPriceTr": 13.5,
+        "isIot": false,
+        "isNoSell": false
+      },
+      {
+        "date": "2026-12-28",
+        "shop": "TGDĐ - 677 - TGD_DTH_HNG - Hùng Vương (Hồng Ngự)",
+        "channelGroup": "TGDDFocus",
+        "reporter": "NV: ĐẶNG THỊ DIỄM TRANG",
+        "brand": "OPPO",
+        "model": "A6 6-128",
+        "qty": 1,
+        "revenueText": "10 tr",
+        "revenueTr": 10,
+        "unitPriceTr": 10,
         "isIot": false,
         "isNoSell": false
       }
