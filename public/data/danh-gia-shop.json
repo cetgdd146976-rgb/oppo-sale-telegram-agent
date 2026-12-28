@@ -1,8 +1,8 @@
 {
   "agent": "Agent Đánh Giá Siêu Thị",
   "mode": "morning",
-  "updatedAt": "06:29 29/12/2026",
-  "updatedAtIso": "2026-12-28T23:29:49.891Z",
+  "updatedAt": "06:44 29/12/2026",
+  "updatedAtIso": "2026-12-28T23:44:01.128Z",
   "startDate": "2026-12-01",
   "endDate": "2026-12-28",
   "periodLabel": "01/12/2026 → 28/12/2026",
@@ -1231,5 +1231,5 @@
       "grade": "🔴 Báo động"
     }
   ],
-  "coaching": "• Ổn định: Hiện tại toàn bộ 9 siêu thị có PG trong hệ thống đều đang ở mức 🔴 Báo động với doanh số OPPO lũy kế đạt 0 máy/0 triệu, chưa có shop nào phát sinh doanh số để ghi nhận điểm sáng.\n• Báo động đỏ: Cả 9/9 siêu thị (gồm TGDĐ Hùng Vương Hồng Ngự, An Long, Thường Thới Tiền, An Thạnh, 50 Nguyễn Huệ, 74 Nguyễn Huệ, ĐMM An Long, Viettel và Điện máy Chợ Lớn Hồng Ngự) đều đang có doanh số ngang bằng vivo với mức 0 máy / 0 triệu.\n• Thúc đẩy sản phẩm chủ lực: Yêu cầu PG tại các điểm bán lập tức rà soát trưng bày và đẩy mạnh tư vấn 2 model trọng điểm là A7 Pro và Reno 16 để phá thế băng giá, kéo khách hàng quan tâm trở lại.\n• Hành động của Sale: Anh Thái cần trực tiếp xuống các shop trọng điểm trong khu vực Hồng Ngự và Tân Nông để kiểm tra chấm công PG, siết chặt kỷ luật ca trực và hỗ trợ kích cầu ngay lập tức."
+  "coaching": "• Tình trạng toàn hệ thống có PG (9/9 shop) đang ở mức 🔴 Báo động đỏ toàn diện từ 01/12 đến 28/12/2026 với 0 máy bán ra và doanh thu 0đ trên tất cả các shop (Hùng Vương Hồng Ngự, An Long, Thường Thới Tiền, An Thạnh, 50 & 74 Nguyễn Huệ, ĐM Chợ Lớn KA Hồng Ngự), chưa ghi nhận shop nào có PG làm tốt để biểu dương.\n• Điểm mặt toàn bộ 9/9 shop có PG hiện đang có doanh số và sản lượng ngang bằng vivo (đều đạt 0 máy / 0 triệu) nhưng đang lép vế hoàn toàn trước Samsung tại shop Hùng Vương (Hồng Ngự) khi đối thủ đã bán được 1 máy trị giá 21 triệu.\n• Yêu cầu các PG tại các shop yếu lập tức đẩy mạnh tư vấn dòng A7 Pro và Reno 16, bám sát khách hàng trải nghiệm thực tế để vớt vát doanh số trong những ngày cuối tháng.\n• Đề nghị anh Thái tăng cường kiểm tra đột xuất tác phong và tinh thần trực quầy của PG tại tất cả các điểm bán trên để chấm dứt tình trạng trắng tay về doanh số."
 }
