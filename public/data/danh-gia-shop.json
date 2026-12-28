@@ -1,8 +1,8 @@
 {
   "agent": "Agent Đánh Giá Siêu Thị",
   "mode": "morning",
-  "updatedAt": "00:44 29/12/2026",
-  "updatedAtIso": "2026-12-28T17:44:28.147Z",
+  "updatedAt": "05:54 29/12/2026",
+  "updatedAtIso": "2026-12-28T22:54:22.900Z",
   "startDate": "2026-12-01",
   "endDate": "2026-12-28",
   "periodLabel": "01/12/2026 → 28/12/2026",
@@ -1231,5 +1231,5 @@
       "grade": "🔴 Báo động"
     }
   ],
-  "coaching": "• Tình hình chung: Toàn bộ 9/9 siêu thị có PG trong danh sách đều đang ở mức \"🔴 Báo động\" với doanh số OPPO lũy kế từ 01/12 đến 28/12 đạt 0 máy và 0 triệu đồng, chưa có shop nào làm tốt để khen ngợi.\n• Điểm mặt siêu thị báo động: 100% các shop (gồm Hùng Vương Hồng Ngự, An Long, Thường Thới Tiền, An Thạnh, 50 & 74 Nguyễn Huệ, Viettel Hùng Vương, Điện máy Chợ Lớn KA Hồng Ngự) đều đang chìm nghỉm, trong đó TGDĐ Hùng Vương Hồng Ngự để mất thị phần hoàn toàn vào tay Samsung (bán được 1 máy trị giá 21 triệu), còn lại các shop đều hòa vốn 0-0 với vivo.\n• Thúc đẩy sản phẩm trọng tâm A7 Pro & Reno 16: Yêu cầu các PG tại tất cả các shop lập tức rà soát trưng bày, nắm lại kịch bản bán hàng và đẩy mạnh tư vấn 2 model A7 Pro và Reno 16 cho khách hàng ngay từ cửa, tuyệt đối không để tình trạng tồn đọng và trắng số kéo dài.\n• Hành động khẩn cấp cho Sale: Anh Thái cần trực tiếp xuống tuyến kiểm tra thái độ và năng lực túc trực của PG tại các điểm bán trọng điểm như TGDĐ Hùng Vương Hồng Ngự và Nguyễn Huệ (Tân Hồng), siết chặt kỷ luật và yêu cầu báo cáo tiến độ bán hàng theo giờ mỗi ngày."
+  "coaching": "• Tuyệt vời khi ghi nhận không có shop nào làm tốt trong giai đoạn này, toàn bộ 9/9 shop có PG đều rơi vào trạng thái 🔴 Báo động với doanh số OPPO tụt về 0.\n• Toàn bộ 9 shop (gồm Hùng Vương Hồng Ngự, An Long, Thường Thới Tiền, An Thạnh, 50 & 74 Nguyễn Huệ, Viettel Hùng Vương, Điện máy Chợ Lớn KA Hồng Ngự) đều đang có doanh số OPPO hoàn toàn bằng 0, ngang bằng với đối thủ vivo (0 máy / 0 tr) nhưng đang bị Samsung bỏ xa (ví dụ shop Hùng Vương Hồng Ngự đang để Samsung áp đảo 1 máy / 21 tr).\n• Yêu cầu các PG tại tất cả các shop lập tức chấn chỉnh tác phong, tăng cường tiếp cận khách hàng để đẩy mạnh hai dòng trọng điểm A7 Pro và Reno 16 hiện đang có số lượng bán ra bằng 0.\n• Anh Thái cần trực tiếp xuống thị trường kiểm tra ca trực của PG tại các điểm nóng như TGDĐ Hùng Vương (Hồng Ngự) và Nguyễn Huệ (Tân Hồng), xử lý ngay tình trạng PG đứng nhìn khách hàng mua hãng khác."
 }
