@@ -1,7 +1,7 @@
 {
   "agent": "Quản lý Truyền thông & Training",
-  "updatedAt": "11:44 29/12/2026",
-  "updatedAtIso": "2026-12-29T04:44:50.975Z",
+  "updatedAt": "11:50 29/12/2026",
+  "updatedAtIso": "2026-12-29T04:50:48.729Z",
   "sourceUrls": {
     "kqtt": "https://www.otraining.io.vn/quanly_kqtt.html",
     "campaign": "https://www.otraining.io.vn/quanly.html?view=campaign"
@@ -1017,7 +1017,7 @@
           "total_pg": 607,
           "checkshop_pass_qty": 504,
           "ai_consult_qty": 1,
-          "pass_online_qty": 262,
+          "pass_online_qty": 264,
           "media_by_program": {}
         },
         {
@@ -1025,7 +1025,7 @@
           "total_pg": 543,
           "checkshop_pass_qty": 240,
           "ai_consult_qty": 0,
-          "pass_online_qty": 164,
+          "pass_online_qty": 165,
           "media_by_program": {}
         },
         {
@@ -1041,7 +1041,7 @@
           "total_pg": 417,
           "checkshop_pass_qty": 234,
           "ai_consult_qty": 0,
-          "pass_online_qty": 112,
+          "pass_online_qty": 113,
           "media_by_program": {}
         },
         {
@@ -1062,119 +1062,7 @@
         }
       ]
     },
-    "partnerTongQuat": {
-      "viewLevel": "mien",
-      "rows": [
-        {
-          "label": "HCM",
-          "workshop_plan_qty": 7,
-          "workshop_done_qty": 3,
-          "workshop_students_plan": 850,
-          "workshop_students": 608,
-          "workshop_survey_count": 301,
-          "workshop_avg_survey_score": 4.95,
-          "f2f_shop_total": 465,
-          "f2f_shop_done": 234,
-          "f2f_students_plan": 1166,
-          "f2f_students": 630,
-          "f2f_test_qty": 126,
-          "f2f_checkin_qty": 0,
-          "f2f_ai_consult_qty": 399,
-          "f2f_survey_qty": 796,
-          "f2f_avg_survey_score": 5
-        },
-        {
-          "label": "MB1",
-          "workshop_plan_qty": 7,
-          "workshop_done_qty": 7,
-          "workshop_students_plan": 265,
-          "workshop_students": 258,
-          "workshop_survey_count": 192,
-          "workshop_avg_survey_score": 5,
-          "f2f_shop_total": 585,
-          "f2f_shop_done": 415,
-          "f2f_students_plan": 1249,
-          "f2f_students": 884,
-          "f2f_test_qty": 101,
-          "f2f_checkin_qty": 0,
-          "f2f_ai_consult_qty": 592,
-          "f2f_survey_qty": 837,
-          "f2f_avg_survey_score": 5
-        },
-        {
-          "label": "MB2",
-          "workshop_plan_qty": 15,
-          "workshop_done_qty": 11,
-          "workshop_students_plan": 780,
-          "workshop_students": 759,
-          "workshop_survey_count": 383,
-          "workshop_avg_survey_score": 4.98,
-          "f2f_shop_total": 954,
-          "f2f_shop_done": 520,
-          "f2f_students_plan": 2174,
-          "f2f_students": 1207,
-          "f2f_test_qty": 202,
-          "f2f_checkin_qty": 0,
-          "f2f_ai_consult_qty": 759,
-          "f2f_survey_qty": 999,
-          "f2f_avg_survey_score": 5
-        },
-        {
-          "label": "MIEN DONG",
-          "workshop_plan_qty": 8,
-          "workshop_done_qty": 4,
-          "workshop_students_plan": 577,
-          "workshop_students": 535,
-          "workshop_survey_count": 234,
-          "workshop_avg_survey_score": 4.99,
-          "f2f_shop_total": 565,
-          "f2f_shop_done": 190,
-          "f2f_students_plan": 1542,
-          "f2f_students": 552,
-          "f2f_test_qty": 79,
-          "f2f_checkin_qty": 0,
-          "f2f_ai_consult_qty": 456,
-          "f2f_survey_qty": 598,
-          "f2f_avg_survey_score": 5
-        },
-        {
-          "label": "MIEN NAM",
-          "workshop_plan_qty": 20,
-          "workshop_done_qty": 16,
-          "workshop_students_plan": 855,
-          "workshop_students": 779,
-          "workshop_survey_count": 444,
-          "workshop_avg_survey_score": 4.99,
-          "f2f_shop_total": 756,
-          "f2f_shop_done": 591,
-          "f2f_students_plan": 1927,
-          "f2f_students": 1608,
-          "f2f_test_qty": 162,
-          "f2f_checkin_qty": 0,
-          "f2f_ai_consult_qty": 1169,
-          "f2f_survey_qty": 756,
-          "f2f_avg_survey_score": 5
-        },
-        {
-          "label": "MIEN TRUNG",
-          "workshop_plan_qty": 19,
-          "workshop_done_qty": 14,
-          "workshop_students_plan": 889,
-          "workshop_students": 859,
-          "workshop_survey_count": 703,
-          "workshop_avg_survey_score": 4.99,
-          "f2f_shop_total": 906,
-          "f2f_shop_done": 427,
-          "f2f_students_plan": 2442,
-          "f2f_students": 1107,
-          "f2f_test_qty": 170,
-          "f2f_checkin_qty": 0,
-          "f2f_ai_consult_qty": 841,
-          "f2f_survey_qty": 1049,
-          "f2f_avg_survey_score": 5
-        }
-      ]
-    },
+    "partnerTongQuat": null,
     "internalOnlineSummary": [
       {
         "label": "MIEN NAM",
@@ -3900,7 +3788,7 @@
             "f2f_students_plan": 1841,
             "f2f_students": 2248,
             "f2f_test_qty": 383,
-            "f2f_checkin_qty": 7128,
+            "f2f_checkin_qty": 7129,
             "f2f_ai_consult_qty": 2034,
             "f2f_survey_qty": 1553,
             "f2f_avg_survey_score": 5
@@ -10413,7 +10301,7 @@
             "total_pg": 607,
             "checkshop_pass_qty": 504,
             "ai_consult_qty": 1,
-            "pass_online_qty": 262,
+            "pass_online_qty": 264,
             "media_by_program": {}
           },
           {
@@ -10421,7 +10309,7 @@
             "total_pg": 543,
             "checkshop_pass_qty": 240,
             "ai_consult_qty": 0,
-            "pass_online_qty": 164,
+            "pass_online_qty": 165,
             "media_by_program": {}
           },
           {
@@ -10437,7 +10325,7 @@
             "total_pg": 417,
             "checkshop_pass_qty": 234,
             "ai_consult_qty": 0,
-            "pass_online_qty": 112,
+            "pass_online_qty": 113,
             "media_by_program": {}
           },
           {
@@ -10458,119 +10346,7 @@
           }
         ]
       },
-      "partnerTongQuat": {
-        "viewLevel": "mien",
-        "rows": [
-          {
-            "label": "HCM",
-            "workshop_plan_qty": 7,
-            "workshop_done_qty": 3,
-            "workshop_students_plan": 850,
-            "workshop_students": 608,
-            "workshop_survey_count": 301,
-            "workshop_avg_survey_score": 4.95,
-            "f2f_shop_total": 465,
-            "f2f_shop_done": 234,
-            "f2f_students_plan": 1166,
-            "f2f_students": 630,
-            "f2f_test_qty": 126,
-            "f2f_checkin_qty": 0,
-            "f2f_ai_consult_qty": 399,
-            "f2f_survey_qty": 796,
-            "f2f_avg_survey_score": 5
-          },
-          {
-            "label": "MB1",
-            "workshop_plan_qty": 7,
-            "workshop_done_qty": 7,
-            "workshop_students_plan": 265,
-            "workshop_students": 258,
-            "workshop_survey_count": 192,
-            "workshop_avg_survey_score": 5,
-            "f2f_shop_total": 585,
-            "f2f_shop_done": 415,
-            "f2f_students_plan": 1249,
-            "f2f_students": 884,
-            "f2f_test_qty": 101,
-            "f2f_checkin_qty": 0,
-            "f2f_ai_consult_qty": 592,
-            "f2f_survey_qty": 837,
-            "f2f_avg_survey_score": 5
-          },
-          {
-            "label": "MB2",
-            "workshop_plan_qty": 15,
-            "workshop_done_qty": 11,
-            "workshop_students_plan": 780,
-            "workshop_students": 759,
-            "workshop_survey_count": 383,
-            "workshop_avg_survey_score": 4.98,
-            "f2f_shop_total": 954,
-            "f2f_shop_done": 520,
-            "f2f_students_plan": 2174,
-            "f2f_students": 1207,
-            "f2f_test_qty": 202,
-            "f2f_checkin_qty": 0,
-            "f2f_ai_consult_qty": 759,
-            "f2f_survey_qty": 999,
-            "f2f_avg_survey_score": 5
-          },
-          {
-            "label": "MIEN DONG",
-            "workshop_plan_qty": 8,
-            "workshop_done_qty": 4,
-            "workshop_students_plan": 577,
-            "workshop_students": 535,
-            "workshop_survey_count": 234,
-            "workshop_avg_survey_score": 4.99,
-            "f2f_shop_total": 565,
-            "f2f_shop_done": 190,
-            "f2f_students_plan": 1542,
-            "f2f_students": 552,
-            "f2f_test_qty": 79,
-            "f2f_checkin_qty": 0,
-            "f2f_ai_consult_qty": 456,
-            "f2f_survey_qty": 598,
-            "f2f_avg_survey_score": 5
-          },
-          {
-            "label": "MIEN NAM",
-            "workshop_plan_qty": 20,
-            "workshop_done_qty": 16,
-            "workshop_students_plan": 855,
-            "workshop_students": 779,
-            "workshop_survey_count": 444,
-            "workshop_avg_survey_score": 4.99,
-            "f2f_shop_total": 756,
-            "f2f_shop_done": 591,
-            "f2f_students_plan": 1927,
-            "f2f_students": 1608,
-            "f2f_test_qty": 162,
-            "f2f_checkin_qty": 0,
-            "f2f_ai_consult_qty": 1169,
-            "f2f_survey_qty": 756,
-            "f2f_avg_survey_score": 5
-          },
-          {
-            "label": "MIEN TRUNG",
-            "workshop_plan_qty": 19,
-            "workshop_done_qty": 14,
-            "workshop_students_plan": 889,
-            "workshop_students": 859,
-            "workshop_survey_count": 703,
-            "workshop_avg_survey_score": 4.99,
-            "f2f_shop_total": 906,
-            "f2f_shop_done": 427,
-            "f2f_students_plan": 2442,
-            "f2f_students": 1107,
-            "f2f_test_qty": 170,
-            "f2f_checkin_qty": 0,
-            "f2f_ai_consult_qty": 841,
-            "f2f_survey_qty": 1049,
-            "f2f_avg_survey_score": 5
-          }
-        ]
-      },
+      "partnerTongQuat": null,
       "internalOnlineSummary": [
         {
           "label": "MIEN NAM",
@@ -10881,5 +10657,5 @@
       "partnerOnline": []
     }
   },
-  "aiAnalysis": "• Truyền thông T12 (OPPO Watch5 - Team Nguyễn Việt Thái): Đạt 11/11 nhân viên hoàn thành, không có nhân viên chưa làm, không thiếu bài hay link lỗi.\n• Training T12 (Reno 17 series): Có 6/11 nhân viên hoàn thành tất cả, ghi nhận 7 Shop Done và 9 nhân viên đạt nội dung Luyện AI.\n• Gợi ý hành động ưu tiên: Nhắc nhở 5 nhân viên chưa hoàn thành nội dung Training Reno 17 series đẩy nhanh tiến độ để đạt 100% toàn team."
+  "aiAnalysis": "• Truyền thông T12 (OPPO Watch5 - Team Nguyễn Việt Thái): 11/11 nhân viên đã hoàn thành, không có nhân viên chưa làm, không thiếu bài và không có link lỗi.\n• Training T12 (Reno 17 series): 6/11 nhân viên đã hoàn thành hết, ghi nhận 7 shop hoàn thành kiểm tra (Check Shop Done) và 9 nhân viên đạt nội dung Luyện AI.\n• Gợi ý hành động ưu tiên hôm nay: Nhắc nhở 5 nhân viên chưa hoàn thành Training Reno 17 series nhanh chóng hoàn thành nốt các nội dung còn thiếu."
 }
