@@ -19,8 +19,9 @@ const STALE_HOURS = 26;
 function getSavedOTrainingInputs() {
   try {
     const raw = JSON.parse(fs.readFileSync(path.join(DATA_DIR, 'truyen-thong-training.json'), 'utf8'));
+    const t = String(raw?.media?.campaignType || 'noibo').toLowerCase();
     return {
-      media_campaign_type: String(raw?.media?.campaignType || 'a2o'),
+      media_campaign_type: t === 'internal' ? 'noibo' : t,
       media_campaign_id: String(raw?.media?.campaignId || ''),
       vung: 'MIEN NAM',
       area: 'DONG THAP',
@@ -28,7 +29,7 @@ function getSavedOTrainingInputs() {
       skip_telegram: 'true',
     };
   } catch {
-    return { media_campaign_type: 'a2o', vung: 'MIEN NAM', area: 'DONG THAP', skip_telegram: 'true' };
+    return { media_campaign_type: 'noibo', vung: 'MIEN NAM', area: 'DONG THAP', skip_telegram: 'true' };
   }
 }
 

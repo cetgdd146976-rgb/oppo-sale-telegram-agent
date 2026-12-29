@@ -526,7 +526,8 @@
         <button class="btn" id="btnInstallPwa" style="display:none;background:#1d4ed8;border-color:transparent;color:#fff">📲 Cài App Android</button>
         <button class="btn" onclick="switchExtraPanel('lich-doi-ngu')">📅 Lịch Đội Ngũ</button>
         <button class="btn" onclick="switchExtraPanel('van-phong')">🍌 Văn Phòng 2D</button>
-        <button class="btn btn-run-all" id="btnRunAll">⚡ CẬP NHẬT TOÀN BỘ NGAY</button>
+        <button class="btn" id="btnReloadData">🔄 Tải lại</button>
+        <button class="btn btn-run-all" id="btnRunAll">🚀 CHẠY TOÀN BỘ BÁO CÁO</button>
       </div>
     </header>
 
@@ -593,6 +594,7 @@
     <script>
       const REPO = 'cetgdd146976-rgb/oppo-sale-telegram-agent';
       const RAW_DATA_BASE = `https://raw.githubusercontent.com/${REPO}/main/public/data`;
+      const CLOUD_PROXY_URL = 'https://vttyeplynzpnjuehhbjt.supabase.co/functions/v1/dashboard-proxy';
       try { localStorage.removeItem('oppo_gh_token'); } catch {}
       const STATE = {
         data: { 'truong-nhom': null, 'so-ban': null, 'bao-cao-tong': null, 'danh-gia-shop': null, 'ton-kho': null, 'tiktok': null, 'truyen-thong-training': null, 'lich-doi-ngu': null },
@@ -616,10 +618,10 @@
         'truong-nhom': { file: 'leader-agent.yml', inputs: { group: 'all', run_members: 'false' }, label: 'Trưởng Nhóm SALE & TRAINER' },
         'so-ban': { file: 'daily-agent.yml', inputs: { mode: 'auto', skip_telegram: 'true' }, label: 'Agent Số Bán' },
         'bao-cao-tong': { file: 'summary-agent.yml', inputs: { skip_telegram: 'true' }, label: 'Agent Báo Cáo Tổng' },
-        'danh-gia-shop': { file: 'shop-eval-agent.yml', inputs: { mode: 'evening', skip_telegram: 'true' }, label: 'Agent Đánh Giá Shop' },
+        'danh-gia-shop': { file: 'shop-eval-agent.yml', inputs: { mode: 'auto', skip_telegram: 'true' }, label: 'Agent Đánh Giá Shop' },
         'ton-kho': { file: 'inventory-agent.yml', inputs: { skip_telegram: 'true' }, label: 'Agent Tồn Kho ERP' },
         'tiktok': { file: 'tiktok-agent.yml', inputs: { skip_telegram: 'true' }, label: 'Agent TikTok' },
-        'truyen-thong-training': { file: 'otraining-agent.yml', inputs: { media_campaign_type: 'a2o', vung: 'MIEN NAM', area: 'DONG THAP', skip_telegram: 'true' }, label: 'Agent Truyền Thông & Training' },
+        'truyen-thong-training': { file: 'otraining-agent.yml', inputs: { media_campaign_type: 'noibo', vung: 'MIEN NAM', area: 'DONG THAP', skip_telegram: 'true' }, label: 'Agent Truyền Thông & Training' },
         'lich-doi-ngu': { file: 'schedule-agent.yml', inputs: { skip_telegram: 'true' }, label: 'Agent Lịch Đội Ngũ' },
       };
 
@@ -761,46 +763,108 @@
         renderAllPanels();
       }
 
-      // Khong dung GitHub Token nua: bam Cap nhat se tai truc tiep du lieu moi nhat tu Cloud + API Live (0 loi, < 0.5 giay)
-      window.triggerSingle = async (key) => {
-        const wf = WORKFLOWS[key] || { label: 'Dữ liệu' };
-        showStatusBanner(`⚡ Đang tải số liệu mới nhất cho ${wf.label}...`);
+      var cloudPollTimer = null;
+      var cloudPollDeadline = 0;
+
+      async function checkCloudStatusesOnce() {
         try {
-          const keysToFetch = key === 'truong-nhom' ? Object.keys(STATE.data) : [key, 'truong-nhom'];
-          await Promise.all(
-            keysToFetch.map(async (k) => {
-              const fresh = await loadJsonFile(k, true);
-              if (fresh) STATE.data[k] = fresh;
-            })
-          );
-          markAllDotsOk();
-          renderAllPanels();
-          if (key === 'truyen-thong-training' && STATE.activePanel === 'truyen-thong-training' && typeof window.applyOtMediaSelection === 'function') {
-            await window.applyOtMediaSelection();
-          } else if (key === 'lich-doi-ngu' && typeof window.syncLichRealtime === 'function') {
-            await window.syncLichRealtime();
+          const res = await fetch(`${CLOUD_PROXY_URL}?action=status&t=${Date.now()}`, { cache: 'no-store' });
+          if (!res.ok) return false;
+          const j = await res.json();
+          if (!j.ok || !j.statuses) return false;
+          let anyRunning = false;
+          let anyFinished = false;
+          const runningNames = [];
+          for (const [key, st] of Object.entries(j.statuses)) {
+            const wasRunning = STATE.status[key] === 'running';
+            STATE.status[key] = st;
+            const dot = document.getElementById(`dot-${key}`);
+            if (dot) dot.className = `dot ${st === 'idle' ? 'ok' : st}`;
+            if (st === 'running') {
+              anyRunning = true;
+              if (WORKFLOWS[key]) runningNames.push(WORKFLOWS[key].label);
+            } else if (wasRunning && st === 'ok') {
+              anyFinished = true;
+            }
           }
-          showStatusBanner(`✅ Đã cập nhật ${wf.label} mới nhất từ Cloud!`, 3500);
+          if (anyFinished) await loadAllData(true);
+          if (anyRunning) {
+            showStatusBanner(`⚡ Đang chạy trên Cloud: ${runningNames.join(' · ')} — sẽ tự cập nhật ngay khi xong!`);
+          } else if (cloudPollTimer) {
+            await loadAllData(true);
+            showStatusBanner('✅ Các Agent đã chạy xong và cập nhật số liệu mới nhất!', 4000);
+          }
+          return anyRunning;
         } catch {
-          showStatusBanner(`⚠️ Mạng chập chờn — vui lòng bấm thử lại sau vài giây.`, 4000);
+          return false;
+        }
+      }
+
+      function startCloudPolling() {
+        cloudPollDeadline = Date.now() + 8 * 60 * 1000;
+        if (cloudPollTimer) clearInterval(cloudPollTimer);
+        setTimeout(checkCloudStatusesOnce, 4500);
+        cloudPollTimer = setInterval(async () => {
+          const stillRunning = await checkCloudStatusesOnce();
+          if (!stillRunning || Date.now() > cloudPollDeadline) {
+            clearInterval(cloudPollTimer);
+            cloudPollTimer = null;
+          }
+        }, 10000);
+      }
+
+      // Kich hoat chay that tren Cloud qua Supabase Edge Proxy (KHONG can ma GitHub tren trinh duyet!)
+      window.triggerSingle = async (key, customInputs = null) => {
+        const wf = WORKFLOWS[key] || { label: 'Agent' };
+        STATE.status[key] = 'running';
+        const dot = document.getElementById(`dot-${key}`);
+        if (dot) dot.className = 'dot running';
+        showStatusBanner(`🚀 Đang kích hoạt ${wf.label} chạy trên Cloud...`);
+        try {
+          const res = await fetch(CLOUD_PROXY_URL, {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ agent: key, inputs: customInputs }),
+          });
+          if (!res.ok) throw new Error(`HTTP ${res.status}`);
+          showStatusBanner(`⚡ Đã giao việc cho ${wf.label} — đang quét dữ liệu mới trên Cloud (~30–50 giây)...`);
+          startCloudPolling();
+        } catch (err) {
+          showStatusBanner(`⚠️ Không kích hoạt được ${wf.label} (${err.message}) — đang tải bản mới nhất sẵn có...`, 4500);
+          await loadAllData(true);
         }
       };
 
       document.getElementById('btnRunAll').onclick = async () => {
         const btn = document.getElementById('btnRunAll');
         if (btn) btn.disabled = true;
-        showStatusBanner('⚡ Đang đồng bộ toàn bộ báo cáo mới nhất từ Cloud...');
+        showStatusBanner('🚀 Đang kích hoạt đồng loạt toàn bộ Agent trên Cloud...');
         try {
+          const res = await fetch(CLOUD_PROXY_URL, {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ agent: 'all' }),
+          });
+          if (!res.ok) throw new Error(`HTTP ${res.status}`);
+          ['so-ban', 'bao-cao-tong', 'danh-gia-shop', 'ton-kho', 'tiktok', 'truyen-thong-training', 'lich-doi-ngu'].forEach((k) => {
+            STATE.status[k] = 'running';
+            const dot = document.getElementById(`dot-${k}`);
+            if (dot) dot.className = 'dot running';
+          });
+          showStatusBanner('⚡ Đã kích hoạt toàn bộ 7 Agent chạy trên Cloud — sẽ tự cập nhật ngay khi xong!');
+          startCloudPolling();
+        } catch (err) {
+          showStatusBanner(`⚠️ Lỗi kích hoạt (${err.message}) — đang tải dữ liệu mới nhất...`, 4500);
           await loadAllData(true);
-          if (STATE.activePanel === 'lich-doi-ngu' && typeof window.syncLichRealtime === 'function') {
-            await window.syncLichRealtime();
-          } else if (STATE.activePanel === 'truyen-thong-training' && typeof window.applyOtMediaSelection === 'function') {
-            await window.applyOtMediaSelection();
-          }
-          showStatusBanner('✅ Đã cập nhật toàn bộ báo cáo mới nhất! (Không cần mã GitHub)', 3500);
         } finally {
-          if (btn) btn.disabled = false;
+          setTimeout(() => { if (btn) btn.disabled = false; }, 3000);
         }
+      };
+
+      document.getElementById('btnReloadData').onclick = async () => {
+        showStatusBanner('🔄 Đang tải lại số liệu mới nhất...');
+        await loadAllData(true);
+        showStatusBanner('✅ Đã tải số liệu mới nhất!', 2500);
       };
 
       // =======================

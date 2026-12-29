@@ -6,6 +6,123 @@ import { escapeHtml, sendTelegramMessage } from '../lib/telegram.mjs';
 import { getRecentReports, saveDailyReport } from '../lib/supabase.mjs';
 import { formatDateVN, getVietnamDate, getVietnamTimestamp } from '../lib/date-vn.mjs';
 import { saveDashboardJson, shouldSendTelegram } from '../lib/dashboard-json.mjs';
+import { loadMonthlyArchive } from '../lib/monthly-archive.mjs';
+
+function sumBrandSo(teamTotals = []) {
+  const totalRow = teamTotals.find((x) => /TỔNG HÃNG/i.test(x.brand));
+  if (totalRow && Number(totalRow.soCount) > 0) return Number(totalRow.soCount);
+  return teamTotals
+    .filter((x) => !/TỔNG HÃNG|ĐT\s*\+\s*IOT/i.test(x.brand))
+    .reduce((s, x) => s + Number(x.soCount || 0), 0);
+}
+
+function getOppoSo(teamTotals = []) {
+  const r = teamTotals.find((x) => /^OPPO(\s+ĐT)?$/i.test(String(x.brand || '').trim()));
+  return Number(r?.soCount || 0);
+}
+
+function buildFallbackFromMonthlyArchive(targetDate, fallbackBaoSo = {}) {
+  const archive = loadMonthlyArchive(targetDate.slice(0, 7));
+  const rows = archive?.byDate?.[targetDate] || [];
+  if (!rows.length) return null;
+
+  const BRANDS = ['OPPO', 'Samsung', 'Apple', 'Xiaomi', 'vivo', 'Realme', 'Honor', 'Tecno', 'Infinix', 'Khác'];
+  const map = Object.fromEntries(BRANDS.map((b) => [b, { qty: 0, rev: 0 }]));
+  let iotQty = 0, iotRev = 0;
+  let a7Qty = 0, a7Rev = 0;
+  let r16Qty = 0, r16Rev = 0;
+  const a7Details = [], r16Details = [];
+
+  for (const r of rows) {
+    const qty = Number(r.qty || 0);
+    const rev = Number(r.revenueTr || 0);
+    if (r.isNoSell || (qty <= 0 && rev <= 0)) continue;
+    const low = String(r.brand || '').toLowerCase();
+    let b = 'Khác';
+    if (low.includes('oppo')) b = 'OPPO';
+    else if (low.includes('samsung')) b = 'Samsung';
+    else if (low.includes('apple') || low.includes('iphone')) b = 'Apple';
+    else if (low.includes('xiaomi') || low.includes('redmi') || low.includes('poco')) b = 'Xiaomi';
+    else if (low.includes('vivo')) b = 'vivo';
+    else if (low.includes('realme')) b = 'Realme';
+    else if (low.includes('honor')) b = 'Honor';
+    else if (low.includes('tecno')) b = 'Tecno';
+    else if (low.includes('infinix')) b = 'Infinix';
+
+    const isIot = Boolean(r.isIot) || low.includes('iot') || /iot|tai nghe|đồng hồ|watch|buds|enco|pad|tablet|phụ kiện/i.test(`${r.brand} ${r.model}`);
+    if (isIot) {
+      iotQty += qty;
+      iotRev += rev;
+      continue;
+    }
+    map[b].qty += qty;
+    map[b].rev += rev;
+    if (b === 'OPPO') {
+      if (/a7\s*pro/i.test(r.model || '')) {
+        a7Qty += qty; a7Rev += rev;
+        a7Details.push(`${r.model} (${qty}) - ${r.shop}`);
+      }
+      if (/reno\s*16/i.test(r.model || '')) {
+        r16Qty += qty; r16Rev += rev;
+        r16Details.push(`${r.model} (${qty}) - ${r.shop}`);
+      }
+    }
+  }
+
+  const totalPhoneQty = BRANDS.reduce((s, b) => s + map[b].qty, 0);
+  const totalPhoneRev = BRANDS.reduce((s, b) => s + map[b].rev, 0);
+  if (totalPhoneQty <= 0) return null;
+
+  const fmtRev = (v) => (v <= 0 ? '0 đ' : v >= 1000 ? `${(v / 1000).toFixed(2)} tỷ` : `${Number(v.toFixed(1))} tr`);
+  const oppoRev = map.OPPO.rev;
+  const oppoQty = map.OPPO.qty;
+
+  const teamTotals = [
+    { brand: 'OPPO ĐT', revenueText: fmtRev(oppoRev), soText: `S.O: ${oppoQty}`, soCount: oppoQty, isOppoLower: false },
+    { brand: 'IOT (X2/X4)', revenueText: fmtRev(iotRev), soText: `S.O: ${iotQty}`, soCount: iotQty, isOppoLower: false },
+    { brand: 'ĐT + IOT', revenueText: fmtRev(oppoRev + iotRev), soText: `S.O: ${oppoQty + iotQty}`, soCount: oppoQty + iotQty, isOppoLower: false },
+    ...BRANDS.filter((b) => b !== 'OPPO').map((b) => ({
+      brand: b,
+      revenueText: fmtRev(map[b].rev),
+      soText: `S.O: ${map[b].qty}`,
+      soCount: map[b].qty,
+      isOppoLower: map[b].rev > oppoRev || (map[b].rev === oppoRev && map[b].qty > oppoQty),
+    })),
+    { brand: 'TỔNG HÃNG', revenueText: fmtRev(totalPhoneRev), soText: `S.O: ${totalPhoneQty}`, soCount: totalPhoneQty, isOppoLower: false },
+  ];
+
+  const pct = (p, t) => (t > 0 ? `${((p / t) * 100).toFixed(1)}%` : '0.0%');
+  const revenueShareByBrand = BRANDS.map((b) => ({ brand: b, value: `${fmtRev(map[b].rev)} (${pct(map[b].rev, totalPhoneRev)})` }));
+  const soShareByBrand = BRANDS.map((b) => ({ brand: b, value: `${map[b].qty} máy (${pct(map[b].qty, totalPhoneQty)})` }));
+
+  return {
+    targetDate,
+    ketQua: {
+      dateDisplayed: targetDate,
+      kpiCards: [
+        `DT (PHONE + IOT) ${fmtRev(oppoRev + iotRev)} Tổng S.O: ${oppoQty + iotQty} (ĐT: ${oppoQty} · IOT: ${iotQty})`,
+        `DT PHONE ${fmtRev(oppoRev)} Số bán S.O: ${oppoQty} máy`,
+        `DT IOT (X2/X4) ${fmtRev(iotRev)} Số bán IOT: ${iotQty} sản phẩm`,
+        `SHARE OPPO ${pct(oppoRev, totalPhoneRev)} (${fmtRev(oppoRev)} / ${fmtRev(totalPhoneRev)})`,
+      ],
+      teamTotals,
+      revenueShareByBrand,
+      soShareByBrand,
+      weakShops: [],
+    },
+    baoSo: {
+      ...fallbackBaoSo,
+      unreportedPGs: [],
+      unreportedZeroPgShops: [],
+      unreportedShopsFromDropdown: [],
+      progressText: `Khôi phục từ kho lưu trữ tháng (${rows.length} dòng báo số ngày ${formatDateVN(targetDate)})`,
+      heroModels: {
+        a7Pro: { qty: a7Qty, revTr: Number(a7Rev.toFixed(1)), details: a7Details },
+        reno16: { qty: r16Qty, revTr: Number(r16Rev.toFixed(1)), details: r16Details },
+      },
+    },
+  };
+}
 
 function parseArgs() {
   const args = process.argv.slice(2);
@@ -243,10 +360,37 @@ async function main() {
   const targetDate = date || getVietnamDate(defaultOffset);
   console.log(`[Agent] Bat dau chay mode=${effectiveMode}, targetDate=${targetDate}`);
 
-  const data = await fetchDashboardData({
+  let data = await fetchDashboardData({
     targetDate,
     includeMissingCheck: true,
   });
+
+  // Bao ve chong mat du lieu khi web app xoa lich su qua dem:
+  // Neu quet ngay cu (hoac web app vua reset ve 0) ma ban da luu trong so-ban.json hoac kho thang co du lieu day du hon -> giu ban day du!
+  const scrapedTotalSo = sumBrandSo(data.ketQua?.teamTotals || []);
+  const scrapedOppoSo = getOppoSo(data.ketQua?.teamTotals || []);
+  try {
+    const existingPath = path.resolve('public/data/so-ban.json');
+    if (fs.existsSync(existingPath)) {
+      const prev = JSON.parse(fs.readFileSync(existingPath, 'utf8'));
+      const prevTotalSo = sumBrandSo(prev?.ketQua?.teamTotals || []);
+      const prevOppoSo = getOppoSo(prev?.ketQua?.teamTotals || []);
+      if (prev?.targetDate === targetDate && (prevTotalSo > scrapedTotalSo || (prevOppoSo > 0 && scrapedOppoSo === 0))) {
+        console.log(
+          `[Agent] Web app da xoa bot du lieu ngay ${targetDate} (app=${scrapedTotalSo} may, da luu=${prevTotalSo} may) -> GIU NGUYEN ban da luu!`
+        );
+        data = { ...data, ketQua: prev.ketQua, baoSo: prev.baoSo };
+      }
+    }
+  } catch {}
+
+  if (getOppoSo(data.ketQua?.teamTotals || []) === 0 && sumBrandSo(data.ketQua?.teamTotals || []) <= 2) {
+    const archivedData = buildFallbackFromMonthlyArchive(targetDate, data.baoSo);
+    if (archivedData) {
+      console.log(`[Agent] Khoi phuc du lieu ngay ${targetDate} tu kho thang vinh vien (data/monthly)!`);
+      data = archivedData;
+    }
+  }
 
   const aiAnalysis =
     effectiveMode === 'morning'

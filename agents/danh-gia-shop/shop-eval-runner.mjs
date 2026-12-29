@@ -1,8 +1,58 @@
+import fs from 'node:fs';
+import path from 'node:path';
 import { chromium } from 'playwright';
 import { GoogleGenAI } from '@google/genai';
 import { escapeHtml, sendTelegramMessage } from '../../lib/telegram.mjs';
 import { formatDateVN, getVietnamDate, getVietnamTimestamp } from '../../lib/date-vn.mjs';
 import { saveDashboardJson, shouldSendTelegram } from '../../lib/dashboard-json.mjs';
+import { mergeAndSaveMonthlyArchive } from '../../lib/monthly-archive.mjs';
+
+function getVietnamHour() {
+  const parts = new Intl.DateTimeFormat('en-US', {
+    timeZone: 'Asia/Ho_Chi_Minh',
+    hour: '2-digit',
+    hour12: false,
+  }).formatToParts(new Date());
+  const h = Number(parts.find((p) => p.type === 'hour')?.value ?? 0);
+  return h === 24 ? 0 : h;
+}
+
+function loadSavedPgShopDirectory() {
+  try {
+    const p = path.resolve('public/data/danh-gia-shop.json');
+    if (!fs.existsSync(p)) return [];
+    const d = JSON.parse(fs.readFileSync(p, 'utf8'));
+    if (!Array.isArray(d.shops)) return [];
+    return d.shops
+      .filter((s) => s.shopName && Number(s.pgCount || 0) > 0)
+      .map((s) => ({
+        shopName: s.shopName,
+        channelGroup: s.channelGroup || '',
+        pgCount: Number(s.pgCount || 1),
+        pgNames: Array.isArray(s.pgNames) ? s.pgNames : [],
+      }));
+  } catch {
+    return [];
+  }
+}
+
+function mergePgShopDirectories(liveDirs = [], savedDirs = []) {
+  const byKey = new Map();
+  for (const s of savedDirs) {
+    byKey.set(s.shopName.trim().toLowerCase(), { ...s });
+  }
+  for (const s of liveDirs) {
+    const k = s.shopName.trim().toLowerCase();
+    const prev = byKey.get(k);
+    byKey.set(k, {
+      shopName: s.shopName,
+      channelGroup: s.channelGroup || prev?.channelGroup || '',
+      pgCount: s.pgCount || prev?.pgCount || 1,
+      pgNames: s.pgNames?.length ? s.pgNames : prev?.pgNames || [],
+    });
+  }
+  return Array.from(byKey.values());
+}
 
 const DEFAULT_URL = 'https://dashboard-535cb.web.app/';
 
@@ -234,11 +284,12 @@ async function fetchPgShopsAndMonthlyHistory(endDate) {
         .filter(Boolean);
     });
 
-    const filteredRows = [];
+    const scrapedForArchive = [];
     for (const r of rawRows) {
       let mmdd = r.dateMmDd;
       if (/^\d{4}-\d{2}-\d{2}$/.test(mmdd)) mmdd = mmdd.slice(5);
-      if (/^\d{2}-\d{2}$/.test(mmdd) && (mmdd < startMmDd || mmdd > endMmDd)) continue;
+      if (!/^\d{2}-\d{2}$/.test(mmdd)) continue;
+      if (mmdd < startMmDd || mmdd > endMmDd) continue;
 
       const qty = Number(String(r.qtyRaw || '0').replace(/[^\d.-]/g, '')) || 0;
       const revTr = parseMoneyTr(r.revenueText);
@@ -246,21 +297,59 @@ async function fetchPgShopsAndMonthlyHistory(endDate) {
       const isIot = /iot|tai nghe|đồng hồ|watch|buds|enco|pad|tablet|phụ kiện/i.test(
         `${r.brandRaw} ${r.model}`
       );
-      const unitPriceTr = qty > 0 ? revTr / qty : 0;
+      const unitPriceTr = qty > 0 ? Number((revTr / qty).toFixed(2)) : 0;
 
-      filteredRows.push({
+      scrapedForArchive.push({
+        date: `${year}-${mmdd}`,
         shop: r.shop,
+        channelGroup: r.channelGroup,
+        reporter: r.reporter,
         brand: normalizeBrand(r.brandRaw),
         model: r.model,
         qty,
-        revTr,
+        revenueText: r.revenueText,
+        revenueTr: revTr,
         unitPriceTr,
         isNoSell,
         isIot,
       });
     }
 
-    return { startDate, endDate, pgShopDirectory, filteredRows };
+    // Luu va doc tu kho thang vinh vien (data/monthly/YYYY-MM.json) de KHONG BAO GIO MAT SO khi web app xoa du lieu cu!
+    const yearMonth = `${year}-${month}`;
+    const archived = mergeAndSaveMonthlyArchive({
+      yearMonth,
+      scrapedRows: scrapedForArchive,
+      startDate,
+      endDate,
+    });
+
+    const filteredRows = archived.rows.map((r) => {
+      const qty = Number(r.qty || 0);
+      const revTr = Number(r.revenueTr ?? r.revTr ?? 0);
+      const isNoSell = Boolean(r.isNoSell) || (qty === 0 && revTr === 0);
+      const isIot =
+        Boolean(r.isIot) ||
+        /iot|tai nghe|đồng hồ|watch|buds|enco|pad|tablet|phụ kiện/i.test(`${r.brand} ${r.model}`);
+      const unitPriceTr = qty > 0 ? revTr / qty : 0;
+      return {
+        shop: r.shop || '',
+        brand: normalizeBrand(r.brand),
+        model: r.model || '',
+        qty,
+        revTr,
+        unitPriceTr,
+        isNoSell,
+        isIot,
+      };
+    });
+
+    const mergedPgShops = mergePgShopDirectories(pgShopDirectory, loadSavedPgShopDirectory());
+    console.log(
+      `[DanhGiaShop] Danh sach shop co PG sau khi gop: ${mergedPgShops.length} shop (live=${pgShopDirectory.length}), tong dong kho thang=${filteredRows.length}.`
+    );
+
+    return { startDate, endDate, pgShopDirectory: mergedPgShops, filteredRows };
   } finally {
     await browser.close();
   }
@@ -551,9 +640,13 @@ function buildTelegramReport(result, coaching, mode = 'morning') {
     .join('\n');
 }
 
+export { evaluatePgShops };
+
 async function main() {
   const args = process.argv.slice(2);
-  const modeArg = args.find((a) => a.startsWith('--mode='))?.split('=')[1] || 'morning';
+  const rawMode = args.find((a) => a.startsWith('--mode='))?.split('=')[1] || 'auto';
+  const vnHour = getVietnamHour();
+  const modeArg = rawMode === 'auto' ? (vnHour >= 20 ? 'evening' : 'morning') : rawMode;
   const dateArg = args.find((a) => a.startsWith('--end-date='))?.split('=')[1];
   const defaultOffset = modeArg === 'evening' ? 0 : -1;
   const endDate = dateArg || getVietnamDate(defaultOffset);

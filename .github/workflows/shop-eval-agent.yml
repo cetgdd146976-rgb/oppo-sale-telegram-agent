@@ -10,11 +10,12 @@ on:
   workflow_dispatch:
     inputs:
       mode:
-        description: 'Che do: morning (08:02 -> 01 den hom qua) hoac evening (21:00 -> 01 den hom nay)'
+        description: 'Che do: auto (<20h lay hom qua, >=20h lay hom nay), morning hoac evening'
         required: false
-        default: 'morning'
+        default: 'auto'
         type: choice
         options:
+          - auto
           - morning
           - evening
       end_date:
@@ -61,7 +62,7 @@ jobs:
           GEMINI_MODEL: ${{ vars.GEMINI_MODEL || 'gemini-3.5-flash-lite' }}
           SKIP_TELEGRAM: ${{ github.event.inputs.skip_telegram || 'true' }}
         run: |
-          MODE="${{ github.event.inputs.mode || 'morning' }}"
+          MODE="${{ github.event.inputs.mode || 'auto' }}"
           DATE_ARG=""
           if [ -n "${{ github.event.inputs.end_date }}" ]; then
             DATE_ARG="--end-date=${{ github.event.inputs.end_date }}"
@@ -73,7 +74,7 @@ jobs:
         run: |
           git config user.name "OPPO Sale Agent Bot"
           git config user.email "agent-bot@users.noreply.github.com"
-          git add public/data/danh-gia-shop.json
+          git add public/data/danh-gia-shop.json data/monthly/
           git diff --cached --quiet || git commit -m "chore(data): cap nhat Dashboard JSON (danh-gia-shop)"
           for i in 1 2 3 4; do
             git pull --rebase origin main && git push && break
