@@ -331,9 +331,25 @@ function buildTelegramSummary(summary, aiAnalysis, sheetStatus) {
     .join('\n');
 }
 
+async function fetchErpWithRetry(maxAttempts = 2) {
+  let lastErr;
+  for (let attempt = 1; attempt <= maxAttempts; attempt++) {
+    try {
+      return await fetchErpInventory();
+    } catch (err) {
+      lastErr = err;
+      console.warn(`[Agent Ton Kho] Lan thu ${attempt}/${maxAttempts} loi: ${err.message}`);
+      if (attempt < maxAttempts) {
+        await new Promise((r) => setTimeout(r, 5000));
+      }
+    }
+  }
+  throw lastErr;
+}
+
 async function main() {
   console.log('[Agent Ton Kho] Bat dau quet ERP...');
-  const raw = await fetchErpInventory();
+  const raw = await fetchErpWithRetry(2);
   const summary = aggregateInventory(raw);
 
   const [aiAnalysis, sheetStatus] = await Promise.all([

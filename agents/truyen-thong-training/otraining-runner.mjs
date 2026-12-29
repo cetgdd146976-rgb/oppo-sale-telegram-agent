@@ -535,7 +535,7 @@ async function main() {
     const preCacheTargets = trainingCatalog
       .filter((c) => (c.internal_lessons?.length || 0) > 0 || (c.partner_lessons?.length || 0) > 0)
       .filter((c) => String(c.id) !== String(training?.campaignId || ''))
-      .slice(0, 10);
+      .slice(0, 20);
     console.log(`[Agent 7] Luu san ${preCacheTargets.length} chien dich Training gan nhat...`);
     for (let i = 0; i < preCacheTargets.length; i += 3) {
       const batch = preCacheTargets.slice(i, i + 3);

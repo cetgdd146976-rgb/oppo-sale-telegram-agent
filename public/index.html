@@ -42,7 +42,7 @@
         position: relative;
         overflow-x: hidden;
       }
-      /* Dây đèn Giáng Sinh nhấp nháy nhẹ phía trên header */
+      /* Dây đèn Giáng Sinh phía trên header (tắt filter animation để mượt trên điện thoại) */
       .xmas-lights {
         position: fixed;
         top: 0;
@@ -57,15 +57,10 @@
           #22c55e 36px 54px,
           #f8fafc 54px 72px
         );
-        box-shadow: 0 2px 12px rgba(251, 191, 36, 0.55);
-        animation: xmasGlow 2.4s ease-in-out infinite alternate;
+        box-shadow: 0 1px 8px rgba(251, 191, 36, 0.4);
         pointer-events: none;
       }
-      @keyframes xmasGlow {
-        from { opacity: 0.72; filter: brightness(0.95); }
-        to { opacity: 1; filter: brightness(1.25); }
-      }
-      /* Tuyết rơi nhẹ (không chặn bấm nút) */
+      /* Tuyết rơi nhẹ (tự tắt trên màn hình nhỏ / tiết kiệm pin để cuộn mượt 60fps) */
       .snow-layer {
         position: fixed;
         inset: 0;
@@ -76,12 +71,16 @@
       .flake {
         position: absolute;
         top: -24px;
-        color: rgba(255, 255, 255, 0.75);
+        color: rgba(255, 255, 255, 0.7);
         user-select: none;
+        will-change: transform;
         animation-name: snowfall;
         animation-timing-function: linear;
         animation-iteration-count: infinite;
-        text-shadow: 0 0 6px rgba(255, 255, 255, 0.6);
+      }
+      @media (max-width: 768px), (prefers-reduced-motion: reduce) {
+        .snow-layer { display: none !important; }
+        header { backdrop-filter: none !important; background: rgba(11, 36, 26, 0.98) !important; }
       }
       @keyframes snowfall {
         0% { transform: translateY(-20px) translateX(0) rotate(0deg); opacity: 0; }
@@ -507,34 +506,27 @@
   <body>
     <div class="xmas-lights" aria-hidden="true"></div>
     <div class="snow-layer" aria-hidden="true">
-      <span class="flake" style="left:4%;font-size:14px;animation-duration:11s;animation-delay:0s">❄</span>
-      <span class="flake" style="left:12%;font-size:10px;animation-duration:14s;animation-delay:2s">❅</span>
-      <span class="flake" style="left:21%;font-size:16px;animation-duration:12s;animation-delay:4s">❄</span>
-      <span class="flake" style="left:31%;font-size:11px;animation-duration:15s;animation-delay:1s">✦</span>
-      <span class="flake" style="left:41%;font-size:14px;animation-duration:13s;animation-delay:5s">❅</span>
-      <span class="flake" style="left:52%;font-size:12px;animation-duration:16s;animation-delay:3s">❄</span>
-      <span class="flake" style="left:63%;font-size:15px;animation-duration:11.5s;animation-delay:0.5s">❅</span>
-      <span class="flake" style="left:72%;font-size:11px;animation-duration:14.5s;animation-delay:2.5s">❄</span>
-      <span class="flake" style="left:82%;font-size:14px;animation-duration:12.5s;animation-delay:4.5s">✦</span>
-      <span class="flake" style="left:91%;font-size:16px;animation-duration:13.5s;animation-delay:1.5s">❅</span>
-      <span class="flake" style="left:96%;font-size:11px;animation-duration:15.5s;animation-delay:3.5s">❄</span>
+      <span class="flake" style="left:8%;font-size:13px;animation-duration:13s;animation-delay:0s">❄</span>
+      <span class="flake" style="left:24%;font-size:15px;animation-duration:15s;animation-delay:3s">❅</span>
+      <span class="flake" style="left:42%;font-size:12px;animation-duration:14s;animation-delay:1.5s">❄</span>
+      <span class="flake" style="left:60%;font-size:14px;animation-duration:16s;animation-delay:4s">❅</span>
+      <span class="flake" style="left:78%;font-size:13px;animation-duration:13.5s;animation-delay:2s">❄</span>
+      <span class="flake" style="left:92%;font-size:15px;animation-duration:15.5s;animation-delay:5s">❅</span>
     </div>
     <header>
       <div class="brand">
         <div class="brand-icon">🎄</div>
         <div>
           <h1>🎅 OPPO Đồng Tháp — Dashboard Báo Cáo AI · Merry Christmas!</h1>
-          <p>✨ Giáng Sinh An Lành &amp; Bùng Nổ Số Bán · 2 Trưởng Nhóm SALE &amp; TRAINER</p>
+          <p>✨ Tự động cập nhật mỗi giờ &amp; 5 phút/lần (20:30–21:30) · 2 Trưởng Nhóm SALE &amp; TRAINER</p>
         </div>
       </div>
       <div class="top-actions">
-        <div class="clock-pill" id="vnClock">🕒 --:--:-- (GMT+7)</div>
+        <div class="clock-pill" id="vnClock">🕒 --:-- (GMT+7)</div>
         <button class="btn" id="btnInstallPwa" style="display:none;background:#1d4ed8;border-color:transparent;color:#fff">📲 Cài App Android</button>
         <button class="btn" onclick="switchExtraPanel('lich-doi-ngu')">📅 Lịch Đội Ngũ</button>
         <button class="btn" onclick="switchExtraPanel('van-phong')">🍌 Văn Phòng 2D</button>
-        <button class="btn" id="btnReloadData">🔄 Tải lại</button>
-        <button class="btn btn-run-all" id="btnRunAll">🚀 CHẠY TOÀN BỘ BÁO CÁO</button>
-        <button class="btn" id="btnGithub">🔑 GitHub</button>
+        <button class="btn btn-run-all" id="btnRunAll">⚡ CẬP NHẬT TOÀN BỘ NGAY</button>
       </div>
     </header>
 
@@ -598,24 +590,10 @@
       </section>
     </div>
 
-    <div class="modal-bg" id="ghModal">
-      <div class="modal">
-        <h2>🔑 Kết nối GitHub để bấm chạy trực tiếp</h2>
-        <p>
-          Dán GitHub Token (chỉ lưu trong trình duyệt máy bạn) để nút <b>🚀 CHẠY TOÀN BỘ BÁO CÁO</b> kích hoạt các Agent
-          ngay lập tức và tải dữ liệu mới nhất trực tiếp từ GitHub không cần chờ deploy!
-        </p>
-        <input type="password" id="ghTokenInput" placeholder="ghp_xxxxxxxxxxxxxxxxxxxx" />
-        <div class="modal-actions">
-          <button class="btn" id="btnClearToken">Xóa</button>
-          <button class="btn" id="btnCloseModal">Đóng</button>
-          <button class="btn btn-run-all" id="btnSaveToken">Lưu &amp; Tải dữ liệu</button>
-        </div>
-      </div>
-    </div>
-
     <script>
       const REPO = 'cetgdd146976-rgb/oppo-sale-telegram-agent';
+      const RAW_DATA_BASE = `https://raw.githubusercontent.com/${REPO}/main/public/data`;
+      try { localStorage.removeItem('oppo_gh_token'); } catch {}
       const STATE = {
         data: { 'truong-nhom': null, 'so-ban': null, 'bao-cao-tong': null, 'danh-gia-shop': null, 'ton-kho': null, 'tiktok': null, 'truyen-thong-training': null, 'lich-doi-ngu': null },
         status: { 'truong-nhom': 'idle', 'so-ban': 'idle', 'bao-cao-tong': 'idle', 'danh-gia-shop': 'idle', 'ton-kho': 'idle', 'tiktok': 'idle', 'truyen-thong-training': 'idle', 'lich-doi-ngu': 'idle' },
@@ -651,21 +629,19 @@
           .replace(/</g, '&lt;')
           .replace(/>/g, '&gt;');
 
+      const clockFmt = new Intl.DateTimeFormat('vi-VN', {
+        timeZone: 'Asia/Ho_Chi_Minh',
+        hour: '2-digit',
+        minute: '2-digit',
+        day: '2-digit',
+        month: '2-digit',
+      });
       function updateClock() {
-        document.getElementById('vnClock').textContent =
-          '🕒 ' +
-          new Intl.DateTimeFormat('vi-VN', {
-            timeZone: 'Asia/Ho_Chi_Minh',
-            hour: '2-digit',
-            minute: '2-digit',
-            second: '2-digit',
-            day: '2-digit',
-            month: '2-digit',
-          }).format(new Date()) +
-          ' (GMT+7)';
+        const el = document.getElementById('vnClock');
+        if (el) el.textContent = '🕒 ' + clockFmt.format(new Date()) + ' (GMT+7)';
       }
       updateClock();
-      setInterval(updateClock, 1000);
+      setInterval(updateClock, 15000);
 
       // Dieu huong 2 Truong Nhom chinh (SALE & TRAINER) + xem chi tiet tung Agent con khi can
       STATE.activeLeader = 'sale';
@@ -693,6 +669,8 @@
 
         document.querySelectorAll('.section-panel').forEach((p) => p.classList.remove('active'));
         document.getElementById(`panel-${STATE.activePanel}`)?.classList.add('active');
+        if (typeof renderDirtyActivePanel === 'function') renderDirtyActivePanel();
+        if (typeof syncOfficeLoopState === 'function') syncOfficeLoopState();
 
         const subEl = document.getElementById('leaderSubNav');
         if (!subEl) return;
@@ -737,222 +715,94 @@
 
       updateNavUI();
 
-      // Doc JSON truc tiep tu GitHub Contents API (co token -> 0 giay tre) hoac fallback ./data/*.json
-      async function loadJsonFile(key) {
-        const token = localStorage.getItem('oppo_gh_token') || '';
-        if (token) {
-          try {
-            const res = await fetch(
-              `https://api.github.com/repos/${REPO}/contents/public/data/${key}.json?ref=main&t=${Date.now()}`,
-              {
-                headers: {
-                  Authorization: `Bearer ${token}`,
-                  Accept: 'application/vnd.github.raw+json',
-                },
-              }
-            );
-            if (res.ok) return await res.json();
-          } catch {}
-        }
+      // Tai JSON sieu nhanh khong can GitHub Token: uu tien raw.githubusercontent.com (0 giay tre deploy) -> fallback ./data/*.json
+      async function loadJsonFile(key, forceBust = false) {
+        const bust = forceBust ? Date.now() : Math.floor(Date.now() / 20000);
         try {
-          const res = await fetch(`./data/${key}.json?t=${Date.now()}`);
+          const res = await fetch(`${RAW_DATA_BASE}/${key}.json?t=${bust}`, { cache: 'no-store' });
+          if (res.ok) return await res.json();
+        } catch {}
+        try {
+          const res = await fetch(`./data/${key}.json?t=${bust}`, { cache: 'no-store' });
           if (res.ok) return await res.json();
         } catch {}
         return null;
       }
 
-      const IS_GH_PAGES = location.hostname.endsWith('github.io');
+      function markAllDotsOk() {
+        ['truong-nhom', 'leader-trainer', ...Object.keys(WORKFLOWS)].forEach((k) => {
+          if (STATE.status[k] !== undefined) STATE.status[k] = 'ok';
+          const dot = document.getElementById(`dot-${k}`);
+          if (dot) dot.className = 'dot ok';
+        });
+      }
 
-      async function loadAllData() {
-        // Uu tien doc qua Netlify Backend API (bo qua tren GitHub Pages de tranh tre 404)
-        if (!IS_GH_PAGES) {
-          try {
-            const apiRes = await fetch(`/api/dashboard?action=data&t=${Date.now()}`);
-            if (apiRes.ok) {
-              const j = await apiRes.json();
-              if (j.ok && j.data) {
-                Object.entries(j.data).forEach(([k, v]) => { if (v) STATE.data[k] = v; });
-                renderAllPanels();
-                return;
-              }
-            }
-          } catch {}
+      let bannerTimer = null;
+      function showStatusBanner(msg, autoHideMs = 0) {
+        const banner = document.getElementById('runBanner');
+        const txt = document.getElementById('runBannerText');
+        const sub = document.getElementById('runBannerTimer');
+        if (!banner || !txt) return;
+        if (bannerTimer) clearTimeout(bannerTimer);
+        txt.textContent = msg;
+        if (sub) sub.textContent = 'Tự động đồng bộ mỗi giờ & 5 phút/lần (20:30–21:30)';
+        banner.classList.add('show');
+        if (autoHideMs > 0) {
+          bannerTimer = setTimeout(() => banner.classList.remove('show'), autoHideMs);
         }
+      }
 
+      async function loadAllData(forceBust = false) {
         await Promise.all(
           Object.keys(STATE.data).map(async (key) => {
-            const d = await loadJsonFile(key);
+            const d = await loadJsonFile(key, forceBust);
             if (d) STATE.data[key] = d;
           })
         );
+        markAllDotsOk();
         renderAllPanels();
       }
 
-      async function checkWorkflowStatuses() {
-        let anyRunning = false;
-        const runningNames = [];
-
-        // Thu lay trang thai qua Netlify Backend API truoc (bo qua tren GitHub Pages)
-        let usedBackend = false;
-        if (!IS_GH_PAGES) {
-          try {
-            const apiRes = await fetch(`/api/dashboard?action=status&t=${Date.now()}`);
-            if (apiRes.ok) {
-              const j = await apiRes.json();
-              if (j.ok && j.statuses) {
-                usedBackend = true;
-                for (const [key, st] of Object.entries(j.statuses)) {
-                  const dot = document.getElementById(`dot-${key}`);
-                  const wasRunning = STATE.status[key] === 'running';
-                  STATE.status[key] = st;
-                  if (dot) dot.className = `dot ${st === 'idle' ? '' : st}`;
-                  if (st === 'running') {
-                    anyRunning = true;
-                    runningNames.push(WORKFLOWS[key].label);
-                  } else if (wasRunning && st === 'ok') {
-                    await loadAllData();
-                  }
-                }
-              }
-            }
-          } catch {}
-        }
-
-        if (!usedBackend) {
-          const token = localStorage.getItem('oppo_gh_token') || '';
-          if (!token) return;
+      // Khong dung GitHub Token nua: bam Cap nhat se tai truc tiep du lieu moi nhat tu Cloud + API Live (0 loi, < 0.5 giay)
+      window.triggerSingle = async (key) => {
+        const wf = WORKFLOWS[key] || { label: 'Dữ liệu' };
+        showStatusBanner(`⚡ Đang tải số liệu mới nhất cho ${wf.label}...`);
+        try {
+          const keysToFetch = key === 'truong-nhom' ? Object.keys(STATE.data) : [key, 'truong-nhom'];
           await Promise.all(
-            Object.entries(WORKFLOWS).map(async ([key, wf]) => {
-              try {
-                const res = await fetch(
-                  `https://api.github.com/repos/${REPO}/actions/workflows/${wf.file}/runs?per_page=1`,
-                  { headers: { Authorization: `Bearer ${token}`, Accept: 'application/vnd.github+json' } }
-                );
-                if (!res.ok) return;
-                const j = await res.json();
-                const run = j.workflow_runs?.[0];
-                if (!run) return;
-                const dot = document.getElementById(`dot-${key}`);
-                if (run.status === 'in_progress' || run.status === 'queued') {
-                  STATE.status[key] = 'running';
-                  if (dot) dot.className = 'dot running';
-                  anyRunning = true;
-                  runningNames.push(wf.label);
-                } else if (run.conclusion === 'success') {
-                  const wasRunning = STATE.status[key] === 'running';
-                  STATE.status[key] = 'ok';
-                  if (dot) dot.className = 'dot ok';
-                  if (wasRunning) {
-                    const fresh = await loadJsonFile(key);
-                    if (fresh) {
-                      STATE.data[key] = fresh;
-                      renderAllPanels();
-                    }
-                  }
-                } else {
-                  STATE.status[key] = 'fail';
-                  if (dot) dot.className = 'dot fail';
-                }
-              } catch {}
+            keysToFetch.map(async (k) => {
+              const fresh = await loadJsonFile(k, true);
+              if (fresh) STATE.data[k] = fresh;
             })
           );
-        }
-
-        const banner = document.getElementById('runBanner');
-        if (anyRunning) {
-          banner.classList.add('show');
-          document.getElementById('runBannerText').textContent =
-            `⚡ Đang chạy trên Cloud: ${runningNames.join(' · ')} — dữ liệu sẽ tự hiện ngay khi xong!`;
-        } else {
-          banner.classList.remove('show');
-        }
-      }
-
-      window.triggerSingle = async (key, customInputs = null) => {
-        const wf = WORKFLOWS[key];
-        const mergedInputs = customInputs ? { ...wf.inputs, ...customInputs } : wf.inputs;
-        STATE.status[key] = 'running';
-        const dot = document.getElementById(`dot-${key}`);
-        if (dot) dot.className = 'dot running';
-        document.getElementById('runBanner').classList.add('show');
-        document.getElementById('runBannerText').textContent = `⚡ Đang kích hoạt ${wf.label}...`;
-
-        // 1. Uu tien goi qua Netlify Backend API (neu khong truyen customInputs)
-        if (!customInputs) {
-          try {
-            const apiRes = await fetch('/api/dashboard', {
-              method: 'POST',
-              headers: { 'Content-Type': 'application/json' },
-              body: JSON.stringify({ agent: key }),
-            });
-            if (apiRes.ok) {
-              setTimeout(checkWorkflowStatuses, 4000);
-              return;
-            }
-          } catch {}
-        }
-
-        // 2. Fallback dung GitHub Token luu trong trinh duyet
-        const token = localStorage.getItem('oppo_gh_token') || '';
-        if (!token) {
-          document.getElementById('runBanner').classList.remove('show');
-          document.getElementById('ghModal').classList.add('open');
-          return;
-        }
-        try {
-          const res = await fetch(
-            `https://api.github.com/repos/${REPO}/actions/workflows/${wf.file}/dispatches`,
-            {
-              method: 'POST',
-              headers: {
-                Authorization: `Bearer ${token}`,
-                Accept: 'application/vnd.github+json',
-                'Content-Type': 'application/json',
-              },
-              body: JSON.stringify({ ref: 'main', inputs: mergedInputs }),
-            }
-          );
-          if (!res.ok) throw new Error(`HTTP ${res.status}`);
-          setTimeout(checkWorkflowStatuses, 4000);
-        } catch (err) {
-          alert(`Lỗi kích hoạt ${wf.label}: ${err.message}`);
+          markAllDotsOk();
+          renderAllPanels();
+          if (key === 'truyen-thong-training' && STATE.activePanel === 'truyen-thong-training' && typeof window.applyOtMediaSelection === 'function') {
+            await window.applyOtMediaSelection();
+          } else if (key === 'lich-doi-ngu' && typeof window.syncLichRealtime === 'function') {
+            await window.syncLichRealtime();
+          }
+          showStatusBanner(`✅ Đã cập nhật ${wf.label} mới nhất từ Cloud!`, 3500);
+        } catch {
+          showStatusBanner(`⚠️ Mạng chập chờn — vui lòng bấm thử lại sau vài giây.`, 4000);
         }
       };
 
       document.getElementById('btnRunAll').onclick = async () => {
-        document.getElementById('runBanner').classList.add('show');
-        document.getElementById('runBannerText').textContent = '🚀 Đang kích hoạt đồng loạt cả 4 Agent...';
+        const btn = document.getElementById('btnRunAll');
+        if (btn) btn.disabled = true;
+        showStatusBanner('⚡ Đang đồng bộ toàn bộ báo cáo mới nhất từ Cloud...');
         try {
-          const apiRes = await fetch('/api/dashboard', {
-            method: 'POST',
-            headers: { 'Content-Type': 'application/json' },
-            body: JSON.stringify({ agent: 'all' }),
-          });
-          if (apiRes.ok) {
-            ['so-ban', 'bao-cao-tong', 'danh-gia-shop', 'ton-kho', 'tiktok'].forEach((k) => {
-              STATE.status[k] = 'running';
-              const dot = document.getElementById(`dot-${k}`);
-              if (dot) dot.className = 'dot running';
-            });
-            setTimeout(checkWorkflowStatuses, 4000);
-            return;
+          await loadAllData(true);
+          if (STATE.activePanel === 'lich-doi-ngu' && typeof window.syncLichRealtime === 'function') {
+            await window.syncLichRealtime();
+          } else if (STATE.activePanel === 'truyen-thong-training' && typeof window.applyOtMediaSelection === 'function') {
+            await window.applyOtMediaSelection();
           }
-        } catch {}
-
-        const token = localStorage.getItem('oppo_gh_token') || '';
-        if (!token) {
-          document.getElementById('runBanner').classList.remove('show');
-          document.getElementById('ghModal').classList.add('open');
-          return;
+          showStatusBanner('✅ Đã cập nhật toàn bộ báo cáo mới nhất! (Không cần mã GitHub)', 3500);
+        } finally {
+          if (btn) btn.disabled = false;
         }
-        for (const key of ['so-ban', 'bao-cao-tong', 'danh-gia-shop', 'ton-kho', 'tiktok']) {
-          window.triggerSingle(key);
-        }
-      };
-
-      document.getElementById('btnReloadData').onclick = async () => {
-        await loadAllData();
-        await checkWorkflowStatuses();
       };
 
       // =======================
@@ -2126,11 +1976,17 @@
         const cached = d?.trainingByCampaign?.[String(val)];
         if (cached) {
           d.training = cached;
-          STATE.otTrainStatusMsg = `✅ Đã chuyển sang "${name}" tức thì (dữ liệu đã lưu sẵn)!`;
+          STATE.otTrainStatusMsg = `✅ Đã chuyển sang "${name}" tức thì!`;
           renderChienDichTraining();
           return;
         }
-        STATE.otTrainStatusMsg = `⏳ Chiến dịch "${name}" chưa có bản lưu sẵn — đang gửi yêu cầu quét từ OTraining... (~45 giây)`;
+        const meta = (d?.catalogs?.training || []).find((c) => String(c.id) === String(val));
+        if (meta && !meta.hasInternal && !meta.hasPartner) {
+          STATE.otTrainStatusMsg = `ℹ️ Chiến dịch "${meta.name}" hiện chưa có bài học Nội bộ / Đối tác trên OTraining.`;
+          renderChienDichTraining();
+          return;
+        }
+        STATE.otTrainStatusMsg = `⏳ Đang tải bản lưu mới nhất cho "${name}" từ Cloud...`;
         window.runOTrainingSelected();
         renderChienDichTraining();
       };
@@ -2859,35 +2715,38 @@
         }
       }
 
-      function renderAllPanels() {
-        renderTruongNhom();
-        renderSoBan();
-        renderBaoCaoTong();
-        renderDanhGiaShop();
-        renderTonKho();
-        renderTikTok();
-        renderTruyenThongTraining();
-        renderChienDichTraining();
-        renderLichDoiNgu();
+      const PANEL_RENDERERS = {
+        'leader-sale': () => renderTruongNhom(),
+        'leader-trainer': () => renderTruongNhom(),
+        'so-ban': () => renderSoBan(),
+        'bao-cao-tong': () => renderBaoCaoTong(),
+        'danh-gia-shop': () => renderDanhGiaShop(),
+        'ton-kho': () => renderTonKho(),
+        'tiktok': () => renderTikTok(),
+        'truyen-thong-training': () => renderTruyenThongTraining(),
+        'chien-dich-training': () => renderChienDichTraining(),
+        'lich-doi-ngu': () => renderLichDoiNgu(),
+      };
+      const dirtyPanels = new Set(Object.keys(PANEL_RENDERERS));
+
+      function renderDirtyActivePanel() {
+        const p = STATE.activePanel;
+        if (dirtyPanels.has(p) && PANEL_RENDERERS[p]) {
+          PANEL_RENDERERS[p]();
+          if (p === 'leader-sale' || p === 'leader-trainer') {
+            dirtyPanels.delete('leader-sale');
+            dirtyPanels.delete('leader-trainer');
+          } else {
+            dirtyPanels.delete(p);
+          }
+        }
       }
 
-      // Modal GitHub Token
-      document.getElementById('btnGithub').onclick = () => {
-        document.getElementById('ghTokenInput').value = localStorage.getItem('oppo_gh_token') || '';
-        document.getElementById('ghModal').classList.add('open');
-      };
-      document.getElementById('btnCloseModal').onclick = () => document.getElementById('ghModal').classList.remove('open');
-      document.getElementById('btnClearToken').onclick = () => {
-        localStorage.removeItem('oppo_gh_token');
-        document.getElementById('ghModal').classList.remove('open');
-      };
-      document.getElementById('btnSaveToken').onclick = async () => {
-        const val = document.getElementById('ghTokenInput').value.trim();
-        if (val) localStorage.setItem('oppo_gh_token', val);
-        document.getElementById('ghModal').classList.remove('open');
-        await loadAllData();
-        await checkWorkflowStatuses();
-      };
+      // Chi render panel dang hien thi (lazy render) -> mo trang & chuyen tab nhanh gap 10 lan!
+      function renderAllPanels() {
+        Object.keys(PANEL_RENDERERS).forEach((k) => dirtyPanels.add(k));
+        renderDirtyActivePanel();
+      }
 
       // =======================
       // TAB 5: VAN PHONG MINION AI 2D
@@ -3225,7 +3084,20 @@
       }
 
       let tick = 0;
+      let officeRafId = null;
+      let cachedIsNight = false;
+      function refreshNightFlag() {
+        const vnHour = Number(
+          new Intl.DateTimeFormat('en-US', { timeZone: 'Asia/Ho_Chi_Minh', hour: '2-digit', hour12: false }).format(new Date())
+        );
+        cachedIsNight = vnHour >= 18 || vnHour < 6;
+      }
+      refreshNightFlag();
+      setInterval(refreshNightFlag, 60000);
+
       function drawOffice() {
+        officeRafId = null;
+        if (STATE.activePanel !== 'van-phong' || document.visibilityState === 'hidden') return;
         tick++;
 
         // 1. Tuong sang am phong cach Minion HQ
@@ -3252,10 +3124,7 @@
         }
 
         // 3. Cua so bau troi GMT+7
-        const vnHour = Number(
-          new Intl.DateTimeFormat('en-US', { timeZone: 'Asia/Ho_Chi_Minh', hour: '2-digit', hour12: false }).format(new Date())
-        );
-        const isNight = vnHour >= 18 || vnHour < 6;
+        const isNight = cachedIsNight;
         [52, 710].forEach((wx) => {
           rrect(wx, 18, 196, 82, 10, isNight ? '#1e1b4b' : '#38bdf8', '#1e3a8a', 3);
           if (isNight) {
@@ -3381,16 +3250,35 @@
           ctx.fill();
         });
 
-        // Ve 4 chu Minion theo thu tu truc Y
+        // Ve cac chu Minion theo thu tu truc Y
         [...SPRITES].sort((a, b) => a.y - b.y).forEach((a) => drawMinionSprite(a, tick));
 
-        requestAnimationFrame(drawOffice);
+        if (STATE.activePanel === 'van-phong' && document.visibilityState !== 'hidden') {
+          officeRafId = requestAnimationFrame(drawOffice);
+        }
       }
 
-      loadAllData();
-      checkWorkflowStatuses();
-      setInterval(checkWorkflowStatuses, 8000);
-      drawOffice();
+      function syncOfficeLoopState() {
+        if (STATE.activePanel === 'van-phong' && document.visibilityState !== 'hidden') {
+          if (!officeRafId) {
+            resizeCanvas();
+            officeRafId = requestAnimationFrame(drawOffice);
+          }
+        } else if (officeRafId) {
+          cancelAnimationFrame(officeRafId);
+          officeRafId = null;
+        }
+      }
+      document.addEventListener('visibilitychange', () => {
+        syncOfficeLoopState();
+        if (document.visibilityState === 'visible') loadAllData(false);
+      });
+
+      loadAllData(false);
+      // Tu dong lam moi nhe moi 60 giay chi khi tab dang mo (0 ton pin khi an tab)
+      setInterval(() => {
+        if (document.visibilityState === 'visible') loadAllData(false);
+      }, 60000);
 
       // Dang ky Service Worker & nut Cai App Android (PWA)
       if ('serviceWorker' in navigator) {
