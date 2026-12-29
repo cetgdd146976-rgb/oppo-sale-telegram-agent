@@ -2,8 +2,8 @@
   "agent": "Agent TikTok",
   "sourceFile": "Agent truyền thông/danh sách link tiktok/link tiktok.xlsx",
   "configured": true,
-  "updatedAt": "04:18 30/12/2026",
-  "updatedAtIso": "2026-12-29T21:18:22.570Z",
+  "updatedAt": "04:29 30/12/2026",
+  "updatedAtIso": "2026-12-29T21:29:56.731Z",
   "todayIso": "2026-12-30",
   "todayVN": "30/12/2026",
   "yearMonth": "2026-12",
@@ -149,7 +149,7 @@
     "totalMissingVideos": 37,
     "totalMonthMissingVideos": 25
   },
-  "aiAnalysis": "• Tiến độ Tuần 5 (28/12/2026 - 03/01/2027): Toàn đội đã đăng tổng cộng 23 clip #oppodongthap, hiện mới có 1/12 bạn hoàn thành target tuần (Hồ Thị Như Quỳnh).\n• Các bạn hoạt động tích cực và đã đạt target tháng: La Thị Thuỳ Trang (39 clip), Nguyễn Văn Vũ Luân (32 clip), Đoàn Vũ Linh (23 clip), Nguyễn Thị Trường An (23 clip), Võ Hoàng Phương Linh (22 clip), Đặng Như Ý (22 clip), Nguyễn Thị Ngọc Khánh (21 clip) và Hồ Thị Như Quỳnh.\n• Các bạn còn thiếu nhiều clip trong tuần (mới đạt 1-3 clip/5 clip): Đặng Thị Diễm Trang, Nguyễn Thị Ngọc Khánh, Võ Hoàng Phương Linh, Nguyễn Thị Trường An, Trịnh Thị Quỳnh Như, Phạm Thị Như Ý, Đặng Như Ý, Đoàn Vũ Linh, La Thị Thuỳ Trang cần đẩy nhanh tiến độ.\n• Các trường hợp chưa có clip trong tuần này (0 clip): Nguyễn Việt Thái (thiếu 5 clip, tháng 13/20) và Nguyễn Văn Vũ Luân (thiếu 5 clip) cần khẩn trương kiểm tra lại kênh hoặc đăng bài ngay để đảm bảo tiến độ.",
+  "aiAnalysis": "• Tổng kết Tuần 5 (28/12/2026 → 03/01/2027): Đội ngũ OPPO Đồng Tháp đã đăng tổng cộng 23 video #oppodongthap; ghi nhận Hồ Thị Như Quỳnh đã hoàn thành xuất sắc target tuần (5/5 clip), trong khi các thành viên còn lại đang tiếp tục hoàn thiện tiến độ.\n• Ghi nhận các cá nhân dẫn đầu về sản lượng video: tính đến hiện tại, La Thị Thuỳ Trang (39 clip) và Nguyễn Văn Vũ Luân (32 clip) đang là những gương mặt nổi bật nhất với thành tích đóng góp cực kỳ ấn tượng trong tháng.\n• Cần lưu ý đặc biệt đến 2 trường hợp chưa có video ghi nhận trong tuần này là Nguyễn Việt Thái (thiếu 5 clip tuần, tháng 13/20) và Nguyễn Văn Vũ Luân (thiếu 5 clip tuần, tháng 32/20), yêu cầu kiểm tra trạng thái kênh và đẩy mạnh đăng bài ngay.\n• Các nhân sự còn lại bao gồm Đặng Thị Diễm Trịnh, Trịnh Thị Quỳnh Như, Phạm Thị Như Ý và Đoàn Vũ Linh cần tranh thủ những ngày cuối tuần để bổ sung đủ số lượng video theo quy định.",
   "results": [
     {
       "rowNumber": 1,
@@ -3462,7 +3462,7 @@
       "shop": "",
       "tiktokUrl": "https://www.tiktok.com/@luan_74nguyenhue?is_from_webapp=1&sender_device=pc",
       "username": "luan_74nguyenhue",
-      "nickname": "OPPO -Điện Máy Xanh SARAI",
+      "nickname": "",
       "target": 5,
       "todayCount": 0,
       "weeklyCount": 0,
