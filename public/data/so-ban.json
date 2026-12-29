@@ -1,10 +1,10 @@
 {
   "agent": "Agent Số Bán",
-  "mode": "evening",
+  "mode": "morning",
   "targetDate": "2026-12-28",
   "targetDateVN": "28/12/2026",
-  "updatedAt": "20:56 28/12/2026",
-  "updatedAtIso": "2026-12-28T13:56:02.181Z",
+  "updatedAt": "08:01 29/12/2026",
+  "updatedAtIso": "2026-12-29T01:01:19.036Z",
   "ketQua": {
     "dateDisplayed": "2026-12-28",
     "kpiCards": [
@@ -185,5 +185,5 @@
       }
     }
   },
-  "aiAnalysis": "• Doanh thu tổng OPPO (Phone + IOT) đạt 170,1 tr với S.O: 15 (trong đó Phone: 138,2 tr - 13 máy, IOT: 31,9 tr - 2 sản phẩm).\n• OPPO giữ vị trí dẫn đầu thị phần doanh thu toàn thị trường với Share OPPO đạt 46% (138,2 tr / 300,3 tr), vượt xa các đối thủ như Samsung (50,7 tr), Apple (40,9 tr) và Realme (28,5 tr).\n• Cần tiếp tục đẩy mạnh tư vấn dòng máy Phone và giữ vững phong độ IOT vào ngày mai để duy trì đà tăng trưởng thị phần."
+  "aiAnalysis": "• Tổng quan thị trường ngày 28/12/2026, toàn thị trường đạt 300.3 tr doanh thu với 31 S.O.\n• OPPO dẫn đầu thị phần với doanh thu Điện thoại + IoT đạt 170.1 tr (trong đó Phone đạt 138.2 tr / 13 S.O và IoT đạt 31.9 tr / 2 S.O), chiếm share OPPO 46.0% trên tổng 300.3 tr của các hãng.\n• Các đối thủ bám đuổi phía sau gồm Samsung (50.7 tr / 6 S.O), Realme (28.5 tr / 4 S.O), Xiaomi (22.2 tr / 3 S.O), vivo (15.8 tr / 3 S.O) và Apple (40.9 tr / 1 S.O).\n• Dòng máy chủ lực A7 Pro đang làm tốt với 5 máy bán ra (66.5 tr).\n• Cần đôn đốc ngay PG Nguyễn Thị Ngọc Khánh (Thường Thới Tiền) và Võ Hoàng Phương Linh (Viettel Hồng Ngự) cùng 10 shop không PG chưa báo số.\n• Tập trung đôn đốc doanh số và kiểm tra tại các điểm bán chưa hoàn thành báo cáo trong hệ thống."
 }
