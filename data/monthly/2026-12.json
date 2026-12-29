@@ -1,6 +1,6 @@
 {
   "yearMonth": "2026-12",
-  "updatedAt": "2026-12-29T01:51:20.033Z",
+  "updatedAt": "2026-12-29T03:31:49.696Z",
   "savedDates": [
     "2026-12-01",
     "2026-12-02",
@@ -29,7 +29,8 @@
     "2026-12-25",
     "2026-12-26",
     "2026-12-27",
-    "2026-12-28"
+    "2026-12-28",
+    "2026-12-29"
   ],
   "byDate": {
     "2026-12-04": [
@@ -14105,15 +14106,31 @@
         "date": "2026-12-28",
         "shop": "TGDĐ - 677 - TGD_DTH_HNG - Hùng Vương (Hồng Ngự)",
         "channelGroup": "TGDDFocus",
-        "reporter": "NHÂN VIÊN ĐẶNG THỊ DIỄM TRANG",
+        "reporter": "NV: ĐẶNG THỊ DIỄM TRANG",
         "brand": "Samsung",
         "model": "S26 fe",
         "qty": 1,
         "revenueText": "21 tr",
         "revenueTr": 21,
         "unitPriceTr": 21,
-        "isNoSell": false,
-        "isIot": false
+        "isIot": false,
+        "isNoSell": false
+      }
+    ],
+    "2026-12-29": [
+      {
+        "date": "2026-12-29",
+        "shop": "TGDĐ - 1311 - ĐML_DTH_HNG - An Thạnh",
+        "channelGroup": "ĐMXFocus",
+        "reporter": "NV: NGUYỄN THỊ TRƯỜNG AN",
+        "brand": "Khác",
+        "model": "motorola g86 8-128",
+        "qty": 1,
+        "revenueText": "7.1 tr",
+        "revenueTr": 7.1,
+        "unitPriceTr": 7.1,
+        "isIot": false,
+        "isNoSell": false
       }
     ]
   }
