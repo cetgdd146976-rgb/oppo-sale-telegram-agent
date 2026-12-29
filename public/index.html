@@ -713,8 +713,6 @@
         updateNavUI();
       };
 
-      updateNavUI();
-
       // Tai JSON sieu nhanh khong can GitHub Token: uu tien raw.githubusercontent.com (0 giay tre deploy) -> fallback ./data/*.json
       async function loadJsonFile(key, forceBust = false) {
         const bust = forceBust ? Date.now() : Math.floor(Date.now() / 20000);
@@ -2715,7 +2713,7 @@
         }
       }
 
-      const PANEL_RENDERERS = {
+      var PANEL_RENDERERS = {
         'leader-sale': () => renderTruongNhom(),
         'leader-trainer': () => renderTruongNhom(),
         'so-ban': () => renderSoBan(),
@@ -2727,9 +2725,10 @@
         'chien-dich-training': () => renderChienDichTraining(),
         'lich-doi-ngu': () => renderLichDoiNgu(),
       };
-      const dirtyPanels = new Set(Object.keys(PANEL_RENDERERS));
+      var dirtyPanels = new Set(Object.keys(PANEL_RENDERERS));
 
       function renderDirtyActivePanel() {
+        if (!PANEL_RENDERERS || !dirtyPanels) return;
         const p = STATE.activePanel;
         if (dirtyPanels.has(p) && PANEL_RENDERERS[p]) {
           PANEL_RENDERERS[p]();
@@ -3083,9 +3082,9 @@
         ctx.restore();
       }
 
-      let tick = 0;
-      let officeRafId = null;
-      let cachedIsNight = false;
+      var tick = 0;
+      var officeRafId = null;
+      var cachedIsNight = false;
       function refreshNightFlag() {
         const vnHour = Number(
           new Intl.DateTimeFormat('en-US', { timeZone: 'Asia/Ho_Chi_Minh', hour: '2-digit', hour12: false }).format(new Date())
@@ -3274,6 +3273,7 @@
         if (document.visibilityState === 'visible') loadAllData(false);
       });
 
+      updateNavUI();
       loadAllData(false);
       // Tu dong lam moi nhe moi 60 giay chi khi tab dang mo (0 ton pin khi an tab)
       setInterval(() => {
