@@ -3,8 +3,8 @@
   "mode": "evening",
   "targetDate": "2026-12-29",
   "targetDateVN": "29/12/2026",
-  "updatedAt": "20:56 29/12/2026",
-  "updatedAtIso": "2026-12-29T13:56:29.355Z",
+  "updatedAt": "21:20 29/12/2026",
+  "updatedAtIso": "2026-12-29T14:20:46.569Z",
   "ketQua": {
     "dateDisplayed": "2026-12-29",
     "kpiCards": [
@@ -179,5 +179,5 @@
       }
     }
   },
-  "aiAnalysis": "• Doanh thu Phone OPPO đạt 133.4 tr với 13 máy, cộng thêm IOT 25.9 tr (2 sản phẩm), tổng doanh thu toàn hệ thống OPPO đạt 159.3 tr (S.O: 15).\n• OPPO dẫn đầu thị phần doanh thu toàn thị trường trong ngày đạt 48.0% (133.4 tr / 278 tr tổng hãng), cạnh tranh lượng máy bán ra với Xiaomi (5 máy) và Vivo (4 máy).\n• Cần tiếp tục đẩy mạnh tư vấn dòng máy Phone và các sản phẩm IOT để giữ vững ngôi đầu thị phần và duy trì đà tăng trưởng tốt cho ngày mai."
+  "aiAnalysis": "• Doanh thu tổng OPPO (Phone + IoT) đạt 159.3 triệu với tổng S.O 15 máy/sản phẩm (trong đó Điện thoại đạt 133.4 tr với 13 máy, IoT đạt 25.9 tr với 2 sản phẩm).\n• Share doanh thu OPPO tính trên tổng các hãng đạt 48.0% (133.4 tr / 278 tr), dẫn đầu thị phần ngày 2026-12-29, cạnh tranh cùng các đối thủ như Xiaomi (53.1 tr) và Samsung (46.3 tr).\n• Cần tiếp tục đẩy mạnh tư vấn dòng máy Phone kết hợp các sản phẩm IoT (X2/X4) để giữ vững thị phần và bứt phá doanh số trong ngày mai."
 }
