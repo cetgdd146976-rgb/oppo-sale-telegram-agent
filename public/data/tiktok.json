@@ -2,8 +2,8 @@
   "agent": "Agent TikTok",
   "sourceFile": "Agent truyền thông/danh sách link tiktok/link tiktok.xlsx",
   "configured": true,
-  "updatedAt": "05:54 29/12/2026",
-  "updatedAtIso": "2026-12-28T22:54:43.750Z",
+  "updatedAt": "11:44 29/12/2026",
+  "updatedAtIso": "2026-12-29T04:44:07.745Z",
   "todayIso": "2026-12-29",
   "todayVN": "29/12/2026",
   "yearMonth": "2026-12",
@@ -18,22 +18,22 @@
     {
       "tag": "#oppodongthap",
       "key": "#oppodongthap",
-      "count": 256
+      "count": 258
     },
     {
       "tag": "#xuhuong",
       "key": "#xuhuong",
-      "count": 120
+      "count": 122
     },
     {
       "tag": "#VOR17",
       "key": "#vor17",
-      "count": 106
+      "count": 108
     },
     {
       "tag": "#OPPO",
       "key": "#oppo",
-      "count": 105
+      "count": 106
     },
     {
       "tag": "#oppowatch5",
@@ -106,13 +106,13 @@
       "count": 8
     },
     {
-      "tag": "#DMXThuongThoiTien",
-      "key": "#dmxthuongthoitien",
-      "count": 7
-    },
-    {
       "tag": "#Tgdd50nguyenhue",
       "key": "#tgdd50nguyenhue",
+      "count": 8
+    },
+    {
+      "tag": "#DMXThuongThoiTien",
+      "key": "#dmxthuongthoitien",
       "count": 7
     },
     {
@@ -142,14 +142,14 @@
     "achievedCount": 0,
     "achievedMonthCount": 7,
     "zeroPostCount": 0,
-    "totalTodayVideos": 0,
-    "totalWeeklyVideos": 11,
-    "totalMonthVideos": 246,
-    "totalAllVideos": 256,
-    "totalMissingVideos": 49,
+    "totalTodayVideos": 2,
+    "totalWeeklyVideos": 13,
+    "totalMonthVideos": 248,
+    "totalAllVideos": 258,
+    "totalMissingVideos": 47,
     "totalMonthMissingVideos": 31
   },
-  "aiAnalysis": "• Tiến độ Tuần 5 (28/12/2026 → 03/01/2027): Đội ngũ mới ghi nhận các clip đăng vào ngày 28/12 từ một số nhân sự, nhìn chung tuần mới vừa bắt đầu và đa số các bạn chưa hoàn thành target tuần.\n• Ghi nhận các nhân sự nổi bật tích cực trong tháng với tổng số clip vượt trội: La Thị Thuỳ Trang (38 clip), Nguyễn Văn Vũ Luân (32 clip) và Đoàn Vũ Linh (23 clip).\n• Các nhân sự đã xuất sắc hoàn thành Target Tháng (từ 20 clip trở lên): Nguyễn Thị Ngọc Khánh (20), Võ Hoàng Phương Linh (22), Nguyễn Thị Trường An (21), Nguyễn Văn Vũ Luân (32), Đặng Như Ý (21), Đoàn Vũ Linh (23) và La Thị Thuỳ Trang (38).\n• Các nhân sự chưa cập nhật clip mới hoặc còn thiếu nhiều clip trong tuần này (như Nguyễn Việt Thái, Đặng Thị Diễm Trang, Hồ Thị Như Quỳnh, Nguyễn Thị Trường An, Nguyễn Văn Vũ Luân...) cần nhanh chóng tăng tốc và đăng bài ngay để đảm bảo tiến độ.",
+  "aiAnalysis": "",
   "results": [
     {
       "rowNumber": 1,
@@ -1280,7 +1280,7 @@
       "shop": "",
       "tiktokUrl": "https://www.tiktok.com/@qunh.qunh7055?_r=1&_t=ZS-9CLb0glMfjB",
       "username": "qunh.qunh7055",
-      "nickname": "Quỳnh Quỳnh",
+      "nickname": "",
       "target": 5,
       "todayCount": 0,
       "weeklyCount": 0,
@@ -2080,11 +2080,11 @@
       "username": "cogaiban_oppo",
       "nickname": "OPPObyMe",
       "target": 5,
-      "todayCount": 0,
-      "weeklyCount": 0,
+      "todayCount": 1,
+      "weeklyCount": 1,
       "prevWeekCount": 8,
       "monthTarget": 20,
-      "monthCount": 21,
+      "monthCount": 22,
       "monthMissing": 0,
       "monthVideos": [
         {
@@ -2509,14 +2509,28 @@
             "#xuhuong"
           ],
           "url": "https://www.tiktok.com/@cogaiban_oppo/video/7723977159429065991"
+        },
+        {
+          "id": "7724543181190335751",
+          "date": "2026-12-29",
+          "dateVN": "29/12",
+          "caption": "Lướt thử giao diện OPPO Reno17 bên Trung Quốc 📱 – DMX HỒNG NGỰ #VOR17 #OPPODongThap #OPPO #DMXHONGNGU #xuhuong",
+          "hashtags": [
+            "#VOR17",
+            "#OPPODongThap",
+            "#OPPO",
+            "#DMXHONGNGU",
+            "#xuhuong"
+          ],
+          "url": "https://www.tiktok.com/@cogaiban_oppo/video/7724543181190335751"
         }
       ],
-      "missingCount": 5,
-      "postedDatesText": "Tháng 12: 05/12, 06/12, 07/12, 09/12 (2), 10/12, 11/12, 13/12 (2), 14/12, 15/12, 17/12, 18/12, 21/12, 23/12 (2), 24/12, 25/12, 26/12 (2), 27/12",
-      "weeklyDatesOnly": "Chưa đăng",
-      "monthDatesText": "05/12, 06/12, 07/12, 09/12 (2), 10/12, 11/12, 13/12 (2), 14/12, 15/12, 17/12, 18/12, 21/12, 23/12 (2), 24/12, 25/12, 26/12 (2), 27/12",
-      "totalMatchedRecent": 21,
-      "totalScanned": 21,
+      "missingCount": 4,
+      "postedDatesText": "Tháng 12: 05/12, 06/12, 07/12, 09/12 (2), 10/12, 11/12, 13/12 (2), 14/12, 15/12, 17/12, 18/12, 21/12, 23/12 (2), 24/12, 25/12, 26/12 (2), 27/12, 29/12",
+      "weeklyDatesOnly": "29/12",
+      "monthDatesText": "05/12, 06/12, 07/12, 09/12 (2), 10/12, 11/12, 13/12 (2), 14/12, 15/12, 17/12, 18/12, 21/12, 23/12 (2), 24/12, 25/12, 26/12 (2), 27/12, 29/12",
+      "totalMatchedRecent": 22,
+      "totalScanned": 22,
       "statusText": "🟢 Đạt Target Tháng (20)"
     },
     {
@@ -3922,11 +3936,11 @@
       "username": ".nhuy50nguyenhue",
       "nickname": "Em Ý Oppo ☘️ Tân Hồng☘️",
       "target": 5,
-      "todayCount": 0,
-      "weeklyCount": 2,
+      "todayCount": 1,
+      "weeklyCount": 3,
       "prevWeekCount": 8,
       "monthTarget": 20,
-      "monthCount": 21,
+      "monthCount": 22,
       "monthMissing": 0,
       "monthVideos": [
         {
@@ -4318,14 +4332,27 @@
             "#tgdd50nguyenhue"
           ],
           "url": "https://www.tiktok.com/@.nhuy50nguyenhue/video/7724149366780480769"
+        },
+        {
+          "id": "7724532768880872710",
+          "date": "2026-12-29",
+          "dateVN": "29/12",
+          "caption": "#VOR17 #OPPODONGTHAP #XUHUONG #tgdd50nguyenhue ",
+          "hashtags": [
+            "#VOR17",
+            "#OPPODONGTHAP",
+            "#XUHUONG",
+            "#tgdd50nguyenhue"
+          ],
+          "url": "https://www.tiktok.com/@.nhuy50nguyenhue/video/7724532768880872710"
         }
       ],
-      "missingCount": 3,
-      "postedDatesText": "Tháng 12: 06/12, 09/12, 10/12, 12/12, 14/12, 15/12, 17/12, 18/12 (3), 19/12, 22/12, 23/12, 24/12, 25/12, 26/12 (3), 27/12, 28/12 (2)",
-      "weeklyDatesOnly": "28/12 (2)",
-      "monthDatesText": "06/12, 09/12, 10/12, 12/12, 14/12, 15/12, 17/12, 18/12 (3), 19/12, 22/12, 23/12, 24/12, 25/12, 26/12 (3), 27/12, 28/12 (2)",
-      "totalMatchedRecent": 21,
-      "totalScanned": 21,
+      "missingCount": 2,
+      "postedDatesText": "Tháng 12: 06/12, 09/12, 10/12, 12/12, 14/12, 15/12, 17/12, 18/12 (3), 19/12, 22/12, 23/12, 24/12, 25/12, 26/12 (3), 27/12, 28/12 (2), 29/12",
+      "weeklyDatesOnly": "28/12 (2), 29/12",
+      "monthDatesText": "06/12, 09/12, 10/12, 12/12, 14/12, 15/12, 17/12, 18/12 (3), 19/12, 22/12, 23/12, 24/12, 25/12, 26/12 (3), 27/12, 28/12 (2), 29/12",
+      "totalMatchedRecent": 22,
+      "totalScanned": 22,
       "statusText": "🟢 Đạt Target Tháng (20)"
     },
     {
