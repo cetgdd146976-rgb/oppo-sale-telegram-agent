@@ -1,8 +1,8 @@
 {
   "agent": "Agent Đánh Giá Siêu Thị",
   "mode": "morning",
-  "updatedAt": "11:50 29/12/2026",
-  "updatedAtIso": "2026-12-29T04:50:06.021Z",
+  "updatedAt": "16:30 29/12/2026",
+  "updatedAtIso": "2026-12-29T09:30:01.690Z",
   "startDate": "2026-12-01",
   "endDate": "2026-12-28",
   "periodLabel": "01/12/2026 → 28/12/2026",
@@ -37,8 +37,8 @@
         "rev": 1275.3
       },
       "vivo": {
-        "qty": 102,
-        "rev": 818.1
+        "qty": 103,
+        "rev": 824.9
       },
       "Realme": {
         "qty": 107,
@@ -65,14 +65,14 @@
         "rev": 433.7
       }
     },
-    "totalAllQty": 1053,
-    "totalAllRev": 11850.4,
-    "totalAndroidQty": 974,
-    "totalAndroidRev": 8819.2,
+    "totalAllQty": 1054,
+    "totalAllRev": 11857.2,
+    "totalAndroidQty": 975,
+    "totalAndroidRev": 8826,
     "oppoShareQtyAll": 39.4,
     "oppoShareRevAll": 35.5,
     "oppoShareQtyAndroid": 42.6,
-    "oppoShareRevAndroid": 47.7
+    "oppoShareRevAndroid": 47.6
   },
   "seg1020Totals": {
     "brands": {
@@ -284,8 +284,8 @@
       "oppoRevTr": 566.9000000000002,
       "iotQty": 4,
       "iotRevTr": 44.8,
-      "totalPhoneQty": 122,
-      "totalPhoneRevTr": 1218.4,
+      "totalPhoneQty": 123,
+      "totalPhoneRevTr": 1225.2,
       "a7ProQty": 10,
       "reno16Qty": 7,
       "oppo1020Qty": 28,
@@ -294,14 +294,14 @@
         "Xiaomi": 129.1,
         "Realme": 79.89999999999999,
         "Samsung": 316.49999999999994,
-        "vivo": 118.5,
+        "vivo": 125.3,
         "Honor": 7.5
       },
       "competitorQty": {
         "Xiaomi": 12,
         "Realme": 12,
         "Samsung": 28,
-        "vivo": 13,
+        "vivo": 14,
         "Honor": 2
       },
       "brands": {
@@ -322,8 +322,8 @@
           "rev": 129.1
         },
         "vivo": {
-          "qty": 13,
-          "rev": 118.5
+          "qty": 14,
+          "rev": 125.3
         },
         "Realme": {
           "qty": 12,
@@ -396,17 +396,17 @@
           "rev": 0
         }
       },
-      "shareQty": 45.1,
-      "shareRev": 46.5,
+      "shareQty": 44.7,
+      "shareRev": 46.3,
       "topCompetitor": {
         "brand": "Samsung",
         "rev": 316.49999999999994,
         "qty": 28
       },
-      "vivoQty": 13,
-      "vivoRevTr": 118.5,
-      "diffVivoQty": 42,
-      "diffVivoRev": 448.4,
+      "vivoQty": 14,
+      "vivoRevTr": 125.3,
+      "diffVivoQty": 41,
+      "diffVivoRev": 441.6,
       "vsVivoStatus": "✅ Cao hơn vivo",
       "grade": "🟢 Tốt"
     },
@@ -2649,5 +2649,5 @@
       "grade": "🔴 Báo động"
     }
   ],
-  "coaching": "• Khen ngợi TGDĐ - 677 - TGD_DTH_HNG - Hùng Vương (Hồng Ngự) (155 máy, 1.65 tỷ, share 45.5%) và TGDĐ - 1311 - ĐML_DTH_HNG - An Thạnh (55 máy, 566.9 tr, share 46.5%) giữ vững phong độ top đầu, áp đảo hoàn toàn các đối thủ Android.\n• Điểm mặt các shop có PG đang yếu hoặc thụt lùi so với vivo: TGDĐ - 7597 - ĐMS_DTH_TNO - Phú Thành A (chỉ 1 máy / 18.6 tr, thấp hơn vivo 4 máy / 31.2 tr) và TGDĐ - 12064 - ĐMS_DTH_THO - Tân Phước (0 máy, thua vivo 1 máy / 8 tr).\n• Cần chấn chỉnh ngay các shop năng suất thấp (như TGDĐ - 10311 An Phong, TGDĐ - 12844 Phú Thuận B, và 2 shop 0 máy) về việc tư vấn dòng A7 Pro & Reno 16 để kéo lại doanh số và thị phần Android.\n• Đốc thúc PG bám sát đối thủ Android tại từng điểm bán, đặc biệt là các khu vực đang bị Xiaomi (như TGDĐ 2315 An Long) và Samsung lấn lướt về doanh số."
+  "coaching": "• Shop TGDĐ Hùng Vương (Hồng Ngự) và TGDĐ An Thạnh đang làm rất tốt, dẫn đầu toàn tuyến với doanh thu vượt trội (lần lượt 1.65 tỷ và 566.9 triệu, thị phần doanh thu quanh mức 45-46%).\n• Shop TGDĐ Phú Thành A đang tụt lại khi doanh thu thấp hơn vivo (chỉ 1 máy / 18.6 tr so với vivo 4 máy / 31.2 tr); đặc biệt TGDĐ Tân Phước và Điện máy Chợ Lớn_KA Hồng Ngự No Sell (0đ) rơi vào báo động đỏ hoàn toàn không có doanh số, trong đó TGDĐ Tân Phước để thua vivo (1 máy / 8 tr).\n• Cần rà soát và đôn đốc các shop yếu (như An Long, An Phong, Phú Thành A, Phú Thuận B) đẩy mạnh tư vấn ngay bộ đôi trọng tâm A7 Pro và Reno 16 để cải thiện sản lượng thực tế.\n• Yêu cầu PG tại các điểm bán chậm tăng cường bám sát khách hàng, tận dụng lợi thế sản phẩm so với các đối thủ Android khác để kéo lại thị phần trước khi chốt sổ giai đoạn."
 }

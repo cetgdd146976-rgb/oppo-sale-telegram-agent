@@ -1,6 +1,6 @@
 {
   "yearMonth": "2026-12",
-  "updatedAt": "2026-12-29T04:50:01.392Z",
+  "updatedAt": "2026-12-29T09:29:59.952Z",
   "savedDates": [
     "2026-12-01",
     "2026-12-02",
@@ -14102,6 +14102,20 @@
       }
     ],
     "2026-12-28": [
+      {
+        "date": "2026-12-28",
+        "shop": "TGDĐ - 1311 - ĐML_DTH_HNG - An Thạnh",
+        "channelGroup": "ĐMXFocus",
+        "reporter": "NHÂN VIÊN NGUYỄN THỊ TRƯỜNG AN",
+        "brand": "vivo",
+        "model": "y11d 4-128",
+        "qty": 1,
+        "revenueText": "6.8 tr",
+        "revenueTr": 6.8,
+        "unitPriceTr": 6.8,
+        "isNoSell": false,
+        "isIot": false
+      },
       {
         "date": "2026-12-28",
         "shop": "TGDĐ - 677 - TGD_DTH_HNG - Hùng Vương (Hồng Ngự)",
