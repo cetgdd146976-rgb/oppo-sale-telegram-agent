@@ -3,8 +3,8 @@
   "mode": "morning",
   "targetDate": "2026-12-29",
   "targetDateVN": "29/12/2026",
-  "updatedAt": "04:07 30/12/2026",
-  "updatedAtIso": "2026-12-29T21:07:57.846Z",
+  "updatedAt": "04:28 30/12/2026",
+  "updatedAtIso": "2026-12-29T21:28:00.221Z",
   "ketQua": {
     "dateDisplayed": "2026-12-29",
     "kpiCards": [
@@ -162,5 +162,5 @@
       }
     }
   },
-  "aiAnalysis": "• Tổng doanh thu toàn thị trường đạt 278 tr (27 S.O), trong đó OPPO dẫn đầu thị trường với doanh thu 133.4 tr và 13 S.O, chiếm thị phần doanh thu 48.0%.\n• Các đối thủ chính gồm Xiaomi (53.1 tr - 5 S.O), Samsung (46.3 tr - 3 S.O) và vivo (33 tr - 4 S.O) đang bám sát phía sau nhưng khoảng cách doanh thu vẫn còn cách OPPO một khoảng đáng kể.\n• Các dòng máy chủ lực đóng góp tốt trong ngày gồm A7Pro (3 máy, doanh thu 40.5 tr) và Reno16 (1 máy, doanh thu 16 tr).\n• Cần ưu tiên xử lý ngay việc đôn đốc báo số tại 10 shop không PGs chưa báo cáo (như TGDĐ Hùng Vương Hồng Ngự, Thường Phước 1, An Phong, Tân Phước, Thông Bình...).\n• Phối hợp cùng sale trực tiếp bám sát các điểm bán không PGs để cập nhật đầy đủ dữ liệu trong sáng nay, đảm bảo không bỏ sót số liệu thực tế."
+  "aiAnalysis": "• Tổng doanh thu toàn thị trường đạt 278 tr (27 S.O), trong đó OPPO dẫn đầu thị trường với doanh thu 133.4 tr và 13 S.O, chiếm 48.0% thị phần doanh thu.\n• Các đối thủ chính bám đuổi gồm Xiaomi (53.1 tr, 5 S.O), Samsung (46.3 tr, 3 S.O) và vivo (33 tr, 4 S.O); các hãng như Apple, Realme, Tecno, Infinix chưa phát sinh doanh thu.\n• Về dòng sản phẩm chủ lực, ghi nhận model A7Pro bán được 3 máy (40.5 tr) và Reno16 bán được 1 máy (16 tr).\n• Cần xử lý ngay việc báo số với 10 shop chưa báo cáo (đặc biệt các shop không có PG do Sale trực tiếp phụ trách như TGDĐ Hùng Vương, Thường Phước 1, An Phong, Tân Phước...)."
 }
