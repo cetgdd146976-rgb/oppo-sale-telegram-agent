@@ -1,6 +1,6 @@
 {
   "yearMonth": "2026-12",
-  "updatedAt": "2026-12-29T14:21:11.847Z",
+  "updatedAt": "2026-12-29T17:57:51.148Z",
   "savedDates": [
     "2026-12-01",
     "2026-12-02",
@@ -14132,6 +14132,20 @@
       },
       {
         "date": "2026-12-28",
+        "shop": "TGDĐ - 2537 - ĐML_DTH_THO - 74 Nguyễn Huệ",
+        "channelGroup": "ĐMXFF",
+        "reporter": "NHÂN VIÊN NGUYỄN VĂN VŨ LUÂN",
+        "brand": "No Sell (0đ)",
+        "model": "Chiều · Không bán được Máy & IOT",
+        "qty": 0,
+        "revenueText": "0 đ (No Sell)",
+        "revenueTr": 0,
+        "unitPriceTr": 0,
+        "isNoSell": true,
+        "isIot": true
+      },
+      {
+        "date": "2026-12-28",
         "shop": "TGDĐ - 677 - TGD_DTH_HNG - Hùng Vương (Hồng Ngự)",
         "channelGroup": "TGDDFocus",
         "reporter": "NHÂN VIÊN ĐOÀN VŨ LINH",
@@ -14384,6 +14398,20 @@
       }
     ],
     "2026-12-29": [
+      {
+        "date": "2026-12-29",
+        "shop": "Điện máy Chợ Lớn_KA Hồng Ngự",
+        "channelGroup": "ĐMCLNormal",
+        "reporter": "NHÂN VIÊN TRỊNH THỊ QUỲNH NHƯ",
+        "brand": "No Sell (0đ)",
+        "model": "Ca gãy Sáng · Không bán được Máy & IOT",
+        "qty": 0,
+        "revenueText": "0 đ (No Sell)",
+        "revenueTr": 0,
+        "unitPriceTr": 0,
+        "isNoSell": true,
+        "isIot": true
+      },
       {
         "date": "2026-12-29",
         "shop": "Viettel - DTP20, X, 02 Hùng Vương, Hồng Ngự",
