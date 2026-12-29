@@ -2481,7 +2481,8 @@
         const btn = document.getElementById('btnLichLiveSync');
         if (btn) btn.textContent = '⏳ Đang đồng bộ...';
         try {
-          const r = await fetch(LICH_SB_URL + '&t=' + Date.now(), {
+          const r = await fetch(LICH_SB_URL, {
+            cache: 'no-store',
             headers: { apikey: LICH_SB_KEY, Authorization: 'Bearer ' + LICH_SB_KEY },
           });
           if (!r.ok) throw new Error('HTTP ' + r.status);
@@ -2489,6 +2490,13 @@
           const entries = rows?.[0]?.entries || {};
           const d = STATE.data['lich-doi-ngu'];
           if (d && d.weeks) {
+            const lookupShift = (storeId, staffId, iso) =>
+              String(
+                entries[`${storeId}|${staffId}|${iso}`] ||
+                (storeId === 'dmcl-hongngu' ? entries[`cho-lon-ka-hong-ngu|${staffId}|${iso}`] : '') ||
+                (staffId === 'phuong-linh' ? entries[`${storeId}|hoang-phuong-linh|${iso}`] : '') ||
+                ''
+              ).trim();
             d.entries = entries;
             d.updatedAt = new Intl.DateTimeFormat('vi-VN', {
               timeZone: 'Asia/Ho_Chi_Minh', hour: '2-digit', minute: '2-digit', day: '2-digit', month: '2-digit', year: 'numeric',
@@ -2497,7 +2505,7 @@
               let filled = 0;
               w.rows.forEach((row) => {
                 row.shifts.forEach((s) => {
-                  s.shift = String(entries[`${row.storeId}|${row.staffId}|${s.date}`] || '').trim();
+                  s.shift = lookupShift(row.storeId, row.staffId, s.date);
                   if (s.shift) filled++;
                 });
                 row.filledCount = row.shifts.filter((s) => s.shift).length;
@@ -2507,18 +2515,19 @@
             });
             if (d.today?.items) {
               d.today.items.forEach((it) => {
-                it.shift = String(entries[`${it.storeId}|${it.staffId}|${d.today.date}`] || '').trim() || 'Chưa điền';
+                it.shift = lookupShift(it.storeId, it.staffId, d.today.date) || 'Chưa điền';
               });
               d.today.workingCount = d.today.items.filter((i) => i.shift !== 'OFF' && i.shift !== 'Chưa điền').length;
               d.today.offCount = d.today.items.filter((i) => i.shift === 'OFF').length;
               d.today.emptyCount = d.today.items.filter((i) => i.shift === 'Chưa điền').length;
             }
             renderLichDoiNgu();
+            showStatusBanner('✅ Đã đồng bộ trực tiếp Lịch Đội Ngũ mới nhất!', 3000);
           } else {
             triggerSingle('lich-doi-ngu');
           }
         } catch (err) {
-          alert('Không đồng bộ trực tiếp được: ' + err.message);
+          showStatusBanner('⚠️ Không đồng bộ trực tiếp được (' + err.message + ') — đang chạy qua Cloud...', 4000);
           if (btn) btn.textContent = '⚡ Đồng bộ trực tiếp ngay';
         }
       };

@@ -1,8 +1,8 @@
 {
   "agent": "Agent Lịch Đội Ngũ",
   "sourceUrl": "https://oppo-lich-doi-ngu.netlify.app/",
-  "updatedAt": "05:51 29/12/2026",
-  "updatedAtIso": "2026-12-28T22:51:58.948Z",
+  "updatedAt": "07:50 29/12/2026",
+  "updatedAtIso": "2026-12-29T00:50:07.038Z",
   "cloudUpdatedAt": "2026-12-28T15:23:46.892+00:00",
   "todayIso": "2026-12-29",
   "currentMonday": "2026-12-28",
@@ -94,7 +94,7 @@
       "brand": "Viettel",
       "staff": [
         {
-          "id": "phuong-linh",
+          "id": "hoang-phuong-linh",
           "name": "VÕ HOÀNG PHƯƠNG LINH"
         }
       ]
@@ -112,7 +112,7 @@
       ]
     },
     {
-      "id": "dmcl-hongngu",
+      "id": "cho-lon-ka-hong-ngu",
       "name": "Điện máy Chợ Lớn_KA Hồng Ngự",
       "shortName": "ĐMCL KA Hồng Ngự",
       "brand": "Điện máy Chợ Lớn",
@@ -420,9 +420,9 @@
   "today": {
     "date": "2026-12-29",
     "dateVN": "29/12/2026",
-    "workingCount": 8,
+    "workingCount": 10,
     "offCount": 0,
-    "emptyCount": 3,
+    "emptyCount": 1,
     "items": [
       {
         "storeId": "tgd-677",
@@ -492,9 +492,9 @@
         "storeId": "viettel-dtp20",
         "storeName": "Viettel - DTP20, X, 02 Hùng Vương, Hồng Ngự",
         "shortStore": "Viettel 02 Hùng Vương",
-        "staffId": "phuong-linh",
+        "staffId": "hoang-phuong-linh",
         "staffName": "VÕ HOÀNG PHƯƠNG LINH",
-        "shift": "Chưa điền"
+        "shift": "Gẫy"
       },
       {
         "storeId": "tgd-9255",
@@ -505,21 +505,21 @@
         "shift": "Chiều"
       },
       {
-        "storeId": "dmcl-hongngu",
+        "storeId": "cho-lon-ka-hong-ngu",
         "storeName": "Điện máy Chợ Lớn_KA Hồng Ngự",
         "shortStore": "ĐMCL KA Hồng Ngự",
         "staffId": "quynh-nhu",
         "staffName": "TRỊNH THỊ QUỲNH NHƯ",
-        "shift": "Chưa điền"
+        "shift": "Full"
       }
     ]
   },
   "tomorrow": {
     "date": "2026-12-30",
     "dateVN": "30/12/2026",
-    "workingCount": 7,
+    "workingCount": 9,
     "offCount": 1,
-    "emptyCount": 3,
+    "emptyCount": 1,
     "items": [
       {
         "storeId": "tgd-677",
@@ -589,9 +589,9 @@
         "storeId": "viettel-dtp20",
         "storeName": "Viettel - DTP20, X, 02 Hùng Vương, Hồng Ngự",
         "shortStore": "Viettel 02 Hùng Vương",
-        "staffId": "phuong-linh",
+        "staffId": "hoang-phuong-linh",
         "staffName": "VÕ HOÀNG PHƯƠNG LINH",
-        "shift": "Chưa điền"
+        "shift": "Gẫy"
       },
       {
         "storeId": "tgd-9255",
@@ -602,12 +602,12 @@
         "shift": "Sáng"
       },
       {
-        "storeId": "dmcl-hongngu",
+        "storeId": "cho-lon-ka-hong-ngu",
         "storeName": "Điện máy Chợ Lớn_KA Hồng Ngự",
         "shortStore": "ĐMCL KA Hồng Ngự",
         "staffId": "quynh-nhu",
         "staffName": "TRỊNH THỊ QUỲNH NHƯ",
-        "shift": "Chưa điền"
+        "shift": "Sáng"
       }
     ]
   },
@@ -653,7 +653,7 @@
           "short": "06/12"
         }
       ],
-      "filledShifts": 62,
+      "filledShifts": 72,
       "totalSlots": 77,
       "rows": [
         {
@@ -981,40 +981,40 @@
           "storeName": "Viettel - DTP20, X, 02 Hùng Vương, Hồng Ngự",
           "shortStore": "Viettel 02 Hùng Vương",
           "brand": "Viettel",
-          "staffId": "phuong-linh",
+          "staffId": "hoang-phuong-linh",
           "staffName": "VÕ HOÀNG PHƯƠNG LINH",
           "shifts": [
             {
               "date": "2026-11-30",
-              "shift": ""
+              "shift": "Gẫy"
             },
             {
               "date": "2026-12-01",
-              "shift": ""
+              "shift": "Gẫy"
             },
             {
               "date": "2026-12-02",
-              "shift": ""
+              "shift": "Gẫy"
             },
             {
               "date": "2026-12-03",
-              "shift": ""
+              "shift": "OFF"
             },
             {
               "date": "2026-12-04",
-              "shift": ""
+              "shift": "Gẫy"
             },
             {
               "date": "2026-12-05",
-              "shift": ""
+              "shift": "Gẫy"
             },
             {
               "date": "2026-12-06",
-              "shift": ""
+              "shift": "Gẫy"
             }
           ],
-          "filledCount": 0,
-          "offCount": 0
+          "filledCount": 7,
+          "offCount": 1
         },
         {
           "storeId": "tgd-9255",
@@ -1057,7 +1057,7 @@
           "offCount": 1
         },
         {
-          "storeId": "dmcl-hongngu",
+          "storeId": "cho-lon-ka-hong-ngu",
           "storeName": "Điện máy Chợ Lớn_KA Hồng Ngự",
           "shortStore": "ĐMCL KA Hồng Ngự",
           "brand": "Điện máy Chợ Lớn",
@@ -1066,15 +1066,15 @@
           "shifts": [
             {
               "date": "2026-11-30",
-              "shift": ""
+              "shift": "Chiều"
             },
             {
               "date": "2026-12-01",
-              "shift": ""
+              "shift": "Full"
             },
             {
               "date": "2026-12-02",
-              "shift": ""
+              "shift": "Sáng"
             },
             {
               "date": "2026-12-03",
@@ -1093,7 +1093,7 @@
               "shift": ""
             }
           ],
-          "filledCount": 0,
+          "filledCount": 3,
           "offCount": 0
         }
       ]
@@ -1139,7 +1139,7 @@
           "short": "13/12"
         }
       ],
-      "filledShifts": 28,
+      "filledShifts": 42,
       "totalSlots": 77,
       "rows": [
         {
@@ -1467,40 +1467,40 @@
           "storeName": "Viettel - DTP20, X, 02 Hùng Vương, Hồng Ngự",
           "shortStore": "Viettel 02 Hùng Vương",
           "brand": "Viettel",
-          "staffId": "phuong-linh",
+          "staffId": "hoang-phuong-linh",
           "staffName": "VÕ HOÀNG PHƯƠNG LINH",
           "shifts": [
             {
               "date": "2026-12-07",
-              "shift": ""
+              "shift": "Gẫy"
             },
             {
               "date": "2026-12-08",
-              "shift": ""
+              "shift": "OFF"
             },
             {
               "date": "2026-12-09",
-              "shift": ""
+              "shift": "Gẫy"
             },
             {
               "date": "2026-12-10",
-              "shift": ""
+              "shift": "Gẫy"
             },
             {
               "date": "2026-12-11",
-              "shift": ""
+              "shift": "Gẫy"
             },
             {
               "date": "2026-12-12",
-              "shift": ""
+              "shift": "Gẫy"
             },
             {
               "date": "2026-12-13",
-              "shift": ""
+              "shift": "Gẫy"
             }
           ],
-          "filledCount": 0,
-          "offCount": 0
+          "filledCount": 7,
+          "offCount": 1
         },
         {
           "storeId": "tgd-9255",
@@ -1543,7 +1543,7 @@
           "offCount": 1
         },
         {
-          "storeId": "dmcl-hongngu",
+          "storeId": "cho-lon-ka-hong-ngu",
           "storeName": "Điện máy Chợ Lớn_KA Hồng Ngự",
           "shortStore": "ĐMCL KA Hồng Ngự",
           "brand": "Điện máy Chợ Lớn",
@@ -1552,35 +1552,35 @@
           "shifts": [
             {
               "date": "2026-12-07",
-              "shift": ""
+              "shift": "Chiều"
             },
             {
               "date": "2026-12-08",
-              "shift": ""
+              "shift": "OFF"
             },
             {
               "date": "2026-12-09",
-              "shift": ""
+              "shift": "Sáng"
             },
             {
               "date": "2026-12-10",
-              "shift": ""
+              "shift": "OFF"
             },
             {
               "date": "2026-12-11",
-              "shift": ""
+              "shift": "Chiều"
             },
             {
               "date": "2026-12-12",
-              "shift": ""
+              "shift": "Gẫy"
             },
             {
               "date": "2026-12-13",
-              "shift": ""
+              "shift": "Gẫy"
             }
           ],
-          "filledCount": 0,
-          "offCount": 0
+          "filledCount": 7,
+          "offCount": 2
         }
       ]
     },
@@ -1625,7 +1625,7 @@
           "short": "20/12"
         }
       ],
-      "filledShifts": 42,
+      "filledShifts": 56,
       "totalSlots": 77,
       "rows": [
         {
@@ -1953,40 +1953,40 @@
           "storeName": "Viettel - DTP20, X, 02 Hùng Vương, Hồng Ngự",
           "shortStore": "Viettel 02 Hùng Vương",
           "brand": "Viettel",
-          "staffId": "phuong-linh",
+          "staffId": "hoang-phuong-linh",
           "staffName": "VÕ HOÀNG PHƯƠNG LINH",
           "shifts": [
             {
               "date": "2026-12-14",
-              "shift": ""
+              "shift": "Gẫy"
             },
             {
               "date": "2026-12-15",
-              "shift": ""
+              "shift": "Gẫy"
             },
             {
               "date": "2026-12-16",
-              "shift": ""
+              "shift": "OFF"
             },
             {
               "date": "2026-12-17",
-              "shift": ""
+              "shift": "OFF"
             },
             {
               "date": "2026-12-18",
-              "shift": ""
+              "shift": "Gẫy"
             },
             {
               "date": "2026-12-19",
-              "shift": ""
+              "shift": "Gẫy"
             },
             {
               "date": "2026-12-20",
-              "shift": ""
+              "shift": "Gẫy"
             }
           ],
-          "filledCount": 0,
-          "offCount": 0
+          "filledCount": 7,
+          "offCount": 2
         },
         {
           "storeId": "tgd-9255",
@@ -2029,7 +2029,7 @@
           "offCount": 2
         },
         {
-          "storeId": "dmcl-hongngu",
+          "storeId": "cho-lon-ka-hong-ngu",
           "storeName": "Điện máy Chợ Lớn_KA Hồng Ngự",
           "shortStore": "ĐMCL KA Hồng Ngự",
           "brand": "Điện máy Chợ Lớn",
@@ -2038,35 +2038,35 @@
           "shifts": [
             {
               "date": "2026-12-14",
-              "shift": ""
+              "shift": "Sáng"
             },
             {
               "date": "2026-12-15",
-              "shift": ""
+              "shift": "Full"
             },
             {
               "date": "2026-12-16",
-              "shift": ""
+              "shift": "OFF"
             },
             {
               "date": "2026-12-17",
-              "shift": ""
+              "shift": "Gẫy"
             },
             {
               "date": "2026-12-18",
-              "shift": ""
+              "shift": "Gẫy"
             },
             {
               "date": "2026-12-19",
-              "shift": ""
+              "shift": "Gẫy"
             },
             {
               "date": "2026-12-20",
-              "shift": ""
+              "shift": "Gẫy"
             }
           ],
-          "filledCount": 0,
-          "offCount": 0
+          "filledCount": 7,
+          "offCount": 1
         }
       ]
     },
@@ -2111,7 +2111,7 @@
           "short": "27/12"
         }
       ],
-      "filledShifts": 35,
+      "filledShifts": 49,
       "totalSlots": 77,
       "rows": [
         {
@@ -2439,40 +2439,40 @@
           "storeName": "Viettel - DTP20, X, 02 Hùng Vương, Hồng Ngự",
           "shortStore": "Viettel 02 Hùng Vương",
           "brand": "Viettel",
-          "staffId": "phuong-linh",
+          "staffId": "hoang-phuong-linh",
           "staffName": "VÕ HOÀNG PHƯƠNG LINH",
           "shifts": [
             {
               "date": "2026-12-21",
-              "shift": ""
+              "shift": "Gẫy"
             },
             {
               "date": "2026-12-22",
-              "shift": ""
+              "shift": "Gẫy"
             },
             {
               "date": "2026-12-23",
-              "shift": ""
+              "shift": "Gẫy"
             },
             {
               "date": "2026-12-24",
-              "shift": ""
+              "shift": "OFF"
             },
             {
               "date": "2026-12-25",
-              "shift": ""
+              "shift": "Gẫy"
             },
             {
               "date": "2026-12-26",
-              "shift": ""
+              "shift": "Gẫy"
             },
             {
               "date": "2026-12-27",
-              "shift": ""
+              "shift": "Gẫy"
             }
           ],
-          "filledCount": 0,
-          "offCount": 0
+          "filledCount": 7,
+          "offCount": 1
         },
         {
           "storeId": "tgd-9255",
@@ -2515,7 +2515,7 @@
           "offCount": 0
         },
         {
-          "storeId": "dmcl-hongngu",
+          "storeId": "cho-lon-ka-hong-ngu",
           "storeName": "Điện máy Chợ Lớn_KA Hồng Ngự",
           "shortStore": "ĐMCL KA Hồng Ngự",
           "brand": "Điện máy Chợ Lớn",
@@ -2524,35 +2524,35 @@
           "shifts": [
             {
               "date": "2026-12-21",
-              "shift": ""
+              "shift": "Chiều"
             },
             {
               "date": "2026-12-22",
-              "shift": ""
+              "shift": "Full"
             },
             {
               "date": "2026-12-23",
-              "shift": ""
+              "shift": "Gẫy"
             },
             {
               "date": "2026-12-24",
-              "shift": ""
+              "shift": "OFF"
             },
             {
               "date": "2026-12-25",
-              "shift": ""
+              "shift": "Chiều"
             },
             {
               "date": "2026-12-26",
-              "shift": ""
+              "shift": "Gẫy"
             },
             {
               "date": "2026-12-27",
-              "shift": ""
+              "shift": "Gẫy"
             }
           ],
-          "filledCount": 0,
-          "offCount": 0
+          "filledCount": 7,
+          "offCount": 1
         }
       ]
     },
@@ -2597,7 +2597,7 @@
           "short": "03/01"
         }
       ],
-      "filledShifts": 56,
+      "filledShifts": 70,
       "totalSlots": 77,
       "rows": [
         {
@@ -2925,39 +2925,39 @@
           "storeName": "Viettel - DTP20, X, 02 Hùng Vương, Hồng Ngự",
           "shortStore": "Viettel 02 Hùng Vương",
           "brand": "Viettel",
-          "staffId": "phuong-linh",
+          "staffId": "hoang-phuong-linh",
           "staffName": "VÕ HOÀNG PHƯƠNG LINH",
           "shifts": [
             {
               "date": "2026-12-28",
-              "shift": ""
+              "shift": "Gẫy"
             },
             {
               "date": "2026-12-29",
-              "shift": ""
+              "shift": "Gẫy"
             },
             {
               "date": "2026-12-30",
-              "shift": ""
+              "shift": "Gẫy"
             },
             {
               "date": "2026-12-31",
-              "shift": ""
+              "shift": "Gẫy"
             },
             {
               "date": "2027-01-01",
-              "shift": ""
+              "shift": "Gẫy"
             },
             {
               "date": "2027-01-02",
-              "shift": ""
+              "shift": "Gẫy"
             },
             {
               "date": "2027-01-03",
-              "shift": ""
+              "shift": "Gẫy"
             }
           ],
-          "filledCount": 0,
+          "filledCount": 7,
           "offCount": 0
         },
         {
@@ -3001,7 +3001,7 @@
           "offCount": 0
         },
         {
-          "storeId": "dmcl-hongngu",
+          "storeId": "cho-lon-ka-hong-ngu",
           "storeName": "Điện máy Chợ Lớn_KA Hồng Ngự",
           "shortStore": "ĐMCL KA Hồng Ngự",
           "brand": "Điện máy Chợ Lớn",
@@ -3010,35 +3010,35 @@
           "shifts": [
             {
               "date": "2026-12-28",
-              "shift": ""
+              "shift": "Gẫy"
             },
             {
               "date": "2026-12-29",
-              "shift": ""
+              "shift": "Full"
             },
             {
               "date": "2026-12-30",
-              "shift": ""
+              "shift": "Sáng"
             },
             {
               "date": "2026-12-31",
-              "shift": ""
+              "shift": "OFF"
             },
             {
               "date": "2027-01-01",
-              "shift": ""
+              "shift": "Chiều"
             },
             {
               "date": "2027-01-02",
-              "shift": ""
+              "shift": "Gẫy"
             },
             {
               "date": "2027-01-03",
-              "shift": ""
+              "shift": "Gẫy"
             }
           ],
-          "filledCount": 0,
-          "offCount": 0
+          "filledCount": 7,
+          "offCount": 1
         }
       ]
     },
@@ -3411,7 +3411,7 @@
           "storeName": "Viettel - DTP20, X, 02 Hùng Vương, Hồng Ngự",
           "shortStore": "Viettel 02 Hùng Vương",
           "brand": "Viettel",
-          "staffId": "phuong-linh",
+          "staffId": "hoang-phuong-linh",
           "staffName": "VÕ HOÀNG PHƯƠNG LINH",
           "shifts": [
             {
@@ -3487,7 +3487,7 @@
           "offCount": 0
         },
         {
-          "storeId": "dmcl-hongngu",
+          "storeId": "cho-lon-ka-hong-ngu",
           "storeName": "Điện máy Chợ Lớn_KA Hồng Ngự",
           "shortStore": "ĐMCL KA Hồng Ngự",
           "brand": "Điện máy Chợ Lớn",

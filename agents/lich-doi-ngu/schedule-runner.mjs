@@ -61,7 +61,7 @@ const STORES = [
     name: 'Viettel - DTP20, X, 02 Hùng Vương, Hồng Ngự',
     shortName: 'Viettel 02 Hùng Vương',
     brand: 'Viettel',
-    staff: [{ id: 'phuong-linh', name: 'VÕ HOÀNG PHƯƠNG LINH' }],
+    staff: [{ id: 'hoang-phuong-linh', name: 'VÕ HOÀNG PHƯƠNG LINH' }],
   },
   {
     id: 'tgd-9255',
@@ -71,7 +71,7 @@ const STORES = [
     staff: [{ id: 'thuy-trang', name: 'LA THỊ THÙY TRANG' }],
   },
   {
-    id: 'dmcl-hongngu',
+    id: 'cho-lon-ka-hong-ngu',
     name: 'Điện máy Chợ Lớn_KA Hồng Ngự',
     shortName: 'ĐMCL KA Hồng Ngự',
     brand: 'Điện máy Chợ Lớn',
