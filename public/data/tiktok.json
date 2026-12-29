@@ -2,8 +2,8 @@
   "agent": "Agent TikTok",
   "sourceFile": "Agent truyền thông/danh sách link tiktok/link tiktok.xlsx",
   "configured": true,
-  "updatedAt": "20:40 29/12/2026",
-  "updatedAtIso": "2026-12-29T13:40:17.730Z",
+  "updatedAt": "20:52 29/12/2026",
+  "updatedAtIso": "2026-12-29T13:53:05.416Z",
   "todayIso": "2026-12-29",
   "todayVN": "29/12/2026",
   "yearMonth": "2026-12",
@@ -149,7 +149,7 @@
     "totalMissingVideos": 39,
     "totalMonthMissingVideos": 26
   },
-  "aiAnalysis": "• Tiến độ Tuần 5 (28/12/2026 - 03/01/2027): Tổng cộng có 18 clip #oppodongthap được đăng tải, hiện có 8/12 nhân viên đã hoàn thành target tháng (từ 20 clip trở lên).\n• Các nhân viên hoạt động tích cực và dẫn đầu về số lượng video trong tháng: La Thị Thuỳ Trang (39 clip), Nguyễn Văn Vũ Luân (32 clip) và Đoàn Vũ Linh (23 clip).\n• Các nhân viên đạt kết quả xuất sắc trong tuần này (từ 3 clip trở lên): La Thị Thuỳ Trang (3), Đặng Như Ý (3), Hồ Thị Như Quỳnh (5 - hoàn thành target tuần).\n• Các nhân viên chưa có clip #oppodongthap nào trong tuần này (0 clip): Nguyễn Việt Thái (thiếu 5 clip), Đặng Thị Diễm Trang (thiếu 5 clip), Nguyễn Văn Vũ Luân (thiếu 5 clip) cần khẩn trương đăng bài để đảm bảo tiến độ.",
+  "aiAnalysis": "• Tiến độ Tuần 5 (28/12/2026 - 03/01/2027): Tổng số 12 nhân viên chỉ mới đăng được một lượng clip rất hạn chế trong tuần, với các mức hoàn thành target tuần khác nhau và nhiều bạn chưa đạt chỉ tiêu 5 clip/tuần.\n• Ghi nhận các nhân viên dẫn đầu về số lượng video #oppodongthap trong tháng như La Thị Thuỳ Trang (39 clip), Nguyễn Văn Vũ Luân (32 clip), Đoàn Vũ Linh (23 clip), Đăng Như Ý, Nguyễn Thị Trường An, Võ Hoàng Phương Linh, Hồ Thị Như Quỳnh và Nguyễn Thị Ngọc Khánh (đều đạt 21-22 clip).\n• Các nhân viên chưa có video hoặc số lượng clip trong tuần còn rất thấp (thiếu từ 3 đến 5 clip so với target tuần) gồm: Nguyễn Việt Thái, Đặng Thị Diễm Trang, Phạm Thị Như Ý và Nguyễn Văn Vũ Luân cần nhanh chóng bổ sung bài đăng.\n• Lưu ý toàn đội ngũ kiểm tra lại hashtag #oppodongthap và trạng thái kênh (tránh để riêng tư) để hệ thống ghi nhận chính xác tiến độ trước khi kết thúc kỳ đánh giá tuần.",
   "results": [
     {
       "rowNumber": 1,
