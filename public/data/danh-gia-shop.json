@@ -1,8 +1,8 @@
 {
   "agent": "Agent Đánh Giá Siêu Thị",
   "mode": "morning",
-  "updatedAt": "00:58 30/12/2026",
-  "updatedAtIso": "2026-12-29T17:58:00.794Z",
+  "updatedAt": "04:08 30/12/2026",
+  "updatedAtIso": "2026-12-29T21:08:46.920Z",
   "startDate": "2026-12-01",
   "endDate": "2026-12-29",
   "periodLabel": "01/12/2026 → 29/12/2026",
@@ -2651,5 +2651,5 @@
       "grade": "🔴 Báo động"
     }
   ],
-  "coaching": "• Khen ngợi TGDĐ Hùng Vương (Hồng Ngự) dẫn đầu toàn diện với 160 máy, doanh thu 1.714,1 tr, bán chạy A7 Pro (38 máy) và Reno 16 (7 máy); TGDĐ An Thạnh cũng xuất sắc với 59 máy, doanh thu 606,6 tr.\n• Điểm mặt các shop có PG đang yếu thế hơn vivo hoặc báo động đỏ: TGDĐ Phú Thành A thua vivo (OPPO bán 1 máy / 18,6 tr trong khi vivo bán 4 máy / 31,2 tr) và TGDĐ Tân Phước thua vivo (OPPO 0 máy, vivo bán 1 máy / 8 tr); cùng các shop 0 doanh thu như Điện máy Chợ Lớn_KA Hồng Ngự No Sell.\n• Yêu cầu chấn chỉnh và đôn đốc lực lượng PG tại các shop nhóm vàng/đỏ (như An Long, Phú Thành A, Tân Phước) phải đẩy mạnh tư vấn ngay hai dòng chủ lực A7 Pro và Reno 16 để vực dậy doanh số.\n• Yêu cầu rà soát sát sao các shop có PG nhưng số lượng OPPO bán ra còn quá thấp (như Phú Thuận B, Thông Bình, LKB) nhằm tăng thị phần Android cạnh tranh trực tiếp với Samsung và Xiaomi."
+  "coaching": "• Điểm sáng lớn nhất thuộc về shop **TGDĐ Hùng Vương (Hồng Ngự)** với 2 PG mang về doanh số khủng 160 máy (~1.71 tỷ, chiếm ~45.6% thị phần) và **TGDĐ An Thạnh** (59 máy, ~606.6 tr), dẫn đầu toàn khu vực về sức mua.\n• Cần lưu ý đặc biệt các shop có PG đang tụt lại so với vivo hoặc không có doanh số: **TGDĐ Phú Thành A** (chỉ 1 máy / 18.6 tr, thua vivo 4 máy / 31.2 tr) và **TGDĐ Tân Phước** (0 máy, thấp hơn vivo 1 máy / 8 tr).\n• Cần chấn chỉnh ngay các shop đang ở mức \"Cần đẩy\" và \"Báo động\" như **TGDĐ Điện máy xanh An Long** (chỉ 14 máy) hay **TGDĐ An Phong** (2 máy) khi doanh số còn quá khiêm tốn so với tiềm năng.\n• Yêu cầu PG tại các điểm bán yếu rà soát và đẩy mạnh tư vấn ngay bộ đôi chủ lực **A7 Pro** và **Reno 16** để cải thiện doanh số, đặc biệt tại các cửa hàng số lượng máy bán ra còn hạn chế."
 }
