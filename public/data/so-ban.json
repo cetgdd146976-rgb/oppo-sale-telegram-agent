@@ -3,8 +3,8 @@
   "mode": "morning",
   "targetDate": "2026-12-29",
   "targetDateVN": "29/12/2026",
-  "updatedAt": "02:28 30/12/2026",
-  "updatedAtIso": "2026-12-29T19:28:11.543Z",
+  "updatedAt": "03:55 30/12/2026",
+  "updatedAtIso": "2026-12-29T20:55:18.997Z",
   "ketQua": {
     "dateDisplayed": "2026-12-29",
     "kpiCards": [
@@ -162,5 +162,5 @@
       }
     }
   },
-  "aiAnalysis": "• Tổng doanh thu toàn thị trường đạt 278 tr (27 máy), trong đó OPPO dẫn đầu với 159.3 tr (15 sản phẩm, gồm 13 điện thoại và 2 IoT).\n• Thị phần doanh thu (Share) của OPPO đạt 48.0% (133.4 tr / 278 tr), khẳng định vị thế số 1 tại khu vực Đồng Tháp.\n• Các đối thủ chính bám đuổi gồm Xiaomi (53.1 tr, 5 S.O), Samsung (46.3 tr, 3 S.O) và vivo (33 tr, 4 S.O); Apple và Realme chưa phát sinh doanh số.\n• Dòng máy chủ lực ghi nhận sức mua tốt có A7Pro (3 máy, 40.5 tr) và Reno16 (1 máy, 16 tr).\n• Cần xử lý ngay tình trạng 10 shop chưa báo số (như TGDĐ Hùng Vương, Thường Phước 1, FPT 72 Hùng Vương...) để cập nhật dữ liệu chính xác.\n• Ưu tiên sáng nay: Thúc đẩy sale trực tiếp liên hệ các shop không PGs chưa báo cáo và giữ nhiệt các dòng Hero như A7Pro, Reno16."
+  "aiAnalysis": "• Tổng doanh thu toàn thị trường đạt 278 tr (27 máy), trong đó OPPO dẫn đầu với 159.3 tr (15 sản phẩm, gồm 13 điện thoại và 2 IoT).\n• Thị phần doanh thu (Share) của OPPO đạt 48.0% (133.4 tr / 278 tr), khẳng định vị thế số 1 tại khu vực Đồng Tháp ngày 2026-12-29.\n• Các đối thủ chính bám đuổi gồm Xiaomi (53.1 tr, 5 S.O), Samsung (46.3 tr, 3 S.O) và vivo (33 tr, 4 S.O). Apple, Realme, Tecno và Infinix ghi nhận 0 đồng trong ngày.\n• Dòng máy chủ lực đóng góp doanh số tốt gồm A7Pro (3 máy, 40.5 tr) và Reno16 (1 máy, 16 tr).\n• Cần đôn đốc ngay các shop chưa báo số (đặc biệt 10 shop TGDĐ/FPT không có PG do Sale trực tiếp quản lý).\n• Tập trung lực lượng thúc đẩy doanh số tại các điểm bán trọng điểm và kiểm soát tiến độ bám sát target trong ngày."
 }
