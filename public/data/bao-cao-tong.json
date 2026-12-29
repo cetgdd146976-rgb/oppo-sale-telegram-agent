@@ -3,8 +3,8 @@
   "sourceOfTruth": "Kho lưu trữ nối tiếp (chờ nâng cấp Apps Script trên Data tháng 12)",
   "usedSheetAsSource": false,
   "appendedToday": 0,
-  "updatedAt": "03:57 30/12/2026",
-  "updatedAtIso": "2026-12-29T20:57:15.774Z",
+  "updatedAt": "04:02 30/12/2026",
+  "updatedAtIso": "2026-12-29T21:02:26.510Z",
   "startDate": "2026-12-01",
   "endDate": "2026-12-29",
   "periodLabel": "01/12/2026 → 29/12/2026",
@@ -287,7 +287,7 @@
       }
     }
   },
-  "aiAnalysis": "• Lũy kế tháng hiện tại (01/12 - 29/12): OPPO dẫn đầu thị trường điện thoại với 428 máy bán ra (chiếm 39.6% Qty Share) và doanh thu đạt 4.34 tỷ đồng (chiếm 35.7% Rev Share), tổng cộng kèm IoT đạt 4.63 máy và 4.80 tỷ đồng.\n• Phân khúc 10–20 triệu: OPPO thống trị tuyệt đối với 195 máy, chiếm 64.6% số lượng và doanh thu 2.63 tỷ đồng (65.6% thị phần), vượt trội hoàn toàn so với các đối thủ như Xiaomi (40 máy, 13.2%) và Samsung (32 máy, 10.6%).\n• Kết quả model chủ lực: Dòng A7 Pro đạt 88 máy với doanh thu 1.18 tỷ đồng, trong khi dòng Reno16 đạt 44 máy với doanh thu 708.2 triệu đồng.\n• Gợi ý hành động trọng tâm: Tập trung đẩy mạnh các phiên bản dung lượng phổ biến và chương trình trưng bày, tư vấn bán hàng trực tiếp cho cặp đôi chủ lực A7 Pro và Reno16 để củng cố vững chắc thị phần phân khúc 10–20 triệu.",
+  "aiAnalysis": "• Lũy kế tháng 12 (01-29/12/2026): OPPO dẫn đầu thị trường điện thoại với 428 máy (39.6% Qty Share) và doanh thu 4.34 tỷ (35.7% Rev Share), tổng kèm IoT đạt 463 máy / 4.80 tỷ.\n• Phân khúc 10–20 triệu: OPPO thống trị tuyệt đối với 195 máy, chiếm 64.6% số lượng và 65.6% doanh thu (2.63 tỷ), vượt xa Xiaomi (40 máy) và Samsung (32 máy).\n• Model chủ lực: OPPO A7 Pro đạt 88 máy (1.18 tỷ), trong khi dòng Reno 16 đạt 44 máy (708.2 triệu).\n• Gợi ý hành động: Tập trung dồn lực đẩy mạnh trưng bày và các chương trình kích cầu trực tiếp cho 2 dòng chủ lực A7 Pro và Reno 16 để củng cố vững chắc thị phần phân khúc 10–20 triệu.",
   "sheetSynced": true,
   "sheetUrl": "https://docs.google.com/spreadsheets/d/10XKDigsaA6tQavaau-aQeFiHv4trN0gKxPfhr5aH8a4/edit"
 }
