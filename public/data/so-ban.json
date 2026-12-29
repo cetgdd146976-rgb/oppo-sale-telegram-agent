@@ -1,10 +1,10 @@
 {
   "agent": "Agent Số Bán",
-  "mode": "evening",
+  "mode": "morning",
   "targetDate": "2026-12-29",
   "targetDateVN": "29/12/2026",
-  "updatedAt": "21:20 29/12/2026",
-  "updatedAtIso": "2026-12-29T14:20:46.569Z",
+  "updatedAt": "02:28 30/12/2026",
+  "updatedAtIso": "2026-12-29T19:28:11.543Z",
   "ketQua": {
     "dateDisplayed": "2026-12-29",
     "kpiCards": [
@@ -129,27 +129,10 @@
   },
   "baoSo": {
     "progressText": "",
-    "unreportedPGs": [
-      {
-        "name": "TRỊNH THỊ QUỲNH NHƯ",
-        "shop": "Điện máy Chợ Lớn_KA Hồng Ngự"
-      }
-    ],
-    "unreportedZeroPgShops": [
-      "TGDĐ - 10312 - ĐMS_DTH_HNG - LKB (0 PG)",
-      "TGDĐ - 12776 - ĐMS_DTH_HNG - Thường Phước 1 (0 PG)",
-      "FPT-DTP 72 Hùng Vương (0 PG)",
-      "TGDĐ - 10311 - ĐMS_DTH_TBI - An Phong (0 PG)",
-      "TGDĐ - 12064 - ĐMS_DTH_THO - Tân Phước (0 PG)",
-      "TGDĐ - 12779 - ĐMS_DTH_THO - Thông Bình (0 PG)",
-      "TGDĐ - 12844 - ĐMS_DTH_HNG - Phú Thuận B (0 PG)",
-      "TGDĐ - 7273 - ĐMS_DTH_THO - Tân Phước (Chợ Giồng Găng) (0 PG)",
-      "TGDĐ - 7597 - ĐMS_DTH_TNO - Phú Thành A (0 PG)",
-      "TGDĐ - 9297 - ĐMS_DTH_THO - Tân Hộ Cơ (0 PG)"
-    ],
+    "unreportedPGs": [],
+    "unreportedZeroPgShops": [],
     "reportedShopsCount": 6,
     "unreportedShopsFromDropdown": [
-      "○ [CHƯA BÁO] [ĐMCL · Normal] Điện máy Chợ Lớn_KA Hồng Ngự — 1 PGs (TRỊNH THỊ QUỲNH NHƯ)",
       "○ [CHƯA BÁO] [TGDD · FF] TGDĐ - 10312 - ĐMS_DTH_HNG - LKB — Shop không PGs (Sale trực tiếp báo)",
       "○ [CHƯA BÁO] [TGDD · FF] TGDĐ - 12776 - ĐMS_DTH_HNG - Thường Phước 1 — Shop không PGs (Sale trực tiếp báo)",
       "○ [CHƯA BÁO] [FPT · Normal] FPT-DTP 72 Hùng Vương — Shop không PGs (Sale trực tiếp báo)",
@@ -179,5 +162,5 @@
       }
     }
   },
-  "aiAnalysis": "• Doanh thu tổng OPPO (Phone + IoT) đạt 159.3 triệu với tổng S.O 15 máy/sản phẩm (trong đó Điện thoại đạt 133.4 tr với 13 máy, IoT đạt 25.9 tr với 2 sản phẩm).\n• Share doanh thu OPPO tính trên tổng các hãng đạt 48.0% (133.4 tr / 278 tr), dẫn đầu thị phần ngày 2026-12-29, cạnh tranh cùng các đối thủ như Xiaomi (53.1 tr) và Samsung (46.3 tr).\n• Cần tiếp tục đẩy mạnh tư vấn dòng máy Phone kết hợp các sản phẩm IoT (X2/X4) để giữ vững thị phần và bứt phá doanh số trong ngày mai."
+  "aiAnalysis": "• Tổng doanh thu toàn thị trường đạt 278 tr (27 máy), trong đó OPPO dẫn đầu với 159.3 tr (15 sản phẩm, gồm 13 điện thoại và 2 IoT).\n• Thị phần doanh thu (Share) của OPPO đạt 48.0% (133.4 tr / 278 tr), khẳng định vị thế số 1 tại khu vực Đồng Tháp.\n• Các đối thủ chính bám đuổi gồm Xiaomi (53.1 tr, 5 S.O), Samsung (46.3 tr, 3 S.O) và vivo (33 tr, 4 S.O); Apple và Realme chưa phát sinh doanh số.\n• Dòng máy chủ lực ghi nhận sức mua tốt có A7Pro (3 máy, 40.5 tr) và Reno16 (1 máy, 16 tr).\n• Cần xử lý ngay tình trạng 10 shop chưa báo số (như TGDĐ Hùng Vương, Thường Phước 1, FPT 72 Hùng Vương...) để cập nhật dữ liệu chính xác.\n• Ưu tiên sáng nay: Thúc đẩy sale trực tiếp liên hệ các shop không PGs chưa báo cáo và giữ nhiệt các dòng Hero như A7Pro, Reno16."
 }
