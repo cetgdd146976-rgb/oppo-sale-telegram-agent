@@ -3,8 +3,8 @@
   "sourceOfTruth": "Kho lưu trữ nối tiếp (chờ nâng cấp Apps Script trên Data tháng 12)",
   "usedSheetAsSource": false,
   "appendedToday": 0,
-  "updatedAt": "01:19 31/12/2026",
-  "updatedAtIso": "2026-12-30T18:20:00.784Z",
+  "updatedAt": "03:24 31/12/2026",
+  "updatedAtIso": "2026-12-30T20:25:01.641Z",
   "startDate": "2026-12-01",
   "endDate": "2026-12-30",
   "periodLabel": "01/12/2026 → 30/12/2026",
@@ -288,7 +288,7 @@
       }
     }
   },
-  "aiAnalysis": "• Lũy kế tháng 12 (30 ngày), OPPO đạt 439 điện thoại (39.7% thị phần, dẫn đầu thị trường) và 4.43 tỷ đồng doanh thu (35.9% thị phần), tổng cộng kèm IoT đạt 476 máy và 4.94 tỷ đồng.\n• Phân khúc 10–20 triệu, OPPO dẫn đầu áp đảo với 198 máy (63.7% thị phần lượng) và 2.67 tỷ đồng doanh thu (64.8% thị phần), vượt xa các đối thủ như Xiaomi (12.9%) và Samsung (11.3%).\n• Hai model chủ lực đạt kết quả tốt: OPPO A7 Pro ghi nhận 91 máy (1.22 tỷ) và Reno 16 ghi nhận 44 máy (708.2 triệu) tính đến hết tháng.\n• Gợi ý hành động trọng tâm: Tập trung đẩy mạnh trưng bày và tư vấn chương trình ưu đãi dòng A7 Pro và Reno 16 tại các điểm bán để củng cố vững chắc ngôi vương phân khúc 10–20 triệu.",
+  "aiAnalysis": "• Lũy kế tháng: OPPO đạt 439 máy (chiếm 39.7% thị phần), doanh thu 4.43 tỷ (chiếm 35.9%), dẫn đầu toàn thị trường (vượt Samsung 17.5% và Apple 7.1%).\n• Phân khúc 10–20 triệu: OPPO áp đảo với 198 máy, chiếm 63.7% thị phần số lượng và 64.8% doanh thu (2.67 tỷ), dẫn xa các đối thủ như Xiaomi (12.9%) và Samsung (11.3%).\n• Model chủ lực: OPPO A7 Pro đạt 91 máy (1.22 tỷ) và dòng Reno 16 đạt 44 máy (708.2 triệu), đóng vai trò dòng sản phẩm trọng tâm kéo doanh số toàn tháng.\n• Hành động trọng tâm: Tập trung nguồn lực đẩy mạnh trưng bày và các chương trình kích cầu trực tiếp cho 2 dòng chủ lực A7 Pro và Reno 16 để củng cố vững chắc ngôi vương phân khúc 10–20 triệu.",
   "sheetSynced": true,
   "sheetUrl": "https://docs.google.com/spreadsheets/d/10XKDigsaA6tQavaau-aQeFiHv4trN0gKxPfhr5aH8a4/edit"
 }
