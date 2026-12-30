@@ -1,8 +1,8 @@
 {
   "agent": "Agent Đánh Giá Siêu Thị",
   "mode": "evening",
-  "updatedAt": "21:16 30/12/2026",
-  "updatedAtIso": "2026-12-30T14:16:11.508Z",
+  "updatedAt": "22:05 30/12/2026",
+  "updatedAtIso": "2026-12-30T15:05:05.019Z",
   "startDate": "2026-12-01",
   "endDate": "2026-12-30",
   "periodLabel": "01/12/2026 → 30/12/2026",
@@ -21,8 +21,8 @@
   "matrixTotals": {
     "brands": {
       "OPPO": {
-        "qty": 438,
-        "rev": 4416.6
+        "qty": 439,
+        "rev": 4430.6
       },
       "Samsung": {
         "qty": 194,
@@ -33,8 +33,8 @@
         "rev": 3031.2
       },
       "Xiaomi": {
-        "qty": 143,
-        "rev": 1328.5
+        "qty": 145,
+        "rev": 1340.8
       },
       "vivo": {
         "qty": 109,
@@ -65,20 +65,20 @@
         "rev": 507.7
       }
     },
-    "totalAllQty": 1103,
-    "totalAllRev": 12321.7,
-    "totalAndroidQty": 1024,
-    "totalAndroidRev": 9290.5,
+    "totalAllQty": 1106,
+    "totalAllRev": 12348,
+    "totalAndroidQty": 1027,
+    "totalAndroidRev": 9316.8,
     "oppoShareQtyAll": 39.7,
-    "oppoShareRevAll": 35.8,
-    "oppoShareQtyAndroid": 42.8,
-    "oppoShareRevAndroid": 47.5
+    "oppoShareRevAll": 35.9,
+    "oppoShareQtyAndroid": 42.7,
+    "oppoShareRevAndroid": 47.6
   },
   "seg1020Totals": {
     "brands": {
       "OPPO": {
-        "qty": 197,
-        "rev": 2656.5
+        "qty": 198,
+        "rev": 2670.5
       },
       "Samsung": {
         "qty": 35,
@@ -121,14 +121,14 @@
         "rev": 0
       }
     },
-    "totalAllQty": 310,
-    "totalAllRev": 4108.3,
-    "totalAndroidQty": 309,
-    "totalAndroidRev": 4093.7,
-    "oppoShareQtyAll": 63.5,
-    "oppoShareRevAll": 64.7,
-    "oppoShareQtyAndroid": 63.8,
-    "oppoShareRevAndroid": 64.9
+    "totalAllQty": 311,
+    "totalAllRev": 4122.3,
+    "totalAndroidQty": 310,
+    "totalAndroidRev": 4107.7,
+    "oppoShareQtyAll": 63.7,
+    "oppoShareRevAll": 64.8,
+    "oppoShareQtyAndroid": 63.9,
+    "oppoShareRevAndroid": 65
   },
   "shops": [
     {
@@ -1087,32 +1087,32 @@
       "pgNames": [
         "HỒ THỊ NHƯ QUỲNH"
       ],
-      "oppoQty": 14,
-      "oppoRevTr": 125.6,
+      "oppoQty": 15,
+      "oppoRevTr": 139.6,
       "iotQty": 4,
       "iotRevTr": 44.9,
-      "totalPhoneQty": 74,
-      "totalPhoneRevTr": 559.1999999999998,
-      "a7ProQty": 1,
+      "totalPhoneQty": 77,
+      "totalPhoneRevTr": 585.4999999999998,
+      "a7ProQty": 2,
       "reno16Qty": 2,
-      "oppo1020Qty": 3,
-      "total1020Qty": 9,
+      "oppo1020Qty": 4,
+      "total1020Qty": 10,
       "competitorRev": {
         "vivo": 89.5,
         "Realme": 110.40000000000003,
-        "Xiaomi": 135,
+        "Xiaomi": 147.3,
         "Samsung": 98.7
       },
       "competitorQty": {
         "vivo": 13,
         "Realme": 15,
-        "Xiaomi": 17,
+        "Xiaomi": 19,
         "Samsung": 15
       },
       "brands": {
         "OPPO": {
-          "qty": 14,
-          "rev": 125.6
+          "qty": 15,
+          "rev": 139.6
         },
         "Samsung": {
           "qty": 15,
@@ -1123,8 +1123,8 @@
           "rev": 0
         },
         "Xiaomi": {
-          "qty": 17,
-          "rev": 135
+          "qty": 19,
+          "rev": 147.3
         },
         "vivo": {
           "qty": 13,
@@ -1157,8 +1157,8 @@
       },
       "seg1020Brands": {
         "OPPO": {
-          "qty": 3,
-          "rev": 45.3
+          "qty": 4,
+          "rev": 59.3
         },
         "Samsung": {
           "qty": 2,
@@ -1201,17 +1201,17 @@
           "rev": 0
         }
       },
-      "shareQty": 18.9,
-      "shareRev": 22.5,
+      "shareQty": 19.5,
+      "shareRev": 23.8,
       "topCompetitor": {
         "brand": "Xiaomi",
-        "rev": 135,
-        "qty": 17
+        "rev": 147.3,
+        "qty": 19
       },
       "vivoQty": 13,
       "vivoRevTr": 89.5,
-      "diffVivoQty": 1,
-      "diffVivoRev": 36.1,
+      "diffVivoQty": 2,
+      "diffVivoRev": 50.1,
       "vsVivoStatus": "✅ Cao hơn vivo",
       "grade": "🟡 Cần đẩy"
     },
@@ -2651,5 +2651,5 @@
       "grade": "🔴 Báo động"
     }
   ],
-  "coaching": ""
+  "coaching": "• Khen ngợi TGDĐ Hùng Vương (Hồng Ngự) dẫn đầu tuyệt vời với 166 máy (1,768.1 tr, chiếm 45.6% doanh thu) và TGDĐ An Thạnh đạt 59 máy (606.6 tr, chiếm 47.5% doanh thu).\n• Điểm mặt các shop cần chấn chỉnh do năng suất thấp hoặc thua đối thủ Android vivo: TGDĐ Phú Thành A thua vivo (OPPO chỉ bán được 1 máy / 18.6 tr trong khi vivo đạt 4 máy / 31.2 tr) và TGDĐ Tân Phước hoàn toàn không bán được máy nào (0đ), thua vivo (1 máy / 8 tr).\n• Yêu cầu PG tại các shop doanh số thấp đẩy mạnh tư vấn ngay bộ đôi chủ lực A7 Pro và Reno 16 để cải thiện sản lượng và nâng cao thị phần Android.\n• Nhắc nhở Điện máy Chợ Lớn_KA Hồng Ngự No Sell (0đ) và các shop xếp loại vàng/đỏ siết chặt kỷ luật trưng bày, kiểm tra hàng tồn và thúc đẩy bán hàng trước khi kết thúc kỳ."
 }

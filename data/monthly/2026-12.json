@@ -1,6 +1,6 @@
 {
   "yearMonth": "2026-12",
-  "updatedAt": "2026-12-30T14:16:09.400Z",
+  "updatedAt": "2026-12-30T15:04:57.786Z",
   "savedDates": [
     "2026-12-01",
     "2026-12-02",
@@ -14821,6 +14821,48 @@
       }
     ],
     "2026-12-30": [
+      {
+        "date": "2026-12-30",
+        "shop": "TGDĐ - 2315 - ĐMM_DTH_TNO - An Long",
+        "channelGroup": "TGDDFF",
+        "reporter": "NHÂN VIÊN HỒ THỊ NHƯ QUỲNH",
+        "brand": "Xiaomi",
+        "model": "c71",
+        "qty": 1,
+        "revenueText": "4.4 tr",
+        "revenueTr": 4.4,
+        "unitPriceTr": 4.4,
+        "isNoSell": false,
+        "isIot": false
+      },
+      {
+        "date": "2026-12-30",
+        "shop": "TGDĐ - 2315 - ĐMM_DTH_TNO - An Long",
+        "channelGroup": "TGDDFF",
+        "reporter": "NHÂN VIÊN HỒ THỊ NHƯ QUỲNH",
+        "brand": "Xiaomi",
+        "model": "note 17",
+        "qty": 1,
+        "revenueText": "7.9 tr",
+        "revenueTr": 7.9,
+        "unitPriceTr": 7.9,
+        "isNoSell": false,
+        "isIot": false
+      },
+      {
+        "date": "2026-12-30",
+        "shop": "TGDĐ - 2315 - ĐMM_DTH_TNO - An Long",
+        "channelGroup": "TGDDFF",
+        "reporter": "NHÂN VIÊN HỒ THỊ NHƯ QUỲNH",
+        "brand": "OPPO",
+        "model": "a7pro",
+        "qty": 1,
+        "revenueText": "14 tr",
+        "revenueTr": 14,
+        "unitPriceTr": 14,
+        "isNoSell": false,
+        "isIot": false
+      },
       {
         "date": "2026-12-30",
         "shop": "TGDĐ - 1073 - TGD_DTH_THO - 50 Nguyễn Huệ",
