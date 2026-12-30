@@ -2,8 +2,8 @@
   "agent": "Agent TikTok",
   "sourceFile": "Agent truyền thông/danh sách link tiktok/link tiktok.xlsx",
   "configured": true,
-  "updatedAt": "08:58 30/12/2026",
-  "updatedAtIso": "2026-12-30T01:58:54.176Z",
+  "updatedAt": "09:08 30/12/2026",
+  "updatedAtIso": "2026-12-30T02:08:54.302Z",
   "todayIso": "2026-12-30",
   "todayVN": "30/12/2026",
   "yearMonth": "2026-12",
@@ -149,7 +149,7 @@
     "totalMissingVideos": 36,
     "totalMonthMissingVideos": 25
   },
-  "aiAnalysis": "• Tiến độ Tuần 5 (28/12/2026 → 03/01/2027): Tổng số 12 nhân viên chỉ mới đăng được vỏn vẹn 24 clip #oppodongthap trong tuần, hiện mới có 1/12 bạn hoàn thành target tuần (Hồ Thị Như Quỳnh đạt 5 clip), tiến độ chung đang bị chững lại rõ rệt.\n• Về thành tích cả tháng: Đội ngũ có 8/12 bạn đã xuất sắc vượt target tháng (≥20 clip), nổi bật nhất là La Thị Thuỳ Trang (40 clip) và Nguyễn Văn Vũ Luân (32 clip) dẫn đầu toàn team về số lượng.\n• Điểm cần lưu ý gấp: Có 2 nhân viên tuần này hoàn toàn chưa có clip nào là Nguyễn Việt Thái (0/5, tháng mới đạt 13 clip) và Nguyễn Văn Vũ Luân (0/5), cùng các bạn Đặng Thị Diễm Trang, Võ Hoàng Phương Linh mới chỉ có 1 clip, cần khẩn trương tăng tốc đăng bài.\n• Nhắc nhở chung cho giai đoạn nước rút: Các nhân viên chưa đạt target tháng (Nguyễn Việt Thái, Đặng Thị Diễm Trang, Trịnh Thị Quỳnh Như, Phạm Thị Như Ý) cần lập tức bổ sung video #oppodongthap để hoàn thành chỉ tiêu trước khi kết thúc kỳ đánh giá.",
+  "aiAnalysis": "• Tiến độ Tuần 5 (28/12/2026 → 03/01/2027): Toàn đội đã đăng tổng cộng 24 clip #oppodongthap, với 1/12 nhân viên hoàn thành target tuần này (Hồ Thị Như Quỳnh đạt 5/5 clip).\n• Ghi nhận các nhân viên xuất sắc: La Thị Thuỳ Trang dẫn đầu tháng với 40 clip (4 clip tuần này), Nguyễn Văn Vũ Luân đạt 32 clip/tháng, cùng các bạn đã vượt target tháng như Võ Hoàng Phương Linh (22 clip), Nguyễn Thị Trường An (23 clip), Đặng Như Ý (22 clip), Đoàn Vũ Linh (23 clip), Hồ Thị Như Quỳnh (21 clip) và Nguyễn Thị Ngọc Khánh (21 clip).\n• Các trường hợp cần nhắc nhở gấp do chưa có clip hoặc chưa đủ tiến độ trong tuần 5: Nguyễn Việt Thái (0 clip tuần này, thiếu 5 clip, tổng tháng 13/20) và Nguyễn Văn Vũ Luân (0 clip tuần này, thiếu 5 clip nhưng đã đạt target tháng).\n• Các nhân viên còn lại đang thiếu từ 1 đến 4 clip trong tuần này cần nhanh chóng đẩy nhanh tiến độ trước khi kết thúc tuần như Đặng Thị Diễm Trang, Võ Hoàng Phương Linh, Trịnh Thị Quỳnh Như, Phạm Thị Như Ý, Đặng Như Ý, Đoàn Vũ Linh và La Thị Thuỳ Trang.",
   "results": [
     {
       "rowNumber": 1,
@@ -158,7 +158,7 @@
       "shop": "",
       "tiktokUrl": "https://www.tiktok.com/@saleoppodongthap7015?is_from_webapp=1&sender_device=pc",
       "username": "saleoppodongthap7015",
-      "nickname": "",
+      "nickname": "Thái Làm Sale.",
       "target": 5,
       "todayCount": 0,
       "weeklyCount": 0,
@@ -3018,7 +3018,7 @@
       "shop": "",
       "tiktokUrl": "https://www.tiktok.com/@ptny_2004?is_from_webapp=1&sender_device=pc",
       "username": "ptny_2004",
-      "nickname": "Ý OPPO TGDĐ TÂN HỒNG",
+      "nickname": "",
       "target": 5,
       "todayCount": 0,
       "weeklyCount": 2,
