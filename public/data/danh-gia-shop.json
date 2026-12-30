@@ -1,8 +1,8 @@
 {
   "agent": "Agent Đánh Giá Siêu Thị",
   "mode": "morning",
-  "updatedAt": "09:06 30/12/2026",
-  "updatedAtIso": "2026-12-30T02:06:23.890Z",
+  "updatedAt": "13:15 30/12/2026",
+  "updatedAtIso": "2026-12-30T06:15:19.104Z",
   "startDate": "2026-12-01",
   "endDate": "2026-12-29",
   "periodLabel": "01/12/2026 → 29/12/2026",
@@ -2651,5 +2651,5 @@
       "grade": "🔴 Báo động"
     }
   ],
-  "coaching": "• Shop **TGDĐ 677 Hùng Vương (Hồng Ngự)** (2 PG) và **TGDĐ 1311 An Thạnh** đang dẫn đầu hệ thống với doanh số rất mạnh, lần lượt đạt 1.714,1 tr (160 máy) và 606,6 tr (59 máy), giữ vững thị phần áp đảo trên 45%.\n• Cần lưu ý đặc biệt các shop có PG đang có kết quả yếu hoặc thua vivo: **TGDĐ 7597 Phú Thành A** (chỉ bán được 1 máy / 18,6 tr, thấp hơn vivo 4 máy / 31,2 tr) và **TGDĐ 12064 Tân Phước** (0 máy, thua vivo 1 máy / 8 tr).\n• Cần yêu cầu PG tại các shop nhóm \"Cần đẩy\" và \"Báo động\" (như ĐMM An Long, An Phong, Phú Thành A, Phú Thuận B) chấn chỉnh ngay lập tức, tập trung tư vấn mạnh dòng **A7 Pro** và **Reno 16** để cải thiện sản lượng thực tế.\n• Riêng siêu thị **Điện máy Chợ Lớn_KA Hồng Ngự No Sell (0đ)** đang trong tình trạng báo động đỏ hoàn toàn không phát sinh doanh số, anh Thái cần trực tiếp xuống kiểm tra thái độ và năng lực làm việc của PG tại điểm bán này."
+  "coaching": "• Điểm sáng lớn nhất thuộc về shop **TGDĐ - 677 - TGD_DTH_HNG - Hùng Vương (Hồng Ngự)** (2 PG, doanh thu cao nhất 1,714.1 tr, 160 máy, vượt Samsung) và **TGDĐ - 1311 - ĐML_DTH_HNG - An Thạnh** (1 PG, 59 máy, doanh thu 606.6 tr, giữ thị phần doanh thu 47.5%).\n• Các shop có PG cần lưu ý đặc biệt do đang thấp hơn vivo hoặc ở mức báo động đỏ: **TGDĐ - 7597 - ĐMS_DTH_TNO - Phú Thành A** (chỉ bán được 1 máy / 18.6 tr, thấp hơn vivo 4 máy / 31.2 tr) và **TGDĐ - 12064 - ĐMS_DTH_THO - Tân Phước** (0 máy, 0 tr, thấp hơn vivo 1 máy / 8 tr).\n• Cần đôn đốc PG tại các shop doanh số thấp đẩy mạnh tư vấn dòng **A7 Pro** và **Reno 16** – đặc biệt tại **TGDĐ - 2315 - ĐMM_DTH_TNO - An Long** (chỉ có 1 máy A7 Pro, 2 máy Reno 16) và nhóm các shop có PG bán được từ 0 đến 2 máy tổng cộng nhưng có lượng A7 Pro/Reno 16 đang bằng 0.\n• Yêu cầu rà soát ngay **Điện máy Chợ Lớn_KA Hồng Ngự No Sell (0đ)** (0 máy, 0 tr) để chấn chỉnh thái độ làm việc của PG, đồng thời kiểm tra lại các shop có thị phần Android cạnh tranh sát nút như Xiaomi tại An Long để PG bám sát khách hàng, không để mất thị phần vào tay đối thủ Android."
 }
