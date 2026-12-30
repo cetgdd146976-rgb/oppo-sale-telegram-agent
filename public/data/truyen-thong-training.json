@@ -1,7 +1,7 @@
 {
   "agent": "Quản lý Truyền thông & Training",
-  "updatedAt": "00:49 31/12/2026",
-  "updatedAtIso": "2026-12-30T17:49:31.646Z",
+  "updatedAt": "00:55 31/12/2026",
+  "updatedAtIso": "2026-12-30T17:55:31.707Z",
   "sourceUrls": {
     "kqtt": "https://www.otraining.io.vn/quanly_kqtt.html",
     "campaign": "https://www.otraining.io.vn/quanly.html?view=campaign"
@@ -1114,13 +1114,13 @@
           "workshop_survey_count": 300,
           "workshop_avg_survey_score": 4.96,
           "f2f_shop_total": 465,
-          "f2f_shop_done": 383,
+          "f2f_shop_done": 386,
           "f2f_students_plan": 1167,
-          "f2f_students": 1080,
+          "f2f_students": 1087,
           "f2f_test_qty": 223,
           "f2f_checkin_qty": 0,
-          "f2f_ai_consult_qty": 862,
-          "f2f_survey_qty": 1147,
+          "f2f_ai_consult_qty": 864,
+          "f2f_survey_qty": 1148,
           "f2f_avg_survey_score": 5
         },
         {
@@ -1137,7 +1137,7 @@
           "f2f_students": 1091,
           "f2f_test_qty": 177,
           "f2f_checkin_qty": 0,
-          "f2f_ai_consult_qty": 747,
+          "f2f_ai_consult_qty": 750,
           "f2f_survey_qty": 1143,
           "f2f_avg_survey_score": 5
         },
@@ -1174,7 +1174,7 @@
           "f2f_test_qty": 173,
           "f2f_checkin_qty": 0,
           "f2f_ai_consult_qty": 812,
-          "f2f_survey_qty": 857,
+          "f2f_survey_qty": 860,
           "f2f_avg_survey_score": 5
         },
         {
@@ -3885,7 +3885,7 @@
             "f2f_students_plan": 2240,
             "f2f_students": 2164,
             "f2f_test_qty": 532,
-            "f2f_checkin_qty": 5766,
+            "f2f_checkin_qty": 5767,
             "f2f_ai_consult_qty": 1922,
             "f2f_survey_qty": 1407,
             "f2f_avg_survey_score": 5
@@ -3921,7 +3921,7 @@
             "f2f_students_plan": 2059,
             "f2f_students": 2238,
             "f2f_test_qty": 416,
-            "f2f_checkin_qty": 4624,
+            "f2f_checkin_qty": 4625,
             "f2f_ai_consult_qty": 2016,
             "f2f_survey_qty": 1028,
             "f2f_avg_survey_score": 5
@@ -3939,7 +3939,7 @@
             "f2f_students_plan": 1841,
             "f2f_students": 2249,
             "f2f_test_qty": 384,
-            "f2f_checkin_qty": 7324,
+            "f2f_checkin_qty": 7325,
             "f2f_ai_consult_qty": 2034,
             "f2f_survey_qty": 1554,
             "f2f_avg_survey_score": 5
@@ -8580,7 +8580,7 @@
             "f2f_students_plan": 1238,
             "f2f_students": 1248,
             "f2f_test_qty": 308,
-            "f2f_checkin_qty": 401,
+            "f2f_checkin_qty": 402,
             "f2f_ai_consult_qty": 0,
             "f2f_survey_qty": 1381,
             "f2f_avg_survey_score": 5
@@ -10549,13 +10549,13 @@
             "workshop_survey_count": 300,
             "workshop_avg_survey_score": 4.96,
             "f2f_shop_total": 465,
-            "f2f_shop_done": 383,
+            "f2f_shop_done": 386,
             "f2f_students_plan": 1167,
-            "f2f_students": 1080,
+            "f2f_students": 1087,
             "f2f_test_qty": 223,
             "f2f_checkin_qty": 0,
-            "f2f_ai_consult_qty": 862,
-            "f2f_survey_qty": 1147,
+            "f2f_ai_consult_qty": 864,
+            "f2f_survey_qty": 1148,
             "f2f_avg_survey_score": 5
           },
           {
@@ -10572,7 +10572,7 @@
             "f2f_students": 1091,
             "f2f_test_qty": 177,
             "f2f_checkin_qty": 0,
-            "f2f_ai_consult_qty": 747,
+            "f2f_ai_consult_qty": 750,
             "f2f_survey_qty": 1143,
             "f2f_avg_survey_score": 5
           },
@@ -10609,7 +10609,7 @@
             "f2f_test_qty": 173,
             "f2f_checkin_qty": 0,
             "f2f_ai_consult_qty": 812,
-            "f2f_survey_qty": 857,
+            "f2f_survey_qty": 860,
             "f2f_avg_survey_score": 5
           },
           {
@@ -10959,5 +10959,5 @@
       "partnerOnline": []
     }
   },
-  "aiAnalysis": "• Truyền thông T12 (OPPO Watch5 - Team Nguyễn Việt Thái): 11/11 nhân viên hoàn thành, không có nhân viên chưa làm, không thiếu bài và không có link lỗi.\n• Training T12 (Reno 17 series): 9/11 nhân viên hoàn thành tất cả, ghi nhận 9 Shop Done và 10 nhân viên luyện AI đạt yêu cầu.\n• Gợi ý hành động: Nhắc nhở 2 nhân viên chưa hoàn thành Training Reno 17 series hoàn tất sớm trong hôm nay và đôn đốc toàn team duy trì phong độ truyền thông OPPO Watch5."
+  "aiAnalysis": "• Truyền thông T12 OPPO Watch5 (Team Nguyễn Việt Thái, Đồng Tháp): 11/11 nhân viên hoàn thành, không có nhân viên chưa làm, không thiếu bài và không có link lỗi.\n• Training T12 Reno 17 series: 9/11 nhân viên hoàn thành hết, số lượng Check Shop Done đạt 9 và số lượng đạt Luyện AI là 10.\n• Gợi ý hành động ưu tiên: Nhắc nhở 2 nhân viên chưa hoàn thành chương trình Training Reno 17 series nhanh chóng hoàn thành nốt các nội dung Check Shop Done và Luyện AI trong ngày hôm nay."
 }
