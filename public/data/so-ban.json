@@ -1,10 +1,10 @@
 {
   "agent": "Agent Số Bán",
-  "mode": "evening",
+  "mode": "morning",
   "targetDate": "2026-12-30",
   "targetDateVN": "30/12/2026",
-  "updatedAt": "23:44 30/12/2026",
-  "updatedAtIso": "2026-12-30T16:44:21.759Z",
+  "updatedAt": "00:55 31/12/2026",
+  "updatedAtIso": "2026-12-30T17:55:13.241Z",
   "ketQua": {
     "dateDisplayed": "2026-12-30",
     "kpiCards": [
@@ -183,5 +183,5 @@
       }
     }
   },
-  "aiAnalysis": "• Doanh thu tổng của OPPO Đồng Tháp ngày 30/12/2026 đạt 140.240.000 đ với tổng S.O 13 (gồm 11 máy ĐT đạt 92.3 tr và 2 sản phẩm IOT đạt 47.9 tr), chiếm thị phần doanh thu (Share OPPO) là 43.5% trên tổng toàn thị trường (212.3 tr).\n• Samsung là hãng cạnh tranh sát phía sau trong phân khúc điện thoại với doanh thu 53.9 tr (S.O: 7), tiếp theo là vivo (27.5 tr) và Honor (26.4 tr).\n• Cần tiếp tục duy trì đà tăng trưởng tốt của mảng IOT và đẩy mạnh khai thác thêm khách hàng mua điện thoại để gia tăng thị phần vượt qua các đối thủ cạnh tranh vào ngày mai."
+  "aiAnalysis": "• Tổng doanh thu toàn thị trường đạt 212.3 tr (25 S.O), trong đó OPPO dẫn đầu thị phần doanh thu điện thoại với 92.3 tr / 11 máy, chiếm 43.5% share toàn hệ thống.\n• Mảng IOT của OPPO ghi nhận thêm 47.9 tr từ 2 sản phẩm, nâng tổng doanh thu kết hợp (Phone + IOT) lên 140.2 tr (13 S.O).\n• Đối thủ lớn nhất đang bám đuổi là Samsung với doanh thu điện thoại 53.9 tr (7 S.O); các hãng khác như vivo (27.5 tr), Honor (26.4 tr) và Xiaomi (12.3 tr) ở mức thấp hơn.\n• Dòng máy chủ lực A7Pro đóng góp tốt với 3 máy bán ra (41 tr), trong khi Reno16 chưa phát sinh số bán.\n• Về báo số, cần gấp rút đôn đốc 2 PG chưa báo cáo là Nguyễn Thị Trường An (TGDĐ An Thạnh) và Trịnh Thị Quỳnh Như (Điện máy Chợ Lớn Hồng Ngự).\n• Ưu tiên kiểm soát và thu thập số liệu từ 10 shop không có PG (tập trung các điểm TGDĐ và FPT Hồng Ngự, Tân Phước, Thông Bình...) trong sáng nay để hoàn thiện dữ liệu dashboard."
 }
