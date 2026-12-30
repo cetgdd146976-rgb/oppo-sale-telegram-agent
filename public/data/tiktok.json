@@ -2,8 +2,8 @@
   "agent": "Agent TikTok",
   "sourceFile": "Agent truyền thông/danh sách link tiktok/link tiktok.xlsx",
   "configured": true,
-  "updatedAt": "06:44 31/12/2026",
-  "updatedAtIso": "2026-12-30T23:44:40.262Z",
+  "updatedAt": "06:57 31/12/2026",
+  "updatedAtIso": "2026-12-30T23:57:07.113Z",
   "todayIso": "2026-12-31",
   "todayVN": "31/12/2026",
   "yearMonth": "2026-12",
@@ -149,7 +149,7 @@
     "totalMissingVideos": 26,
     "totalMonthMissingVideos": 22
   },
-  "aiAnalysis": "• Tiến độ Tuần 5 (28/12/2026 - 03/01/2027): Đội ngũ đã đăng tổng cộng 29 clip #oppodongthap, với 3/12 nhân sự hoàn thành mục tiêu tuần (Đặng Như Ý, Hồ Thị Như Quỳnh, La Thị Thuỳ Trang).\n• Ghi nhận Đặng Như Ý (6 clip) và La Thị Thuỳ Trang (5 clip) là những nhân sự dẫn đầu năng suất trong tuần này; về tổng tháng, La Thị Thuỳ Trang (41 clip) và Nguyễn Văn Vũ Luân (32 clip) đang giữ phong độ cao nhất.\n• Nhóm cần lưu ý đặc biệt vì chưa ghi nhận clip nào trong tuần này gồm Nguyễn Việt Thái (thiếu 5 clip, chưa đạt target tháng) và Nguyễn Văn Vũ Luân (dù đã đạt target tháng nhưng tuần này chưa có bài mới).\n• Các nhân sự Đặng Thị Diễm Tranh, Trịnh Thị Quỳnh Như, Phạm Thị Như Ý và Võ Hoàng Phương Linh đang thiếu từ 2-4 clip trong tuần, cần đẩy nhanh tiến độ đăng bài để hoàn thành chỉ tiêu.",
+  "aiAnalysis": "• Tiến độ Tuần 5 (28/12/2026 - 03/01/2027): Đội ngũ đã đăng tổng cộng 29 clip #oppodongthap, có 3/12 nhân sự hoàn thành Target tuần (Đặng Như Ý, Hồ Thị Như Quỳnh, La Thị Thuỳ Trang).\n• Ghi nhận các nhân sự tích cực: La Thị Thuỳ Trang dẫn đầu tháng với 41 clip (5 clip tuần này), Nguyễn Văn Vũ Luân xuất sắc đạt 32 clip/tháng, cùng Đặng Như Ý (6 clip tuần này, 25 clip/tháng) và Đoàn Vũ Linh (25 clip/tháng).\n• Các nhân sự đã hoàn thành Target Tháng (20 clip): Nguyễn Thị Ngọc Khánh, Hồ Thị Như Quỳnh, Võ Hoàng Phương Linh, Nguyễn Thị Trường An, Nguyễn Văn Vũ Luân, Đặng Như Ý, Đoàn Vũ Linh, La Thị Thuỳ Trang.\n• Cần nhắc nhở gấp: Nguyễn Việt Thái và Nguyễn Văn Vũ Luân chưa có clip nào trong tuần này; các bạn Đặng Thị Diễm Trang, Nguyễn Thị Ngọc Khánh, Võ Hoàng Phương Linh, Nguyễn Thị Trường An, Trịnh Thị Quỳnh Như, Phạm Thị Như Ý, Đoàn Vũ Linh vẫn còn thiếu clip để hoàn thành Target tuần.",
   "results": [
     {
       "rowNumber": 1,
