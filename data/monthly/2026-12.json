@@ -1,6 +1,6 @@
 {
   "yearMonth": "2026-12",
-  "updatedAt": "2026-12-30T13:25:19.412Z",
+  "updatedAt": "2026-12-30T14:16:09.400Z",
   "savedDates": [
     "2026-12-01",
     "2026-12-02",
@@ -14821,6 +14821,62 @@
       }
     ],
     "2026-12-30": [
+      {
+        "date": "2026-12-30",
+        "shop": "TGDĐ - 1073 - TGD_DTH_THO - 50 Nguyễn Huệ",
+        "channelGroup": "TGDDFocus",
+        "reporter": "NHÂN VIÊN PHẠM THỊ NHƯ Ý",
+        "brand": "Samsung",
+        "model": "A37",
+        "qty": 1,
+        "revenueText": "12.1 tr",
+        "revenueTr": 12.1,
+        "unitPriceTr": 12.1,
+        "isNoSell": false,
+        "isIot": false
+      },
+      {
+        "date": "2026-12-30",
+        "shop": "TGDĐ - 1073 - TGD_DTH_THO - 50 Nguyễn Huệ",
+        "channelGroup": "TGDDFocus",
+        "reporter": "NHÂN VIÊN PHẠM THỊ NHƯ Ý",
+        "brand": "Samsung",
+        "model": "A17",
+        "qty": 1,
+        "revenueText": "4.3 tr",
+        "revenueTr": 4.3,
+        "unitPriceTr": 4.3,
+        "isNoSell": false,
+        "isIot": false
+      },
+      {
+        "date": "2026-12-30",
+        "shop": "TGDĐ - 1073 - TGD_DTH_THO - 50 Nguyễn Huệ",
+        "channelGroup": "TGDDFocus",
+        "reporter": "NHÂN VIÊN PHẠM THỊ NHƯ Ý",
+        "brand": "Samsung",
+        "model": "S25Fe",
+        "qty": 1,
+        "revenueText": "12.2 tr",
+        "revenueTr": 12.2,
+        "unitPriceTr": 12.2,
+        "isNoSell": false,
+        "isIot": false
+      },
+      {
+        "date": "2026-12-30",
+        "shop": "TGDĐ - 7303 - ĐMS_DTH_HNG - Thường Thới Tiền",
+        "channelGroup": "TGDDFF",
+        "reporter": "NHÂN VIÊN NGUYỄN THỊ NGỌC KHÁNH",
+        "brand": "No Sell (0đ)",
+        "model": "Chiều · Không bán được Máy & IOT",
+        "qty": 0,
+        "revenueText": "0 đ (No Sell)",
+        "revenueTr": 0,
+        "unitPriceTr": 0,
+        "isNoSell": true,
+        "isIot": true
+      },
       {
         "date": "2026-12-30",
         "shop": "Viettel - DTP20, X, 02 Hùng Vương, Hồng Ngự",
