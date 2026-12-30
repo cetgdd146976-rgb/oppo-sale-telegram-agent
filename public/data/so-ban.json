@@ -3,8 +3,8 @@
   "mode": "morning",
   "targetDate": "2026-12-29",
   "targetDateVN": "29/12/2026",
-  "updatedAt": "09:06 30/12/2026",
-  "updatedAtIso": "2026-12-30T02:06:30.998Z",
+  "updatedAt": "15:52 30/12/2026",
+  "updatedAtIso": "2026-12-30T08:52:23.040Z",
   "ketQua": {
     "dateDisplayed": "2026-12-29",
     "kpiCards": [
@@ -162,5 +162,5 @@
       }
     }
   },
-  "aiAnalysis": "• Tổng doanh thu toàn thị trường đạt 278 triệu (27 máy), trong đó OPPO dẫn đầu với doanh thu 133.4 triệu (13 máy) và chiếm 48.0% thị phần doanh thu.\n• Các đối thủ chính gồm Xiaomi (53.1 triệu - 5 máy), Samsung (46.3 triệu - 3 máy) và vivo (33 triệu - 4 máy) đang bám đuổi phía sau nhưng khoảng cách doanh thu còn khá xa.\n• Apple, Realme, Tecno và Infinix ghi nhận 0 đồng và 0 máy bán ra trong ngày.\n• Dòng máy chủ lực đóng góp tốt gồm A7Pro (3 máy, 40.5 triệu) và Reno16 (1 máy, 16 triệu).\n• Về báo số, hiện có 6 shop đã báo cáo nhưng còn 10 shop chưa báo số (đặc biệt là các shop không có PG cần sale trực tiếp kiểm tra và đôn đốc ngay).\n• Hành động ưu tiên sáng nay: Đôn đốc Sale phụ trách rà soát và thu thập ngay số liệu từ 10 shop chưa báo cáo, đồng thời duy trì trưng bày và đẩy mạnh các dòng máy chủ lực A7Pro và Reno16 tại các điểm bán."
+  "aiAnalysis": "• Tổng doanh thu toàn thị trường đạt 278 tr (27 S.O), trong đó OPPO dẫn đầu thị trường với doanh thu 133.4 tr và 13 S.O, chiếm 48.0% thị phần doanh thu.\n• Các đối thủ chính bám đuổi gồm Xiaomi (53.1 tr, 5 S.O), Samsung (46.3 tr, 3 S.O) và vivo (33 tr, 4 S.O); các hãng khác như Honor đạt 5.2 tr, trong khi Apple, Realme, Tecno và Infinix chưa phát sinh doanh thu.\n• Về danh mục sản phẩm của OPPO, điện thoại đóng góp 133.37 tr (13 máy) và IoT đóng góp 25.92 tr (2 sản phẩm).\n• Các dòng máy chủ lực (Hero Models) ghi nhận sức bán tốt gồm A7Pro (3 máy, doanh thu 40.5 tr) và Reno16 (1 máy, doanh thu 16 tr).\n• Hành động ưu tiên 1: Khẩn trương đôn đốc các shop chưa báo số (đặc biệt 10 shop không PGs từ dropdown như TGDĐ Hùng Vương, Thường Phước 1, An Phong, Tân Phước...) để cập nhật dữ liệu chính xác.\n• Hành động ưu tiên 2: Tập trung bám sát các điểm bán và đẩy mạnh tư vấn dòng máy chủ lực A7Pro và Reno16 nhằm giữ vững khoảng cách trước áp lực cạnh tranh từ Xiaomi và Samsung."
 }
