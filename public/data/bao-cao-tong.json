@@ -3,8 +3,8 @@
   "sourceOfTruth": "Kho lưu trữ nối tiếp (chờ nâng cấp Apps Script trên Data tháng 12)",
   "usedSheetAsSource": false,
   "appendedToday": 0,
-  "updatedAt": "00:55 31/12/2026",
-  "updatedAtIso": "2026-12-30T17:55:11.392Z",
+  "updatedAt": "01:19 31/12/2026",
+  "updatedAtIso": "2026-12-30T18:20:00.784Z",
   "startDate": "2026-12-01",
   "endDate": "2026-12-30",
   "periodLabel": "01/12/2026 → 30/12/2026",
@@ -288,7 +288,7 @@
       }
     }
   },
-  "aiAnalysis": "• Lũy kế tháng hiện tại: OPPO dẫn đầu thị trường với 439 máy (chiếm 39.7% lượng) và doanh thu 4.43 tỷ đồng (chiếm 35.9% thị phần), vượt trội hoàn toàn so với các đối thủ như Samsung (194 máy, 1.73 tỷ) và Apple (79 máy, 3.03 tỷ).\n• Phân khúc 10–20 triệu: OPPO áp đảo hoàn toàn với 198 máy bán ra, chiếm 63.7% thị phần lượng và 64.8% doanh thu (2.67 tỷ), bỏ xa các đối thủ xếp sau như Xiaomi (40 máy, 12.9%) và Samsung (35 máy, 11.3%).\n• Model chủ lực: OPPO A7 Pro đạt 91 máy (1.22 tỷ đồng) và dòng Reno16 đạt 44 máy (708.2 triệu đồng), đóng vai trò là động lực tăng trưởng chính cho phân khúc cao.\n• Gợi ý hành động: Tập trung dồn lực đẩy mạnh các chương trình trưng bày và tư vấn bán hàng đối với 2 dòng chủ lực A7 Pro và Reno16 để củng cố vững chắc ngôi vương tại phân khúc 10–20 triệu đồng.",
+  "aiAnalysis": "• Lũy kế tháng 12 (30 ngày), OPPO đạt 439 điện thoại (39.7% thị phần, dẫn đầu thị trường) và 4.43 tỷ đồng doanh thu (35.9% thị phần), tổng cộng kèm IoT đạt 476 máy và 4.94 tỷ đồng.\n• Phân khúc 10–20 triệu, OPPO dẫn đầu áp đảo với 198 máy (63.7% thị phần lượng) và 2.67 tỷ đồng doanh thu (64.8% thị phần), vượt xa các đối thủ như Xiaomi (12.9%) và Samsung (11.3%).\n• Hai model chủ lực đạt kết quả tốt: OPPO A7 Pro ghi nhận 91 máy (1.22 tỷ) và Reno 16 ghi nhận 44 máy (708.2 triệu) tính đến hết tháng.\n• Gợi ý hành động trọng tâm: Tập trung đẩy mạnh trưng bày và tư vấn chương trình ưu đãi dòng A7 Pro và Reno 16 tại các điểm bán để củng cố vững chắc ngôi vương phân khúc 10–20 triệu.",
   "sheetSynced": true,
   "sheetUrl": "https://docs.google.com/spreadsheets/d/10XKDigsaA6tQavaau-aQeFiHv4trN0gKxPfhr5aH8a4/edit"
 }
