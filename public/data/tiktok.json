@@ -2,8 +2,8 @@
   "agent": "Agent TikTok",
   "sourceFile": "Agent truyền thông/danh sách link tiktok/link tiktok.xlsx",
   "configured": true,
-  "updatedAt": "00:45 31/12/2026",
-  "updatedAtIso": "2026-12-30T17:45:40.134Z",
+  "updatedAt": "00:57 31/12/2026",
+  "updatedAtIso": "2026-12-30T17:57:44.614Z",
   "todayIso": "2026-12-31",
   "todayVN": "31/12/2026",
   "yearMonth": "2026-12",
@@ -149,7 +149,7 @@
     "totalMissingVideos": 26,
     "totalMonthMissingVideos": 22
   },
-  "aiAnalysis": "• Tiến độ Tuần 5 (28/12/2026 - 03/01/2027): Toàn đội đã đăng tổng cộng 36 clip #oppodongthap, với 3/12 nhân sự hoàn thành mục tiêu tuần (từ 5 clip trở lên).\n• Các nhân sự nổi bật và tích cực nhất trong tuần này là Đặng Như Ý (6 clip), Hồ Thị Như Quỳnh (5 clip) và La Thị Thùy Trang (5 clip); tính cả tháng, La Thị Thùy Trang dẫn đầu với 41 clip và Nguyễn Văn Vũ Luân đạt 32 clip.\n• Các nhân sự chưa đạt tiến độ hoặc chưa có clip #oppodongthap ghi nhận trong tuần 5 gồm Nguyễn Việt Thái (0 clip, thiếu 5), Nguyễn Văn Vũ Luân (0 clip, thiếu 5), Võ Hoàng Phương Linh (1 clip) và Đặng Thị Diễm Trang (2 clip) cần được nhắc nhở khẩn trương đăng bài.\n• Về tổng kết tháng, đã có 8/12 nhân sự xuất sắc hoàn thành target tháng (≥20 clip), trong khi 4 nhân sự còn lại gồm Nguyễn Việt Thái, Đặng Thị Diễm Trang, Trịnh Thị Quỳnh Như và Phạm Thị Như Ý cần cố gắng bứt phá nốt số clip còn thiếu.",
+  "aiAnalysis": "",
   "results": [
     {
       "rowNumber": 1,
@@ -3086,7 +3086,7 @@
       "shop": "",
       "tiktokUrl": "https://www.tiktok.com/@ptny_2004?is_from_webapp=1&sender_device=pc",
       "username": "ptny_2004",
-      "nickname": "Ý OPPO TGDĐ TÂN HỒNG",
+      "nickname": "",
       "target": 5,
       "todayCount": 0,
       "weeklyCount": 3,
@@ -4646,7 +4646,7 @@
       "shop": "",
       "tiktokUrl": "https://www.tiktok.com/@linh.oan27?is_from_webapp=1&sender_device=pc",
       "username": "linh.oan27",
-      "nickname": "Đùng Đùng",
+      "nickname": "",
       "target": 5,
       "todayCount": 0,
       "weeklyCount": 4,
