@@ -3,8 +3,8 @@
   "mode": "morning",
   "targetDate": "2026-12-29",
   "targetDateVN": "29/12/2026",
-  "updatedAt": "15:52 30/12/2026",
-  "updatedAtIso": "2026-12-30T08:52:23.040Z",
+  "updatedAt": "16:47 30/12/2026",
+  "updatedAtIso": "2026-12-30T09:47:18.204Z",
   "ketQua": {
     "dateDisplayed": "2026-12-29",
     "kpiCards": [
@@ -162,5 +162,5 @@
       }
     }
   },
-  "aiAnalysis": "• Tổng doanh thu toàn thị trường đạt 278 tr (27 S.O), trong đó OPPO dẫn đầu thị trường với doanh thu 133.4 tr và 13 S.O, chiếm 48.0% thị phần doanh thu.\n• Các đối thủ chính bám đuổi gồm Xiaomi (53.1 tr, 5 S.O), Samsung (46.3 tr, 3 S.O) và vivo (33 tr, 4 S.O); các hãng khác như Honor đạt 5.2 tr, trong khi Apple, Realme, Tecno và Infinix chưa phát sinh doanh thu.\n• Về danh mục sản phẩm của OPPO, điện thoại đóng góp 133.37 tr (13 máy) và IoT đóng góp 25.92 tr (2 sản phẩm).\n• Các dòng máy chủ lực (Hero Models) ghi nhận sức bán tốt gồm A7Pro (3 máy, doanh thu 40.5 tr) và Reno16 (1 máy, doanh thu 16 tr).\n• Hành động ưu tiên 1: Khẩn trương đôn đốc các shop chưa báo số (đặc biệt 10 shop không PGs từ dropdown như TGDĐ Hùng Vương, Thường Phước 1, An Phong, Tân Phước...) để cập nhật dữ liệu chính xác.\n• Hành động ưu tiên 2: Tập trung bám sát các điểm bán và đẩy mạnh tư vấn dòng máy chủ lực A7Pro và Reno16 nhằm giữ vững khoảng cách trước áp lực cạnh tranh từ Xiaomi và Samsung."
+  "aiAnalysis": "• Tổng doanh thu toàn thị trường đạt 278 tr (27 máy), trong đó OPPO dẫn đầu thị trường với doanh thu Phone là 133.4 tr (13 máy) và IoT là 25.9 tr (2 sản phẩm), chiếm 48.0% thị phần doanh thu tổng.\n• Các đối thủ chính bám đuổi gồm Xiaomi (53.1 tr - 5 máy), Samsung (46.3 tr - 3 máy) và vivo (33 tr - 4 máy), trong khi Apple, Realme, Tecno và Infinix ghi nhận 0 đồng.\n• Các dòng máy chủ lực làm nên doanh số hôm nay ghi nhận A7Pro (3 máy, doanh thu 40.5 tr) và Reno16 (1 máy, doanh thu 16 tr).\n• Hành động ưu tiên 1: Xử lý ngay danh sách 10 shop chưa báo số (gồm các điểm bán như TGDĐ Hùng Vương, Thường Phước 1, FPT 72 Hùng Vương, An Phong, Tân Phước, Thông Bình...) để cập nhật chính xác dữ liệu sáng nay.\n• Hành động ưu tiên 2: Đôn đốc Sale trực tiếp bám sát các cửa hàng không có PG trong danh sách chưa báo cáo để đẩy mạnh sản lượng Phone và IoT, giữ vững khoảng cách dẫn đầu trước Xiaomi và Samsung."
 }
