@@ -3,15 +3,15 @@
   "mode": "evening",
   "targetDate": "2026-12-30",
   "targetDateVN": "30/12/2026",
-  "updatedAt": "20:25 30/12/2026",
-  "updatedAtIso": "2026-12-30T13:25:26.161Z",
+  "updatedAt": "20:56 30/12/2026",
+  "updatedAtIso": "2026-12-30T13:56:32.391Z",
   "ketQua": {
     "dateDisplayed": "2026-12-30",
     "kpiCards": [
       "DT (PHONE + IOT) 126.250.000 đ Tổng S.O: 12 (ĐT: 10 · IOT: 2)",
       "DT PHONE 78.310.000 đ Số bán S.O: 10 máy",
       "DT IOT (X2/X4) 47.940.000 đ Số bán IOT: 2 sản phẩm",
-      "TIẾN ĐỘ TARGET 12625000000.0% 126.3 tr / 1 đ SHARE OPPO 49.7% 78.3 tr / 157.4 tr"
+      "TIẾN ĐỘ TARGET 12625000000.0% 126.3 tr / 1 đ SHARE OPPO 42.1% 78.3 tr / 186 tr"
     ],
     "headers": [
       "Shop / Nhân Sự",
@@ -54,9 +54,9 @@
       },
       {
         "brand": "Samsung",
-        "revenueText": "25.3 tr",
-        "soText": "S.O: 4",
-        "soCount": 4,
+        "revenueText": "53.9 tr",
+        "soText": "S.O: 7",
+        "soCount": 7,
         "isOppoLower": false
       },
       {
@@ -117,9 +117,9 @@
       },
       {
         "brand": "TỔNG HÃNG",
-        "revenueText": "157.4 tr",
-        "soText": "S.O: 19",
-        "soCount": 19,
+        "revenueText": "186 tr",
+        "soText": "S.O: 22",
+        "soCount": 22,
         "isOppoLower": false
       }
     ],
@@ -128,23 +128,11 @@
     "weakShops": []
   },
   "baoSo": {
-    "progressText": "Tiến độ: 5/11 PGs đã gửi báo cáo. Còn 6 PGs chưa báo số— Cần Sale nhắc nhở gấp!",
+    "progressText": "",
     "unreportedPGs": [
-      {
-        "name": "NGUYỄN THỊ NGỌC KHÁNH",
-        "shop": "TGDĐ - 7303 - ĐMS_DTH_HNG - Thường Thới Tiền"
-      },
       {
         "name": "NGUYỄN THỊ TRƯỜNG AN",
         "shop": "TGDĐ - 1311 - ĐML_DTH_HNG - An Thạnh"
-      },
-      {
-        "name": "PHẠM THỊ NHƯ Ý",
-        "shop": "TGDĐ - 1073 - TGD_DTH_THO - 50 Nguyễn Huệ"
-      },
-      {
-        "name": "ĐẶNG NHƯ Ý",
-        "shop": "TGDĐ - 1073 - TGD_DTH_THO - 50 Nguyễn Huệ"
       },
       {
         "name": "TRỊNH THỊ QUỲNH NHƯ",
@@ -167,11 +155,9 @@
       "TGDĐ - 7597 - ĐMS_DTH_TNO - Phú Thành A (0 PG)",
       "TGDĐ - 9297 - ĐMS_DTH_THO - Tân Hộ Cơ (0 PG)"
     ],
-    "reportedShopsCount": 4,
+    "reportedShopsCount": 5,
     "unreportedShopsFromDropdown": [
-      "○ [CHƯA BÁO] [TGDD · FF] TGDĐ - 7303 - ĐMS_DTH_HNG - Thường Thới Tiền — 1 PGs (NGUYỄN THỊ NGỌC KHÁNH)",
       "○ [CHƯA BÁO] [ĐMX · Focus] TGDĐ - 1311 - ĐML_DTH_HNG - An Thạnh — 1 PGs (NGUYỄN THỊ TRƯỜNG AN)",
-      "○ [CHƯA BÁO] [TGDD · Focus] TGDĐ - 1073 - TGD_DTH_THO - 50 Nguyễn Huệ — 2 PGs (PHẠM THỊ NHƯ Ý, ĐẶNG NHƯ Ý)",
       "○ [CHƯA BÁO] [ĐMCL · Normal] Điện máy Chợ Lớn_KA Hồng Ngự — 1 PGs (TRỊNH THỊ QUỲNH NHƯ)",
       "○ [CHƯA BÁO] [TGDD · FF] TGDĐ - 2315 - ĐMM_DTH_TNO - An Long — 1 PGs (HỒ THỊ NHƯ QUỲNH)",
       "○ [CHƯA BÁO] [TGDD · FF] TGDĐ - 10312 - ĐMS_DTH_HNG - LKB — Shop không PGs (Sale trực tiếp báo)",
@@ -201,5 +187,5 @@
       }
     }
   },
-  "aiAnalysis": ""
+  "aiAnalysis": "• Doanh thu OPPO ngày 30/12 đạt 78.3 tr với 10 máy bán ra, bên cạnh mảng IOT đóng góp thêm 47.9 tr (2 sản phẩm), nâng tổng doanh thu toàn hệ thống lên 126.3 tr.\n• OPPO giữ vững vị thế dẫn đầu thị phần với Share OPPO đạt 42.1% (78.3 tr / 186 tr tổng hãng), trong khi Samsung là hãng điện thoại cạnh tranh trực tiếp xếp sau với 53.9 tr (7 máy).\n• Cần tiếp tục đẩy mạnh tư vấn combo Điện thoại kèm IOT để gia tăng giá trị đơn hàng và duy trì đà tăng trưởng tốt cho ngày mai."
 }
