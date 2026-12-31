@@ -1,8 +1,8 @@
 {
   "agent": "Agent Đánh Giá Siêu Thị",
   "mode": "morning",
-  "updatedAt": "03:40 01/01/2027",
-  "updatedAtIso": "2026-12-31T20:40:01.275Z",
+  "updatedAt": "03:51 01/01/2027",
+  "updatedAtIso": "2026-12-31T20:51:29.928Z",
   "startDate": "2026-12-01",
   "endDate": "2026-12-31",
   "periodLabel": "01/12/2026 → 31/12/2026",
@@ -2651,5 +2651,5 @@
       "grade": "🔴 Báo động"
     }
   ],
-  "coaching": "• **Top shop xuất sắc:** Shop TGDĐ - 677 - Hùng Vương (Hồng Ngự) dẫn đầu toàn tuyến với 201 máy, doanh thu 2,129.7 trđ (chiếm 47% thị phần); tiếp theo là TGDĐ - 1311 - An Thạnh đạt 69 máy, 692.5 trđ (chiếm 45.9% thị phần).\n• **Shop cần cảnh báo/thua vivo:** Shop TGDĐ - 7597 - Phú Thành A đang thấp hơn vivo (OPPO chỉ bán được 1 máy / 18.6 trđ trong khi vivo đạt 4 máy / 31.2 trđ); shop TGDĐ - 12064 - Tân Phước đạt 0 máy và thua vivo (1 máy / 8 trđ); Điện máy Chợ Lớn_KA Hồng Ngự No Sell (0đ) hoàn toàn không phát sinh doanh số.\n• **Thúc đẩy model trọng điểm (A7 Pro & Reno 16):** Nhắc nhở PG tại các cửa hàng doanh số thấp (như An Long, An Phong, Phú Thành A, Phú Thuận B, Tân Phước) phải đẩy mạnh tư vấn dòng A7 Pro và Reno 16 để cải thiện giá trị giỏ hàng và doanh thu Android.\n• **Hành động quản lý thị phần Android:** Yêu cầu PG tại các shop nhóm \"Cần đẩy\" và \"Báo động\" rà soát lại trưng bày, chủ động tiếp cận khách hàng đối thủ Android (Samsung, Xiaomi, vivo) để giành lại thị phần số lượng và doanh thu trong thời gian tới."
+  "coaching": "• TGDĐ 677 Hùng Vương (Hồng Ngự) và TGDĐ 1311 An Thạnh là 2 điểm sáng dẫn đầu về doanh số và số lượng (201 máy/2.12 tỷ và 69 máy/692.5 tr), áp đảo hoàn toàn các đối thủ Android khác.\n• Shop TGDĐ 7597 Phú Thành A (1 máy/18.6 tr) và TGDĐ 12064 Tân Phước (0 máy) đang là các điểm bán có PG nhưng kết quả thấp hơn vivo và rơi vào mức báo động đỏ, cần chấn chỉnh gấp.\n• Nhắc nhở PG tại các shop yếu đẩy mạnh tư vấn bộ đôi A7 Pro và Reno 16 để tăng giá trị giỏ hàng và cải thiện thị phần so với Samsung, Xiaomi.\n• Yêu cầu các shop có PG dưới 5 máy/tháng rà soát lại trưng bày, năng lực tư vấn của PG và bám sát đối thủ Android trực tiếp tại cửa hàng."
 }
