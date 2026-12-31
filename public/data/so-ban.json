@@ -1,10 +1,10 @@
 {
   "agent": "Agent Số Bán",
-  "mode": "evening",
+  "mode": "morning",
   "targetDate": "2026-12-31",
   "targetDateVN": "31/12/2026",
-  "updatedAt": "22:39 31/12/2026",
-  "updatedAtIso": "2026-12-31T15:39:22.661Z",
+  "updatedAt": "02:18 01/01/2027",
+  "updatedAtIso": "2026-12-31T19:18:56.766Z",
   "ketQua": {
     "dateDisplayed": "2026-12-31",
     "kpiCards": [
@@ -188,5 +188,5 @@
       }
     }
   },
-  "aiAnalysis": "• Doanht thu OPPO đạt 60 tr với 7 máy bán ra (S.O: 7), đồng thời mảng IOT (X2/X4) đóng góp thêm 35.5 tr với 3 sản phẩm, đưa tổng doanh thu Phone và IOT lên 95.4 tr (S.O: 10).\n• Apple là hãng dẫn đầu toàn thị trường trong ngày với doanh thu 194.1 tr (S.O: 5), tiếp theo là Samsung với 53.5 tr (S.O: 6).\n• Chia sẻ doanh thu (Share OPPO) hiện đạt 17.0% trên tổng doanh thu toàn thị trường là 353.1 tr (S.O: 22).\n• Cần tiếp tục đẩy mạnh tư vấn dòng máy Phone và các sản phẩm IOT để gia tăng thị phần và cải thiện doanh số trong ngày mai."
+  "aiAnalysis": "• Doanh thu tổng OPPO đạt 95.4 tr (Phone 59.9 tr - 7 máy, IOT 35.4 tr - 3 sản phẩm), với tổng S.O là 10.\n• Share doanh thu OPPO toàn thị trường đạt 17.0% (60 tr / 353.1 tr tổng hãng).\n• Apple dẫn đầu thị trường với 194.1 tr (S.O: 5), vượt trội hoàn toàn về giá trị doanh thu.\n• Samsung bám sát và xếp trên OPPO về số lượng bán với 53.5 tr trên S.O: 6, trong khi Xiaomi đạt 37.8 tr (S.O: 3) và vivo đạt 7.8 tr (S.O: 1).\n• Các hãng Realme, Honor, Tecno, Infinix và Khác chưa phát sinh doanh thu (0 đ, S.O: 0).\n• Hành động sáng nay: Nhắc nhở 3 PG chưa báo số (Võ Hoàng Phương Linh, Trịnh Thị Quỳnh Như, Hồ Thị Như Quỳnh) và liên hệ các điểm bán không có PG (LKB, Thường Phước 1, An Phong, v.v.) để đôn đốc cập nhật số liệu."
 }
