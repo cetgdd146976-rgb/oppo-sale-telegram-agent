@@ -2,8 +2,8 @@
   "agent": "Agent TikTok",
   "sourceFile": "Agent truyền thông/danh sách link tiktok/link tiktok.xlsx",
   "configured": true,
-  "updatedAt": "13:42 31/12/2026",
-  "updatedAtIso": "2026-12-31T06:42:21.266Z",
+  "updatedAt": "14:09 31/12/2026",
+  "updatedAtIso": "2026-12-31T07:09:21.879Z",
   "todayIso": "2026-12-31",
   "todayVN": "31/12/2026",
   "yearMonth": "2026-12",
@@ -18,7 +18,7 @@
     {
       "tag": "#oppodongthap",
       "key": "#oppodongthap",
-      "count": 285
+      "count": 286
     },
     {
       "tag": "#xuhuong",
@@ -28,7 +28,7 @@
     {
       "tag": "#VOR17",
       "key": "#vor17",
-      "count": 134
+      "count": 135
     },
     {
       "tag": "#OPPO",
@@ -142,14 +142,14 @@
     "achievedCount": 4,
     "achievedMonthCount": 8,
     "zeroPostCount": 0,
-    "totalTodayVideos": 6,
-    "totalWeeklyVideos": 40,
-    "totalMonthVideos": 275,
-    "totalAllVideos": 285,
-    "totalMissingVideos": 25,
+    "totalTodayVideos": 7,
+    "totalWeeklyVideos": 41,
+    "totalMonthVideos": 276,
+    "totalAllVideos": 286,
+    "totalMissingVideos": 24,
     "totalMonthMissingVideos": 22
   },
-  "aiAnalysis": "• Tuần 5 (28/12/2026 → 03/01/2027), toàn đội đã đăng tổng cộng 41 clip #oppodongthap, với 4/12 nhân viên hoàn thành target tuần (Đặng Như Ý, Đoàn Vũ Linh, La Thị Thuỳ Trang, Hồ Thị Như Quỳnh).\n• Các nhân viên năng nổ nhất trong tuần này và cả tháng là La Thị Thuỳ Trang (42 clip/tháng, 6 clip tuần này), Đoàn Vũ Linh (28 clip/tháng, 7 clip tuần này) và Đặng Như Ý (26 clip/tháng, 7 clip tuần này).\n• Những nhân viên đã đạt target tháng gồm: Nguyễn Thị Ngọc Khánh (22), Hồ Thị Như Quỳnh (21), Võ Hoàng Phương Linh (22), Nguyễn Thị Trường An (24), Nguyễn Văn Vũ Luân (32), Đặng Như Ý (26), Đoàn Vũ Linh (28) và La Thị Thuỳ Trang (42).\n• Các nhân viên chưa hoàn thành target tuần và cần rà soát lại tiến độ hoặc kênh gồm Nguyễn Việt Thái (0 clip tuần, thiếu 5 clip), Nguyễn Văn Vũ Luân (0 clip tuần, thiếu 5 clip), Võ Hoàng Phương Linh (1 clip), Đặng Thị Diễm Trang (2 clip), cùng các bạn Trịnh Thị Quỳnh Như, Phạm Thị Như Ý, Nguyễn Thị Ngọc Khánh, Nguyễn Thị Trường An (đều 3 clip).",
+  "aiAnalysis": "• Tiến độ Tuần 5 (28/12/2026 - 03/01/2027): Đội ngũ đã đăng tổng cộng 38 clip #oppodongthap, với 4 nhân viên hoàn thành target tuần (Đặng Như Ý, Đoàn Vũ Linh, La Thị Thuỳ Trang, Hồ Thị Như Quỳnh).\n• Hoạt động tích cực nhất tuần này: Đặng Như Ý và Đoàn Vũ Linh dẫn đầu với 7 clip/tuần; tính tổng toàn tháng, La Thị Thuỳ Trang (42 clip) và Nguyễn Văn Vũ Luân (32 clip) là hai nhân viên có năng suất cao nhất đội.\n• Cần nhắc nhở gấp: Nguyễn Việt Thái và Nguyễn Văn Vũ Luân chưa ghi nhận clip nào trong Tuần 5, cần nhanh chóng bổ sung bài đăng để đảm bảo tiến độ.\n• Tình hình chung: Đội ngũ đã có 8/12 nhân viên chính thức đạt Target tháng (>= 20 clip), 4 nhân viên còn lại (Thái, Trang, Như Ý, Ý) đang ở mức 13-16 clip cần tăng tốc những ngày cuối.",
   "results": [
     {
       "rowNumber": 1,
@@ -1348,7 +1348,7 @@
       "shop": "",
       "tiktokUrl": "https://www.tiktok.com/@qunh.qunh7055?_r=1&_t=ZS-9CLb0glMfjB",
       "username": "qunh.qunh7055",
-      "nickname": "Quỳnh Quỳnh",
+      "nickname": "",
       "target": 5,
       "todayCount": 0,
       "weeklyCount": 5,
@@ -1803,11 +1803,11 @@
       "username": "oppoviettelhn",
       "nickname": "Oppo_ViettelHN",
       "target": 5,
-      "todayCount": 0,
-      "weeklyCount": 1,
+      "todayCount": 1,
+      "weeklyCount": 2,
       "prevWeekCount": 9,
       "monthTarget": 20,
-      "monthCount": 22,
+      "monthCount": 23,
       "monthMissing": 0,
       "monthVideos": [
         {
@@ -2223,14 +2223,25 @@
             "#xuhuong"
           ],
           "url": "https://www.tiktok.com/@oppoviettelhn/video/7724210227062590741"
+        },
+        {
+          "id": "7725360667364035860",
+          "date": "2026-12-31",
+          "dateVN": "31/12",
+          "caption": "Unboxing! #VOR17 #OPPODongThap ",
+          "hashtags": [
+            "#VOR17",
+            "#OPPODongThap"
+          ],
+          "url": "https://www.tiktok.com/@oppoviettelhn/video/7725360667364035860"
         }
       ],
-      "missingCount": 4,
-      "postedDatesText": "Tháng 12: 02/12, 09/12 (2), 10/12 (2), 14/12 (4), 18/12, 20/12 (2), 22/12, 23/12, 24/12 (2), 26/12 (2), 27/12 (3), 28/12",
-      "weeklyDatesOnly": "28/12",
-      "monthDatesText": "02/12, 09/12 (2), 10/12 (2), 14/12 (4), 18/12, 20/12 (2), 22/12, 23/12, 24/12 (2), 26/12 (2), 27/12 (3), 28/12",
-      "totalMatchedRecent": 22,
-      "totalScanned": 22,
+      "missingCount": 3,
+      "postedDatesText": "Tháng 12: 02/12, 09/12 (2), 10/12 (2), 14/12 (4), 18/12, 20/12 (2), 22/12, 23/12, 24/12 (2), 26/12 (2), 27/12 (3), 28/12, 31/12",
+      "weeklyDatesOnly": "28/12, 31/12",
+      "monthDatesText": "02/12, 09/12 (2), 10/12 (2), 14/12 (4), 18/12, 20/12 (2), 22/12, 23/12, 24/12 (2), 26/12 (2), 27/12 (3), 28/12, 31/12",
+      "totalMatchedRecent": 23,
+      "totalScanned": 23,
       "statusText": "🟢 Đạt Target Tháng (20)"
     },
     {
