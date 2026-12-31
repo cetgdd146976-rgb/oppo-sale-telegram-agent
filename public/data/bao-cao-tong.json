@@ -3,8 +3,8 @@
   "sourceOfTruth": "Kho lưu trữ nối tiếp (chờ nâng cấp Apps Script trên Data tháng 12)",
   "usedSheetAsSource": false,
   "appendedToday": 0,
-  "updatedAt": "03:46 01/01/2027",
-  "updatedAtIso": "2026-12-31T20:47:02.249Z",
+  "updatedAt": "04:50 01/01/2027",
+  "updatedAtIso": "2026-12-31T21:50:51.225Z",
   "startDate": "2027-01-01",
   "endDate": "2027-01-01",
   "periodLabel": "01/01/2027 → 01/01/2027",
@@ -75,7 +75,7 @@
       "variants": {}
     }
   },
-  "aiAnalysis": "• Lũy kế tháng hiện tại: OPPO đạt 0 máy (chiếm 0.0% thị phần) và 0 tr doanh thu (0.0% thị phần), hiện chưa ghi nhận số liệu so với các hãng đối thủ.\n• Phân khúc 10–20 triệu: OPPO đạt tổng cộng 0 máy, chiếm 0.0% thị phần số lượng và 0.0% thị phần doanh thu (0 tr) trong phân khúc.\n• Model chủ lực: Cả hai dòng Reno16 và OPPO A7 Pro đều đạt 0 máy và 0 tr doanh thu, chưa có phát sinh bán hàng trong kỳ.\n• Gợi ý hành động: Tập trung rà soát và kích hoạt các chương trình trưng bày, thúc đẩy tư vấn trực tiếp tại điểm bán cho hai dòng máy chủ lực Reno16 và A7 Pro ngay từ đầu kỳ.",
+  "aiAnalysis": "• Lũy kế tháng hiện tại: OPPO đạt 0 máy (chiếm 0.0% thị phần số lượng) và 0 tr doanh thu (chiếm 0.0% thị phần doanh thu), chưa có dữ liệu cạnh tranh với các hãng khác trong kho.\n• Phân khúc 10–20 triệu: Tổng thị trường đạt 0 máy và 0 tr, trong đó OPPO đạt 0 máy, chiếm 0.0% thị phần số lượng và 0.0% thị phần doanh thu.\n• Model chủ lực: Cả hai dòng Reno 16 và OPPO A7 Pro đều chưa ghi nhận số lượng máy và doanh thu bán ra (0 máy, 0 tr).\n• Gợi ý hành động: Tập trung đẩy mạnh chương trình trưng bày và tư vấn trải nghiệm thực tế cho hai model chủ lực Reno 16 và A7 Pro ngay tại cửa hàng để kích cầu phân khúc 10-20 triệu.",
   "sheetSynced": true,
   "sheetUrl": "https://docs.google.com/spreadsheets/d/10XKDigsaA6tQavaau-aQeFiHv4trN0gKxPfhr5aH8a4/edit"
 }
