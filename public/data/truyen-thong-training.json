@@ -1,7 +1,7 @@
 {
   "agent": "Quản lý Truyền thông & Training",
-  "updatedAt": "22:40 31/12/2026",
-  "updatedAtIso": "2026-12-31T15:40:06.366Z",
+  "updatedAt": "04:59 01/01/2027",
+  "updatedAtIso": "2026-12-31T21:59:11.224Z",
   "sourceUrls": {
     "kqtt": "https://www.otraining.io.vn/quanly_kqtt.html",
     "campaign": "https://www.otraining.io.vn/quanly.html?view=campaign"
@@ -496,11 +496,11 @@
       "tracking_failed": 3,
       "tracking_duplicate": 0,
       "tracking_pending": 0,
-      "total_views": 63020,
-      "total_likes": 1286,
+      "total_views": 63465,
+      "total_likes": 1291,
       "total_shares": 123,
       "total_comments": 87,
-      "total_favorites": 78
+      "total_favorites": 79
     },
     "totals": {
       "totalStaff": 11,
@@ -1003,164 +1003,186 @@
   "training": {
     "authenticated": true,
     "loggedInUser": "NGUYỄN VIỆT THÁI",
-    "campaignId": 26,
-    "campaignName": "T12. Reno 17series",
+    "campaignId": 11,
+    "campaignName": "T1. Re-Train Reno 15 series",
     "userArea": "DONG THAP",
     "saleFilter": "",
-    "internalLessonName": "Reno 17 series",
-    "partnerLessonName": "MWG - OPPO Reno17 Series",
+    "internalLessonName": "",
+    "partnerLessonName": "",
     "tongQuat": {
-      "programs": [
-        {
-          "id": 7,
-          "name": "Tiktok Challenge Reno17 - Hiệu Ứng Mèo 3D",
-          "target_value": 1
-        },
-        {
-          "id": 8,
-          "name": "OPPO Reno17 - Hiệu Ứng Fish-Eye",
-          "target_value": 1
-        },
-        {
-          "id": 9,
-          "name": "OPPO Reno17 - ColorOS 17",
-          "target_value": 1
-        }
-      ],
+      "programs": [],
       "rows": [
         {
           "label": "MIEN NAM",
           "total_pg": 607,
-          "checkshop_pass_qty": 556,
+          "checkshop_pass_qty": 0,
           "ai_consult_qty": 0,
-          "pass_online_qty": 562,
-          "media_by_program": {
-            "7": 0,
-            "8": 0,
-            "9": 0
-          }
+          "pass_online_qty": 0,
+          "media_by_program": {}
         },
         {
           "label": "MIEN TRUNG",
           "total_pg": 539,
-          "checkshop_pass_qty": 307,
+          "checkshop_pass_qty": 0,
           "ai_consult_qty": 0,
-          "pass_online_qty": 450,
-          "media_by_program": {
-            "7": 0,
-            "8": 0,
-            "9": 0
-          }
+          "pass_online_qty": 0,
+          "media_by_program": {}
         },
         {
           "label": "MB2",
           "total_pg": 462,
-          "checkshop_pass_qty": 224,
+          "checkshop_pass_qty": 0,
           "ai_consult_qty": 0,
-          "pass_online_qty": 294,
-          "media_by_program": {
-            "7": 0,
-            "8": 0,
-            "9": 0
-          }
+          "pass_online_qty": 0,
+          "media_by_program": {}
         },
         {
           "label": "MIEN DONG",
-          "total_pg": 414,
-          "checkshop_pass_qty": 278,
+          "total_pg": 415,
+          "checkshop_pass_qty": 0,
           "ai_consult_qty": 0,
-          "pass_online_qty": 270,
-          "media_by_program": {
-            "7": 0,
-            "8": 0,
-            "9": 0
-          }
+          "pass_online_qty": 0,
+          "media_by_program": {}
         },
         {
           "label": "HCM",
           "total_pg": 338,
-          "checkshop_pass_qty": 332,
+          "checkshop_pass_qty": 3,
           "ai_consult_qty": 0,
-          "pass_online_qty": 274,
-          "media_by_program": {
-            "7": 0,
-            "8": 0,
-            "9": 0
-          }
+          "pass_online_qty": 0,
+          "media_by_program": {}
         },
         {
           "label": "MB1",
           "total_pg": 284,
-          "checkshop_pass_qty": 274,
+          "checkshop_pass_qty": 0,
           "ai_consult_qty": 0,
-          "pass_online_qty": 263,
-          "media_by_program": {
-            "7": 0,
-            "8": 0,
-            "9": 0
-          }
+          "pass_online_qty": 0,
+          "media_by_program": {}
         }
       ]
     },
-    "partnerTongQuat": null,
-    "internalOnlineSummary": [
-      {
-        "label": "MIEN NAM",
-        "total_pg": 607,
-        "done_qty": 562,
-        "perfect_qty": 562
-      },
-      {
-        "label": "MIEN TRUNG",
-        "total_pg": 539,
-        "done_qty": 460,
-        "perfect_qty": 450
-      },
-      {
-        "label": "MB2",
-        "total_pg": 462,
-        "done_qty": 308,
-        "perfect_qty": 294
-      },
-      {
-        "label": "MIEN DONG",
-        "total_pg": 414,
-        "done_qty": 276,
-        "perfect_qty": 270
-      },
-      {
-        "label": "HCM",
-        "total_pg": 338,
-        "done_qty": 281,
-        "perfect_qty": 274
-      },
-      {
-        "label": "MB1",
-        "total_pg": 284,
-        "done_qty": 263,
-        "perfect_qty": 263
-      }
-    ],
-    "partnerOnlineSummary": {
-      "participation": {
-        "done": 0,
-        "total": 0
-      },
-      "perfectScore": {
-        "done": 0,
-        "total": 0
-      },
-      "mwgPerfectScore": {
-        "done": 0,
-        "total": 0
-      }
+    "partnerTongQuat": {
+      "viewLevel": "mien",
+      "rows": [
+        {
+          "label": "HCM",
+          "workshop_plan_qty": 0,
+          "workshop_done_qty": 0,
+          "workshop_students_plan": 0,
+          "workshop_students": 0,
+          "workshop_survey_count": 0,
+          "workshop_avg_survey_score": null,
+          "f2f_shop_total": 85,
+          "f2f_shop_done": 85,
+          "f2f_students_plan": 170,
+          "f2f_students": 179,
+          "f2f_test_qty": 0,
+          "f2f_checkin_qty": 379,
+          "f2f_ai_consult_qty": 34,
+          "f2f_survey_qty": 196,
+          "f2f_avg_survey_score": 4.97
+        },
+        {
+          "label": "MB1",
+          "workshop_plan_qty": 0,
+          "workshop_done_qty": 0,
+          "workshop_students_plan": 0,
+          "workshop_students": 0,
+          "workshop_survey_count": 0,
+          "workshop_avg_survey_score": null,
+          "f2f_shop_total": 294,
+          "f2f_shop_done": 294,
+          "f2f_students_plan": 606,
+          "f2f_students": 621,
+          "f2f_test_qty": 0,
+          "f2f_checkin_qty": 765,
+          "f2f_ai_consult_qty": 356,
+          "f2f_survey_qty": 315,
+          "f2f_avg_survey_score": 5
+        },
+        {
+          "label": "MB2",
+          "workshop_plan_qty": 0,
+          "workshop_done_qty": 0,
+          "workshop_students_plan": 0,
+          "workshop_students": 0,
+          "workshop_survey_count": 0,
+          "workshop_avg_survey_score": null,
+          "f2f_shop_total": 248,
+          "f2f_shop_done": 248,
+          "f2f_students_plan": 499,
+          "f2f_students": 453,
+          "f2f_test_qty": 0,
+          "f2f_checkin_qty": 833,
+          "f2f_ai_consult_qty": 68,
+          "f2f_survey_qty": 258,
+          "f2f_avg_survey_score": 5
+        },
+        {
+          "label": "MIEN DONG",
+          "workshop_plan_qty": 0,
+          "workshop_done_qty": 0,
+          "workshop_students_plan": 0,
+          "workshop_students": 0,
+          "workshop_survey_count": 0,
+          "workshop_avg_survey_score": null,
+          "f2f_shop_total": 120,
+          "f2f_shop_done": 120,
+          "f2f_students_plan": 235,
+          "f2f_students": 236,
+          "f2f_test_qty": 0,
+          "f2f_checkin_qty": 0,
+          "f2f_ai_consult_qty": 52,
+          "f2f_survey_qty": 375,
+          "f2f_avg_survey_score": 5
+        },
+        {
+          "label": "MIEN NAM",
+          "workshop_plan_qty": 0,
+          "workshop_done_qty": 0,
+          "workshop_students_plan": 0,
+          "workshop_students": 0,
+          "workshop_survey_count": 0,
+          "workshop_avg_survey_score": null,
+          "f2f_shop_total": 292,
+          "f2f_shop_done": 292,
+          "f2f_students_plan": 652,
+          "f2f_students": 610,
+          "f2f_test_qty": 0,
+          "f2f_checkin_qty": 0,
+          "f2f_ai_consult_qty": 187,
+          "f2f_survey_qty": 242,
+          "f2f_avg_survey_score": 5
+        },
+        {
+          "label": "MIEN TRUNG",
+          "workshop_plan_qty": 0,
+          "workshop_done_qty": 0,
+          "workshop_students_plan": 0,
+          "workshop_students": 0,
+          "workshop_survey_count": 0,
+          "workshop_avg_survey_score": null,
+          "f2f_shop_total": 163,
+          "f2f_shop_done": 163,
+          "f2f_students_plan": 305,
+          "f2f_students": 311,
+          "f2f_test_qty": 0,
+          "f2f_checkin_qty": 173,
+          "f2f_ai_consult_qty": 55,
+          "f2f_survey_qty": 445,
+          "f2f_avg_survey_score": 5
+        }
+      ]
     },
+    "internalOnlineSummary": null,
+    "partnerOnlineSummary": null,
     "totals": {
       "totalStaff": 11,
-      "allDoneCount": 11,
-      "onlineDoneCount": 11,
-      "aiDoneCount": 11,
-      "checkDoneCount": 11,
+      "allDoneCount": 0,
+      "onlineDoneCount": 0,
+      "aiDoneCount": 0,
+      "checkDoneCount": 0,
       "partnerOnlineCount": 0
     },
     "internalStaff": [
@@ -1171,20 +1193,19 @@
         "shop": "",
         "sale": "",
         "offlineDone": false,
-        "onlineDone": true,
-        "onlineScore": 33.5,
-        "aiPassed": 5,
+        "onlineDone": false,
+        "onlineScore": "",
+        "aiPassed": 0,
         "aiTotal": 3,
-        "checkStatus": "Done",
-        "checkResult": "pass",
+        "checkStatus": "Chưa check",
+        "checkResult": "-",
         "checker": "",
-        "completedItems": [
-          "Test Online",
-          "Luyện TV AI (5/3)",
+        "completedItems": [],
+        "missingItems": [
+          "Luyện TV AI (0/3)",
           "Check Shop"
         ],
-        "missingItems": [],
-        "isAllDone": true
+        "isAllDone": false
       },
       {
         "userId": 469,
@@ -1193,20 +1214,19 @@
         "shop": "",
         "sale": "",
         "offlineDone": false,
-        "onlineDone": true,
-        "onlineScore": 52.7,
-        "aiPassed": 5,
+        "onlineDone": false,
+        "onlineScore": "",
+        "aiPassed": 0,
         "aiTotal": 3,
-        "checkStatus": "Done",
-        "checkResult": "pass",
+        "checkStatus": "Chưa check",
+        "checkResult": "-",
         "checker": "",
-        "completedItems": [
-          "Test Online",
-          "Luyện TV AI (5/3)",
+        "completedItems": [],
+        "missingItems": [
+          "Luyện TV AI (0/3)",
           "Check Shop"
         ],
-        "missingItems": [],
-        "isAllDone": true
+        "isAllDone": false
       },
       {
         "userId": 1484,
@@ -1215,20 +1235,19 @@
         "shop": "",
         "sale": "",
         "offlineDone": false,
-        "onlineDone": true,
-        "onlineScore": 110.1,
-        "aiPassed": 5,
+        "onlineDone": false,
+        "onlineScore": "",
+        "aiPassed": 0,
         "aiTotal": 3,
-        "checkStatus": "Done",
-        "checkResult": "pass",
+        "checkStatus": "Chưa check",
+        "checkResult": "-",
         "checker": "",
-        "completedItems": [
-          "Test Online",
-          "Luyện TV AI (5/3)",
+        "completedItems": [],
+        "missingItems": [
+          "Luyện TV AI (0/3)",
           "Check Shop"
         ],
-        "missingItems": [],
-        "isAllDone": true
+        "isAllDone": false
       },
       {
         "userId": 1140,
@@ -1237,20 +1256,19 @@
         "shop": "",
         "sale": "",
         "offlineDone": false,
-        "onlineDone": true,
-        "onlineScore": 45.4,
-        "aiPassed": 5,
+        "onlineDone": false,
+        "onlineScore": "",
+        "aiPassed": 0,
         "aiTotal": 3,
-        "checkStatus": "Done",
-        "checkResult": "pass",
+        "checkStatus": "Chưa check",
+        "checkResult": "-",
         "checker": "",
-        "completedItems": [
-          "Test Online",
-          "Luyện TV AI (5/3)",
+        "completedItems": [],
+        "missingItems": [
+          "Luyện TV AI (0/3)",
           "Check Shop"
         ],
-        "missingItems": [],
-        "isAllDone": true
+        "isAllDone": false
       },
       {
         "userId": 7181,
@@ -1259,20 +1277,19 @@
         "shop": "",
         "sale": "",
         "offlineDone": false,
-        "onlineDone": true,
-        "onlineScore": 77.1,
-        "aiPassed": 5,
+        "onlineDone": false,
+        "onlineScore": "",
+        "aiPassed": 0,
         "aiTotal": 3,
-        "checkStatus": "Done",
-        "checkResult": "pass",
+        "checkStatus": "Chưa check",
+        "checkResult": "-",
         "checker": "",
-        "completedItems": [
-          "Test Online",
-          "Luyện TV AI (5/3)",
+        "completedItems": [],
+        "missingItems": [
+          "Luyện TV AI (0/3)",
           "Check Shop"
         ],
-        "missingItems": [],
-        "isAllDone": true
+        "isAllDone": false
       },
       {
         "userId": 6947,
@@ -1281,20 +1298,19 @@
         "shop": "",
         "sale": "",
         "offlineDone": false,
-        "onlineDone": true,
-        "onlineScore": 44.4,
-        "aiPassed": 5,
+        "onlineDone": false,
+        "onlineScore": "",
+        "aiPassed": 0,
         "aiTotal": 3,
-        "checkStatus": "Done",
-        "checkResult": "pass",
+        "checkStatus": "Chưa check",
+        "checkResult": "-",
         "checker": "",
-        "completedItems": [
-          "Test Online",
-          "Luyện TV AI (5/3)",
+        "completedItems": [],
+        "missingItems": [
+          "Luyện TV AI (0/3)",
           "Check Shop"
         ],
-        "missingItems": [],
-        "isAllDone": true
+        "isAllDone": false
       },
       {
         "userId": 7320,
@@ -1303,20 +1319,19 @@
         "shop": "",
         "sale": "",
         "offlineDone": false,
-        "onlineDone": true,
-        "onlineScore": 38.4,
-        "aiPassed": 5,
+        "onlineDone": false,
+        "onlineScore": "",
+        "aiPassed": 0,
         "aiTotal": 3,
-        "checkStatus": "Done",
-        "checkResult": "pass",
+        "checkStatus": "Chưa check",
+        "checkResult": "-",
         "checker": "",
-        "completedItems": [
-          "Test Online",
-          "Luyện TV AI (5/3)",
+        "completedItems": [],
+        "missingItems": [
+          "Luyện TV AI (0/3)",
           "Check Shop"
         ],
-        "missingItems": [],
-        "isAllDone": true
+        "isAllDone": false
       },
       {
         "userId": 1047,
@@ -1325,20 +1340,19 @@
         "shop": "",
         "sale": "",
         "offlineDone": false,
-        "onlineDone": true,
-        "onlineScore": 28.9,
-        "aiPassed": 5,
+        "onlineDone": false,
+        "onlineScore": "",
+        "aiPassed": 0,
         "aiTotal": 3,
-        "checkStatus": "Done",
-        "checkResult": "pass",
+        "checkStatus": "Chưa check",
+        "checkResult": "-",
         "checker": "",
-        "completedItems": [
-          "Test Online",
-          "Luyện TV AI (5/3)",
+        "completedItems": [],
+        "missingItems": [
+          "Luyện TV AI (0/3)",
           "Check Shop"
         ],
-        "missingItems": [],
-        "isAllDone": true
+        "isAllDone": false
       },
       {
         "userId": 7706,
@@ -1347,20 +1361,19 @@
         "shop": "",
         "sale": "",
         "offlineDone": false,
-        "onlineDone": true,
-        "onlineScore": 130.3,
-        "aiPassed": 5,
+        "onlineDone": false,
+        "onlineScore": "",
+        "aiPassed": 0,
         "aiTotal": 3,
-        "checkStatus": "Done",
-        "checkResult": "pass",
+        "checkStatus": "Chưa check",
+        "checkResult": "-",
         "checker": "",
-        "completedItems": [
-          "Test Online",
-          "Luyện TV AI (5/3)",
+        "completedItems": [],
+        "missingItems": [
+          "Luyện TV AI (0/3)",
           "Check Shop"
         ],
-        "missingItems": [],
-        "isAllDone": true
+        "isAllDone": false
       },
       {
         "userId": 595,
@@ -1369,20 +1382,19 @@
         "shop": "",
         "sale": "",
         "offlineDone": false,
-        "onlineDone": true,
-        "onlineScore": 20.9,
-        "aiPassed": 5,
+        "onlineDone": false,
+        "onlineScore": "",
+        "aiPassed": 0,
         "aiTotal": 3,
-        "checkStatus": "Done",
-        "checkResult": "pass",
+        "checkStatus": "Chưa check",
+        "checkResult": "-",
         "checker": "",
-        "completedItems": [
-          "Test Online",
-          "Luyện TV AI (5/3)",
+        "completedItems": [],
+        "missingItems": [
+          "Luyện TV AI (0/3)",
           "Check Shop"
         ],
-        "missingItems": [],
-        "isAllDone": true
+        "isAllDone": false
       },
       {
         "userId": 1142,
@@ -1391,20 +1403,19 @@
         "shop": "",
         "sale": "",
         "offlineDone": false,
-        "onlineDone": true,
-        "onlineScore": 60.7,
-        "aiPassed": 5,
+        "onlineDone": false,
+        "onlineScore": "",
+        "aiPassed": 0,
         "aiTotal": 3,
-        "checkStatus": "Done",
-        "checkResult": "pass",
+        "checkStatus": "Chưa check",
+        "checkResult": "-",
         "checker": "",
-        "completedItems": [
-          "Test Online",
-          "Luyện TV AI (5/3)",
+        "completedItems": [],
+        "missingItems": [
+          "Luyện TV AI (0/3)",
           "Check Shop"
         ],
-        "missingItems": [],
-        "isAllDone": true
+        "isAllDone": false
       }
     ],
     "partnerOnline": []
@@ -1448,7 +1459,7 @@
           },
           {
             "label": "MIEN DONG",
-            "total_pg": 414,
+            "total_pg": 415,
             "checkshop_pass_qty": 0,
             "ai_consult_qty": 0,
             "pass_online_qty": 0,
@@ -1791,10 +1802,10 @@
           },
           {
             "label": "MIEN DONG",
-            "total_pg": 414,
+            "total_pg": 415,
             "checkshop_pass_qty": 0,
             "ai_consult_qty": 0,
-            "pass_online_qty": 179,
+            "pass_online_qty": 180,
             "media_by_program": {}
           },
           {
@@ -1949,7 +1960,7 @@
         },
         {
           "label": "MIEN DONG",
-          "total_pg": 414,
+          "total_pg": 415,
           "done_qty": 23,
           "perfect_qty": 0
         },
@@ -2259,10 +2270,10 @@
           },
           {
             "label": "MIEN DONG",
-            "total_pg": 414,
+            "total_pg": 415,
             "checkshop_pass_qty": 0,
             "ai_consult_qty": 0,
-            "pass_online_qty": 208,
+            "pass_online_qty": 209,
             "media_by_program": {}
           },
           {
@@ -2417,9 +2428,9 @@
         },
         {
           "label": "MIEN DONG",
-          "total_pg": 414,
-          "done_qty": 213,
-          "perfect_qty": 208
+          "total_pg": 415,
+          "done_qty": 214,
+          "perfect_qty": 209
         },
         {
           "label": "HCM",
@@ -2733,10 +2744,10 @@
           },
           {
             "label": "MIEN DONG",
-            "total_pg": 414,
+            "total_pg": 415,
             "checkshop_pass_qty": 0,
             "ai_consult_qty": 0,
-            "pass_online_qty": 198,
+            "pass_online_qty": 199,
             "media_by_program": {}
           },
           {
@@ -2891,9 +2902,9 @@
         },
         {
           "label": "MIEN DONG",
-          "total_pg": 414,
-          "done_qty": 157,
-          "perfect_qty": 149
+          "total_pg": 415,
+          "done_qty": 158,
+          "perfect_qty": 150
         },
         {
           "label": "HCM",
@@ -3204,7 +3215,7 @@
           },
           {
             "label": "MIEN DONG",
-            "total_pg": 414,
+            "total_pg": 415,
             "checkshop_pass_qty": 0,
             "ai_consult_qty": 2,
             "pass_online_qty": 0,
@@ -3665,14 +3676,14 @@
           },
           {
             "label": "MIEN DONG",
-            "total_pg": 414,
-            "checkshop_pass_qty": 223,
+            "total_pg": 415,
+            "checkshop_pass_qty": 224,
             "ai_consult_qty": 144,
-            "pass_online_qty": 222,
+            "pass_online_qty": 223,
             "media_by_program": {
-              "1": 540,
-              "2": 1821,
-              "3": 989
+              "1": 542,
+              "2": 1827,
+              "3": 993
             }
           },
           {
@@ -3789,7 +3800,7 @@
             "f2f_students_plan": 1850,
             "f2f_students": 1529,
             "f2f_test_qty": 119,
-            "f2f_checkin_qty": 3757,
+            "f2f_checkin_qty": 3758,
             "f2f_ai_consult_qty": 1295,
             "f2f_survey_qty": 820,
             "f2f_avg_survey_score": 5
@@ -3853,9 +3864,9 @@
         },
         {
           "label": "MIEN DONG",
-          "total_pg": 414,
-          "done_qty": 238,
-          "perfect_qty": 222
+          "total_pg": 415,
+          "done_qty": 239,
+          "perfect_qty": 223
         },
         {
           "label": "HCM",
@@ -4179,10 +4190,10 @@
           },
           {
             "label": "MIEN DONG",
-            "total_pg": 414,
-            "checkshop_pass_qty": 222,
-            "ai_consult_qty": 96,
-            "pass_online_qty": 224,
+            "total_pg": 415,
+            "checkshop_pass_qty": 223,
+            "ai_consult_qty": 97,
+            "pass_online_qty": 225,
             "media_by_program": {}
           },
           {
@@ -4337,9 +4348,9 @@
         },
         {
           "label": "MIEN DONG",
-          "total_pg": 414,
-          "done_qty": 231,
-          "perfect_qty": 224
+          "total_pg": 415,
+          "done_qty": 232,
+          "perfect_qty": 225
         },
         {
           "label": "HCM",
@@ -4610,6 +4621,426 @@
       ],
       "partnerOnline": []
     },
+    "11": {
+      "authenticated": true,
+      "loggedInUser": "NGUYỄN VIỆT THÁI",
+      "campaignId": 11,
+      "campaignName": "T1. Re-Train Reno 15 series",
+      "userArea": "DONG THAP",
+      "saleFilter": "",
+      "internalLessonName": "",
+      "partnerLessonName": "",
+      "tongQuat": {
+        "programs": [],
+        "rows": [
+          {
+            "label": "MIEN NAM",
+            "total_pg": 607,
+            "checkshop_pass_qty": 0,
+            "ai_consult_qty": 0,
+            "pass_online_qty": 0,
+            "media_by_program": {}
+          },
+          {
+            "label": "MIEN TRUNG",
+            "total_pg": 539,
+            "checkshop_pass_qty": 0,
+            "ai_consult_qty": 0,
+            "pass_online_qty": 0,
+            "media_by_program": {}
+          },
+          {
+            "label": "MB2",
+            "total_pg": 462,
+            "checkshop_pass_qty": 0,
+            "ai_consult_qty": 0,
+            "pass_online_qty": 0,
+            "media_by_program": {}
+          },
+          {
+            "label": "MIEN DONG",
+            "total_pg": 415,
+            "checkshop_pass_qty": 0,
+            "ai_consult_qty": 0,
+            "pass_online_qty": 0,
+            "media_by_program": {}
+          },
+          {
+            "label": "HCM",
+            "total_pg": 338,
+            "checkshop_pass_qty": 3,
+            "ai_consult_qty": 0,
+            "pass_online_qty": 0,
+            "media_by_program": {}
+          },
+          {
+            "label": "MB1",
+            "total_pg": 284,
+            "checkshop_pass_qty": 0,
+            "ai_consult_qty": 0,
+            "pass_online_qty": 0,
+            "media_by_program": {}
+          }
+        ]
+      },
+      "partnerTongQuat": {
+        "viewLevel": "mien",
+        "rows": [
+          {
+            "label": "HCM",
+            "workshop_plan_qty": 0,
+            "workshop_done_qty": 0,
+            "workshop_students_plan": 0,
+            "workshop_students": 0,
+            "workshop_survey_count": 0,
+            "workshop_avg_survey_score": null,
+            "f2f_shop_total": 85,
+            "f2f_shop_done": 85,
+            "f2f_students_plan": 170,
+            "f2f_students": 179,
+            "f2f_test_qty": 0,
+            "f2f_checkin_qty": 379,
+            "f2f_ai_consult_qty": 34,
+            "f2f_survey_qty": 196,
+            "f2f_avg_survey_score": 4.97
+          },
+          {
+            "label": "MB1",
+            "workshop_plan_qty": 0,
+            "workshop_done_qty": 0,
+            "workshop_students_plan": 0,
+            "workshop_students": 0,
+            "workshop_survey_count": 0,
+            "workshop_avg_survey_score": null,
+            "f2f_shop_total": 294,
+            "f2f_shop_done": 294,
+            "f2f_students_plan": 606,
+            "f2f_students": 621,
+            "f2f_test_qty": 0,
+            "f2f_checkin_qty": 765,
+            "f2f_ai_consult_qty": 356,
+            "f2f_survey_qty": 315,
+            "f2f_avg_survey_score": 5
+          },
+          {
+            "label": "MB2",
+            "workshop_plan_qty": 0,
+            "workshop_done_qty": 0,
+            "workshop_students_plan": 0,
+            "workshop_students": 0,
+            "workshop_survey_count": 0,
+            "workshop_avg_survey_score": null,
+            "f2f_shop_total": 248,
+            "f2f_shop_done": 248,
+            "f2f_students_plan": 499,
+            "f2f_students": 453,
+            "f2f_test_qty": 0,
+            "f2f_checkin_qty": 833,
+            "f2f_ai_consult_qty": 68,
+            "f2f_survey_qty": 258,
+            "f2f_avg_survey_score": 5
+          },
+          {
+            "label": "MIEN DONG",
+            "workshop_plan_qty": 0,
+            "workshop_done_qty": 0,
+            "workshop_students_plan": 0,
+            "workshop_students": 0,
+            "workshop_survey_count": 0,
+            "workshop_avg_survey_score": null,
+            "f2f_shop_total": 120,
+            "f2f_shop_done": 120,
+            "f2f_students_plan": 235,
+            "f2f_students": 236,
+            "f2f_test_qty": 0,
+            "f2f_checkin_qty": 0,
+            "f2f_ai_consult_qty": 52,
+            "f2f_survey_qty": 375,
+            "f2f_avg_survey_score": 5
+          },
+          {
+            "label": "MIEN NAM",
+            "workshop_plan_qty": 0,
+            "workshop_done_qty": 0,
+            "workshop_students_plan": 0,
+            "workshop_students": 0,
+            "workshop_survey_count": 0,
+            "workshop_avg_survey_score": null,
+            "f2f_shop_total": 292,
+            "f2f_shop_done": 292,
+            "f2f_students_plan": 652,
+            "f2f_students": 610,
+            "f2f_test_qty": 0,
+            "f2f_checkin_qty": 0,
+            "f2f_ai_consult_qty": 187,
+            "f2f_survey_qty": 242,
+            "f2f_avg_survey_score": 5
+          },
+          {
+            "label": "MIEN TRUNG",
+            "workshop_plan_qty": 0,
+            "workshop_done_qty": 0,
+            "workshop_students_plan": 0,
+            "workshop_students": 0,
+            "workshop_survey_count": 0,
+            "workshop_avg_survey_score": null,
+            "f2f_shop_total": 163,
+            "f2f_shop_done": 163,
+            "f2f_students_plan": 305,
+            "f2f_students": 311,
+            "f2f_test_qty": 0,
+            "f2f_checkin_qty": 173,
+            "f2f_ai_consult_qty": 55,
+            "f2f_survey_qty": 445,
+            "f2f_avg_survey_score": 5
+          }
+        ]
+      },
+      "internalOnlineSummary": null,
+      "partnerOnlineSummary": null,
+      "totals": {
+        "totalStaff": 11,
+        "allDoneCount": 0,
+        "onlineDoneCount": 0,
+        "aiDoneCount": 0,
+        "checkDoneCount": 0,
+        "partnerOnlineCount": 0
+      },
+      "internalStaff": [
+        {
+          "userId": 7737,
+          "employeeCode": "",
+          "fullName": "HỒ THỊ NHƯ QUỲNH",
+          "shop": "",
+          "sale": "",
+          "offlineDone": false,
+          "onlineDone": false,
+          "onlineScore": "",
+          "aiPassed": 0,
+          "aiTotal": 3,
+          "checkStatus": "Chưa check",
+          "checkResult": "-",
+          "checker": "",
+          "completedItems": [],
+          "missingItems": [
+            "Luyện TV AI (0/3)",
+            "Check Shop"
+          ],
+          "isAllDone": false
+        },
+        {
+          "userId": 469,
+          "employeeCode": "",
+          "fullName": "LA THỊ THUỲ TRANG",
+          "shop": "",
+          "sale": "",
+          "offlineDone": false,
+          "onlineDone": false,
+          "onlineScore": "",
+          "aiPassed": 0,
+          "aiTotal": 3,
+          "checkStatus": "Chưa check",
+          "checkResult": "-",
+          "checker": "",
+          "completedItems": [],
+          "missingItems": [
+            "Luyện TV AI (0/3)",
+            "Check Shop"
+          ],
+          "isAllDone": false
+        },
+        {
+          "userId": 1484,
+          "employeeCode": "",
+          "fullName": "Nguyễn Thị Ngọc Khánh",
+          "shop": "",
+          "sale": "",
+          "offlineDone": false,
+          "onlineDone": false,
+          "onlineScore": "",
+          "aiPassed": 0,
+          "aiTotal": 3,
+          "checkStatus": "Chưa check",
+          "checkResult": "-",
+          "checker": "",
+          "completedItems": [],
+          "missingItems": [
+            "Luyện TV AI (0/3)",
+            "Check Shop"
+          ],
+          "isAllDone": false
+        },
+        {
+          "userId": 1140,
+          "employeeCode": "",
+          "fullName": "Nguyễn Thị Trường An",
+          "shop": "",
+          "sale": "",
+          "offlineDone": false,
+          "onlineDone": false,
+          "onlineScore": "",
+          "aiPassed": 0,
+          "aiTotal": 3,
+          "checkStatus": "Chưa check",
+          "checkResult": "-",
+          "checker": "",
+          "completedItems": [],
+          "missingItems": [
+            "Luyện TV AI (0/3)",
+            "Check Shop"
+          ],
+          "isAllDone": false
+        },
+        {
+          "userId": 7181,
+          "employeeCode": "",
+          "fullName": "NGUYỄN VĂN VŨ LUÂN",
+          "shop": "",
+          "sale": "",
+          "offlineDone": false,
+          "onlineDone": false,
+          "onlineScore": "",
+          "aiPassed": 0,
+          "aiTotal": 3,
+          "checkStatus": "Chưa check",
+          "checkResult": "-",
+          "checker": "",
+          "completedItems": [],
+          "missingItems": [
+            "Luyện TV AI (0/3)",
+            "Check Shop"
+          ],
+          "isAllDone": false
+        },
+        {
+          "userId": 6947,
+          "employeeCode": "",
+          "fullName": "PHẠM THỊ NHƯ Ý",
+          "shop": "",
+          "sale": "",
+          "offlineDone": false,
+          "onlineDone": false,
+          "onlineScore": "",
+          "aiPassed": 0,
+          "aiTotal": 3,
+          "checkStatus": "Chưa check",
+          "checkResult": "-",
+          "checker": "",
+          "completedItems": [],
+          "missingItems": [
+            "Luyện TV AI (0/3)",
+            "Check Shop"
+          ],
+          "isAllDone": false
+        },
+        {
+          "userId": 7320,
+          "employeeCode": "",
+          "fullName": "TRỊNH THỊ QUỲNH NHƯ",
+          "shop": "",
+          "sale": "",
+          "offlineDone": false,
+          "onlineDone": false,
+          "onlineScore": "",
+          "aiPassed": 0,
+          "aiTotal": 3,
+          "checkStatus": "Chưa check",
+          "checkResult": "-",
+          "checker": "",
+          "completedItems": [],
+          "missingItems": [
+            "Luyện TV AI (0/3)",
+            "Check Shop"
+          ],
+          "isAllDone": false
+        },
+        {
+          "userId": 1047,
+          "employeeCode": "",
+          "fullName": "Võ Hoàng Phương Linh",
+          "shop": "",
+          "sale": "",
+          "offlineDone": false,
+          "onlineDone": false,
+          "onlineScore": "",
+          "aiPassed": 0,
+          "aiTotal": 3,
+          "checkStatus": "Chưa check",
+          "checkResult": "-",
+          "checker": "",
+          "completedItems": [],
+          "missingItems": [
+            "Luyện TV AI (0/3)",
+            "Check Shop"
+          ],
+          "isAllDone": false
+        },
+        {
+          "userId": 7706,
+          "employeeCode": "",
+          "fullName": "ĐẶNG NHƯ Ý",
+          "shop": "",
+          "sale": "",
+          "offlineDone": false,
+          "onlineDone": false,
+          "onlineScore": "",
+          "aiPassed": 0,
+          "aiTotal": 3,
+          "checkStatus": "Chưa check",
+          "checkResult": "-",
+          "checker": "",
+          "completedItems": [],
+          "missingItems": [
+            "Luyện TV AI (0/3)",
+            "Check Shop"
+          ],
+          "isAllDone": false
+        },
+        {
+          "userId": 595,
+          "employeeCode": "",
+          "fullName": "Đặng Thị Diễm Trang",
+          "shop": "",
+          "sale": "",
+          "offlineDone": false,
+          "onlineDone": false,
+          "onlineScore": "",
+          "aiPassed": 0,
+          "aiTotal": 3,
+          "checkStatus": "Chưa check",
+          "checkResult": "-",
+          "checker": "",
+          "completedItems": [],
+          "missingItems": [
+            "Luyện TV AI (0/3)",
+            "Check Shop"
+          ],
+          "isAllDone": false
+        },
+        {
+          "userId": 1142,
+          "employeeCode": "",
+          "fullName": "ĐOÀN VŨ LINH",
+          "shop": "",
+          "sale": "",
+          "offlineDone": false,
+          "onlineDone": false,
+          "onlineScore": "",
+          "aiPassed": 0,
+          "aiTotal": 3,
+          "checkStatus": "Chưa check",
+          "checkResult": "-",
+          "checker": "",
+          "completedItems": [],
+          "missingItems": [
+            "Luyện TV AI (0/3)",
+            "Check Shop"
+          ],
+          "isAllDone": false
+        }
+      ],
+      "partnerOnline": []
+    },
     "12": {
       "authenticated": true,
       "loggedInUser": "NGUYỄN VIỆT THÁI",
@@ -4648,7 +5079,7 @@
           },
           {
             "label": "MIEN DONG",
-            "total_pg": 414,
+            "total_pg": 415,
             "checkshop_pass_qty": 0,
             "ai_consult_qty": 0,
             "pass_online_qty": 0,
@@ -5081,10 +5512,10 @@
           },
           {
             "label": "MIEN DONG",
-            "total_pg": 414,
-            "checkshop_pass_qty": 194,
-            "ai_consult_qty": 232,
-            "pass_online_qty": 239,
+            "total_pg": 415,
+            "checkshop_pass_qty": 195,
+            "ai_consult_qty": 233,
+            "pass_online_qty": 240,
             "media_by_program": {}
           },
           {
@@ -5239,9 +5670,9 @@
         },
         {
           "label": "MIEN DONG",
-          "total_pg": 414,
-          "done_qty": 198,
-          "perfect_qty": 196
+          "total_pg": 415,
+          "done_qty": 199,
+          "perfect_qty": 197
         },
         {
           "label": "HCM",
@@ -5563,10 +5994,10 @@
           },
           {
             "label": "MIEN DONG",
-            "total_pg": 414,
+            "total_pg": 415,
             "checkshop_pass_qty": 77,
             "ai_consult_qty": 172,
-            "pass_online_qty": 240,
+            "pass_online_qty": 241,
             "media_by_program": {}
           },
           {
@@ -5721,9 +6152,9 @@
         },
         {
           "label": "MIEN DONG",
-          "total_pg": 414,
-          "done_qty": 236,
-          "perfect_qty": 230
+          "total_pg": 415,
+          "done_qty": 237,
+          "perfect_qty": 231
         },
         {
           "label": "HCM",
@@ -6050,10 +6481,10 @@
           },
           {
             "label": "MIEN DONG",
-            "total_pg": 414,
+            "total_pg": 415,
             "checkshop_pass_qty": 56,
-            "ai_consult_qty": 211,
-            "pass_online_qty": 261,
+            "ai_consult_qty": 212,
+            "pass_online_qty": 262,
             "media_by_program": {}
           },
           {
@@ -6208,9 +6639,9 @@
         },
         {
           "label": "MIEN DONG",
-          "total_pg": 414,
-          "done_qty": 249,
-          "perfect_qty": 244
+          "total_pg": 415,
+          "done_qty": 250,
+          "perfect_qty": 245
         },
         {
           "label": "HCM",
@@ -6531,10 +6962,10 @@
           },
           {
             "label": "MIEN DONG",
-            "total_pg": 414,
+            "total_pg": 415,
             "checkshop_pass_qty": 68,
-            "ai_consult_qty": 275,
-            "pass_online_qty": 281,
+            "ai_consult_qty": 276,
+            "pass_online_qty": 282,
             "media_by_program": {}
           },
           {
@@ -6689,9 +7120,9 @@
         },
         {
           "label": "MIEN DONG",
-          "total_pg": 414,
-          "done_qty": 285,
-          "perfect_qty": 281
+          "total_pg": 415,
+          "done_qty": 286,
+          "perfect_qty": 282
         },
         {
           "label": "HCM",
@@ -6999,10 +7430,10 @@
           },
           {
             "label": "MIEN DONG",
-            "total_pg": 414,
+            "total_pg": 415,
             "checkshop_pass_qty": 68,
-            "ai_consult_qty": 275,
-            "pass_online_qty": 279,
+            "ai_consult_qty": 276,
+            "pass_online_qty": 280,
             "media_by_program": {}
           },
           {
@@ -7157,9 +7588,9 @@
         },
         {
           "label": "MIEN DONG",
-          "total_pg": 414,
-          "done_qty": 282,
-          "perfect_qty": 279
+          "total_pg": 415,
+          "done_qty": 283,
+          "perfect_qty": 280
         },
         {
           "label": "HCM",
@@ -7500,14 +7931,14 @@
           },
           {
             "label": "MIEN DONG",
-            "total_pg": 414,
-            "checkshop_pass_qty": 254,
-            "ai_consult_qty": 171,
+            "total_pg": 415,
+            "checkshop_pass_qty": 255,
+            "ai_consult_qty": 172,
             "pass_online_qty": 291,
             "media_by_program": {
-              "4": 900,
-              "5": 535,
-              "6": 731
+              "4": 904,
+              "5": 536,
+              "6": 734
             }
           },
           {
@@ -7670,8 +8101,8 @@
         },
         {
           "label": "MIEN DONG",
-          "total_pg": 414,
-          "done_qty": 298,
+          "total_pg": 415,
+          "done_qty": 299,
           "perfect_qty": 291
         },
         {
@@ -7993,7 +8424,7 @@
           },
           {
             "label": "MIEN DONG",
-            "total_pg": 414,
+            "total_pg": 415,
             "checkshop_pass_qty": 0,
             "ai_consult_qty": 0,
             "pass_online_qty": 0,
@@ -8426,10 +8857,10 @@
           },
           {
             "label": "MIEN DONG",
-            "total_pg": 414,
-            "checkshop_pass_qty": 230,
-            "ai_consult_qty": 323,
-            "pass_online_qty": 356,
+            "total_pg": 415,
+            "checkshop_pass_qty": 231,
+            "ai_consult_qty": 324,
+            "pass_online_qty": 357,
             "media_by_program": {}
           },
           {
@@ -8584,9 +9015,9 @@
         },
         {
           "label": "MIEN DONG",
-          "total_pg": 414,
-          "done_qty": 358,
-          "perfect_qty": 356
+          "total_pg": 415,
+          "done_qty": 359,
+          "perfect_qty": 357
         },
         {
           "label": "HCM",
@@ -8907,10 +9338,10 @@
           },
           {
             "label": "MIEN DONG",
-            "total_pg": 414,
-            "checkshop_pass_qty": 309,
-            "ai_consult_qty": 321,
-            "pass_online_qty": 372,
+            "total_pg": 415,
+            "checkshop_pass_qty": 310,
+            "ai_consult_qty": 322,
+            "pass_online_qty": 373,
             "media_by_program": {}
           },
           {
@@ -9065,9 +9496,9 @@
         },
         {
           "label": "MIEN DONG",
-          "total_pg": 414,
-          "done_qty": 376,
-          "perfect_qty": 372
+          "total_pg": 415,
+          "done_qty": 377,
+          "perfect_qty": 373
         },
         {
           "label": "HCM",
@@ -9390,7 +9821,7 @@
           },
           {
             "label": "MIEN DONG",
-            "total_pg": 414,
+            "total_pg": 415,
             "checkshop_pass_qty": 100,
             "ai_consult_qty": 111,
             "pass_online_qty": 121,
@@ -9548,7 +9979,7 @@
         },
         {
           "label": "MIEN DONG",
-          "total_pg": 414,
+          "total_pg": 415,
           "done_qty": 157,
           "perfect_qty": 121
         },
@@ -9878,10 +10309,10 @@
           },
           {
             "label": "MIEN DONG",
-            "total_pg": 414,
-            "checkshop_pass_qty": 202,
-            "ai_consult_qty": 206,
-            "pass_online_qty": 290,
+            "total_pg": 415,
+            "checkshop_pass_qty": 203,
+            "ai_consult_qty": 207,
+            "pass_online_qty": 291,
             "media_by_program": {}
           },
           {
@@ -10036,9 +10467,9 @@
         },
         {
           "label": "MIEN DONG",
-          "total_pg": 414,
-          "done_qty": 306,
-          "perfect_qty": 290
+          "total_pg": 415,
+          "done_qty": 307,
+          "perfect_qty": 291
         },
         {
           "label": "HCM",
@@ -10364,9 +10795,9 @@
           {
             "label": "MIEN TRUNG",
             "total_pg": 539,
-            "checkshop_pass_qty": 307,
+            "checkshop_pass_qty": 309,
             "ai_consult_qty": 0,
-            "pass_online_qty": 450,
+            "pass_online_qty": 453,
             "media_by_program": {
               "7": 0,
               "8": 0,
@@ -10387,8 +10818,8 @@
           },
           {
             "label": "MIEN DONG",
-            "total_pg": 414,
-            "checkshop_pass_qty": 278,
+            "total_pg": 415,
+            "checkshop_pass_qty": 282,
             "ai_consult_qty": 0,
             "pass_online_qty": 270,
             "media_by_program": {
@@ -10423,7 +10854,119 @@
           }
         ]
       },
-      "partnerTongQuat": null,
+      "partnerTongQuat": {
+        "viewLevel": "mien",
+        "rows": [
+          {
+            "label": "HCM",
+            "workshop_plan_qty": 7,
+            "workshop_done_qty": 5,
+            "workshop_students_plan": 850,
+            "workshop_students": 608,
+            "workshop_survey_count": 300,
+            "workshop_avg_survey_score": 4.96,
+            "f2f_shop_total": 465,
+            "f2f_shop_done": 441,
+            "f2f_students_plan": 1166,
+            "f2f_students": 1233,
+            "f2f_test_qty": 247,
+            "f2f_checkin_qty": 0,
+            "f2f_ai_consult_qty": 1018,
+            "f2f_survey_qty": 1259,
+            "f2f_avg_survey_score": 5
+          },
+          {
+            "label": "MB1",
+            "workshop_plan_qty": 7,
+            "workshop_done_qty": 7,
+            "workshop_students_plan": 265,
+            "workshop_students": 258,
+            "workshop_survey_count": 218,
+            "workshop_avg_survey_score": 5,
+            "f2f_shop_total": 585,
+            "f2f_shop_done": 538,
+            "f2f_students_plan": 1249,
+            "f2f_students": 1144,
+            "f2f_test_qty": 187,
+            "f2f_checkin_qty": 0,
+            "f2f_ai_consult_qty": 791,
+            "f2f_survey_qty": 1274,
+            "f2f_avg_survey_score": 5
+          },
+          {
+            "label": "MB2",
+            "workshop_plan_qty": 15,
+            "workshop_done_qty": 11,
+            "workshop_students_plan": 780,
+            "workshop_students": 768,
+            "workshop_survey_count": 387,
+            "workshop_avg_survey_score": 4.98,
+            "f2f_shop_total": 954,
+            "f2f_shop_done": 706,
+            "f2f_students_plan": 2173,
+            "f2f_students": 1631,
+            "f2f_test_qty": 389,
+            "f2f_checkin_qty": 0,
+            "f2f_ai_consult_qty": 1142,
+            "f2f_survey_qty": 1514,
+            "f2f_avg_survey_score": 5
+          },
+          {
+            "label": "MIEN DONG",
+            "workshop_plan_qty": 8,
+            "workshop_done_qty": 5,
+            "workshop_students_plan": 577,
+            "workshop_students": 538,
+            "workshop_survey_count": 321,
+            "workshop_avg_survey_score": 4.99,
+            "f2f_shop_total": 564,
+            "f2f_shop_done": 477,
+            "f2f_students_plan": 1539,
+            "f2f_students": 1196,
+            "f2f_test_qty": 181,
+            "f2f_checkin_qty": 0,
+            "f2f_ai_consult_qty": 883,
+            "f2f_survey_qty": 934,
+            "f2f_avg_survey_score": 5
+          },
+          {
+            "label": "MIEN NAM",
+            "workshop_plan_qty": 20,
+            "workshop_done_qty": 19,
+            "workshop_students_plan": 855,
+            "workshop_students": 864,
+            "workshop_survey_count": 675,
+            "workshop_avg_survey_score": 4.98,
+            "f2f_shop_total": 756,
+            "f2f_shop_done": 742,
+            "f2f_students_plan": 1927,
+            "f2f_students": 1928,
+            "f2f_test_qty": 336,
+            "f2f_checkin_qty": 0,
+            "f2f_ai_consult_qty": 1716,
+            "f2f_survey_qty": 1048,
+            "f2f_avg_survey_score": 5
+          },
+          {
+            "label": "MIEN TRUNG",
+            "workshop_plan_qty": 19,
+            "workshop_done_qty": 15,
+            "workshop_students_plan": 889,
+            "workshop_students": 870,
+            "workshop_survey_count": 720,
+            "workshop_avg_survey_score": 4.99,
+            "f2f_shop_total": 897,
+            "f2f_shop_done": 686,
+            "f2f_students_plan": 2418,
+            "f2f_students": 1681,
+            "f2f_test_qty": 365,
+            "f2f_checkin_qty": 0,
+            "f2f_ai_consult_qty": 1284,
+            "f2f_survey_qty": 1599,
+            "f2f_avg_survey_score": 5
+          }
+        ]
+      },
       "internalOnlineSummary": [
         {
           "label": "MIEN NAM",
@@ -10434,8 +10977,8 @@
         {
           "label": "MIEN TRUNG",
           "total_pg": 539,
-          "done_qty": 460,
-          "perfect_qty": 450
+          "done_qty": 461,
+          "perfect_qty": 453
         },
         {
           "label": "MB2",
@@ -10445,7 +10988,7 @@
         },
         {
           "label": "MIEN DONG",
-          "total_pg": 414,
+          "total_pg": 415,
           "done_qty": 276,
           "perfect_qty": 270
         },
@@ -10731,5 +11274,5 @@
       "partnerOnline": []
     }
   },
-  "aiAnalysis": "• Truyền thông (OPPO Watch 5): Team Nguyễn Việt Thái (Đồng Tháp) đạt 100% tiến độ với 11/11 nhân viên hoàn thành, không có nhân viên chưa làm, không thiếu bài và không có link lỗi.\n• Training (Reno 17 series): Đạt tuyệt đối 11/11 nhân viên hoàn thành, ghi nhận 11 Check Shop Done và 11 nhân viên luyện AI đạt yêu cầu.\n• Gợi ý hành động ưu tiên: Biểu dương tinh thần hoàn thành 100% mục tiêu sớm của toàn team, đồng thời duy trì đà kiểm tra thực tế tại shop và đôn đốc bám sát các chỉ số truyền thông - training tiếp theo."
+  "aiAnalysis": "• Truyền thông T12 OPPO Watch 5 (Team Nguyễn Việt Thái, Đồng Tháp): Đã hoàn thành xuất sắc với 11/11 nhân viên hoàn thành, không có nhân viên chưa làm, không thiếu bài và không có link lỗi.\n• Training T1 Re-Train Reno 15 series: Tiến độ hiện tại đang là 0/11 nhân viên hoàn thành, Check Shop Done đạt 0 và Luyện AI đạt 0.\n• Gợi ý hành động ưu tiên: Nhắc nhở toàn team ngay lập tức tập trung triển khai và hoàn thành chương trình Training Re-Train Reno 15 series (check shop done và luyện AI) để bắt kịp tiến độ."
 }
