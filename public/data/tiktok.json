@@ -2,8 +2,8 @@
   "agent": "Agent TikTok",
   "sourceFile": "Agent truyền thông/danh sách link tiktok/link tiktok.xlsx",
   "configured": true,
-  "updatedAt": "22:26 31/12/2026",
-  "updatedAtIso": "2026-12-31T15:26:44.349Z",
+  "updatedAt": "22:42 31/12/2026",
+  "updatedAtIso": "2026-12-31T15:42:17.334Z",
   "todayIso": "2026-12-31",
   "todayVN": "31/12/2026",
   "yearMonth": "2026-12",
@@ -149,7 +149,7 @@
     "totalMissingVideos": 18,
     "totalMonthMissingVideos": 20
   },
-  "aiAnalysis": "• Tiến độ Tuần 5 (28/12/2026 → 03/01/2027): Đội ngũ đã đăng tổng cộng 51 video #oppodongthap; có 4/12 nhân viên hoàn thành target tuần (Đặng Như Ý, Đoàn Vũ Linh, La Thị Thuỳ Trang đạt từ 7-8 clip).\n• Ghi nhận các nhân viên xuất sắc: La Thị Thuỳ Trang dẫn đầu tháng với 43 video, tiếp theo là Nguyễn Văn Vũ Luân (33 video), Đoàn Vũ Linh (28 video) và Đặng Như Ý (27 video) duy trì năng suất đăng bài rất cao trong tuần.\n• Cần nhắc nhở gấp: Nguyễn Việt Thái chưa có video nào trong tuần này (thiếu 5 clip, tháng mới đạt 13/20 clip) và Nguyễn Văn Vũ Luân mới đăng 1 clip trong tuần, cần đẩy nhanh tiến độ hoàn thành chỉ tiêu.\n• Về tổng kết chung tháng: Đã có 9/12 nhân viên hoàn thành target tháng (>=20 clip), riêng Nguyễn Việt Thái, Phạm Thị Như Ý và Đặng Thị Diễm Trang cần tập trung nước rút để hoàn thành mục tiêu còn lại.",
+  "aiAnalysis": "• Tiến độ Tuần 5 (28/12/2026 – 03/01/2027): Đội ngũ đã đăng tổng cộng 51 video #oppodongthap, với 4/12 nhân viên hoàn thành target tuần (Đặng Như Ý, Đoàn Vũ Linh, La Thị Thuỳ Trang và Hồ Thị Như Quỳnh).\n• Ghi nhận các nhân viên dẫn đầu về số lượng video đăng tải trong tuần và tháng: La Thị Thuỳ Trang (7 clip tuần / 43 clip tháng), Đặng Như Ý (8 clip / 27 clip), Đoàn Vũ Linh (7 clip / 28 clip) và Nguyễn Văn Vũ Luân (33 clip tháng).\n• Cần nhắc nhở gấp Nguyễn Việt Thái (0 clip tuần này, mới đạt 13/20 clip trong tháng) và Nguyễn Văn Vũ Luân (mới đăng 1 clip trong tuần) nhanh chóng tăng tốc và hoàn thành số lượng video #oppodongthap được giao.",
   "results": [
     {
       "rowNumber": 1,
@@ -1368,7 +1368,7 @@
       "shop": "",
       "tiktokUrl": "https://www.tiktok.com/@qunh.qunh7055?_r=1&_t=ZS-9CLb0glMfjB",
       "username": "qunh.qunh7055",
-      "nickname": "Quỳnh Quỳnh",
+      "nickname": "",
       "target": 5,
       "todayCount": 0,
       "weeklyCount": 5,
@@ -3236,7 +3236,7 @@
       "shop": "",
       "tiktokUrl": "https://www.tiktok.com/@ptny_2004?is_from_webapp=1&sender_device=pc",
       "username": "ptny_2004",
-      "nickname": "Ý OPPO TGDĐ TÂN HỒNG",
+      "nickname": "",
       "target": 5,
       "todayCount": 0,
       "weeklyCount": 3,
