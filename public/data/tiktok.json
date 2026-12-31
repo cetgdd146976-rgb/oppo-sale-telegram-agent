@@ -2,8 +2,8 @@
   "agent": "Agent TikTok",
   "sourceFile": "Agent truyền thông/danh sách link tiktok/link tiktok.xlsx",
   "configured": true,
-  "updatedAt": "04:56 01/01/2027",
-  "updatedAtIso": "2026-12-31T21:56:39.909Z",
+  "updatedAt": "05:05 01/01/2027",
+  "updatedAtIso": "2026-12-31T22:05:22.593Z",
   "todayIso": "2027-01-01",
   "todayVN": "01/01/2027",
   "yearMonth": "2027-01",
@@ -149,7 +149,7 @@
     "totalMissingVideos": 16,
     "totalMonthMissingVideos": 240
   },
-  "aiAnalysis": "• Tiến độ Tuần 1 (28/12/2026 → 03/01/2027): Tổng cộng có 5/12 nhân sự hoàn thành target (đạt từ 5 clip trở lên) với các mức số lượng video đăng trong tuần của các thành viên dao động từ 0 đến 8 clip.\n• Các nhân sự hoạt động tích cực nhất tuần này gồm: Đặng Như Ý (8 clip), Nguyễn Thị Ngọc Khánh, Đoàn Vũ Linh, La Thị Thuỳ Trang (cùng đạt 7 clip).\n• Các nhân sự chưa đạt target hoặc chưa đủ bài trong tuần cần đẩy nhanh tiến độ gồm: Nguyễn Việt Thái (0 clip), Đặng Thị Diễm Trang (3 clip), Võ Hoàng Phương Linh (4 clip), Nguyễn Thị Trường An (4 clip), Trịnh Thị Quỳnh Như (4 clip), Phạm Thị Như Ý (3 clip) và Nguyễn Văn Vũ Luân (1 clip).\n• Tất cả nhân sự hiện đang ghi nhận trạng thái chưa có clip hợp lệ tính trên hệ thống tháng mới, cần lưu ý kiểm tra lại hashtag #oppodongthap và chế độ hiển thị công khai của video trên kênh TikTok.",
+  "aiAnalysis": "• Tiến độ Tuần 1 (28/12/2026 → 03/01/2027): Tổng số 12 nhân sự có 5 bạn đã hoàn thành target (Nguyễn Thị Ngọc Khánh, Hồ Thị Như Quỳnh, Đặng Như Ý, Đoàn Vũ Linh, La Thị Thuỳ Trang).\n• Các bạn hoạt động tích cực nhất trong tuần này với số lượng video cao gồm Đặng Như Ý (8 clip), Nguyễn Thị Ngọc Khánh (7 clip), Đoàn Vũ Linh (7 clip) và La Thị Thuỳ Trang (7 clip).\n• Các nhân sự chưa hoàn thành hoặc chưa đạt chỉ tiêu tuần này gồm Đặng Thị Diễm Trang, Võ Hoàng Phương Linh, Nguyễn Thị Trường An, Trịnh Thị Quỳnh Như, Phạm Thị Như Ý và Nguyễn Văn Vũ Luân cần nhanh chóng bổ sung clip.\n• Đặc biệt lưu ý nhân sự Nguyễn Việt Thái (0 clip tuần này) và toàn đội cần rà soát lại việc gắn hashtag #oppodongthap vì hệ thống đang ghi nhận chưa có clip hợp lệ trong tháng.",
   "results": [
     {
       "rowNumber": 1,
