@@ -172,9 +172,10 @@ async function fetchPublicCreatorVideos(rawUrl) {
     'Mozilla/5.0 (Macintosh; Intel Mac OS X 14_5) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/17.5 Safari/605.1.15',
   ];
 
-  for (let attempt = 0; attempt < 4; attempt++) {
+  for (let attempt = 0; attempt < 3; attempt++) {
     try {
       const res = await fetch(embedUrl, {
+        signal: AbortSignal.timeout(9000),
         headers: {
           'User-Agent': uas[attempt % uas.length],
           'Accept-Language': 'vi-VN,vi;q=0.9,en-US;q=0.8',
@@ -182,7 +183,7 @@ async function fetchPublicCreatorVideos(rawUrl) {
         },
       });
       if (res.status === 429) {
-        const waitMs = 4500 * (attempt + 1);
+        const waitMs = 2200 * (attempt + 1);
         console.log(`[TikTok] @${username} gap 429, doi ${waitMs}ms thu lai (lan ${attempt + 1})...`);
         await sleep(waitMs);
         continue;
@@ -228,8 +229,8 @@ async function fetchPublicCreatorVideos(rawUrl) {
         videos: Array.from(collected.values()),
       };
     } catch (err) {
-      if (attempt === 3) return { username, error: err.message, videos: [] };
-      await sleep(3000);
+      if (attempt === 2) return { username, error: err.message, videos: [] };
+      await sleep(1500);
     }
   }
   return { username, error: 'HTTP 429', videos: [] };
@@ -347,11 +348,19 @@ async function main() {
     `[Agent TikTok] Quet ${staffList.length} kenh (tu link tiktok.xlsx) · Hom nay ${todayIso} · Thang ${week.yearMonth} (Target ${monthTarget})`
   );
 
+  // Quet song song theo cum 3 kenh (nhanh gap 4 lan, giam tu ~240s xuong ~20s)
+  const scrapedList = new Array(staffList.length);
+  for (let b = 0; b < staffList.length; b += 3) {
+    if (b > 0) await sleep(900);
+    const slice = staffList.slice(b, b + 3);
+    const batchOut = await Promise.all(slice.map((p) => fetchPublicCreatorVideos(p.tiktokUrl)));
+    batchOut.forEach((item, j) => { scrapedList[b + j] = item; });
+  }
+
   const hashtagFreq = {};
   const results = [];
   for (let idx = 0; idx < staffList.length; idx++) {
     const person = staffList[idx];
-    if (idx > 0) await sleep(2800); // Gian cach lich su tranh HTTP 429
     const targetForWeek =
       person.weekTargets?.[week.weekNum] !== null &&
       person.weekTargets?.[week.weekNum] !== undefined &&
@@ -360,7 +369,7 @@ async function main() {
         ? Number(person.weekTargets[week.weekNum])
         : week.defaultTarget;
 
-    const scraped = await fetchPublicCreatorVideos(person.tiktokUrl);
+    const scraped = scrapedList[idx];
     const uname = scraped.username || person.username || '';
     const chanKey = (uname || person.name || '').toLowerCase();
 

@@ -59,8 +59,16 @@ jobs:
         with:
           node-version: 20
 
-      - name: Install dependencies
-        run: npm install
+      - name: Cache lightweight Node deps
+        id: npm-lite
+        uses: actions/cache@v4
+        with:
+          path: node_modules
+          key: ${{ runner.os }}-node20-lite-${{ hashFiles('package.json') }}
+
+      - name: Install dependencies (omit Playwright)
+        if: steps.npm-lite.outputs.cache-hit != 'true'
+        run: npm install --omit=dev --no-audit --no-fund
 
       - name: Run Agent 6 (Truyền thông KQTT & Training Chiến dịch)
         env:

@@ -29,11 +29,26 @@ jobs:
         with:
           node-version: 20
 
-      - name: Install dependencies
-        run: npm install
+      - name: Cache Node & Playwright Chromium
+        id: pw-cache
+        uses: actions/cache@v4
+        with:
+          path: |
+            node_modules
+            ~/.cache/ms-playwright
+          key: ${{ runner.os }}-node20-pw-${{ hashFiles('package.json') }}
 
-      - name: Install Playwright Chromium
-        run: npx playwright install --with-deps chromium
+      - name: Install dependencies & Chromium (only on cache miss)
+        if: steps.pw-cache.outputs.cache-hit != 'true'
+        run: npm install --no-audit --no-fund && npx playwright install --with-deps chromium
+
+      - name: Ensure Chromium shared libs on cache hit
+        if: steps.pw-cache.outputs.cache-hit == 'true'
+        run: |
+          CHROME_BIN=$(find ~/.cache/ms-playwright -name "chrome" -o -name "headless_shell" 2>/dev/null | head -n 1)
+          if [ -z "$CHROME_BIN" ] || ldd "$CHROME_BIN" 2>/dev/null | grep -q "not found"; then
+            npx playwright install --with-deps chromium
+          fi
 
       - name: Run Agent Tồn Kho (ERP -> Google Sheet -> Telegram)
         env:

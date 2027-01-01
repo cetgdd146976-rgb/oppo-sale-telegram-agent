@@ -526,10 +526,15 @@ async function main() {
   };
   filterPartnerBySale(training);
 
-  // Quet san toi da 10 chien dich Training gan nhat co bai hoc de Tab 7 chuyen tuc thi (0 giay)
+  // Quet san toi da 20 chien dich Training gan nhat co bai hoc de Tab 7 chuyen tuc thi (0 giay)
+  const slimTrainingEntry = (sec) => {
+    if (!sec) return sec;
+    const { tongQuat, partnerTongQuat, internalOnlineSummary, partnerOnlineSummary, ...slim } = sec;
+    return slim;
+  };
   const trainingByCampaign = {};
   if (training?.campaignId) {
-    trainingByCampaign[String(training.campaignId)] = training;
+    trainingByCampaign[String(training.campaignId)] = slimTrainingEntry(training);
   }
   if (auth.ok) {
     const preCacheTargets = trainingCatalog
@@ -537,8 +542,8 @@ async function main() {
       .filter((c) => String(c.id) !== String(training?.campaignId || ''))
       .slice(0, 20);
     console.log(`[Agent 7] Luu san ${preCacheTargets.length} chien dich Training gan nhat...`);
-    for (let i = 0; i < preCacheTargets.length; i += 3) {
-      const batch = preCacheTargets.slice(i, i + 3);
+    for (let i = 0; i < preCacheTargets.length; i += 4) {
+      const batch = preCacheTargets.slice(i, i + 4);
       const results = await Promise.all(
         batch.map((c) =>
           fetchTrainingSection({
@@ -552,7 +557,7 @@ async function main() {
       );
       for (const sec of results) {
         if (sec && sec.campaignId) {
-          trainingByCampaign[String(sec.campaignId)] = filterPartnerBySale(sec);
+          trainingByCampaign[String(sec.campaignId)] = slimTrainingEntry(filterPartnerBySale(sec));
         }
       }
     }

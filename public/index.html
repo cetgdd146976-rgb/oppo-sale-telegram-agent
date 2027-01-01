@@ -7,6 +7,9 @@
     <meta name="mobile-web-app-capable" content="yes" />
     <meta name="apple-mobile-web-app-capable" content="yes" />
     <meta name="apple-mobile-web-app-title" content="OPPO AI HQ" />
+    <link rel="preconnect" href="https://raw.githubusercontent.com" crossorigin />
+    <link rel="preconnect" href="https://vttyeplynzpnjuehhbjt.supabase.co" crossorigin />
+    <link rel="preconnect" href="https://www.otraining.io.vn" crossorigin />
     <link rel="manifest" href="./manifest.webmanifest" />
     <link rel="icon" type="image/png" href="./icons/icon-192.png?v=reno17" />
     <link rel="apple-touch-icon" href="./icons/icon-192.png?v=reno17" />
@@ -80,8 +83,11 @@
       }
       @media (max-width: 768px), (prefers-reduced-motion: reduce) {
         .snow-layer { display: none !important; }
-        header { backdrop-filter: none !important; background: rgba(11, 36, 26, 0.98) !important; }
+        header { backdrop-filter: none !important; background: rgba(11, 36, 26, 0.98) !important; box-shadow: none !important; }
+        body { background: #071912 !important; }
+        .card, .kpi-card { box-shadow: none !important; }
       }
+      button, select, a, .pill, .tab-btn { touch-action: manipulation; }
       @keyframes snowfall {
         0% { transform: translateY(-20px) translateX(0) rotate(0deg); opacity: 0; }
         10% { opacity: 0.9; }
@@ -707,23 +713,84 @@
         else if (['so-ban', 'bao-cao-tong', 'danh-gia-shop', 'ton-kho', 'leader-sale'].includes(panelKey)) STATE.activeLeader = 'sale';
         STATE.activePanel = panelKey;
         updateNavUI();
+        ensureActivePanelDataLoaded();
       };
 
       window.switchExtraPanel = (panelKey) => {
         STATE.activeLeader = '';
         STATE.activePanel = panelKey;
         updateNavUI();
+        ensureActivePanelDataLoaded();
       };
 
-      // Tai JSON sieu nhanh khong can GitHub Token: uu tien raw.githubusercontent.com (0 giay tre deploy) -> fallback ./data/*.json
-      async function loadJsonFile(key, forceBust = false) {
-        const bust = forceBust ? Date.now() : Math.floor(Date.now() / 20000);
+      const SNAP_KEY = 'oppo_fast_snap_v2';
+      function hydrateLocalSnapshot() {
         try {
-          const res = await fetch(`${RAW_DATA_BASE}/${key}.json?t=${bust}`, { cache: 'no-store' });
+          const raw = localStorage.getItem(SNAP_KEY);
+          if (!raw) return false;
+          const snap = JSON.parse(raw);
+          if (!snap || typeof snap !== 'object') return false;
+          for (const [k, v] of Object.entries(snap)) {
+            if (v && STATE.data[k] === null) STATE.data[k] = v;
+          }
+          return true;
+        } catch {
+          return false;
+        }
+      }
+
+      function persistLocalSnapshot() {
+        try {
+          const slim = {
+            'truong-nhom': STATE.data['truong-nhom'],
+            'so-ban': STATE.data['so-ban'],
+            'bao-cao-tong': STATE.data['bao-cao-tong'],
+          };
+          localStorage.setItem(SNAP_KEY, JSON.stringify(slim));
+        } catch {}
+      }
+
+      function panelToDataKey(panel) {
+        if (panel === 'leader-sale' || panel === 'leader-trainer') return 'truong-nhom';
+        if (panel === 'chien-dich-training') return 'truyen-thong-training';
+        if (STATE.data[panel] !== undefined) return panel;
+        return null;
+      }
+
+      const inflightLoads = {};
+      async function ensureDataKeyLoaded(key, forceBust = false) {
+        if (!key) return null;
+        if (!forceBust && inflightLoads[key]) return inflightLoads[key];
+        const p = loadJsonFile(key, forceBust).then((d) => {
+          delete inflightLoads[key];
+          if (d) {
+            STATE.data[key] = d;
+            if (key === 'truong-nhom' || key === 'so-ban' || key === 'bao-cao-tong') persistLocalSnapshot();
+          }
+          return d;
+        });
+        inflightLoads[key] = p;
+        return p;
+      }
+
+      async function ensureActivePanelDataLoaded() {
+        const key = panelToDataKey(STATE.activePanel);
+        if (key && !STATE.data[key]) {
+          await ensureDataKeyLoaded(key, false);
+          renderAllPanels();
+        }
+      }
+
+      // Tai JSON sieu nhanh: dung HTTP cache 60s khi xem binh thuong, chi no-store khi bam Lam moi / vua chay xong
+      async function loadJsonFile(key, forceBust = false) {
+        const bust = forceBust ? Date.now() : Math.floor(Date.now() / 60000);
+        const fetchOpts = forceBust ? { cache: 'no-store' } : {};
+        try {
+          const res = await fetch(`${RAW_DATA_BASE}/${key}.json?t=${bust}`, fetchOpts);
           if (res.ok) return await res.json();
         } catch {}
         try {
-          const res = await fetch(`./data/${key}.json?t=${bust}`, { cache: 'no-store' });
+          const res = await fetch(`./data/${key}.json?t=${bust}`, fetchOpts);
           if (res.ok) return await res.json();
         } catch {}
         return null;
@@ -745,26 +812,34 @@
         if (!banner || !txt) return;
         if (bannerTimer) clearTimeout(bannerTimer);
         txt.textContent = msg;
-        if (sub) sub.textContent = 'Tự động đồng bộ mỗi giờ & 5 phút/lần (20:30–21:30)';
+        if (sub && !cloudPollTimer) sub.textContent = 'Tự động đồng bộ mỗi giờ & 5 phút/lần (20:30–21:30)';
         banner.classList.add('show');
         if (autoHideMs > 0) {
           bannerTimer = setTimeout(() => banner.classList.remove('show'), autoHideMs);
         }
       }
 
+      // Tai 2 tang: Tang 1 chi tai panel dang xem (~5KB, <60ms) -> hien ngay tuc thi; Tang 2 tai ngam cac tab con lai
       async function loadAllData(forceBust = false) {
-        await Promise.all(
-          Object.keys(STATE.data).map(async (key) => {
-            const d = await loadJsonFile(key, forceBust);
-            if (d) STATE.data[key] = d;
-          })
-        );
+        const activeKey = panelToDataKey(STATE.activePanel) || 'truong-nhom';
+        const stage1Keys = activeKey === 'truong-nhom' ? ['truong-nhom'] : ['truong-nhom', activeKey];
+        await Promise.all(stage1Keys.map((k) => ensureDataKeyLoaded(k, forceBust)));
         markAllDotsOk();
         renderAllPanels();
+
+        const stage2Keys = Object.keys(STATE.data).filter((k) => !stage1Keys.includes(k));
+        setTimeout(async () => {
+          await Promise.all(stage2Keys.map((k) => ensureDataKeyLoaded(k, forceBust)));
+          const nowKey = panelToDataKey(STATE.activePanel);
+          if (nowKey && stage2Keys.includes(nowKey)) renderAllPanels();
+        }, forceBust ? 10 : 120);
       }
 
       var cloudPollTimer = null;
+      var cloudElapsedTimer = null;
+      var cloudStartMs = 0;
       var cloudPollDeadline = 0;
+      var pendingLeaderSummarize = false;
 
       async function checkCloudStatusesOnce() {
         try {
@@ -789,10 +864,20 @@
           }
           if (anyFinished) await loadAllData(true);
           if (anyRunning) {
-            showStatusBanner(`⚡ Đang chạy trên Cloud: ${runningNames.join(' · ')} — sẽ tự cập nhật ngay khi xong!`);
+            showStatusBanner(`⚡ Đang quét trên Cloud: ${runningNames.join(' · ')}`);
+          } else if (pendingLeaderSummarize) {
+            pendingLeaderSummarize = false;
+            showStatusBanner('👑 Các Agent đã xong — đang tổng hợp báo cáo Trưởng Nhóm (~10 giây)...');
+            await fetch(CLOUD_PROXY_URL, {
+              method: 'POST',
+              headers: { 'Content-Type': 'application/json' },
+              body: JSON.stringify({ agent: 'truong-nhom', inputs: { group: 'all', run_members: 'false' } }),
+            }).catch(() => {});
+            STATE.status['truong-nhom'] = 'running';
+            return true;
           } else if (cloudPollTimer) {
             await loadAllData(true);
-            showStatusBanner('✅ Các Agent đã chạy xong và cập nhật số liệu mới nhất!', 4000);
+            showStatusBanner('✅ Đã chạy xong và cập nhật toàn bộ số liệu mới nhất!', 4000);
           }
           return anyRunning;
         } catch {
@@ -800,17 +885,27 @@
         }
       }
 
+      function stopCloudTimers() {
+        if (cloudPollTimer) { clearInterval(cloudPollTimer); cloudPollTimer = null; }
+        if (cloudElapsedTimer) { clearInterval(cloudElapsedTimer); cloudElapsedTimer = null; }
+      }
+
       function startCloudPolling() {
-        cloudPollDeadline = Date.now() + 8 * 60 * 1000;
-        if (cloudPollTimer) clearInterval(cloudPollTimer);
-        setTimeout(checkCloudStatusesOnce, 4500);
+        cloudStartMs = Date.now();
+        cloudPollDeadline = cloudStartMs + 6 * 60 * 1000;
+        stopCloudTimers();
+        const sub = document.getElementById('runBannerTimer');
+        cloudElapsedTimer = setInterval(() => {
+          const sec = Math.round((Date.now() - cloudStartMs) / 1000);
+          if (sub) sub.textContent = `⏱ Đã chạy ${sec}s · Tự cập nhật ngay khi xong`;
+        }, 1000);
+        setTimeout(checkCloudStatusesOnce, 4000);
         cloudPollTimer = setInterval(async () => {
           const stillRunning = await checkCloudStatusesOnce();
           if (!stillRunning || Date.now() > cloudPollDeadline) {
-            clearInterval(cloudPollTimer);
-            cloudPollTimer = null;
+            stopCloudTimers();
           }
-        }, 10000);
+        }, 7000);
       }
 
       // Kich hoat chay that tren Cloud qua Supabase Edge Proxy (KHONG can ma GitHub tren trinh duyet!)
@@ -851,7 +946,8 @@
             const dot = document.getElementById(`dot-${k}`);
             if (dot) dot.className = 'dot running';
           });
-          showStatusBanner('⚡ Đã kích hoạt toàn bộ 7 Agent chạy trên Cloud — sẽ tự cập nhật ngay khi xong!');
+          pendingLeaderSummarize = true;
+          showStatusBanner('⚡ Đã kích hoạt toàn bộ 7 Agent chạy song song trên Cloud (~20–40 giây)...');
           startCloudPolling();
         } catch (err) {
           showStatusBanner(`⚠️ Lỗi kích hoạt (${err.message}) — đang tải dữ liệu mới nhất...`, 4500);
@@ -1845,9 +1941,23 @@
 
         try {
           if (!campaignId) throw new Error('Không có chiến dịch nào trong loại này');
-          // 1. Lay danh muc chuong trinh cua chien dich (khop dung API quanly_kqtt.html)
-          const catRes = await fetch(`${OT_BASE}/api/media-dashboard/campaigns`);
-          const catJson = await catRes.json();
+          // 1. Goi song song danh muc (co cache 5 phut) + link loi + nhan vien trong 1 luot duy nhat (~200ms!)
+          const preQs = new URLSearchParams({ campaignType, campaignId: String(campaignId), programId: String(programId || 'all') });
+          if (vung) preQs.set('vung', vung);
+          if (area) preQs.set('area', area);
+
+          const needCampFetch = !STATE.otCampApiCache || (Date.now() - (STATE.otCampApiTime || 0) > 300000);
+          const [catJson, probRes, emp1Res] = await Promise.all([
+            needCampFetch
+              ? fetch(`${OT_BASE}/api/media-dashboard/campaigns`).then((r) => r.json()).then((j) => {
+                  STATE.otCampApiCache = j;
+                  STATE.otCampApiTime = Date.now();
+                  return j;
+                })
+              : Promise.resolve(STATE.otCampApiCache),
+            fetch(`${OT_BASE}/api/media-dashboard/problem-links?${preQs.toString()}&page=1&limit=100`),
+            fetch(`${OT_BASE}/api/media-dashboard/employees?${preQs.toString()}&search=&page=1&limit=200`),
+          ]);
           const allCamps = [
             ...(catJson.a2o_campaigns || []).map((c) => ({ ...c, campaignType: 'a2o' })),
             ...(catJson.fm_campaigns || []).map((c) => ({ ...c, campaignType: 'fm' })),
@@ -1869,11 +1979,6 @@
           const qs = new URLSearchParams({ campaignType, campaignId: String(campaignId), programId: effectiveProgId });
           if (vung) qs.set('vung', vung);
           if (area) qs.set('area', area);
-
-          const [probRes, emp1Res] = await Promise.all([
-            fetch(`${OT_BASE}/api/media-dashboard/problem-links?${qs.toString()}&page=1&limit=100`),
-            fetch(`${OT_BASE}/api/media-dashboard/employees?${qs.toString()}&search=&page=1&limit=200`),
-          ]);
           const probJson = await probRes.json();
           const empJson = await emp1Res.json();
           let allRawEmps = empJson.employees || [];
@@ -3346,6 +3451,10 @@
         if (document.visibilityState === 'visible') loadAllData(false);
       });
 
+      // Hien ngay lap tuc (0.00s) tu ban luu localStorage truoc khi mang tai xong!
+      if (hydrateLocalSnapshot()) {
+        markAllDotsOk();
+      }
       updateNavUI();
       loadAllData(false);
       // Tu dong lam moi nhe moi 60 giay chi khi tab dang mo (0 ton pin khi an tab)
