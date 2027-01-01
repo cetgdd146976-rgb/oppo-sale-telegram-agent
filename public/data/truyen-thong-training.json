@@ -1,7 +1,7 @@
 {
   "agent": "Quản lý Truyền thông & Training",
-  "updatedAt": "05:05 01/01/2027",
-  "updatedAtIso": "2026-12-31T22:05:57.448Z",
+  "updatedAt": "09:55 01/01/2027",
+  "updatedAtIso": "2027-01-01T02:55:04.612Z",
   "sourceUrls": {
     "kqtt": "https://www.otraining.io.vn/quanly_kqtt.html",
     "campaign": "https://www.otraining.io.vn/quanly.html?view=campaign"
@@ -3800,7 +3800,7 @@
             "f2f_students_plan": 1850,
             "f2f_students": 1529,
             "f2f_test_qty": 119,
-            "f2f_checkin_qty": 3758,
+            "f2f_checkin_qty": 3759,
             "f2f_ai_consult_qty": 1295,
             "f2f_survey_qty": 820,
             "f2f_avg_survey_score": 5
@@ -10787,7 +10787,7 @@
             "ai_consult_qty": 0,
             "pass_online_qty": 562,
             "media_by_program": {
-              "7": 0,
+              "7": 1,
               "8": 0,
               "9": 0
             }
@@ -10799,7 +10799,7 @@
             "ai_consult_qty": 0,
             "pass_online_qty": 453,
             "media_by_program": {
-              "7": 0,
+              "7": 1,
               "8": 0,
               "9": 0
             }
@@ -10807,11 +10807,11 @@
           {
             "label": "MB2",
             "total_pg": 462,
-            "checkshop_pass_qty": 224,
+            "checkshop_pass_qty": 225,
             "ai_consult_qty": 0,
             "pass_online_qty": 294,
             "media_by_program": {
-              "7": 0,
+              "7": 5,
               "8": 0,
               "9": 0
             }
@@ -10823,7 +10823,7 @@
             "ai_consult_qty": 0,
             "pass_online_qty": 270,
             "media_by_program": {
-              "7": 0,
+              "7": 2,
               "8": 0,
               "9": 0
             }
@@ -10847,7 +10847,7 @@
             "ai_consult_qty": 0,
             "pass_online_qty": 263,
             "media_by_program": {
-              "7": 0,
+              "7": 5,
               "8": 0,
               "9": 0
             }
@@ -10926,7 +10926,7 @@
             "f2f_test_qty": 181,
             "f2f_checkin_qty": 0,
             "f2f_ai_consult_qty": 883,
-            "f2f_survey_qty": 934,
+            "f2f_survey_qty": 935,
             "f2f_avg_survey_score": 5
           },
           {
@@ -10935,15 +10935,15 @@
             "workshop_done_qty": 19,
             "workshop_students_plan": 855,
             "workshop_students": 864,
-            "workshop_survey_count": 675,
+            "workshop_survey_count": 678,
             "workshop_avg_survey_score": 4.98,
             "f2f_shop_total": 756,
             "f2f_shop_done": 742,
             "f2f_students_plan": 1927,
-            "f2f_students": 1928,
+            "f2f_students": 1929,
             "f2f_test_qty": 336,
             "f2f_checkin_qty": 0,
-            "f2f_ai_consult_qty": 1716,
+            "f2f_ai_consult_qty": 1717,
             "f2f_survey_qty": 1048,
             "f2f_avg_survey_score": 5
           },
@@ -10961,7 +10961,7 @@
             "f2f_students": 1681,
             "f2f_test_qty": 365,
             "f2f_checkin_qty": 0,
-            "f2f_ai_consult_qty": 1284,
+            "f2f_ai_consult_qty": 1285,
             "f2f_survey_qty": 1599,
             "f2f_avg_survey_score": 5
           }
@@ -11274,5 +11274,5 @@
       "partnerOnline": []
     }
   },
-  "aiAnalysis": "• Truyền thông T12 OPPO Watch 5 (Team Nguyễn Việt Thái, Đồng Tháp): Đạt 11/11 nhân viên hoàn thành, không có nhân viên chưa làm, không thiếu bài và không có link lỗi.\n• Training T1 Re-Train Reno 15 series: Hiện 0/11 nhân viên hoàn thành, Check Shop Done đạt 0 và Luyện AI đạt 0.\n• Gợi ý hành động ưu tiên: Nhắc nhở toàn team khẩn trương triển khai và hoàn thành chương trình Training Re-Train Reno 15 series ngay hôm nay do tiến độ đang là 0%."
+  "aiAnalysis": "• Truyền thông T12 OPPO Watch 5 (Team Nguyễn Việt Thái, Đồng Tháp): 11/11 nhân viên đã hoàn thành, không có nhân viên chưa làm, không thiếu bài và không có link lỗi.\n• Training T1 Re-Train Reno 15 series: 0/11 nhân viên hoàn thành, chưa có Shop nào Check Done và chưa có nhân viên luyện AI đạt.\n• Gợi ý hành động ưu tiên: Nhắc nhở toàn team tập trung đẩy nhanh tiến độ hoàn thành chương trình Training Re-Train Reno 15 series ngay hôm nay, đặc biệt lưu ý phần check shop và luyện AI."
 }
