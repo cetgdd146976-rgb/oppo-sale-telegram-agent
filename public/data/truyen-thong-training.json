@@ -1,7 +1,7 @@
 {
   "agent": "Quản lý Truyền thông & Training",
-  "updatedAt": "09:55 01/01/2027",
-  "updatedAtIso": "2027-01-01T02:55:04.612Z",
+  "updatedAt": "10:04 01/01/2027",
+  "updatedAtIso": "2027-01-01T03:04:22.379Z",
   "sourceUrls": {
     "kqtt": "https://www.otraining.io.vn/quanly_kqtt.html",
     "campaign": "https://www.otraining.io.vn/quanly.html?view=campaign"
@@ -10438,7 +10438,7 @@
             "f2f_shop_done": 0,
             "f2f_students_plan": 0,
             "f2f_students": 0,
-            "f2f_test_qty": 393,
+            "f2f_test_qty": 394,
             "f2f_checkin_qty": 0,
             "f2f_ai_consult_qty": 0,
             "f2f_survey_qty": 0,
@@ -10847,7 +10847,7 @@
             "ai_consult_qty": 0,
             "pass_online_qty": 263,
             "media_by_program": {
-              "7": 5,
+              "7": 6,
               "8": 0,
               "9": 0
             }
@@ -10944,7 +10944,7 @@
             "f2f_test_qty": 336,
             "f2f_checkin_qty": 0,
             "f2f_ai_consult_qty": 1717,
-            "f2f_survey_qty": 1048,
+            "f2f_survey_qty": 1049,
             "f2f_avg_survey_score": 5
           },
           {
@@ -10956,9 +10956,9 @@
             "workshop_survey_count": 720,
             "workshop_avg_survey_score": 4.99,
             "f2f_shop_total": 897,
-            "f2f_shop_done": 686,
+            "f2f_shop_done": 687,
             "f2f_students_plan": 2418,
-            "f2f_students": 1681,
+            "f2f_students": 1685,
             "f2f_test_qty": 365,
             "f2f_checkin_qty": 0,
             "f2f_ai_consult_qty": 1285,
@@ -11274,5 +11274,5 @@
       "partnerOnline": []
     }
   },
-  "aiAnalysis": "• Truyền thông T12 OPPO Watch 5 (Team Nguyễn Việt Thái, Đồng Tháp): 11/11 nhân viên đã hoàn thành, không có nhân viên chưa làm, không thiếu bài và không có link lỗi.\n• Training T1 Re-Train Reno 15 series: 0/11 nhân viên hoàn thành, chưa có Shop nào Check Done và chưa có nhân viên luyện AI đạt.\n• Gợi ý hành động ưu tiên: Nhắc nhở toàn team tập trung đẩy nhanh tiến độ hoàn thành chương trình Training Re-Train Reno 15 series ngay hôm nay, đặc biệt lưu ý phần check shop và luyện AI."
+  "aiAnalysis": ""
 }
