@@ -1,8 +1,8 @@
 {
   "agent": "Agent Đánh Giá Siêu Thị",
   "mode": "morning",
-  "updatedAt": "07:30 01/01/2027",
-  "updatedAtIso": "2027-01-01T00:30:08.152Z",
+  "updatedAt": "08:02 01/01/2027",
+  "updatedAtIso": "2027-01-01T01:02:54.385Z",
   "startDate": "2026-12-01",
   "endDate": "2026-12-31",
   "periodLabel": "01/12/2026 → 31/12/2026",
@@ -2651,5 +2651,5 @@
       "grade": "🔴 Báo động"
     }
   ],
-  "coaching": "• Khen ngợi xuất sắc TGDĐ 677 Hùng Vương (Hồng Ngự) (201 máy, 2,129.7 tr, áp đảo Samsung) và TGDĐ 1311 An Thạnh (69 máy, 692.5 tr) duy trì phong độ dẫn đầu hệ thống.\n• Điểm mặt shop có PG đang thấp hơn vivo hoặc báo động đỏ: TGDĐ 7597 Phú Thành A (chỉ 1 máy, 18.6 tr, thấp hơn vivo 4 máy/31.2 tr) và TGDĐ 12064 Tân Phước (0 máy, thấp hơn vivo 1 máy/8 tr).\n• Nhắc PG tại các shop yếu như TGDĐ 2315 An Long, 7597 Phú Thành A và 12064 Tân Phước tập trung đẩy mạnh tư vấn bộ đôi A7 Pro và Reno 16 để kích cầu, cải thiện thị phần Android."
+  "coaching": "• Khen ngợi xuất sắc shop TGDĐ 677 Hùng Vương (Hồng Ngự) dẫn đầu với 201 máy, doanh thu 2.13 tỷ (chiếm 47% thị phần) và TGDĐ 1311 An Thạnh (69 máy, 692.5 tr), duy trì phong độ vượt trội trước Samsung và vivo.\n• Điểm mặt shop TGDĐ 7597 Phú Thành A (chỉ bán 1 máy, 18.6 tr) và TGDĐ 12064 Tân Phước (0 máy, 0 tr) đang có doanh số thấp hơn đối thủ vivo (lần lượt là 4 máy/31.2 tr và 1 máy/8 tr), cần khắc phục ngay.\n• Nhắc nhở nghiêm túc các shop yếu và các điểm bán chuỗi ĐMS đẩy mạnh trưng bày, tư vấn sâu hơn về bộ đôi chủ lực A7 Pro và Reno 16 để kích cầu phân khúc tầm trung.\n• Yêu cầu các PG tại các shop cảnh báo (như Điện máy Chợ Lớn KA Hồng Ngự No Sell 0đ) rà soát lại lịch trực, tăng cường bám sát khách hàng và cạnh tranh trực tiếp thị phần Android với Samsung và Xiaomi."
 }
