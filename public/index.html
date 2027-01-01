@@ -1063,13 +1063,33 @@
       // =======================
       // RENDER TAB 2: BAO CAO TONG
       // =======================
+      window.setSummaryMonth = (ym) => {
+        STATE.summaryYearMonth = ym;
+        renderBaoCaoTong();
+      };
+
       function renderBaoCaoTong() {
         const el = document.getElementById('panel-bao-cao-tong');
-        const d = STATE.data['bao-cao-tong'];
-        if (!d) {
-          el.innerHTML = `<div class="card empty-state">Chưa có dữ liệu Lũy Kế Tháng. Bấm <b>🚀 CHẠY TOÀN BỘ BÁO CÁO</b> để lưu nối tiếp vào <b>Data tháng 12</b> và lập báo cáo!</div>`;
+        const root = STATE.data['bao-cao-tong'];
+        if (!root) {
+          el.innerHTML = `<div class="card empty-state">Chưa có dữ liệu Lũy Kế Tháng. Bấm <b>🚀 CHẠY TOÀN BỘ BÁO CÁO</b> để lưu nối tiếp vào <b>Kho Data Theo Tháng</b> và lập báo cáo!</div>`;
           return;
         }
+        const availMonths = root.availableMonths || (root.yearMonth ? [root.yearMonth] : []);
+        const curYm = (STATE.summaryYearMonth && root.historyByMonth?.[STATE.summaryYearMonth])
+          ? STATE.summaryYearMonth
+          : (root.yearMonth || availMonths[0] || '');
+        const d = (curYm && root.historyByMonth?.[curYm]) ? { ...root, ...root.historyByMonth[curYm] } : root;
+        const mTag = d.monthTag || (curYm ? `T${curYm.slice(5, 7)}-${curYm.slice(0, 4)}` : 'Tháng hiện tại');
+        const monthPillsHtml = availMonths.length > 1
+          ? `<div class="filter-pills" style="margin-bottom:12px">` +
+            availMonths.map((ym) => {
+              const lbl = `📅 Tháng ${ym.slice(5, 7)}/${ym.slice(0, 4)}`;
+              return `<button class="pill ${ym === curYm ? 'active' : ''}" onclick="setSummaryMonth('${esc(ym)}')">${esc(lbl)}</button>`;
+            }).join('') +
+            `</div>`
+          : '';
+
         const mtd = d.mtd || {};
         const seg = d.seg1020 || {};
         const ob = seg.oppoBreakdown || {};
@@ -1078,12 +1098,12 @@
           a7Pro: ob.a7Pro || { qty: 0, revText: '0 tr' },
         };
 
-        const sourceBadge = d.usedSheetAsSource
+        const sourceBadge = root.usedSheetAsSource
           ? `<div class="card" style="border-color:rgba(16,185,129,0.45);padding:10px 14px;font-size:12.5px;margin-bottom:14px;">
-              ✅ <b>Nguồn lập báo cáo:</b> Đọc trực tiếp từ <b>Google Sheet "Data tháng 12"</b> (Lưu nối tiếp theo ngày, không xóa dữ liệu cũ · Hôm nay nối thêm <b>+${d.appendedToday || 0} dòng</b> · Tổng kho: <b>${d.totalRows || 0} dòng / ${(d.savedDates || []).length} ngày</b>)
+              ✅ <b>Nguồn lập báo cáo (${esc(mTag)}):</b> Tab <b>"Data ${esc(mTag)}"</b> trên Google Sheet (Sang tháng mới tự tạo sheet mới, giữ nguyên 100% các tháng cũ · Tổng kho ${esc(mTag)}: <b>${d.totalRows || 0} dòng / ${(d.savedDates || []).length} ngày</b>)
              </div>`
-          : `<div class="card" style="border-color:rgba(245,158,11,0.45);padding:10px 14px;font-size:12.5px;margin-bottom:14px;">
-              💾 <b>Nguồn lập báo cáo:</b> Kho lưu trữ nối tiếp (${d.totalRows || 0} dòng / ${(d.savedDates || []).length} ngày) — <i>Hãy dán bản Apps Script mới vào file Data tháng 12 để dùng trực tiếp Sheet làm kho gốc 2 chiều!</i>
+          : `<div class="card" style="border-color:rgba(16,185,129,0.45);padding:10px 14px;font-size:12.5px;margin-bottom:14px;">
+              💾 <b>Kho lưu trữ theo tháng (${esc(mTag)}):</b> Đã lưu <b>${d.totalRows || 0} dòng / ${(d.savedDates || []).length} ngày</b> · Các tháng cũ được tách tab riêng và bảo vệ vĩnh viễn không bao giờ xóa!
              </div>`;
 
         const segRows = (seg.brands || [])
@@ -1113,17 +1133,18 @@
         el.innerHTML = `
           <div class="sec-header">
             <div>
-              <h2>💎 2. Báo Cáo Tổng — Lũy Kế Tháng Hiện Tại (${esc(d.periodLabel)})</h2>
-              <div class="meta">Cập nhật: ${esc(d.updatedAt)}${
+              <h2>💎 2. Báo Cáo Tổng — Lũy Kế ${esc(mTag)} (${esc(d.periodLabel)})</h2>
+              <div class="meta">Cập nhật: ${esc(root.updatedAt || d.updatedAt)}${
                 d.savedDates?.length ? ` · Các ngày đã nối tiếp: ${d.savedDates.map((x) => x.slice(8) + '/' + x.slice(5, 7)).join(', ')}` : ''
               }</div>
             </div>
             <div style="display:flex;gap:8px;flex-wrap:wrap">
               <button class="btn btn-sm btn-run-all" onclick="triggerSingle('bao-cao-tong')">🔄 Thu thập mới &amp; Lập báo cáo</button>
-              <a class="btn btn-sm" href="${esc(d.sheetUrl || '#')}" target="_blank">📑 Mở Kho Gốc: Data tháng 12</a>
+              <a class="btn btn-sm" href="${esc(root.sheetUrl || d.sheetUrl || '#')}" target="_blank">📑 Mở Google Sheet Kho Tháng</a>
             </div>
           </div>
 
+          ${monthPillsHtml}
           ${sourceBadge}
 
           <div class="kpi-grid">

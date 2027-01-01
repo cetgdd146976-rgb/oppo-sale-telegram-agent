@@ -1,26 +1,45 @@
 /**
- * GOOGLE APPS SCRIPT — FILE "Data tháng 12" (CẤU TRÚC MỚI: GHI NỐI TIẾP, KHÔNG BAO GIỜ XÓA DỮ LIỆU CŨ)
+ * GOOGLE APPS SCRIPT — KHO DATA BÁO SỐ THEO TỪNG THÁNG (TỰ TẠO TAB THÁNG MỚI, KHÔNG BAO GIỜ XÓA THÁNG CŨ)
  *
  * Nguyên tắc hoạt động:
- * 1. Tab "Data Team Đã Báo" là KHO GỐC VĨNH VIỄN: chỉ ghi nối tiếp (append) dòng mới ở cuối bảng, KHÔNG BAO GIỜ clearContents().
- * 2. Chống trùng thông minh theo từng ngày: nếu chạy nhiều lần trong ngày, chỉ nối thêm những dòng báo số mới phát sinh, không bị nhân đôi.
- * 3. Sau khi nối tiếp xong, trả toàn bộ dữ liệu trong "Data Team Đã Báo" về cho Agent để Agent lập báo cáo trực tiếp từ Sheet này!
+ * 1. Mỗi tháng (YYYY-MM, VD: 2026-12 -> T12-2026, 2027-01 -> T01-2027) tự động tạo bộ 3 sheet riêng biệt:
+ *    - "Data T01-2027"      : Kho gốc ghi nối tiếp (append-only), KHÔNG BAO GIỜ xóa dòng cũ.
+ *    - "Tổng Hợp T01-2027"  : Bảng tổng hợp lũy kế riêng của tháng đó.
+ *    - "10-20tr T01-2027"   : Bảng phân khúc 10-20tr & model chủ lực riêng của tháng đó.
+ * 2. Khi sang tháng mới (02/2027, 03/2027...), tự động tạo sheet mới ("Data T02-2027"...), GIỮ NGUYÊN 100% các sheet tháng cũ!
  */
 
-const DATA_SHEET_NAME = 'Data Team Đã Báo';
 const HEADERS = ['Ngày', 'Shop', 'Kênh · Nhóm', 'Người Báo', 'Hãng/IOT', 'Model', 'SL', 'Đơn giá (tr)', 'DT Quy đổi (tr)', 'Phân khúc'];
 
-function ensureDataSheet(ss) {
-  let s = ss.getSheetByName(DATA_SHEET_NAME);
+function currentVietnamYearMonth() {
+  return Utilities.formatDate(new Date(), 'Asia/Ho_Chi_Minh', 'yyyy-MM');
+}
+
+function toMonthTag(yearMonth) {
+  const ym = /^\d{4}-\d{2}$/.test(String(yearMonth || '').trim())
+    ? String(yearMonth).trim()
+    : currentVietnamYearMonth();
+  const parts = ym.split('-');
+  return 'T' + parts[1] + '-' + parts[0]; // VD: T12-2026, T01-2027
+}
+
+function ensureMonthDataSheet(ss, yearMonth) {
+  const tag = toMonthTag(yearMonth);
+  const sheetName = 'Data ' + tag;
+  let s = ss.getSheetByName(sheetName);
   if (!s) {
-    s = ss.insertSheet(DATA_SHEET_NAME);
+    s = ss.insertSheet(sheetName, 0);
   }
   if (s.getLastRow() === 0) {
     s.getRange(1, 1, 1, HEADERS.length).setValues([HEADERS]);
-    s.getRange(1, 1, 1, HEADERS.length).setBackground('#7C3AED').setFontColor('#FFFFFF').setFontWeight('bold').setHorizontalAlignment('center');
+    s.getRange(1, 1, 1, HEADERS.length)
+      .setBackground('#7C3AED')
+      .setFontColor('#FFFFFF')
+      .setFontWeight('bold')
+      .setHorizontalAlignment('center');
     s.setFrozenRows(1);
   }
-  return s;
+  return { sheet: s, tag: tag, sheetName: sheetName };
 }
 
 function normDateStr(val) {
@@ -70,11 +89,19 @@ function readAllStoredRows(sheet) {
   return out;
 }
 
-function replaceSummarySheet(ss, name, rows, color) {
-  let s = ss.getSheetByName(name) || ss.insertSheet(name);
-  s.clearContents();
+function writeMonthSummaryTab(ss, tabName, rows, color) {
+  let s = ss.getSheetByName(tabName);
+  if (!s) {
+    s = ss.insertSheet(tabName, 0);
+  } else {
+    s.clearContents();
+  }
   s.getRange(1, 1, rows.length, rows[0].length).setValues(rows);
-  s.getRange(1, 1, 1, rows[0].length).setBackground(color).setFontColor('#FFFFFF').setFontWeight('bold').setHorizontalAlignment('center');
+  s.getRange(1, 1, 1, rows[0].length)
+    .setBackground(color)
+    .setFontColor('#FFFFFF')
+    .setFontWeight('bold')
+    .setHorizontalAlignment('center');
   s.setFrozenRows(1);
   s.autoResizeColumns(1, rows[0].length);
 }
@@ -83,9 +110,12 @@ function doPost(e) {
   try {
     const d = JSON.parse(e.postData.contents);
     const ss = SpreadsheetApp.getActiveSpreadsheet();
-    const dataSheet = ensureDataSheet(ss);
+    const ym = d.yearMonth || (d.incomingRows && d.incomingRows[0] && normDateStr(d.incomingRows[0].date).slice(0, 7)) || currentVietnamYearMonth();
+    const info = ensureMonthDataSheet(ss, ym);
+    const dataSheet = info.sheet;
+    const tag = info.tag;
 
-    // BUOC 1: GHI NOI TIEP DONG MOI VAO "Data Team Đã Báo" (KHONG XOA DONG CU!)
+    // BUOC 1: GHI NOI TIEP DONG MOI VAO "Data TMM-YYYY" CUA DUNG THANG DO (KHONG DUNG CHAM THANG CU!)
     if (d.action === 'append_and_read' || Array.isArray(d.incomingRows)) {
       const existing = readAllStoredRows(dataSheet);
       const existingSigCounts = {};
@@ -94,14 +124,16 @@ function doPost(e) {
         existingSigCounts[sig] = (existingSigCounts[sig] || 0) + 1;
       });
 
-      const incoming = d.incomingRows || [];
+      const incoming = (d.incomingRows || []).filter(function (r) {
+        const dt = normDateStr(r.date);
+        return !dt || dt.indexOf(ym) === 0;
+      });
       const seenIncomingCounts = {};
       const toAppend = [];
 
       incoming.forEach(function (r) {
         const sig = makeSig(r);
         seenIncomingCounts[sig] = (seenIncomingCounts[sig] || 0) + 1;
-        // Chi noi tiep neu so lan xuat hien vuot qua so ban ghi da co trong Sheet (giu dung truong hop 1 PG ban 2 may giong het nhau, nhung khong bi nhan doi khi chay lai!)
         if (seenIncomingCounts[sig] > (existingSigCounts[sig] || 0)) {
           toAppend.push([
             normDateStr(r.date),
@@ -127,6 +159,9 @@ function doPost(e) {
       return ContentService.createTextOutput(
         JSON.stringify({
           ok: true,
+          multiMonth: true,
+          yearMonth: ym,
+          sheetTag: tag,
           appended: toAppend.length,
           totalStored: allStored.length,
           allRows: allStored,
@@ -134,7 +169,7 @@ function doPost(e) {
       ).setMimeType(ContentService.MimeType.JSON);
     }
 
-    // BUOC 2: CAP NHAT 2 TAB BAO CAO TOM TAT TU CHINH DU LIEU DA LUU TRONG SHEET
+    // BUOC 2: GHI 2 TAB TOM TAT RIENG CUA THANG DO ("Tổng Hợp TMM-YYYY" & "10-20tr TMM-YYYY")
     if (d.action === 'write_summary') {
       const t = d.updatedAt || new Date().toLocaleString('vi-VN');
       const r1 = [['Hãng', 'Số lượng (Máy)', 'Thị phần SL', 'Doanh thu (tr)', 'Thị phần DT', 'Giai đoạn', 'Cập nhật lúc']];
@@ -143,22 +178,22 @@ function doPost(e) {
       });
       r1.push(['IOT (X2/X4)', d.mtd?.totalIotQty || 0, '', d.mtd?.totalIotRevTr || 0, '', d.periodLabel, t]);
       r1.push(['TỔNG TOÀN HÃNG (ĐT)', d.mtd?.totalPhoneQty || 0, '100%', d.mtd?.totalPhoneRevTr || 0, '100%', d.periodLabel, t]);
-      replaceSummarySheet(ss, 'Tổng Hợp Tháng (MTD)', r1, '#0C6B3E');
+      writeMonthSummaryTab(ss, 'Tổng Hợp ' + tag, r1, '#0C6B3E');
 
       const r2 = [['Hãng / Model', 'Số lượng (Máy)', 'Thị phần SL (10-20tr)', 'Doanh thu (tr)', 'Thị phần DT', 'Ghi chú']];
       (d.seg1020?.brands || []).forEach(function (b) {
         r2.push([b.brand, b.qty, b.qtyShare, b.revTr, b.revShare, 'Phân khúc 10-20tr']);
       });
       r2.push(['TỔNG PHÂN KHÚC 10-20TR', d.seg1020?.totalQty || 0, '100%', d.seg1020?.totalRevTr || 0, '100%', d.periodLabel]);
-      r2.push(['--- SỐ MÁY CHỦ LỰC OPPO (TOÀN THÁNG) ---', '', '', '', '', '']);
+      r2.push(['--- SỐ MÁY CHỦ LỰC OPPO (' + tag + ') ---', '', '', '', '', '']);
       const hm = d.heroModels || {};
-      r2.push(['OPPO Reno 16 (Toàn tháng)', hm.reno16?.qty || 0, '', hm.reno16?.revTr || 0, '', 'Lũy kế Data tháng 12']);
-      r2.push(['OPPO A7 Pro (Toàn tháng)', hm.a7Pro?.qty || 0, '', hm.a7Pro?.revTr || 0, '', 'Lũy kế Data tháng 12']);
-      replaceSummarySheet(ss, 'Phân Khúc 10-20 Triệu', r2, '#1D4ED8');
+      r2.push(['OPPO Reno 16 (Toàn tháng)', hm.reno16?.qty || 0, '', hm.reno16?.revTr || 0, '', 'Lũy kế ' + tag]);
+      r2.push(['OPPO A7 Pro (Toàn tháng)', hm.a7Pro?.qty || 0, '', hm.a7Pro?.revTr || 0, '', 'Lũy kế ' + tag]);
+      writeMonthSummaryTab(ss, '10-20tr ' + tag, r2, '#1D4ED8');
 
-      return ContentService.createTextOutput(JSON.stringify({ ok: true, summaryUpdated: true })).setMimeType(
-        ContentService.MimeType.JSON
-      );
+      return ContentService.createTextOutput(
+        JSON.stringify({ ok: true, multiMonth: true, yearMonth: ym, sheetTag: tag, summaryUpdated: true })
+      ).setMimeType(ContentService.MimeType.JSON);
     }
 
     return ContentService.createTextOutput(JSON.stringify({ ok: false, error: 'Unknown action' })).setMimeType(
@@ -171,11 +206,20 @@ function doPost(e) {
   }
 }
 
-function doGet() {
+function doGet(e) {
   const ss = SpreadsheetApp.getActiveSpreadsheet();
-  const dataSheet = ensureDataSheet(ss);
-  const allStored = readAllStoredRows(dataSheet);
+  const ym = (e && e.parameter && e.parameter.yearMonth) || currentVietnamYearMonth();
+  const info = ensureMonthDataSheet(ss, ym);
+  const allStored = readAllStoredRows(info.sheet);
   return ContentService.createTextOutput(
-    JSON.stringify({ ok: true, totalStored: allStored.length, allRows: allStored })
+    JSON.stringify({
+      ok: true,
+      multiMonth: true,
+      yearMonth: ym,
+      sheetTag: info.tag,
+      sheetName: info.sheetName,
+      totalStored: allStored.length,
+      allRows: allStored,
+    })
   ).setMimeType(ContentService.MimeType.JSON);
 }

@@ -1,9 +1,31 @@
+import fs from 'node:fs';
+import path from 'node:path';
 import { GoogleGenAI } from '@google/genai';
 import { fetchMonthlySubmissions } from './fetch-monthly-history.mjs';
 import { escapeHtml, sendTelegramMessage } from '../../lib/telegram.mjs';
 import { formatDateVN, getVietnamDate, getVietnamTimestamp } from '../../lib/date-vn.mjs';
 import { saveDashboardJson, shouldSendTelegram } from '../../lib/dashboard-json.mjs';
-import { mergeAndSaveMonthlyArchive } from '../../lib/monthly-archive.mjs';
+import { loadMonthlyArchive, mergeAndSaveMonthlyArchive } from '../../lib/monthly-archive.mjs';
+
+function toMonthTag(yearMonth = '') {
+  const [y, m] = String(yearMonth).split('-');
+  return y && m ? `T${m}-${y}` : yearMonth;
+}
+
+function listArchivedYearMonths() {
+  try {
+    const dir = path.resolve('data/monthly');
+    if (!fs.existsSync(dir)) return [];
+    return fs
+      .readdirSync(dir)
+      .filter((f) => /^\d{4}-\d{2}\.json$/.test(f))
+      .map((f) => f.slice(0, 7))
+      .sort()
+      .reverse();
+  } catch {
+    return [];
+  }
+}
 
 const DEFAULT_SUMMARY_SHEET_URL =
   'https://docs.google.com/spreadsheets/d/10XKDigsaA6tQavaau-aQeFiHv4trN0gKxPfhr5aH8a4/edit';
@@ -79,41 +101,45 @@ function fmtPct(part, total) {
 }
 
 /**
- * Buoc 1: Day noi tiep lich su bao so vao Google Sheet "Data thang 12" (khong xoa du lieu cu)
- * va doc toan bo du lieu da luu trong Sheet ve de lam nguon duy nhat lap bao cao!
+ * Buoc 1: Day noi tiep lich su bao so vao tab rieng cua thang ("Data TMM-YYYY") tren Google Sheet
+ * (TUYET DOI KHONG xoa du lieu thang cu!). Neu Sheet chua cap nhat Apps Script da-thang moi -> TU CHOI ghi de!
  */
-async function appendToSheetAndReadAll(incomingRows) {
+async function appendToSheetAndReadAll(incomingRows, yearMonth) {
   const webhookUrl = (process.env.GOOGLE_SHEET_SUMMARY_WEBHOOK_URL || '').trim();
+  const tag = toMonthTag(yearMonth);
   if (!webhookUrl) {
     return { usedSheetAsSource: false, reason: 'Chưa cấu hình GOOGLE_SHEET_SUMMARY_WEBHOOK_URL', rows: incomingRows };
   }
 
-  // Kiem tra xem Apps Script tren Sheet da cap nhat ban moi (co doGet tra ve JSON allRows) chua
-  const probeRes = await fetch(webhookUrl, { method: 'GET', redirect: 'follow' });
+  const sep = webhookUrl.includes('?') ? '&' : '?';
+  const probeRes = await fetch(`${webhookUrl}${sep}yearMonth=${encodeURIComponent(yearMonth)}`, {
+    method: 'GET',
+    redirect: 'follow',
+  });
   const probeText = await probeRes.text();
   let probeJson = null;
   try {
     probeJson = JSON.parse(probeText);
   } catch {}
 
-  if (!probeJson || !Array.isArray(probeJson.allRows)) {
+  if (!probeJson || probeJson.multiMonth !== true || !Array.isArray(probeJson.allRows)) {
     console.warn(
-      '[Data thang 12] Sheet dang chay Apps Script ban cu -> tam dung kho GitHub archive de tranh xoa nham Sheet.'
+      `[Data ${tag}] Sheet chua nang cap Apps Script da-thang (multiMonth) -> BO QUA ghi Sheet de BAO VE 100% cac tab thang cu!`
     );
     return {
       usedSheetAsSource: false,
       needsScriptUpgrade: true,
-      reason: 'Cần dán bản Apps Script nối tiếp mới vào file Data tháng 12',
+      reason: `Đã khóa ghi đè để bảo vệ tháng cũ — dán Apps Script đa-tháng mới để tự tạo tab "${tag}"`,
       rows: incomingRows,
     };
   }
 
-  // Goi action append_and_read: chi ghi noi tiep dong moi, khong xoa dong cu, va nhan ve TOAN BO dong trong Sheet!
   const postRes = await fetch(webhookUrl, {
     method: 'POST',
     headers: { 'Content-Type': 'application/json' },
     body: JSON.stringify({
       action: 'append_and_read',
+      yearMonth,
       incomingRows,
     }),
     redirect: 'follow',
@@ -121,11 +147,11 @@ async function appendToSheetAndReadAll(incomingRows) {
 
   const postData = await postRes.json();
   if (!postRes.ok || !postData.ok || !Array.isArray(postData.allRows)) {
-    throw new Error(`Loi append_and_read tren Data thang 12: ${JSON.stringify(postData).slice(0, 200)}`);
+    throw new Error(`Loi append_and_read tren Data ${tag}: ${JSON.stringify(postData).slice(0, 200)}`);
   }
 
   console.log(
-    `[Data thang 12] Da noi tiep +${postData.appended} dong moi -> Tong kho Sheet hien co: ${postData.totalStored} dong!`
+    `[Data ${tag}] Da noi tiep +${postData.appended} dong moi vao tab "Data ${tag}" -> Tong: ${postData.totalStored} dong!`
   );
 
   return {
@@ -136,26 +162,14 @@ async function appendToSheetAndReadAll(incomingRows) {
   };
 }
 
-async function writeSummaryTabsToSheet(summary, needsScriptUpgrade) {
+async function writeSummaryTabsToSheet(summary, yearMonth, needsScriptUpgrade) {
   const webhookUrl = (process.env.GOOGLE_SHEET_SUMMARY_WEBHOOK_URL || '').trim();
   if (!webhookUrl) return { synced: false };
 
+  // TUYET DOI KHONG goi legacyPayload nua vi Apps Script cu se clearContents() xoa mat du lieu thang truoc!
   if (needsScriptUpgrade) {
-    // Tuong thich nguoc voi Apps Script cu cho den khi nguoi dung cap nhat script moi
-    const legacyPayload = {
-      updatedAt: summary.updatedAt,
-      periodLabel: summary.periodLabel,
-      mtd: summary.mtd,
-      seg1020: summary.seg1020,
-      rows: summary.rows,
-    };
-    const res = await fetch(webhookUrl, {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify(legacyPayload),
-      redirect: 'follow',
-    });
-    return { synced: res.ok };
+    console.warn('[Kho Data Thang] Bo qua writeSummaryTabsToSheet (chong xoa thang cu tren Apps Script cu).');
+    return { synced: false, protectedOldMonths: true };
   }
 
   const res = await fetch(webhookUrl, {
@@ -163,6 +177,7 @@ async function writeSummaryTabsToSheet(summary, needsScriptUpgrade) {
     headers: { 'Content-Type': 'application/json' },
     body: JSON.stringify({
       action: 'write_summary',
+      yearMonth,
       updatedAt: summary.updatedAt,
       periodLabel: summary.periodLabel,
       mtd: summary.mtd,
@@ -426,10 +441,10 @@ async function main() {
   });
   const preparedIncoming = prepareIncomingRows(localArchived.rows);
 
-  console.log(`[Agent Bao Cao Tong] Buoc 2: Luu noi tiep vao "Data thang 12" & doc toan bo du lieu Sheet ve...`);
-  const sheetStore = await appendToSheetAndReadAll(preparedIncoming);
+  const monthTag = toMonthTag(yearMonth);
+  console.log(`[Agent Bao Cao Tong] Buoc 2: Luu noi tiep vao tab "Data ${monthTag}" (khong xoa thang cu)...`);
+  const sheetStore = await appendToSheetAndReadAll(preparedIncoming, yearMonth);
 
-  // Dong bo nguoc lai kho GitHub backup tu du lieu day du cua Data thang 12 (phong truong hop nguoi dung dan bu ngay cu tren Sheet!)
   if (sheetStore.usedSheetAsSource && sheetStore.rows.length > 0) {
     mergeAndSaveMonthlyArchive({
       yearMonth,
@@ -439,7 +454,7 @@ async function main() {
     });
   }
 
-  console.log(`[Agent Bao Cao Tong] Buoc 3: Lap bao cao truc tiep tu du lieu da luu trong "Data thang 12"...`);
+  console.log(`[Agent Bao Cao Tong] Buoc 3: Lap bao cao thang ${monthTag}...`);
   const summary = buildReportFromStoredRows({
     rows: sheetStore.rows,
     yearMonth,
@@ -449,17 +464,42 @@ async function main() {
 
   const [aiAnalysis, summaryTabStatus] = await Promise.all([
     generateSummaryAnalysis(summary),
-    writeSummaryTabsToSheet(summary, sheetStore.needsScriptUpgrade).catch((err) => {
-      console.error('[Data thang 12] Loi ghi tab tom tat:', err.message);
+    writeSummaryTabsToSheet(summary, yearMonth, sheetStore.needsScriptUpgrade).catch((err) => {
+      console.error(`[Data ${monthTag}] Loi ghi tab tom tat:`, err.message);
       return { synced: false };
     }),
   ]);
 
+  // Luu kem lich su cac thang truoc (VD: 2026-12) de Dashboard co the chuyen xem giua Thang moi & Thang cu tuc thi!
+  const allMonths = Array.from(new Set([yearMonth, ...listArchivedYearMonths()])).sort().reverse();
+  const historyByMonth = {};
+  for (const ym of allMonths) {
+    if (ym === yearMonth) {
+      const { rows: _omit, ...slimCur } = summary;
+      historyByMonth[ym] = { ...slimCur, yearMonth: ym, monthTag: toMonthTag(ym) };
+    } else {
+      const arch = loadMonthlyArchive(ym);
+      const archRows = prepareIncomingRows(Object.values(arch.byDate || {}).flat());
+      const pastSum = buildReportFromStoredRows({
+        rows: archRows,
+        yearMonth: ym,
+        fallbackStartDate: `${ym}-01`,
+        fallbackEndDate: `${ym}-28`,
+      });
+      const { rows: _omit, ...slimPast } = pastSum;
+      historyByMonth[ym] = { ...slimPast, yearMonth: ym, monthTag: toMonthTag(ym) };
+    }
+  }
+
   saveDashboardJson('bao-cao-tong.json', {
     agent: 'Agent Báo Cáo Tổng',
+    yearMonth,
+    monthTag,
+    availableMonths: allMonths,
+    historyByMonth,
     sourceOfTruth: sheetStore.usedSheetAsSource
-      ? 'Google Sheet "Data tháng 12" (Lưu nối tiếp, không xóa)'
-      : 'Kho lưu trữ nối tiếp (chờ nâng cấp Apps Script trên Data tháng 12)',
+      ? `Google Sheet tab "Data ${monthTag}" (Tự tạo sheet theo tháng, không xóa tháng cũ)`
+      : `Kho lưu trữ nối tiếp ${monthTag} (Đã khóa ghi đè để bảo vệ các tab tháng cũ trên Sheet)`,
     usedSheetAsSource: sheetStore.usedSheetAsSource,
     appendedToday: sheetStore.appendedCount ?? 0,
     updatedAt: summary.updatedAt,
