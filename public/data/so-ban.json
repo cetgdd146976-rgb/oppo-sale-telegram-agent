@@ -3,8 +3,8 @@
   "mode": "morning",
   "targetDate": "2026-12-31",
   "targetDateVN": "31/12/2026",
-  "updatedAt": "08:04 01/01/2027",
-  "updatedAtIso": "2027-01-01T01:04:14.730Z",
+  "updatedAt": "10:05 01/01/2027",
+  "updatedAtIso": "2027-01-01T03:05:03.761Z",
   "ketQua": {
     "dateDisplayed": "2026-12-31",
     "kpiCards": [
@@ -188,5 +188,5 @@
       }
     }
   },
-  "aiAnalysis": "• Tổng doanh thu toàn thị trường đạt 353.1 tr với 22 S.O từ tất cả các hãng.\n• Apple dẫn đầu thị trường với doanh thu vượt trội 194.1 tr (5 S.O), tiếp theo là Samsung với 53.5 tr (6 S.O).\n• OPPO đứng sau Apple và Samsung về doanh thu với 60 tr (7 S.O, gồm 59.96 tr tiền Phone và 35.48 tr tiền IOT).\n• Xiaomi bám sát phía sau OPPO với doanh thu 37.8 tr (3 S.O); vivo đạt 7.8 tr (1 S.O); các hãng Realme, Honor, Tecno, Infinix chưa có phát sinh doanh thu.\n• Hành động ưu tiên sáng nay: Đốc thúc 3 PG chưa báo số (Võ Hoàng Phương Linh, Trịnh Thị Quỳnh Như, Hồ Thị Như Quỳnh) và các shop không có PG mau chóng cập nhật dữ liệu.\n• Tập trung đôn đốc các điểm bán và đẩy mạnh dòng sản phẩm chủ lực (như Reno16 và A7 Pro đã ghi nhận số bán) để cải thiện thị phần."
+  "aiAnalysis": "• Tổng doanh thu toàn thị trường đạt 353.1 tr với 22 S.O từ các hãng, trong đó OPPO (ĐT + IOT) đạt 95.4 tr với 10 S.O (chiếm market share doanh thu 17.0% trên tổng 353.1 tr).\n• Riêng mảng Điện thoại OPPO đạt 60 tr (7 máy), đứng sau Apple (194.1 tr / 5 máy) và xếp trên Samsung (53.5 tr / 6 máy), Xiaomi (37.8 tr / 3 máy), vivo (7.8 tr / 1 máy).\n• Apple dẫn đầu toàn thị trường về doanh thu (194.1 tr), trong khi Samsung bám sát doanh thu điện thoại của OPPO với 53.5 tr (6 máy so với 7 máy của OPPO).\n• Các dòng máy chiến lược ghi nhận số bán gồm: Reno16F (1 máy - 16 tr tại TGDĐ Hùng Vương Hồng Ngự) và A7 Pro (1 máy - 13.2 tr tại TGDĐ Nguyễn Huệ Tân Hồ).\n• Cần đôn đốc ngay 3 PG chưa báo số gồm Võ Hoàng Phương Linh (Viettel Hồng Ngự), Trịnh Thị Quỳnh Như (ĐMCL Hồng Ngự) và Hồ Thị Như Quỳnh (TGDĐ An Long).\n• Tập trung rà soát và nắm số liệu từ 10 shop không có PG nhưng chưa báo cáo (như TGDĐ LKB, Thường Phước 1, FPT Hùng Vương, An Phong, Tân Phước...)."
 }
