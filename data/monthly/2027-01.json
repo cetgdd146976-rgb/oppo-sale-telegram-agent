@@ -1,6 +1,6 @@
 {
   "yearMonth": "2027-01",
-  "updatedAt": "2027-01-02T13:37:51.699Z",
+  "updatedAt": "2027-01-02T14:15:56.213Z",
   "savedDates": [
     "2027-01-01",
     "2027-01-02"
@@ -961,6 +961,104 @@
       }
     ],
     "2027-01-02": [
+      {
+        "date": "2027-01-02",
+        "shop": "TGDĐ - 1073 - TGD_DTH_THO - 50 Nguyễn Huệ",
+        "channelGroup": "TGDDFocus",
+        "reporter": "NHÂN VIÊN ĐẶNG NHƯ Ý",
+        "brand": "Realme",
+        "model": "C01",
+        "qty": 1,
+        "revenueText": "5.5 tr",
+        "revenueTr": 5.5,
+        "unitPriceTr": 5.5,
+        "isNoSell": false,
+        "isIot": false
+      },
+      {
+        "date": "2027-01-02",
+        "shop": "TGDĐ - 1073 - TGD_DTH_THO - 50 Nguyễn Huệ",
+        "channelGroup": "TGDDFocus",
+        "reporter": "NHÂN VIÊN ĐẶNG NHƯ Ý",
+        "brand": "Realme",
+        "model": "C100",
+        "qty": 1,
+        "revenueText": "4.8 tr",
+        "revenueTr": 4.8,
+        "unitPriceTr": 4.8,
+        "isNoSell": false,
+        "isIot": false
+      },
+      {
+        "date": "2027-01-02",
+        "shop": "TGDĐ - 1073 - TGD_DTH_THO - 50 Nguyễn Huệ",
+        "channelGroup": "TGDDFocus",
+        "reporter": "NHÂN VIÊN ĐẶNG NHƯ Ý",
+        "brand": "Realme",
+        "model": "C100x",
+        "qty": 2,
+        "revenueText": "12.8 tr",
+        "revenueTr": 12.8,
+        "unitPriceTr": 6.4,
+        "isNoSell": false,
+        "isIot": false
+      },
+      {
+        "date": "2027-01-02",
+        "shop": "TGDĐ - 1073 - TGD_DTH_THO - 50 Nguyễn Huệ",
+        "channelGroup": "TGDDFocus",
+        "reporter": "NHÂN VIÊN ĐẶNG NHƯ Ý",
+        "brand": "vivo",
+        "model": "Yo5",
+        "qty": 1,
+        "revenueText": "5.8 tr",
+        "revenueTr": 5.8,
+        "unitPriceTr": 5.8,
+        "isNoSell": false,
+        "isIot": false
+      },
+      {
+        "date": "2027-01-02",
+        "shop": "TGDĐ - 1073 - TGD_DTH_THO - 50 Nguyễn Huệ",
+        "channelGroup": "TGDDFocus",
+        "reporter": "NHÂN VIÊN ĐẶNG NHƯ Ý",
+        "brand": "Xiaomi",
+        "model": "17t",
+        "qty": 1,
+        "revenueText": "14.7 tr",
+        "revenueTr": 14.7,
+        "unitPriceTr": 14.7,
+        "isNoSell": false,
+        "isIot": false
+      },
+      {
+        "date": "2027-01-02",
+        "shop": "TGDĐ - 1073 - TGD_DTH_THO - 50 Nguyễn Huệ",
+        "channelGroup": "TGDDFocus",
+        "reporter": "NHÂN VIÊN ĐẶNG NHƯ Ý",
+        "brand": "Apple",
+        "model": "18 pro max",
+        "qty": 1,
+        "revenueText": "40.6 tr",
+        "revenueTr": 40.6,
+        "unitPriceTr": 40.6,
+        "isNoSell": false,
+        "isIot": false
+      },
+      {
+        "date": "2027-01-02",
+        "shop": "TGDĐ - 7303 - ĐMS_DTH_HNG - Thường Thới Tiền",
+        "channelGroup": "TGDDFF",
+        "reporter": "NHÂN VIÊN NGUYỄN THỊ NGỌC KHÁNH",
+        "brand": "vivo",
+        "model": "Y32 4-128",
+        "qty": 1,
+        "revenueText": "9.2 tr",
+        "revenueTr": 9.2,
+        "unitPriceTr": 9.2,
+        "isNoSell": false,
+        "isIot": false
+      },
       {
         "date": "2027-01-02",
         "shop": "TGDĐ - 677 - TGD_DTH_HNG - Hùng Vương (Hồng Ngự)",
