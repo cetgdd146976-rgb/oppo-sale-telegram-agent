@@ -1,6 +1,6 @@
 {
   "yearMonth": "2027-01",
-  "updatedAt": "2027-01-02T15:11:36.905Z",
+  "updatedAt": "2027-01-02T19:02:29.391Z",
   "savedDates": [
     "2027-01-01",
     "2027-01-02"
@@ -961,6 +961,34 @@
       }
     ],
     "2027-01-02": [
+      {
+        "date": "2027-01-02",
+        "shop": "TGDĐ - 677 - TGD_DTH_HNG - Hùng Vương (Hồng Ngự)",
+        "channelGroup": "TGDDFocus",
+        "reporter": "NV: ĐOÀN VŨ LINH",
+        "brand": "Pad (X2)",
+        "model": "Oppo wtach 5",
+        "qty": 1,
+        "revenueText": "8 tr",
+        "revenueTr": 8,
+        "unitPriceTr": 8,
+        "isIot": true,
+        "isNoSell": false
+      },
+      {
+        "date": "2027-01-02",
+        "shop": "TGDĐ - 677 - TGD_DTH_HNG - Hùng Vương (Hồng Ngự)",
+        "channelGroup": "TGDDFocus",
+        "reporter": "NV: ĐOÀN VŨ LINH",
+        "brand": "OPPO",
+        "model": "A7pro 8-128",
+        "qty": 1,
+        "revenueText": "13.5 tr",
+        "revenueTr": 13.5,
+        "unitPriceTr": 13.5,
+        "isIot": false,
+        "isNoSell": false
+      },
       {
         "date": "2027-01-02",
         "shop": "TGDĐ - 2315 - ĐMM_DTH_TNO - An Long",
